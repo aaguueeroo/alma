@@ -62,7 +62,7 @@ Every effect is shown in numbers on the item before buying. Effects of everythin
 - **Study performance +N:** the same for the year-end grade of the programme you are enrolled in. Cap +12. An item can have an age limit for its effect (picture books).
 - **More free days:** added to the days you can spend at the start of each year, from the year after buying. Cap 15.
 - **Physical / mental +N, stress −N:** applied once at the end of each year, before the year's health is worked out.
-- **Health declines N% slower:** reduces the yearly natural decline of health by age. Total cap 40%.
+- **Health declines N% slower:** of whatever physical and mental health the year end takes away (age, conditions, habits, stress), N% is given back. Gains are untouched. Total cap 40%.
 - Effects start counting at the first year end after the purchase.
 
 ### Buying
