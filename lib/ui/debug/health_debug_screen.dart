@@ -13,6 +13,7 @@ import 'package:alma/ui/debug/widgets/debug_section_header.dart';
 import 'package:alma/ui/debug/widgets/debug_multiplier_tile.dart';
 import 'package:alma/ui/debug/widgets/debug_condition_tile.dart';
 import 'package:alma/ui/debug/widgets/debug_action_event_tile.dart';
+import 'package:alma/ui/debug/widgets/debug_event_tile.dart';
 import 'package:alma/ui/debug/widgets/debug_editable_value_tile.dart';
 
 class HealthDebugScreen extends ConsumerStatefulWidget {
@@ -214,21 +215,7 @@ class _HealthDebugScreenState extends ConsumerState<HealthDebugScreen> {
             );
           }),
           const DebugSectionHeader(title: 'Health Events'),
-          ..._healthEvents.map((event) {
-            final effects = event.choices
-                .map(
-                  (c) =>
-                      '${c.description}: health${c.consequences.healthChange >= 0 ? '+' : ''}${c.consequences.healthChange}, '
-                      'money${c.consequences.moneyChange >= 0 ? '+' : ''}${c.consequences.moneyChange}',
-                )
-                .join(' | ');
-            return DebugActionEventTile(
-              title: event.title,
-              description: event.description,
-              effectsSummary: effects,
-              onTrigger: () => debugController.debugTriggerEvent(event.id),
-            );
-          }),
+          ..._healthEvents.map((GameEvent event) => DebugEventTile(event: event)),
         ],
       ),
     );

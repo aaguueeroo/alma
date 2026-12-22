@@ -12,6 +12,7 @@ import 'package:alma/ui/shared/back_button_leading.dart';
 import 'package:alma/ui/debug/widgets/debug_section_header.dart';
 import 'package:alma/ui/debug/widgets/debug_multiplier_tile.dart';
 import 'package:alma/ui/debug/widgets/debug_action_event_tile.dart';
+import 'package:alma/ui/debug/widgets/debug_event_tile.dart';
 import 'package:alma/ui/debug/widgets/debug_editable_value_tile.dart';
 
 class WorkDebugScreen extends ConsumerStatefulWidget {
@@ -46,8 +47,8 @@ class _WorkDebugScreenState extends ConsumerState<WorkDebugScreen> {
     final workEvents = events
         .where(
           (e) =>
-              e.triggerConditions.requiredJobIds != null &&
-              e.triggerConditions.requiredJobIds!.isNotEmpty,
+              e.triggerConditions.requiresEmployment ||
+              (e.triggerConditions.requiredJobIds?.isNotEmpty ?? false),
         )
         .toList();
     if (mounted) {
@@ -163,21 +164,7 @@ class _WorkDebugScreenState extends ConsumerState<WorkDebugScreen> {
             );
           }),
           const DebugSectionHeader(title: 'Work Events'),
-          ..._workEvents.map((event) {
-            final effects = event.choices
-                .map(
-                  (c) =>
-                      'health${c.consequences.healthChange >= 0 ? '+' : ''}${c.consequences.healthChange}, '
-                      'money${c.consequences.moneyChange >= 0 ? '+' : ''}${c.consequences.moneyChange}',
-                )
-                .join(' | ');
-            return DebugActionEventTile(
-              title: event.title,
-              description: event.description,
-              effectsSummary: effects,
-              onTrigger: () => debugController.debugTriggerEvent(event.id),
-            );
-          }),
+          ..._workEvents.map((GameEvent event) => DebugEventTile(event: event)),
         ],
       ),
     );

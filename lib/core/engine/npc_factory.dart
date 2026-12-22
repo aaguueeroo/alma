@@ -5,6 +5,7 @@ import 'package:alma/core/models/enums/trait_type.dart';
 import 'package:alma/core/models/enums/gender.dart';
 import 'package:alma/core/models/enums/pronoun.dart';
 import 'package:alma/core/engine/seeded_random.dart';
+import 'package:uuid/data.dart';
 import 'package:uuid/uuid.dart';
 
 class NpcFactory {
@@ -45,7 +46,7 @@ class NpcFactory {
 
     final Pronoun pronoun = _pronounFromGender(gender);
     return Npc(
-      id: _uuid.v4(),
+      id: _generateId(rng),
       name: fullName,
       role: role,
       visibleTraits: visibleTraits,
@@ -58,6 +59,14 @@ class NpcFactory {
       country: country,
       isAlive: true,
     );
+  }
+
+  /// Seeded, because the social engine decides how a person reacts from their
+  /// id. Takes its numbers apart, so the id changes nothing else about them.
+  static String _generateId(SeededRandom rng) {
+    final SeededRandom idRng = rng.derive([rng.callCount]);
+    final List<int> bytes = List.generate(16, (_) => idRng.nextInt(256));
+    return _uuid.v4(config: V4Options(bytes, null));
   }
 
   static Gender _randomGender(SeededRandom rng) {

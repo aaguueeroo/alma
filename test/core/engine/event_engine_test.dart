@@ -3,7 +3,9 @@ import 'package:alma/core/engine/event_engine.dart';
 import 'package:alma/core/engine/probability_engine.dart';
 import 'package:alma/core/engine/seeded_random.dart';
 import 'package:alma/core/models/event.dart';
+import 'package:alma/core/models/event_consequences.dart';
 import 'package:alma/core/models/event_option.dart';
+import 'package:alma/core/models/event_outcome.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/skill.dart';
 import 'package:alma/core/models/hidden_metrics.dart';
@@ -14,7 +16,10 @@ void main() {
   late SeededRandom rng;
 
   setUp(() {
-    eventEngine = EventEngine(probabilityEngine: ProbabilityEngine());
+    eventEngine = EventEngine(
+      probabilityEngine: ProbabilityEngine(),
+      eventChance: 1,
+    );
     rng = SeededRandom(12345);
   });
 
@@ -59,8 +64,7 @@ void main() {
       choices: [
         EventOption(
           description: 'Choice 1',
-          consequences: const EventConsequences(),
-          logMessage: 'You chose option 1.',
+          outcomes: const [EventOutcome(logMessage: 'You chose option 1.')],
         ),
       ],
     );
@@ -111,7 +115,7 @@ void main() {
       final event = createTestEvent(id: 'resolved_event');
       eventEngine.loadEvents([event]);
       final state = createTestState();
-      final resolved = eventEngine.resolveEvent(state, event, 0, rng);
+      final (resolved, _) = eventEngine.resolveEvent(state, event, 0, rng);
       expect(resolved.eventIdsTriggeredThisYear, contains('resolved_event'));
       expect(resolved.eventsTriggeredThisYear, 1);
     });
@@ -138,7 +142,7 @@ void main() {
       final event = createTestEvent(id: 'resolved_event');
       eventEngine.loadEvents([event]);
       final state = createTestState();
-      final resolved = eventEngine.resolveEvent(state, event, 0, rng);
+      final (resolved, _) = eventEngine.resolveEvent(state, event, 0, rng);
       expect(resolved.eventIdsTriggeredInLife, contains('resolved_event'));
     });
 
@@ -148,8 +152,12 @@ void main() {
       final state = createTestState();
       final choiceWithUnlock = EventOption(
         description: 'Unlock',
-        consequences: const EventConsequences(unlockEventId: 'future_event'),
-        logMessage: 'You unlocked a future event.',
+        outcomes: const [
+          EventOutcome(
+            consequences: EventConsequences(unlockEventId: 'future_event'),
+            logMessage: 'You unlocked a future event.',
+          ),
+        ],
       );
       final eventWithUnlock = GameEvent(
         id: event.id,
@@ -159,7 +167,7 @@ void main() {
         choices: [choiceWithUnlock],
       );
       eventEngine.loadEvents([eventWithUnlock]);
-      final resolved = eventEngine.resolveEvent(state, eventWithUnlock, 0, rng);
+      final (resolved, _) = eventEngine.resolveEvent(state, eventWithUnlock, 0, rng);
       expect(resolved.unlockedEventIds, contains('future_event'));
     });
   });

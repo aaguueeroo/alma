@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:alma/core/models/event_cast_slot.dart';
 import 'package:alma/core/models/event_option.dart';
+import 'package:alma/core/models/enums/section_type.dart';
 import 'package:alma/core/models/enums/trait_type.dart';
 
 part 'event.freezed.dart';
@@ -15,6 +17,13 @@ sealed class GameEvent with _$GameEvent {
     required String description,
     required EventTriggerConditions triggerConditions,
     required List<EventOption> choices,
+
+    /// The people the event needs, by slot name.
+    @Default({}) Map<String, EventCastSlot> cast,
+
+    /// Slot name to NPC id. Empty in the content files: filled in when the
+    /// event happens in a life, together with the names in its texts.
+    @Default({}) Map<String, String> castNpcIds,
   }) = _GameEvent;
 
   factory GameEvent.fromJson(Map<String, dynamic> json) =>
@@ -30,13 +39,16 @@ sealed class EventTriggerConditions with _$EventTriggerConditions {
     @Default([]) List<TraitType> forbiddenTraits,
     @Default(0) int minHealth,
     @Default(1.0) double baseChance,
-    String? requiredSection,
+    SectionType? requiredSection,
     int? minSectionPerformance,
     EventTriggerPhase? triggerPhase,
     List<String>? triggerAfterActionIds,
+    @Default(false) bool requiresEmployment,
     List<String>? requiredJobIds,
+    @Default(false) bool requiresEnrollment,
     List<String>? requiredProgramIds,
     String? requiredUnlockEventId,
+    @Default(1) int minYearsAfterUnlock,
   }) = _EventTriggerConditions;
 
   factory EventTriggerConditions.fromJson(Map<String, dynamic> json) =>

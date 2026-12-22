@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/action.dart';
+import 'package:alma/core/models/event_outcome.dart';
 import 'package:alma/core/models/education/education_program.dart';
 import 'package:alma/core/models/education/education_prompt.dart';
 import 'package:alma/app/constants/spacing.dart';
@@ -343,15 +344,14 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
         event: event,
         onChoiceSelected: (index) {
           Navigator.of(context).pop();
-          final choice = event.choices[index];
-          final resultText = choice.resultDialogText;
-          final causesDeath = choice.consequences.causesDeath;
           ref.read(lifeControllerProvider.notifier).resolveEvent(index).then(
-            (_) {
+            (EventOutcome? outcome) {
+              final String? resultText = outcome?.resultDialogText;
               if (context.mounted &&
+                  outcome != null &&
                   resultText != null &&
                   resultText.isNotEmpty &&
-                  !causesDeath) {
+                  !outcome.consequences.causesDeath) {
                 showDialog(
                   context: context,
                   barrierDismissible: false,

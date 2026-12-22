@@ -1,21 +1,46 @@
+import 'package:collection/collection.dart';
 import 'package:alma/core/models/health/health_log_templates.dart';
+import 'package:alma/core/models/health/health_state.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/event.dart';
+import 'package:alma/core/models/event_consequences.dart';
 import 'package:alma/core/models/event_option.dart';
+import 'package:alma/core/models/event_outcome.dart';
+import 'package:alma/core/models/event_unlock.dart';
+import 'package:alma/core/models/social/life_relationships.dart';
+import 'package:alma/core/models/social/relationship.dart';
 import 'package:alma/core/models/skill.dart';
 import 'package:alma/core/models/hidden_metrics.dart';
 import 'package:alma/core/models/moral_impact.dart';
 import 'package:alma/core/models/enums/log_category.dart';
 import 'package:alma/core/models/enums/trait_type.dart';
+import 'package:alma/core/engine/event_caster.dart';
+import 'package:alma/core/engine/event_eligibility.dart';
 import 'package:alma/core/engine/game_logger.dart';
 import 'package:alma/core/engine/seeded_random.dart';
 import 'package:alma/core/engine/probability_engine.dart';
 import 'package:alma/app/constants/game_constants.dart';
+import 'package:alma/app/constants/log_narratives.dart';
+
+/// Keep apart the numbers that pick an event and the ones that resolve it.
+const int _kSelectionSalt = 1;
+const int _kResolutionSalt = 2;
 
 class EventEngine {
-  EventEngine({required this.probabilityEngine});
+  EventEngine({
+    required this.probabilityEngine,
+    this.eventChance = kBaseEventChance,
+  });
 
   final ProbabilityEngine probabilityEngine;
+
+  /// Chance that the game looks for an event after an action.
+  final double eventChance;
+
+  static const EventCaster _caster = EventCaster();
+  static const EventEligibility _eligibility = EventEligibility(
+    caster: _caster,
+  );
   List<GameEvent> _events = [];
   Set<String> _healthEventIds = const {};
   HealthLogTemplates? _logTemplates;
@@ -34,47 +59,62 @@ class EventEngine {
 
   List<GameEvent> getAllEvents() => List.unmodifiable(_events);
 
-  GameEvent? getEventById(String id) {
-    try {
-      return _events.firstWhere((e) => e.id == id);
-    } catch (_) {
-      return null;
-    }
-  }
-
   bool isHealthEvent(String eventId) => _healthEventIds.contains(eventId);
 
+  /// Looks for an event in this moment of the life. [rng] is the life's random
+  /// for the current year.
   GameEvent? checkTriggers(
     LifeState state,
     SeededRandom rng, {
     String? lastActionId,
     EventTriggerPhase? triggerPhaseFilter,
   }) {
-    if (state.eventsTriggeredThisYear >= kMaxEventsPerYear) {
+    if (state.eventsTriggeredThisYear >= kMaxEventsPerYear) return null;
+    final SeededRandom momentRng = _momentRng(state, rng, _kSelectionSalt);
+    if (triggerPhaseFilter == EventTriggerPhase.afterAction &&
+        !momentRng.chance(eventChance)) {
       return null;
     }
-    final List<GameEvent> eligible = _getEligibleEvents(
-      state,
-      lastActionId: lastActionId,
-      triggerPhaseFilter: triggerPhaseFilter,
-    );
-    if (eligible.isEmpty) return null;
-    for (final event in eligible) {
-      if (probabilityEngine.rollEvent(event, state, rng)) {
-        return event;
+    final List<GameEvent> eligible = _events
+        .where(
+          (GameEvent event) => _eligibility.isEligible(
+            event,
+            state,
+            lastActionId: lastActionId,
+            phase: triggerPhaseFilter,
+          ),
+        )
+        .toList();
+    bool isFollowUp(GameEvent event) =>
+        event.triggerConditions.requiredUnlockEventId != null;
+    final List<GameEvent> inOrder = [
+      ...momentRng.shuffled(eligible.where(isFollowUp).toList()),
+      ...momentRng.shuffled(eligible.whereNot(isFollowUp).toList()),
+    ];
+    for (final GameEvent event in inOrder) {
+      if (probabilityEngine.rollEvent(event, state, momentRng)) {
+        return castEvent(event, state, momentRng);
       }
     }
     return null;
   }
 
-  LifeState resolveEvent(
+  /// The event with people of this life in its cast and its texts, or null
+  /// when there is nobody for one of its slots.
+  GameEvent? castEvent(GameEvent event, LifeState state, SeededRandom rng) =>
+      _caster.cast(event, state, rng);
+
+  /// Applies one of the choice's outcomes and says which one it was.
+  (LifeState, EventOutcome) resolveEvent(
     LifeState state,
     GameEvent event,
     int choiceIndex,
     SeededRandom rng,
   ) {
+    final SeededRandom momentRng = _momentRng(state, rng, _kResolutionSalt);
     final EventOption choice = event.choices[choiceIndex];
-    final EventConsequences consequences = choice.consequences;
+    final EventOutcome outcome = _rollOutcome(choice, momentRng);
+    final EventConsequences consequences = outcome.consequences;
     LifeState newState = state.copyWith(
       pendingEvent: null,
       eventsTriggeredThisYear: state.eventsTriggeredThisYear + 1,
@@ -85,111 +125,32 @@ class EventEngine {
     newState = _applyHiddenMetricChanges(newState, consequences);
     newState = _applyHealthChange(newState, consequences);
     newState = _applyMoneyChange(newState, consequences);
-    newState = _applyTraitChanges(newState, consequences, rng);
-    newState = _applyRelationshipChanges(newState, consequences);
+    newState = _applyTraitChanges(newState, consequences, momentRng);
+    newState = _applyRelationshipChanges(newState, event, consequences);
     newState = _applyMoralImpacts(newState, consequences);
-    if (consequences.unlockEventId != null) {
-      newState = newState.copyWith(
-        unlockedEventIds: [
-          ...newState.unlockedEventIds,
-          consequences.unlockEventId!,
-        ],
-      );
-    }
-    final List<String> tags = ['event:${event.id}'];
-    if (consequences.relationshipTargetId != null) {
-      tags.add('npc:${consequences.relationshipTargetId}');
-    }
-    final String logMessage =
-        choice.logMessage ?? '${event.title}: ${choice.description}';
-    final LogCategory logCategory = _healthEventIds.contains(event.id)
-        ? LogCategory.health
-        : LogCategory.event;
-    newState = GameLogger.addLog(
-      newState,
-      message: logMessage,
-      category: logCategory,
-      tags: tags,
-    );
-    if (consequences.causesDeath) {
-      final String deathMessage = _logTemplates != null
-          ? _logTemplates!.resolveEvent(
-              'lifeEndedDuringEvent',
-              {'eventTitle': event.title},
-            )
-          : 'Your life ended during: ${event.title}.';
-      newState = GameLogger.addLog(
-        newState,
-        message: deathMessage,
-        category: LogCategory.life,
-      );
-      newState = newState.copyWith(
-        isDead: true,
-        causeOfDeath: 'Event: ${event.title}',
-      );
-    }
-    return newState;
+    newState = _applyUnlock(newState, event, consequences);
+    newState = _logOutcome(newState, event, choice, outcome);
+    newState = _applyCastDeaths(newState, event, consequences);
+    newState = _applyPlayerDeath(newState, event, consequences);
+    return (newState, outcome);
   }
 
-  List<GameEvent> _getEligibleEvents(
-    LifeState state, {
-    String? lastActionId,
-    EventTriggerPhase? triggerPhaseFilter,
-  }) {
-    return _events.where((event) {
-      if (state.eventIdsTriggeredThisYear.contains(event.id)) {
-        return false;
-      }
-      if (state.eventIdsTriggeredInLife.contains(event.id)) {
-        return false;
-      }
-      final EventTriggerConditions conditions = event.triggerConditions;
-      if (triggerPhaseFilter != null) {
-        final phase = conditions.triggerPhase ?? EventTriggerPhase.afterAction;
-        if (phase != triggerPhaseFilter) return false;
-      }
-      if (lastActionId != null &&
-          conditions.triggerAfterActionIds != null &&
-          conditions.triggerAfterActionIds!.isNotEmpty) {
-        if (!conditions.triggerAfterActionIds!.contains(lastActionId)) {
-          return false;
-        }
-      }
-      if (conditions.requiredUnlockEventId != null &&
-          !state.unlockedEventIds.contains(conditions.requiredUnlockEventId!)) {
-        return false;
-      }
-      if (conditions.requiredJobIds != null &&
-          conditions.requiredJobIds!.isNotEmpty) {
-        final jobIds =
-            state.workState?.currentEmployments.map((e) => e.jobId).toList() ??
-            [];
-        if (!jobIds.any((id) => conditions.requiredJobIds!.contains(id))) {
-          return false;
-        }
-      }
-      if (conditions.requiredProgramIds != null &&
-          conditions.requiredProgramIds!.isNotEmpty) {
-        final programId = state.educationState?.currentEnrollment?.programId;
-        if (programId == null ||
-            !conditions.requiredProgramIds!.contains(programId)) {
-          return false;
-        }
-      }
-      if (state.age < conditions.minAge || state.age > conditions.maxAge) {
-        return false;
-      }
-      for (final required in conditions.requiredTraits) {
-        if (!state.traits.contains(required)) return false;
-      }
-      for (final forbidden in conditions.forbiddenTraits) {
-        if (state.traits.contains(forbidden)) return false;
-      }
-      if (conditions.minHealth > 0 && state.health < conditions.minHealth) {
-        return false;
-      }
-      return true;
-    }).toList();
+  /// Actions of the same year share the life's seed for that year, so each
+  /// moment gets its own numbers from the time left and the events so far.
+  SeededRandom _momentRng(LifeState state, SeededRandom rng, int salt) {
+    return rng.derive([
+      salt,
+      state.timeRemaining,
+      state.eventsTriggeredThisYear,
+    ]);
+  }
+
+  EventOutcome _rollOutcome(EventOption choice, SeededRandom rng) {
+    final int index = rng.pickWeighted({
+      for (final (int i, EventOutcome o) in choice.outcomes.indexed)
+        i: o.weight,
+    });
+    return choice.outcomes[index];
   }
 
   LifeState _applySkillChanges(
@@ -214,23 +175,29 @@ class EventEngine {
     return state.copyWith(hiddenMetrics: metrics);
   }
 
+  /// Moves the health the player sees by exactly the event's number.
   LifeState _applyHealthChange(
     LifeState state,
     EventConsequences consequences,
   ) {
-    if (consequences.healthChange == 0) return state;
-    final int newHealth = (state.health + consequences.healthChange).clamp(
-      kMinHealthValue,
-      kMaxHealthValue,
-    );
-    LifeState newState = state.copyWith(health: newHealth);
-    if (newHealth <= 0) {
-      newState = newState.copyWith(
-        isDead: true,
-        causeOfDeath: 'Health reached zero',
+    final int change = consequences.healthChange;
+    if (change == 0) return state;
+    final HealthState? healthState = state.healthState;
+    if (healthState == null) {
+      return state.copyWith(
+        health: (state.health + change).clamp(kMinHealthValue, kMaxHealthValue),
       );
     }
-    return newState;
+    double changed(double value) => (value + change).clamp(
+      kMinHealthValue.toDouble(),
+      kMaxHealthValue.toDouble(),
+    );
+    return state.copyWith(
+      healthState: healthState.copyWith(
+        physicalHealth: changed(healthState.physicalHealth),
+        mentalHealth: changed(healthState.mentalHealth),
+      ),
+    );
   }
 
   LifeState _applyMoneyChange(LifeState state, EventConsequences consequences) {
@@ -254,21 +221,155 @@ class EventEngine {
 
   LifeState _applyRelationshipChanges(
     LifeState state,
+    GameEvent event,
     EventConsequences consequences,
   ) {
-    if (consequences.relationshipTargetId == null ||
-        consequences.relationshipChange == 0) {
+    LifeState newState = state;
+    void update(String? npcId, Relationship Function(Relationship) change) {
+      if (npcId == null) return;
+      newState = newState.withUpdatedRelationship(npcId, change);
+    }
+
+    update(
+      consequences.relationshipTargetId,
+      (Relationship r) => _changeValue(r, consequences.relationshipChange),
+    );
+    consequences.relationshipChanges.forEach((String slot, int change) {
+      update(
+        event.castNpcIds[slot],
+        (Relationship r) => _changeValue(r, change),
+      );
+    });
+    consequences.relationshipTypeChanges.forEach((String slot, String typeId) {
+      update(
+        event.castNpcIds[slot],
+        (Relationship r) => r.changedToType(typeId),
+      );
+    });
+    for (final String slot in consequences.relationshipEnds) {
+      update(event.castNpcIds[slot], (Relationship r) => r.ended());
+    }
+    consequences.cohabitingChanges.forEach((String slot, bool cohabiting) {
+      update(
+        event.castNpcIds[slot],
+        (Relationship r) => r.copyWith(cohabiting: cohabiting),
+      );
+    });
+    return newState;
+  }
+
+  /// Trust moves half as much as affection, as in the yearly changes.
+  Relationship _changeValue(Relationship relationship, int change) {
+    return relationship.copyWith(
+      value: (relationship.value + change).clamp(
+        kMinRelationshipValue,
+        kMaxRelationshipValue,
+      ),
+      metrics: relationship.metrics.withChange(
+        affectionDelta: change,
+        trustDelta: change ~/ 2,
+      ),
+    );
+  }
+
+  /// The dead stay among the people of the life, but no longer as someone the
+  /// player can meet, talk to or lose touch with.
+  LifeState _applyCastDeaths(
+    LifeState state,
+    GameEvent event,
+    EventConsequences consequences,
+  ) {
+    LifeState newState = state;
+    for (final String slot in consequences.castDeaths) {
+      final Relationship? person = newState.knownRelationships
+          .where((Relationship r) => r.npc.id == event.castNpcIds[slot])
+          .firstOrNull;
+      if (person == null) continue;
+      newState = newState.withUpdatedRelationship(
+        person.npc.id,
+        (Relationship r) =>
+            r.ended().copyWith(npc: r.npc.copyWith(isAlive: false)),
+      );
+      newState = GameLogger.addLog(
+        newState,
+        message: LogNarratives.socialPersonDied(person.npc.displayName),
+        category: LogCategory.social,
+        tags: [_npcTag(person.npc.id)],
+      );
+    }
+    return newState;
+  }
+
+  LifeState _applyUnlock(
+    LifeState state,
+    GameEvent event,
+    EventConsequences consequences,
+  ) {
+    final String? unlockId = consequences.unlockEventId;
+    if (unlockId == null) return state;
+    return state.copyWith(
+      unlockedEventIds: [
+        ...state.unlockedEventIds.where((String id) => id != unlockId),
+        unlockId,
+      ],
+      eventUnlocks: {
+        ...state.eventUnlocks,
+        unlockId: EventUnlock(
+          year: state.currentYear,
+          castNpcIds: event.castNpcIds,
+        ),
+      },
+    );
+  }
+
+  LifeState _logOutcome(
+    LifeState state,
+    GameEvent event,
+    EventOption choice,
+    EventOutcome outcome,
+  ) {
+    final String? targetId = outcome.consequences.relationshipTargetId;
+    return GameLogger.addLog(
+      state,
+      message: outcome.logMessage ?? '${event.title}: ${choice.description}',
+      category: isHealthEvent(event.id)
+          ? LogCategory.health
+          : LogCategory.event,
+      tags: [
+        'event:${event.id}',
+        ...event.castNpcIds.values.map(_npcTag),
+        if (targetId != null) _npcTag(targetId),
+      ],
+    );
+  }
+
+  String _npcTag(String npcId) => 'npc:$npcId';
+
+  LifeState _applyPlayerDeath(
+    LifeState state,
+    GameEvent event,
+    EventConsequences consequences,
+  ) {
+    final String message;
+    final String cause;
+    if (consequences.causesDeath) {
+      message =
+          _logTemplates?.resolveEvent('lifeEndedDuringEvent', {
+            'eventTitle': event.title,
+          }) ??
+          LogNarratives.lifeDiedEvent(event.title);
+      cause = 'Event: ${event.title}';
+    } else if (consequences.healthChange < 0 && state.displayHealth <= 0) {
+      message = LogNarratives.lifeDiedHealth;
+      cause = 'Health reached zero';
+    } else {
       return state;
     }
-    final relationships = state.relationships.map((rel) {
-      if (rel.npc.id == consequences.relationshipTargetId) {
-        final int newValue = (rel.value + consequences.relationshipChange)
-            .clamp(kMinRelationshipValue, kMaxRelationshipValue);
-        return rel.copyWith(value: newValue);
-      }
-      return rel;
-    }).toList();
-    return state.copyWith(relationships: relationships);
+    return GameLogger.addLog(
+      state,
+      message: message,
+      category: LogCategory.life,
+    ).copyWith(isDead: true, causeOfDeath: cause);
   }
 
   LifeState _applyMoralImpacts(

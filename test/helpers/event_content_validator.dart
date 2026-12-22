@@ -1,0 +1,290 @@
+import 'dart:convert';
+
+import 'package:alma/core/engine/event_text_resolver.dart';
+import 'package:alma/core/models/event.dart';
+import 'package:alma/core/models/event_cast_slot.dart';
+import 'package:alma/core/models/event_consequences.dart';
+import 'package:alma/core/models/event_option.dart';
+import 'package:alma/core/models/event_outcome.dart';
+
+/// Finds what is wrong in the event files: everything that would make an event
+/// break, never appear, or show a placeholder to the player.
+class EventContentValidator {
+  EventContentValidator({
+    required this.jobIds,
+    required this.programIds,
+    required this.actionIds,
+    required this.relationshipTypeIds,
+  });
+
+  final Set<String> jobIds;
+  final Set<String> programIds;
+  final Set<String> actionIds;
+  final Set<String> relationshipTypeIds;
+
+  List<String> findProblems(List<Map<String, dynamic>> json) {
+    final List<String> problems = [];
+    final List<GameEvent> events = [];
+    for (final Map<String, dynamic> raw in json) {
+      try {
+        final GameEvent event = GameEvent.fromJson(raw);
+        events.add(event);
+        problems.addAll(
+          _unknownKeys(
+            _inCurrentFormat(raw),
+            jsonDecode(jsonEncode(event)),
+          ).map((String key) => '${event.id}: unknown key "$key"'),
+        );
+      } catch (e) {
+        problems.add('${raw['id']}: does not load: $e');
+      }
+    }
+    final Set<String> ids = {};
+    for (final GameEvent event in events) {
+      if (!ids.add(event.id)) problems.add('${event.id}: duplicated id');
+      problems.addAll(
+        [
+          ..._conditionProblems(event),
+          ..._choiceProblems(event),
+          ..._textProblems(event),
+          ..._castProblems(event),
+        ].map((String problem) => '${event.id}: $problem'),
+      );
+    }
+    return [...problems, ..._followUpProblems(events)];
+  }
+
+  Iterable<String> _conditionProblems(GameEvent event) sync* {
+    final EventTriggerConditions c = event.triggerConditions;
+    if (c.minAge > c.maxAge) yield 'minAge is over maxAge';
+    if (c.baseChance <= 0 || c.baseChance > 1) {
+      yield 'baseChance ${c.baseChance} is not a probability';
+    }
+    if (c.minYearsAfterUnlock < 0) yield 'minYearsAfterUnlock is negative';
+    yield* _unknown('job', c.requiredJobIds, jobIds);
+    yield* _unknown('program', c.requiredProgramIds, programIds);
+    yield* _unknown('action', c.triggerAfterActionIds, actionIds);
+    final bool neverAfterAnAction =
+        c.triggerPhase == EventTriggerPhase.yearEnd &&
+        (c.triggerAfterActionIds?.isNotEmpty ?? false);
+    if (neverAfterAnAction) yield 'waits for an action at the year end';
+  }
+
+  Iterable<String> _choiceProblems(GameEvent event) sync* {
+    if (event.choices.isEmpty) yield 'has no choices';
+    for (final EventOption choice in event.choices) {
+      final String name = 'choice "${choice.description}"';
+      if (!choice.outcomes.any((EventOutcome o) => o.weight > 0)) {
+        yield '$name has no outcome with a weight over 0';
+      }
+      if (choice.outcomes.any((EventOutcome o) => o.weight < 0)) {
+        yield '$name has a negative weight';
+      }
+      for (final EventOutcome outcome in choice.outcomes) {
+        if (outcome.logMessage?.isNotEmpty != true) {
+          yield '$name has an outcome without logMessage';
+        }
+        if (outcome.resultDialogText?.isNotEmpty != true) {
+          yield '$name has an outcome without resultDialogText';
+        }
+      }
+    }
+  }
+
+  Iterable<String> _textProblems(GameEvent event) sync* {
+    final Iterable<String> texts = [
+      event.title,
+      event.description,
+      for (final EventOption choice in event.choices) ...[
+        choice.description,
+        for (final EventOutcome outcome in choice.outcomes) ...[
+          outcome.resultDialogText ?? '',
+          outcome.logMessage ?? '',
+        ],
+      ],
+    ];
+    for (final String text in texts) {
+      for (final String slot in EventTextResolver.slotsIn(text)) {
+        if (!event.cast.containsKey(slot)) {
+          yield 'placeholder {$slot} has no cast slot';
+        }
+      }
+      if (RegExp('[{}]').hasMatch(EventTextResolver.withoutPlaceholders(text))) {
+        yield 'malformed placeholder in "$text"';
+      }
+    }
+  }
+
+  Iterable<String> _castProblems(GameEvent event) sync* {
+    if (event.castNpcIds.isNotEmpty) yield 'castNpcIds is set by the game';
+    for (final MapEntry(key: name, value: slot) in event.cast.entries) {
+      yield* _unknown(
+        'relationship type',
+        slot.relationshipTypeIds,
+        relationshipTypeIds,
+      );
+      if (_isEmptyRange(slot.minValue, slot.maxValue)) {
+        yield 'slot $name: minValue is over maxValue';
+      }
+      if (_isEmptyRange(slot.minAge, slot.maxAge)) {
+        yield 'slot $name: minAge is over maxAge';
+      }
+      final bool canBeInherited =
+          event.triggerConditions.requiredUnlockEventId != null;
+      if (slot.relationshipTypeIds.isEmpty && !canBeInherited) {
+        yield 'slot $name has no relationshipTypeIds';
+      }
+    }
+    for (final EventConsequences c in _consequencesOf(event)) {
+      final Set<String> named = _slotsNamedBy(c);
+      yield* _unknown('cast slot', named, event.cast.keys.toSet());
+      yield* _unknown(
+        'relationship type',
+        c.relationshipTypeChanges.values,
+        relationshipTypeIds,
+      );
+    }
+  }
+
+  Iterable<String> _followUpProblems(List<GameEvent> events) sync* {
+    final Map<String, List<GameEvent>> followUps = {};
+    for (final GameEvent event in events) {
+      final String? unlockId = event.triggerConditions.requiredUnlockEventId;
+      if (unlockId != null) followUps.putIfAbsent(unlockId, () => []).add(event);
+    }
+    final Map<String, List<GameEvent>> unlockers = {};
+    for (final GameEvent event in events) {
+      for (final EventConsequences c in _consequencesOf(event)) {
+        final String? unlockId = c.unlockEventId;
+        if (unlockId == null) continue;
+        unlockers.putIfAbsent(unlockId, () => []).add(event);
+        final List<GameEvent> unlocked = followUps[unlockId] ?? const [];
+        if (unlocked.isEmpty) {
+          yield '${event.id}: unlocks "$unlockId", which no event requires';
+        }
+        final Set<String> gone = {...c.castDeaths, ...c.relationshipEnds};
+        for (final GameEvent followUp in unlocked) {
+          for (final String slot in gone.where(followUp.cast.containsKey)) {
+            yield '${event.id}: unlocks ${followUp.id}, which needs {$slot}, '
+                'but {$slot} dies or leaves in the same outcome';
+          }
+        }
+      }
+    }
+    for (final MapEntry(key: unlockId, value: unlocked) in followUps.entries) {
+      final List<GameEvent> from = unlockers[unlockId] ?? const [];
+      for (final GameEvent followUp in unlocked) {
+        if (from.isEmpty) {
+          yield '${followUp.id}: nobody unlocks "$unlockId"';
+        }
+        yield* _inheritanceProblems(followUp, from);
+      }
+    }
+    yield* _cycleProblems(events, followUps);
+  }
+
+  /// A slot is inherited when the event before has it too. It must be the same
+  /// story whichever event unlocked it, and a slot that says nothing about who
+  /// fills it can only be inherited.
+  Iterable<String> _inheritanceProblems(
+    GameEvent followUp,
+    List<GameEvent> unlockers,
+  ) sync* {
+    for (final MapEntry(key: name, value: EventCastSlot slot)
+        in followUp.cast.entries) {
+      final Iterable<GameEvent> without = unlockers.where(
+        (GameEvent e) => !e.cast.containsKey(name),
+      );
+      final bool isInherited =
+          slot.relationshipTypeIds.isEmpty || without.length < unlockers.length;
+      if (!isInherited) continue;
+      for (final GameEvent unlocker in without) {
+        yield '${followUp.id}: slot $name is not in ${unlocker.id}, '
+            'which unlocks it';
+      }
+    }
+  }
+
+  Iterable<String> _cycleProblems(
+    List<GameEvent> events,
+    Map<String, List<GameEvent>> followUps,
+  ) sync* {
+    final Set<String> finished = {};
+    final List<String> path = [];
+    final List<String> cycles = [];
+    void visit(GameEvent event) {
+      if (path.contains(event.id)) {
+        cycles.add('unlock cycle: ${[...path, event.id].join(' > ')}');
+        return;
+      }
+      if (finished.contains(event.id)) return;
+      path.add(event.id);
+      for (final EventConsequences c in _consequencesOf(event)) {
+        (followUps[c.unlockEventId] ?? const <GameEvent>[]).forEach(visit);
+      }
+      path.removeLast();
+      finished.add(event.id);
+    }
+
+    events.forEach(visit);
+    yield* cycles;
+  }
+
+  Iterable<EventConsequences> _consequencesOf(GameEvent event) => event.choices
+      .expand((EventOption c) => c.outcomes)
+      .map((EventOutcome o) => o.consequences);
+
+  Set<String> _slotsNamedBy(EventConsequences c) => {
+    ...c.relationshipChanges.keys,
+    ...c.relationshipTypeChanges.keys,
+    ...c.relationshipEnds,
+    ...c.cohabitingChanges.keys,
+    ...c.castDeaths,
+  };
+
+  bool _isEmptyRange(int? min, int? max) =>
+      min != null && max != null && min > max;
+
+  Iterable<String> _unknown(
+    String what,
+    Iterable<String>? used,
+    Set<String> known,
+  ) => (used ?? const [])
+      .where((String id) => !known.contains(id))
+      .map((String id) => 'unknown $what "$id"');
+
+  /// Keys the game would silently ignore: the model writes back every key it
+  /// knows, so whatever is missing there was misspelled.
+  Iterable<String> _unknownKeys(Object? raw, Object? known) sync* {
+    if (raw is Map<String, dynamic> && known is Map) {
+      for (final MapEntry(:key, :value) in raw.entries) {
+        if (known.containsKey(key)) {
+          yield* _unknownKeys(value, known[key]);
+        } else {
+          yield key;
+        }
+      }
+    } else if (raw is List && known is List) {
+      for (int i = 0; i < raw.length; i++) {
+        yield* _unknownKeys(raw[i], known[i]);
+      }
+    }
+  }
+
+  /// Moves the fields of an old-format choice into its only outcome.
+  Map<String, dynamic> _inCurrentFormat(Map<String, dynamic> event) => {
+    ...event,
+    'choices': [
+      for (final dynamic choice in event['choices'] as List<dynamic>)
+        if ((choice as Map<String, dynamic>).containsKey('outcomes'))
+          choice
+        else
+          {
+            'description': choice['description'],
+            'outcomes': [
+              {...choice}..remove('description'),
+            ],
+          },
+    ],
+  };
+}

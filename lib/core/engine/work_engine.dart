@@ -76,14 +76,7 @@ class WorkEngine {
     if (eligible.isEmpty) return [];
     final int poolSize = _countryConfig!.jobPoolSize;
     if (eligible.length <= poolSize) return eligible;
-    final List<Job> shuffled = List<Job>.from(eligible);
-    for (int i = shuffled.length - 1; i > 0; i--) {
-      final int j = rng.nextInt(i + 1);
-      final Job temp = shuffled[i];
-      shuffled[i] = shuffled[j];
-      shuffled[j] = temp;
-    }
-    return shuffled.take(poolSize).toList();
+    return rng.shuffled(eligible).take(poolSize).toList();
   }
 
   LifeState applyToJob(LifeState state, Job job, SeededRandom rng) {
@@ -492,18 +485,10 @@ class WorkEngine {
         }
         return true;
       }).toList();
-      if (eligible.isEmpty) {
-        result[employment.jobId] = [];
-        continue;
-      }
-      final List<GameAction> shuffled = List<GameAction>.from(eligible);
-      for (int i = shuffled.length - 1; i > 0; i--) {
-        final int j = rng.nextInt(i + 1);
-        final GameAction temp = shuffled[i];
-        shuffled[i] = shuffled[j];
-        shuffled[j] = temp;
-      }
-      result[employment.jobId] = shuffled.take(_actionsPerYear).toList();
+      result[employment.jobId] = rng
+          .shuffled(eligible)
+          .take(_actionsPerYear)
+          .toList();
     }
     return result;
   }

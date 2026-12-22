@@ -33,10 +33,11 @@ An event is only eligible when everything it says is true:
 
 ### The cast: real people of this life
 
-- An event can declare a **cast**: named slots, each filled with a living person the player still has a relationship with, chosen by relationship type (`relationshipTypeIds`, any of them) and, optionally, by how close they are (`minValue`, `maxValue` of the relationship). With several candidates, the pick is seeded.
+- An event can declare a **cast**: named slots, each filled with a living person the player still has a relationship with, chosen by relationship type (`relationshipTypeIds`, any of them) and, optionally, by how close they are (`minValue`, `maxValue` of the relationship) and by the person's own age (`minAge`, `maxAge`; a person whose age is unknown doesn't fill a slot with an age limit). With several candidates, the pick is seeded.
 - If a slot can't be filled, the event doesn't appear.
 - Texts use the slot's name as a placeholder: `{friend}` is the person's name, `{friend_subject}` he / she / they, `{friend_object}` him / her / them, `{friend_possessive}` his / her / their. A pronoun that starts a sentence is capitalized. The player sees the final text in the event, in the result and in the log.
-- An outcome can change the relationship with a cast member (`relationshipChanges`) or end that person's life (`castDeaths`): they are marked as dead like any other death in the life, with a line in the log.
+- An outcome can change the relationship with a cast member: how close they are (`relationshipChanges`), what they are to the player (`relationshipTypeChanges`: a partner becomes an ex, a fiancé a spouse), whether they live together (`cohabitingChanges`), or end the relationship (`relationshipEnds`).
+- An outcome can end a cast member's life (`castDeaths`): they are marked as dead like any other death in the life, with a line in the log.
 - The log entry of an event is tagged with every cast member, so it shows in that person's history.
 - **Follow-ups bring the same people back:** when an outcome unlocks a follow-up, the cast is remembered. A slot with the same name in the follow-up is the same person. If that person has died or left the player's life, the follow-up doesn't appear.
 
@@ -122,3 +123,7 @@ The texts are the event files themselves. Rules for every event:
 - **Seeded random:** everything here must stay reproducible (`.cursor/rules`). Never use an unseeded random for the pick, the cast or the outcome.
 - **Health events** are told apart by the file they come from; they log under Health.
 - **Modding:** the old single-outcome format must keep loading.
+- **Each moment has its own random numbers.** Every action of a year starts from the same seed, so the event engine derives its numbers from the time left and the events so far, and apart for picking an event and for rolling its outcome. Without that, a year's actions would all pass or fail the gate together, and the roll that let an event in would also decide how it ends.
+- **NPC ids are seeded too:** the social engine reads them to decide how a person reacts, so a random id makes the same seed give different lives.
+- **A person's age** is stored as it was when they met the player; read it with `Relationship.ageWhenPlayerIs`, never from `Npc.age`.
+- **The pacing test** (`test/content/event_pacing_test.dart`) prints the numbers to retune `kBaseEventChance`. Year-end events skip the gate, so their own `baseChance` is all that keeps them from happening in every life.

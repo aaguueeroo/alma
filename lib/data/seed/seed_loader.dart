@@ -18,6 +18,8 @@ import 'package:alma/core/models/health/health_log_templates.dart';
 import 'package:alma/core/models/health/symptom.dart';
 
 class SeedLoader {
+  static const String _eventsFolder = 'assets/data/events/';
+
   List<GameEvent>? _cachedEvents;
   List<GameAction>? _cachedActions;
   List<LifeTemplate>? _cachedTemplates;
@@ -41,14 +43,29 @@ class SeedLoader {
 
   Future<List<GameEvent>> loadEvents() async {
     if (_cachedEvents != null) return _cachedEvents!;
-    final String jsonString = await rootBundle.loadString(
-      'assets/data/events.json',
+    final AssetManifest manifest = await AssetManifest.loadFromAssetBundle(
+      rootBundle,
     );
+    // Sorted so that the same seed always meets the events in the same order.
+    final List<String> files =
+        manifest
+            .listAssets()
+            .where((f) => f.startsWith(_eventsFolder) && f.endsWith('.json'))
+            .toList()
+          ..sort();
+    final List<GameEvent> events = [];
+    for (final String file in files) {
+      events.addAll(await _loadEventFile(file));
+    }
+    return _cachedEvents = events;
+  }
+
+  Future<List<GameEvent>> _loadEventFile(String path) async {
+    final String jsonString = await rootBundle.loadString(path);
     final List<dynamic> jsonList = jsonDecode(jsonString) as List<dynamic>;
-    _cachedEvents = jsonList
+    return jsonList
         .map((e) => GameEvent.fromJson(e as Map<String, dynamic>))
         .toList();
-    return _cachedEvents!;
   }
 
   Future<List<GameAction>> loadActions() async {
@@ -296,14 +313,9 @@ class SeedLoader {
 
   Future<List<GameEvent>> loadHealthEvents() async {
     if (_cachedHealthEvents != null) return _cachedHealthEvents!;
-    final String jsonString = await rootBundle.loadString(
+    return _cachedHealthEvents = await _loadEventFile(
       'assets/data/health/health_events.json',
     );
-    final List<dynamic> jsonList = jsonDecode(jsonString) as List<dynamic>;
-    _cachedHealthEvents = jsonList
-        .map((e) => GameEvent.fromJson(e as Map<String, dynamic>))
-        .toList();
-    return _cachedHealthEvents!;
   }
 
   Future<HealthLogTemplates> loadHealthLogTemplates() async {

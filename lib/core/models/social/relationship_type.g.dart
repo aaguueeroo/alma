@@ -37,11 +37,9 @@ _RelationshipSubtype _$RelationshipSubtypeFromJson(
   transitionsTo: json['transitionsTo'] as String?,
   autoTransitionThreshold: (json['autoTransitionThreshold'] as num?)?.toInt(),
   attractionAllowed: json['attractionAllowed'] as bool? ?? true,
-  allowedActionTypes:
-      (json['allowedActionTypes'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toList() ??
-      null,
+  allowedActionTypes: (json['allowedActionTypes'] as List<dynamic>?)
+      ?.map((e) => e as String)
+      .toList(),
 );
 
 Map<String, dynamic> _$RelationshipSubtypeToJson(

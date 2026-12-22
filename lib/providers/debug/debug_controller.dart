@@ -71,17 +71,6 @@ class DebugController {
     }
   }
 
-  Future<GameEvent?> getEventById(String id) async {
-    final GameEvent? fromEngine = eventEngine.getEventById(id);
-    if (fromEngine != null) return fromEngine;
-    final List<GameEvent> events = await getAllEvents();
-    try {
-      return events.firstWhere((e) => e.id == id);
-    } catch (_) {
-      return null;
-    }
-  }
-
   Future<void> debugSetName(String value) async {
     final Life? life = currentLife;
     if (life == null) return;
@@ -343,13 +332,15 @@ class DebugController {
     await lifeController.debugReplaceLife(life.copyWith(state: newState));
   }
 
-  Future<void> debugTriggerEvent(String eventId) async {
+  /// Returns false when the event can't happen in this life because nobody can
+  /// fill its cast.
+  Future<bool> debugTriggerEvent(GameEvent event) async {
     final Life? life = currentLife;
-    if (life == null) return;
-    final GameEvent? event = await getEventById(eventId);
-    if (event == null) return;
-    final LifeState newState = life.state.copyWith(pendingEvent: event);
-    await lifeController.debugReplaceLife(life.copyWith(state: newState));
+    if (life == null) return false;
+    final Life? updated = lifeController.lifeEngine.triggerEvent(life, event);
+    if (updated == null) return false;
+    await lifeController.debugReplaceLife(updated);
+    return true;
   }
 
   Future<void> debugPerformAction(

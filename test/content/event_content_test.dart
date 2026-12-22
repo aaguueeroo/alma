@@ -1,0 +1,151 @@
+import 'dart:convert';
+
+import 'package:flutter_test/flutter_test.dart';
+
+import '../helpers/asset_files.dart';
+import '../helpers/event_content_validator.dart';
+
+Set<String> _idsIn(List<String> paths) => paths
+    .expand(readJsonList)
+    .map((Map<String, dynamic> e) => e['id'] as String)
+    .toSet();
+
+EventContentValidator _buildValidator() {
+  return EventContentValidator(
+    jobIds: _idsIn(['assets/data/work/jobs.json']),
+    programIds: _idsIn(['assets/data/education/programs.json']),
+    actionIds: _idsIn([
+      'assets/data/actions.json',
+      'assets/data/education/education_actions.json',
+      'assets/data/work/work_actions.json',
+      'assets/data/social/social_actions.json',
+    ]),
+    relationshipTypeIds: readJsonList(
+      'assets/data/social/relationship_types.json',
+    ).expand((c) => c['subtypes'] as List).map((s) => s['id'] as String).toSet(),
+  );
+}
+
+void main() {
+  test('the event files have no problems', () {
+    final List<String> problems = _buildValidator().findProblems([
+      ...readLifeEventsJson(),
+      ...readJsonList(kHealthEventsFile),
+    ]);
+    expect(problems, isEmpty, reason: problems.join('\n'));
+  });
+
+  test('every kind of mistake is found', () {
+    Map<String, dynamic> event(
+      String id, {
+      String description = 'Scene.',
+      Map<String, dynamic> cast = const {},
+      Map<String, dynamic> conditions = const {},
+      Map<String, dynamic> consequences = const {},
+      Map<String, dynamic> outcome = const {},
+    }) => {
+      'id': id,
+      'title': 'Title',
+      'description': description,
+      'cast': cast,
+      'triggerConditions': conditions,
+      'choices': [
+        {
+          'description': 'Choose.',
+          'outcomes': [
+            {
+              'weight': 1,
+              'resultDialogText': 'Result.',
+              'logMessage': 'Log.',
+              'consequences': consequences,
+              ...outcome,
+            },
+          ],
+        },
+      ],
+    };
+    const Map<String, dynamic> friend = {
+      'friend': {
+        'relationshipTypeIds': ['friend'],
+      },
+    };
+    final List<dynamic> json =
+        jsonDecode(
+              jsonEncode([
+                event('twin'),
+                event('twin'),
+                event('orphan', conditions: {'requiredUnlockEventId': 'orphan'}),
+                event('dead_end', consequences: {'unlockEventId': 'nowhere'}),
+                event('no_slot', description: '{friend} calls.'),
+                event('bad_braces', description: "{friend's} dog.", cast: friend),
+                event(
+                  'bad_ids',
+                  cast: {
+                    'pal': {
+                      'relationshipTypeIds': ['pal'],
+                      'minAge': 30,
+                      'maxAge': 20,
+                    },
+                  },
+                  conditions: {
+                    'requiredJobIds': ['job_wizard'],
+                    'requiredProgramIds': ['uni_magic'],
+                  },
+                  consequences: {
+                    'relationshipTypeChanges': {'pal': 'soulmate'},
+                  },
+                ),
+                event('bad_enum', consequences: {
+                  'skillChanges': {'luck': 1},
+                }),
+                event('typo', consequences: {'helthChange': 1}),
+                event('weightless', outcome: {'weight': 0}),
+                event('stranger', consequences: {
+                  'relationshipChanges': {'a': 1},
+                  'relationshipEnds': ['b'],
+                  'cohabitingChanges': {'c': true},
+                  'castDeaths': ['d'],
+                }),
+                event('killer', cast: friend, consequences: {
+                  'castDeaths': ['friend'],
+                  'unlockEventId': 'visit',
+                }),
+                event('visit',
+                    cast: {...friend, 'boss': <String, dynamic>{}},
+                    conditions: {'requiredUnlockEventId': 'visit'}),
+                event('loop_a',
+                    conditions: {'requiredUnlockEventId': 'a'},
+                    consequences: {'unlockEventId': 'b'}),
+                event('loop_b',
+                    conditions: {'requiredUnlockEventId': 'b'},
+                    consequences: {'unlockEventId': 'a'}),
+              ]),
+            )
+            as List<dynamic>;
+    final String problems = _buildValidator()
+        .findProblems(json.cast<Map<String, dynamic>>())
+        .join('\n');
+    for (final String expected in [
+      'twin: duplicated id',
+      'orphan: nobody unlocks "orphan"',
+      'dead_end: unlocks "nowhere", which no event requires',
+      'no_slot: placeholder {friend} has no cast slot',
+      'bad_braces: malformed placeholder',
+      'bad_ids: unknown job "job_wizard"',
+      'bad_ids: unknown program "uni_magic"',
+      'bad_ids: unknown relationship type "pal"',
+      'bad_ids: unknown relationship type "soulmate"',
+      'bad_ids: slot pal: minAge is over maxAge',
+      'bad_enum: does not load',
+      'typo: unknown key "helthChange"',
+      'weightless: choice "Choose." has no outcome with a weight over 0',
+      for (final String slot in ['a', 'b', 'c', 'd'])
+        'stranger: unknown cast slot "$slot"',
+      'killer: unlocks visit, which needs {friend}',
+      'visit: slot boss is not in killer',
+      'unlock cycle: loop_a > loop_b > loop_a',
+    ]) {
+      expect(problems, contains(expected));
+    }
+  });
+}

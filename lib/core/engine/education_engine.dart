@@ -562,14 +562,7 @@ class EducationEngine {
       return true;
     }).toList();
     if (eligible.length <= _actionsPerYear) return eligible;
-    final List<GameAction> shuffled = List<GameAction>.from(eligible);
-    for (int i = shuffled.length - 1; i > 0; i--) {
-      final int j = rng.nextInt(i + 1);
-      final GameAction temp = shuffled[i];
-      shuffled[i] = shuffled[j];
-      shuffled[j] = temp;
-    }
-    return shuffled.take(_actionsPerYear).toList();
+    return rng.shuffled(eligible).take(_actionsPerYear).toList();
   }
 
   LifeState _resetEducationPerformance(LifeState state) {

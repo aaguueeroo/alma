@@ -27,6 +27,25 @@ sealed class Relationship with _$Relationship {
   factory Relationship.fromJson(Map<String, dynamic> json) =>
       _$RelationshipFromJson(json);
 
+  /// Alive and still part of the player's life.
+  bool get isCurrent => isActive && npc.isAlive;
+
+  /// This person's age when the player is [playerAge]. [Npc.age] is the age
+  /// they had when they met. Null when it was never known.
+  int? ageWhenPlayerIs(int playerAge) {
+    final int? age = npc.age;
+    if (age == null) return null;
+    return age + playerAge - (metAt ?? playerAge);
+  }
+
+  /// The same person as another type of relationship. This year's actions
+  /// belonged to the old type, so they are picked again.
+  Relationship changedToType(String typeId) =>
+      copyWith(relationshipTypeId: typeId, actionIdsThisYear: []);
+
+  /// No longer part of the player's life.
+  Relationship ended() => copyWith(isActive: false);
+
   String get displayTypeId =>
       relationshipTypeId ?? npc.relationshipTypeId ?? npc.role.name;
 }

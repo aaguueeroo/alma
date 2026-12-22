@@ -31,7 +31,7 @@ sealed class RelationshipSubtype with _$RelationshipSubtype {
     @Default(true) bool attractionAllowed,
 
     /// When non-null, only actions whose [GameAction.socialActionType] is in this list are eligible. When null, all action types allowed.
-    @Default(null) List<String>? allowedActionTypes,
+    List<String>? allowedActionTypes,
   }) = _RelationshipSubtype;
 
   factory RelationshipSubtype.fromJson(Map<String, dynamic> json) =>

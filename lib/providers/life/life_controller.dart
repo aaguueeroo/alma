@@ -10,6 +10,7 @@ import 'package:alma/core/models/health/health_action_type.dart';
 import 'package:alma/core/models/health/health_log_templates.dart';
 import 'package:alma/core/models/enums/action_category.dart';
 import 'package:alma/core/models/event.dart';
+import 'package:alma/core/models/event_outcome.dart';
 import 'package:alma/core/models/social/relationship.dart';
 import 'package:alma/core/models/education/education_program.dart';
 import 'package:alma/core/models/education/enrollment.dart';
@@ -335,18 +336,21 @@ class LifeController extends StateNotifier<LifeControllerState> {
     }
   }
 
-  Future<void> resolveEvent(int choiceIndex) async {
-    if (state.currentLife == null) return;
+  /// Returns the outcome the choice had, or null when nothing was resolved.
+  Future<EventOutcome?> resolveEvent(int choiceIndex) async {
+    if (state.currentLife == null) return null;
     try {
-      final Life updatedLife = lifeEngine.resolveEvent(
+      final (Life updatedLife, EventOutcome? outcome) = lifeEngine.resolveEvent(
         state.currentLife!,
         choiceIndex,
       );
       await lifeRepository.saveLife(updatedLife);
       state = state.copyWith(currentLife: updatedLife);
+      return outcome;
     } catch (e, stackTrace) {
       ErrorLogger.logError(e, stackTrace, 'resolveEvent');
       state = state.copyWith(error: e.toString());
+      return null;
     }
   }
 

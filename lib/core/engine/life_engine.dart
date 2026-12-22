@@ -3,6 +3,8 @@ import 'package:alma/core/models/life_template.dart';
 import 'package:alma/core/models/health/health_state.dart';
 import 'package:alma/core/engine/health_engine.dart';
 import 'package:alma/core/models/action.dart';
+import 'package:alma/core/models/event.dart';
+import 'package:alma/core/models/event_outcome.dart';
 import 'package:alma/core/models/game_log.dart';
 import 'package:alma/core/models/social/relationship.dart';
 import 'package:alma/core/models/hidden_metrics.dart';
@@ -133,16 +135,30 @@ class LifeEngine {
     return life.copyWith(state: newState);
   }
 
-  Life resolveEvent(Life life, int choiceIndex) {
-    if (life.state.pendingEvent == null) return life;
-    final SeededRandom rng = _createRng(life);
-    final LifeState newState = eventEngine.resolveEvent(
+  /// The life after the choice, and the outcome the choice had. The outcome is
+  /// null when there was no event to resolve.
+  (Life, EventOutcome?) resolveEvent(Life life, int choiceIndex) {
+    final GameEvent? event = life.state.pendingEvent;
+    if (event == null) return (life, null);
+    final (LifeState newState, EventOutcome outcome) = eventEngine.resolveEvent(
       life.state,
-      life.state.pendingEvent!,
+      event,
       choiceIndex,
-      rng,
+      _createRng(life),
     );
-    return life.copyWith(state: newState);
+    return (life.copyWith(state: newState), outcome);
+  }
+
+  /// Makes [event] happen now, whatever its conditions (for debug use). Null
+  /// when nobody in the life can fill its cast.
+  Life? triggerEvent(Life life, GameEvent event) {
+    final GameEvent? castEvent = eventEngine.castEvent(
+      event,
+      life.state,
+      _createRng(life),
+    );
+    if (castEvent == null) return null;
+    return life.copyWith(state: life.state.copyWith(pendingEvent: castEvent));
   }
 
   Life progressYear(Life life) {

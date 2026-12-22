@@ -481,7 +481,7 @@ return $default(_that.id,_that.label,_that.decayRate,_that.autoImproveWhenCohabi
 @JsonSerializable()
 
 class _RelationshipSubtype implements RelationshipSubtype {
-  const _RelationshipSubtype({required this.id, required this.label, this.decayRate = 3, this.autoImproveWhenCohabiting = false, this.autoImproveWhenCoworking = false, this.canChangeAutomatically = true, this.requiresActionToTransition = false, this.transitionsTo, this.autoTransitionThreshold, this.attractionAllowed = true, final  List<String>? allowedActionTypes = null}): _allowedActionTypes = allowedActionTypes;
+  const _RelationshipSubtype({required this.id, required this.label, this.decayRate = 3, this.autoImproveWhenCohabiting = false, this.autoImproveWhenCoworking = false, this.canChangeAutomatically = true, this.requiresActionToTransition = false, this.transitionsTo, this.autoTransitionThreshold, this.attractionAllowed = true, final  List<String>? allowedActionTypes}): _allowedActionTypes = allowedActionTypes;
   factory _RelationshipSubtype.fromJson(Map<String, dynamic> json) => _$RelationshipSubtypeFromJson(json);
 
 @override final  String id;
@@ -498,7 +498,7 @@ class _RelationshipSubtype implements RelationshipSubtype {
 /// When non-null, only actions whose [GameAction.socialActionType] is in this list are eligible. When null, all action types allowed.
  final  List<String>? _allowedActionTypes;
 /// When non-null, only actions whose [GameAction.socialActionType] is in this list are eligible. When null, all action types allowed.
-@override@JsonKey() List<String>? get allowedActionTypes {
+@override List<String>? get allowedActionTypes {
   final value = _allowedActionTypes;
   if (value == null) return null;
   if (_allowedActionTypes is EqualUnmodifiableListView) return _allowedActionTypes;

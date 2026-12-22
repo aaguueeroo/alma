@@ -17,7 +17,7 @@ String resolveLogMessage(
         .toList();
     if (found.isEmpty) return 'someone';
     final Npc npc = found.first.npc;
-    final String displayName = npc.alias ?? npc.name;
+    final String displayName = npc.displayName;
     if (npcId == contextNpcId) {
       switch (form) {
         case 'subject':

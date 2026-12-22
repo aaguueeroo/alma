@@ -67,11 +67,10 @@ class SocialEngine {
       if (!_isActionAllowedForRelationshipType(action, typeId)) return false;
       return true;
     }).toList();
-    final List<GameAction> picked = _shuffleAndTake(
-      eligible,
-      _actionsPerYear,
-      rng,
-    );
+    final List<GameAction> picked = rng
+        .shuffled(eligible)
+        .take(_actionsPerYear)
+        .toList();
     return picked.map((GameAction a) => a.id).toList();
   }
 
@@ -103,7 +102,7 @@ class SocialEngine {
       if (!_isActionAllowedForRelationshipType(action, typeId)) return false;
       return true;
     }).toList();
-    return _shuffleAndTake(eligible, _actionsPerYear, rng);
+    return rng.shuffled(eligible).take(_actionsPerYear).toList();
   }
 
   /// Returns the 4 generic action IDs chosen for this year (used at year start or life creation).
@@ -114,11 +113,10 @@ class SocialEngine {
       if (!_meetsConditions(action, state)) return false;
       return true;
     }).toList();
-    final List<GameAction> picked = _shuffleAndTake(
-      eligible,
-      _actionsPerYear,
-      rng,
-    );
+    final List<GameAction> picked = rng
+        .shuffled(eligible)
+        .take(_actionsPerYear)
+        .toList();
     return picked.map((GameAction a) => a.id).toList();
   }
 
@@ -146,7 +144,7 @@ class SocialEngine {
       if (!_meetsConditions(action, state)) return false;
       return true;
     }).toList();
-    return _shuffleAndTake(eligible, _actionsPerYear, rng);
+    return rng.shuffled(eligible).take(_actionsPerYear).toList();
   }
 
   /// Returns [LifeState] and optionally [SocialActionResult] when [targetNpcIds] is non-empty.
@@ -551,7 +549,7 @@ class SocialEngine {
       if (subtype.transitionsTo == null) return rel;
       if (subtype.autoTransitionThreshold == null) return rel;
       if (rel.metrics.overallValue >= subtype.autoTransitionThreshold!) {
-        return rel.copyWith(relationshipTypeId: subtype.transitionsTo);
+        return rel.changedToType(subtype.transitionsTo!);
       }
       return rel;
     }).toList();
@@ -569,7 +567,7 @@ class SocialEngine {
       final String category = getCategoryForTypeId(rel.displayTypeId);
       if (category == 'family') return rel;
       if (rel.metrics.overallValue <= kForgottenThreshold) {
-        return rel.copyWith(isActive: false);
+        return rel.ended();
       }
       return rel;
     }).toList();
@@ -911,21 +909,5 @@ class SocialEngine {
   String _labelForTypeId(String typeId) {
     final RelationshipSubtype? subtype = getSubtype(typeId);
     return subtype?.label ?? typeId;
-  }
-
-  List<GameAction> _shuffleAndTake(
-    List<GameAction> actions,
-    int count,
-    SeededRandom rng,
-  ) {
-    if (actions.isEmpty) return [];
-    final List<GameAction> shuffled = List<GameAction>.from(actions);
-    for (int i = shuffled.length - 1; i > 0; i--) {
-      final int j = rng.nextInt(i + 1);
-      final GameAction temp = shuffled[i];
-      shuffled[i] = shuffled[j];
-      shuffled[j] = temp;
-    }
-    return shuffled.take(count).toList();
   }
 }

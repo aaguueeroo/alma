@@ -313,7 +313,6 @@ class _SubjectCard extends StatelessWidget {
     final String description = _descriptionForSubject(context, subject.type);
     final IconData icon = _iconForSubject(subject.type);
     final themeExt = Theme.of(context).extension<AppThemeExtension>();
-    final radius = themeExt?.radiusDefault ?? 12.0;
     final radiusSmall = themeExt?.radiusSmall ?? 8.0;
     final colorScheme = Theme.of(context).colorScheme;
     final positiveColor = themeExt?.accentColor ?? colorScheme.primary;
