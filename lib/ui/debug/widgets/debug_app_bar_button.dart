@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:alma/core/models/settings/app_settings.dart';
+import 'package:alma/providers/settings/settings_controller.dart';
 
 enum DebugNavigationContext {
   mainMenu,
@@ -10,7 +13,9 @@ enum DebugNavigationContext {
   relationsTab,
 }
 
-class DebugAppBarButton extends StatelessWidget {
+/// Opens the debug screens. Renders nothing unless the player turned it on in
+/// Settings.
+class DebugAppBarButton extends ConsumerWidget {
   const DebugAppBarButton({super.key, required this.navigationContext});
 
   final DebugNavigationContext navigationContext;
@@ -32,7 +37,11 @@ class DebugAppBarButton extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bool isShown = ref.watch(
+      settingsControllerProvider.select((AppSettings s) => s.showDebugButton),
+    );
+    if (!isShown) return const SizedBox.shrink();
     return IconButton(
       icon: const Icon(Icons.bug_report_outlined),
       tooltip: 'Debug',

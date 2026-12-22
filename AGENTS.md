@@ -14,6 +14,7 @@ This file keeps only facts about this repository.
 
 ## Tech
 
+- **Flutter version:** 3.44.0 (Dart 3.12). `pubspec.lock` is locked for it; another version rewrites the lock file.
 - **Stack:** Flutter (Dart `^3.11.0`), Riverpod (with `riverpod_generator`), freezed and json_serializable, Drift (SQLite), go_router. Game text is localized through `lib/l10n/app_en.arb` (English only).
 - **Architecture:** `lib/app/` (app, router, theme, constants, utils) · `lib/core/` (game logic: `engine/`, `simulation/`, `rules/`, `evaluation/`, `models/`; pure Dart, no Flutter imports) · `lib/data/` (Drift `database/`, `repositories/`, `seed/`) · `lib/providers/` (Riverpod) · `lib/ui/` (one folder per area, `widgets/` inside each view, common widgets in `shared/`). Game content lives in JSON in `assets/data/`.
 - **Rules (from `.cursor/rules/`):** all randomness inside a life is seeded so lives are reproducible; every feature logs to the player, classified by type; content stays in JSON so it can be modded; one widget, enum or class per file.

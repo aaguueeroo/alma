@@ -24,6 +24,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings => 'Settings';
 
   @override
+  String get settingsGroupReading => 'Reading';
+
+  @override
+  String get settingsTextSize => 'Text size';
+
+  @override
+  String get settingsTextSizeSmall => 'Small';
+
+  @override
+  String get settingsTextSizeDefault => 'Default';
+
+  @override
+  String get settingsTextSizeLarge => 'Large';
+
+  @override
+  String get settingsGroupFeel => 'Feel';
+
+  @override
+  String get settingsHaptics => 'Haptics';
+
+  @override
+  String get settingsComingSoon => 'Coming soon';
+
+  @override
+  String get settingsGroupTesting => 'Testing';
+
+  @override
+  String get settingsDebugButton => 'Debug button';
+
+  @override
+  String get settingsDebugButtonDetail =>
+      'Shows the bug icon at the top of every screen.';
+
+  @override
+  String get settingsGroupData => 'Data';
+
+  @override
+  String get settingsDeleteAllData => 'Delete all data';
+
+  @override
+  String get settingsDeleteAllDataDetail =>
+      'Every soul, every life and the Archive.';
+
+  @override
+  String get settingsDeleteAllDataConfirmTitle => 'Delete all data?';
+
+  @override
+  String get settingsDeleteAllDataConfirmMessage =>
+      'Every soul and every life will be gone, and the Archive will be locked again. This can\'t be undone.';
+
+  @override
+  String get settingsDataDeleted => 'All data deleted.';
+
+  @override
+  String get settingsDataDeleteError =>
+      'The data could not be deleted. Try again.';
+
+  @override
+  String settingsVersion(String version, String build) {
+    return 'Version $version ($build)';
+  }
+
+  @override
   String get continueSoul => 'Continue Soul';
 
   @override
@@ -185,6 +248,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
 
   @override
   String get confirm => 'Confirm';

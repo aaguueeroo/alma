@@ -11,6 +11,7 @@ import 'package:alma/providers/life/life_controller.dart';
 import 'package:alma/providers/soul/soul_controller.dart';
 import 'package:alma/ui/shared/back_button_leading.dart';
 import 'package:alma/ui/debug/widgets/debug_app_bar_button.dart';
+import 'package:alma/ui/soul/widgets/two_column_grid.dart';
 
 class SoulHomeScreen extends ConsumerWidget {
   const SoulHomeScreen({super.key});
@@ -107,20 +108,11 @@ class SoulHomeScreen extends ConsumerWidget {
               ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
             ),
             SizedBox(height: sectionGap * 0.7),
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                childAspectRatio: 1.5,
-                crossAxisSpacing: 16,
-                mainAxisSpacing: 16,
-              ),
-              itemCount: soul.subjects.length,
-              itemBuilder: (BuildContext context, int index) {
-                final SoulSubject subject = soul.subjects[index];
-                return _SubjectCard(subject: subject);
-              },
+            TwoColumnGrid(
+              children: <Widget>[
+                for (final SoulSubject subject in soul.subjects)
+                  _SubjectCard(subject: subject),
+              ],
             ),
             SizedBox(height: sectionGap),
             if (soul.currentLifeId != null) ...[

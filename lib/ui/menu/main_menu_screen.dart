@@ -46,61 +46,63 @@ class _MainMenuScreenState extends ConsumerState<MainMenuScreen> {
         child: Padding(
           padding: padding,
           child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                Image.asset(
-                  'assets/images/logo/alma_logo.png',
-                  width: kHomeLogoSize,
-                  height: kHomeLogoSize,
-                  fit: BoxFit.contain,
-                ),
-                SizedBox(height: sectionGap),
-                Text(
-                  l10n.appTitle,
-                  style:
-                      themeExt?.narrativeHeadlineLarge.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ) ??
-                      Theme.of(context).textTheme.headlineLarge?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: colorScheme.onSurface,
-                      ),
-                ),
-                SizedBox(height: sectionGap * 0.5),
-                Text(
-                  'A Soul\'s Journey',
-                  style:
-                      themeExt?.narrativeTitleMedium.copyWith(
-                        color: themeExt.mutedColor,
-                      ) ??
-                      Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
-                ),
-                SizedBox(height: sectionGap * 1.5),
-                if (hasSavedSouls) ...<Widget>[
-                  _MenuButton(
-                    label: l10n.continueSoul,
-                    onPressed: () => context.push('/save-slots'),
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  Image.asset(
+                    'assets/images/logo/alma_logo.png',
+                    width: kHomeLogoSize,
+                    height: kHomeLogoSize,
+                    fit: BoxFit.contain,
                   ),
                   SizedBox(height: sectionGap),
+                  Text(
+                    l10n.appTitle,
+                    style:
+                        themeExt?.narrativeHeadlineLarge.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ) ??
+                        Theme.of(context).textTheme.headlineLarge?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: colorScheme.onSurface,
+                        ),
+                  ),
+                  SizedBox(height: sectionGap * 0.5),
+                  Text(
+                    'A Soul\'s Journey',
+                    style:
+                        themeExt?.narrativeTitleMedium.copyWith(
+                          color: themeExt.mutedColor,
+                        ) ??
+                        Theme.of(context).textTheme.titleMedium?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                  ),
+                  SizedBox(height: sectionGap * 1.5),
+                  if (hasSavedSouls) ...<Widget>[
+                    _MenuButton(
+                      label: l10n.continueSoul,
+                      onPressed: () => context.push('/save-slots'),
+                    ),
+                    SizedBox(height: sectionGap),
+                  ],
+                  _MenuButton(
+                    label: l10n.createNewSoul,
+                    onPressed: () => context.push('/create-soul'),
+                  ),
+                  SizedBox(height: sectionGap),
+                  _MenuButton(
+                    label: l10n.archive,
+                    onPressed: () => context.push('/achievements'),
+                  ),
+                  SizedBox(height: sectionGap),
+                  _MenuButton(
+                    label: l10n.settings,
+                    onPressed: () => context.push('/settings'),
+                  ),
                 ],
-                _MenuButton(
-                  label: l10n.createNewSoul,
-                  onPressed: () => context.push('/create-soul'),
-                ),
-                SizedBox(height: sectionGap),
-                _MenuButton(
-                  label: l10n.archive,
-                  onPressed: () => context.push('/achievements'),
-                ),
-                SizedBox(height: sectionGap),
-                _MenuButton(
-                  label: l10n.settings,
-                  onPressed: () => context.push('/settings'),
-                ),
-              ],
+              ),
             ),
           ),
         ),
