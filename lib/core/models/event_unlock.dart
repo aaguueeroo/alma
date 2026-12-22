@@ -11,6 +11,9 @@ sealed class EventUnlock with _$EventUnlock {
 
     /// Cast slot name to NPC id.
     @Default({}) Map<String, String> castNpcIds,
+
+    /// Whether a follow-up has already come.
+    @Default(false) bool hasHappened,
   }) = _EventUnlock;
 
   factory EventUnlock.fromJson(Map<String, dynamic> json) =>

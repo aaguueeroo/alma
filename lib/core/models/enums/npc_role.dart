@@ -19,5 +19,54 @@ enum NpcRole {
   workSpouse,
   fiance,
   spouse,
-  ex,
+  ex;
+
+  /// The role that groups a relationship type in the Relations tab.
+  static NpcRole forRelationshipType(String typeId) {
+    switch (typeId) {
+      case 'mother':
+      case 'father':
+        return NpcRole.parent;
+      case 'sibling':
+        return NpcRole.sibling;
+      case 'grandparent':
+        return NpcRole.grandparent;
+      case 'uncle_aunt':
+        return NpcRole.uncle;
+      case 'cousin':
+        return NpcRole.cousin;
+      case 'child':
+        return NpcRole.child;
+      case 'nephew_niece':
+        return NpcRole.nephew;
+      case 'grandchild':
+        return NpcRole.grandchild;
+      case 'acquaintance':
+        return NpcRole.acquaintance;
+      case 'friend':
+        return NpcRole.friend;
+      case 'best_friend':
+        return NpcRole.bestFriend;
+      case 'classmate':
+        return NpcRole.classmate;
+      case 'colleague':
+        return NpcRole.coworker;
+      case 'boss':
+        return NpcRole.boss;
+      case 'work_spouse':
+        return NpcRole.workSpouse;
+      case 'situationship':
+        return NpcRole.partner;
+      case 'boyfriend_girlfriend':
+        return NpcRole.partner;
+      case 'fiance':
+        return NpcRole.fiance;
+      case 'spouse':
+        return NpcRole.spouse;
+      case 'ex':
+        return NpcRole.ex;
+      default:
+        return NpcRole.acquaintance;
+    }
+  }
 }

@@ -5,6 +5,7 @@ import 'package:alma/core/models/education/education_level.dart';
 import 'package:alma/core/models/education/education_state.dart';
 import 'package:alma/core/models/education/enrollment.dart';
 import 'package:alma/core/models/enums/section_type.dart';
+import 'package:alma/core/models/enums/trait_type.dart';
 import 'package:alma/core/models/event.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/section.dart';
@@ -225,5 +226,82 @@ void main() {
     );
     expect(_canHappen(afterHomework, state, lastActionId: 'sleep'), isFalse);
     expect(_canHappen(afterHomework, state), isFalse);
+  });
+
+  test('age and health limits include their ends', () {
+    const EventTriggerConditions adult = EventTriggerConditions(
+      minAge: 18,
+      maxAge: 30,
+    );
+    for (final (int age, bool expected) in [
+      (17, false),
+      (18, true),
+      (30, true),
+      (31, false),
+    ]) {
+      expect(_canHappen(adult, buildLifeState(age: age)), expected);
+    }
+    const EventTriggerConditions healthy = EventTriggerConditions(
+      minHealth: 40,
+    );
+    final LifeState state = buildLifeState();
+    expect(_canHappen(healthy, state.copyWith(health: 39)), isFalse);
+    expect(_canHappen(healthy, state.copyWith(health: 40)), isTrue);
+  });
+
+  test('traits can be needed or rule an event out', () {
+    const EventTriggerConditions needsBrave = EventTriggerConditions(
+      requiredTraits: [TraitType.brave],
+    );
+    const EventTriggerConditions notBrave = EventTriggerConditions(
+      forbiddenTraits: [TraitType.brave],
+    );
+    final LifeState plain = buildLifeState();
+    final LifeState brave = plain.copyWith(traits: [TraitType.brave]);
+    expect(_canHappen(needsBrave, plain), isFalse);
+    expect(_canHappen(needsBrave, brave), isTrue);
+    expect(_canHappen(notBrave, plain), isTrue);
+    expect(_canHappen(notBrave, brave), isFalse);
+  });
+
+  test('no more than three events a year, and one at a time', () {
+    const EventTriggerConditions any = EventTriggerConditions();
+    final LifeState state = buildLifeState();
+    expect(_canHappen(any, state.copyWith(eventsTriggeredThisYear: 2)), isTrue);
+    expect(
+      _canHappen(any, state.copyWith(eventsTriggeredThisYear: 3)),
+      isFalse,
+    );
+    final LifeState waiting = state.copyWith(
+      pendingEvent: buildEvent(id: 'waiting'),
+    );
+    for (final EventTriggerPhase phase in EventTriggerPhase.values) {
+      final EventEngine engine = _engineWith([
+        buildEvent(
+          id: 'other',
+          conditions: EventTriggerConditions(triggerPhase: phase),
+        ),
+      ]);
+      expect(_pick(engine, state, phase: phase), 'other');
+      expect(_pick(engine, waiting, phase: phase), 'waiting');
+    }
+  });
+
+  test('impulsive or sick people get into more events, calm ones into fewer', () {
+    final EventEngine engine = _engineWith([
+      buildEvent(conditions: const EventTriggerConditions(baseChance: 0.5)),
+    ]);
+    int count(LifeState state) => [
+      for (int seed = 0; seed < 2000; seed++) _pick(engine, state, seed: seed),
+    ].nonNulls.length;
+    final LifeState state = buildLifeState();
+    expect(count(state), closeTo(1000, 70));
+    expect(
+      count(state.copyWith(traits: [TraitType.impulsive])),
+      closeTo(1200, 70),
+    );
+    expect(count(state.copyWith(traits: [TraitType.calm])), closeTo(800, 70));
+    expect(count(state.copyWith(health: 40)), closeTo(1100, 70));
+    expect(count(state.copyWith(health: 10)), closeTo(1300, 70));
   });
 }

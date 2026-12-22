@@ -72,7 +72,10 @@ class EventEngine {
     String? lastActionId,
     EventTriggerPhase? triggerPhaseFilter,
   }) {
-    if (state.eventsTriggeredThisYear >= kMaxEventsPerYear) return state;
+    if (state.pendingEvent != null ||
+        state.eventsTriggeredThisYear >= kMaxEventsPerYear) {
+      return state;
+    }
     final SeededRandom momentRng = _momentRng(state, rng, _kSelectionSalt);
     if (triggerPhaseFilter == EventTriggerPhase.afterAction &&
         !momentRng.chance(eventChance)) {
@@ -151,8 +154,14 @@ class EventEngine {
     newState = _applyHealthChange(newState, consequences);
     newState = _applyMoneyChange(newState, consequences);
     newState = _applyTraitChanges(newState, consequences, momentRng);
-    newState = _applyRelationshipChanges(newState, event, consequences);
+    newState = _applyRelationshipChanges(
+      newState,
+      event,
+      consequences,
+      momentRng,
+    );
     newState = _applyMoralImpacts(newState, consequences);
+    newState = _closeUnlock(newState, event);
     newState = _applyUnlock(newState, event, consequences);
     newState = _logOutcome(newState, event, choice, outcome);
     newState = _applyCastDeaths(newState, event, consequences);
@@ -200,7 +209,7 @@ class EventEngine {
     return state.copyWith(hiddenMetrics: metrics);
   }
 
-  /// Moves the health the player sees by exactly the event's number.
+  /// Moves the health the player sees by the event's number, up to its limits.
   LifeState _applyHealthChange(
     LifeState state,
     EventConsequences consequences,
@@ -213,14 +222,21 @@ class EventEngine {
         health: (state.health + change).clamp(kMinHealthValue, kMaxHealthValue),
       );
     }
-    double changed(double value) => (value + change).clamp(
-      kMinHealthValue.toDouble(),
-      kMaxHealthValue.toDouble(),
-    );
+    final double min = kMinHealthValue.toDouble();
+    final double max = kMaxHealthValue.toDouble();
+    // What one can't take because it is at its limit, the other takes.
+    final double total =
+        (healthState.physicalHealth + healthState.mentalHealth + 2 * change)
+            .clamp(2 * min, 2 * max);
+    final double mental =
+        (total - (healthState.physicalHealth + change).clamp(min, max)).clamp(
+          min,
+          max,
+        );
     return state.copyWith(
       healthState: healthState.copyWith(
-        physicalHealth: changed(healthState.physicalHealth),
-        mentalHealth: changed(healthState.mentalHealth),
+        physicalHealth: total - mental,
+        mentalHealth: mental,
       ),
     );
   }
@@ -248,6 +264,7 @@ class EventEngine {
     LifeState state,
     GameEvent event,
     EventConsequences consequences,
+    SeededRandom rng,
   ) {
     LifeState newState = state;
     void update(String? npcId, Relationship Function(Relationship) change) {
@@ -266,9 +283,15 @@ class EventEngine {
       );
     });
     consequences.relationshipTypeChanges.forEach((String slot, String typeId) {
+      final Relationship? person = newState.knownRelationships
+          .where((Relationship r) => r.npc.id == event.castNpcIds[slot])
+          .firstOrNull;
+      if (person == null) return;
+      final List<String> actionIds = _people.socialEngine
+          .pickActionIdsForNewType(person, typeId, newState, rng);
       update(
-        event.castNpcIds[slot],
-        (Relationship r) => r.changedToType(typeId),
+        person.npc.id,
+        (Relationship r) => r.changedToType(typeId, actionIds: actionIds),
       );
     });
     for (final String slot in consequences.relationshipEnds) {
@@ -328,6 +351,21 @@ class EventEngine {
     return newState;
   }
 
+  /// The story [event] follows has gone on, so its id can be unlocked again.
+  LifeState _closeUnlock(LifeState state, GameEvent event) {
+    final String? unlockId = event.triggerConditions.requiredUnlockEventId;
+    final EventUnlock? unlock = state.eventUnlocks[unlockId];
+    if (unlockId == null || unlock == null) return state;
+    return state.copyWith(
+      eventUnlocks: {
+        ...state.eventUnlocks,
+        unlockId: unlock.copyWith(hasHappened: true),
+      },
+    );
+  }
+
+  /// While a follow-up waits, a second unlock changes nothing: the first
+  /// stands, with its people.
   LifeState _applyUnlock(
     LifeState state,
     GameEvent event,
@@ -335,6 +373,8 @@ class EventEngine {
   ) {
     final String? unlockId = consequences.unlockEventId;
     if (unlockId == null) return state;
+    final EventUnlock? earlier = state.eventUnlocks[unlockId];
+    if (earlier != null && !earlier.hasHappened) return state;
     return state.copyWith(
       unlockedEventIds: [
         ...state.unlockedEventIds.where((String id) => id != unlockId),

@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 mixin _$EventUnlock {
 
  int get year;/// Cast slot name to NPC id.
- Map<String, String> get castNpcIds;
+ Map<String, String> get castNpcIds;/// Whether a follow-up has already come.
+ bool get hasHappened;
 /// Create a copy of EventUnlock
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -29,16 +30,16 @@ $EventUnlockCopyWith<EventUnlock> get copyWith => _$EventUnlockCopyWithImpl<Even
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventUnlock&&(identical(other.year, year) || other.year == year)&&const DeepCollectionEquality().equals(other.castNpcIds, castNpcIds));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventUnlock&&(identical(other.year, year) || other.year == year)&&const DeepCollectionEquality().equals(other.castNpcIds, castNpcIds)&&(identical(other.hasHappened, hasHappened) || other.hasHappened == hasHappened));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,year,const DeepCollectionEquality().hash(castNpcIds));
+int get hashCode => Object.hash(runtimeType,year,const DeepCollectionEquality().hash(castNpcIds),hasHappened);
 
 @override
 String toString() {
-  return 'EventUnlock(year: $year, castNpcIds: $castNpcIds)';
+  return 'EventUnlock(year: $year, castNpcIds: $castNpcIds, hasHappened: $hasHappened)';
 }
 
 
@@ -49,7 +50,7 @@ abstract mixin class $EventUnlockCopyWith<$Res>  {
   factory $EventUnlockCopyWith(EventUnlock value, $Res Function(EventUnlock) _then) = _$EventUnlockCopyWithImpl;
 @useResult
 $Res call({
- int year, Map<String, String> castNpcIds
+ int year, Map<String, String> castNpcIds, bool hasHappened
 });
 
 
@@ -66,11 +67,12 @@ class _$EventUnlockCopyWithImpl<$Res>
 
 /// Create a copy of EventUnlock
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? year = null,Object? castNpcIds = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? year = null,Object? castNpcIds = null,Object? hasHappened = null,}) {
   return _then(_self.copyWith(
 year: null == year ? _self.year : year // ignore: cast_nullable_to_non_nullable
 as int,castNpcIds: null == castNpcIds ? _self.castNpcIds : castNpcIds // ignore: cast_nullable_to_non_nullable
-as Map<String, String>,
+as Map<String, String>,hasHappened: null == hasHappened ? _self.hasHappened : hasHappened // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -152,10 +154,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int year,  Map<String, String> castNpcIds)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int year,  Map<String, String> castNpcIds,  bool hasHappened)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _EventUnlock() when $default != null:
-return $default(_that.year,_that.castNpcIds);case _:
+return $default(_that.year,_that.castNpcIds,_that.hasHappened);case _:
   return orElse();
 
 }
@@ -173,10 +175,10 @@ return $default(_that.year,_that.castNpcIds);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int year,  Map<String, String> castNpcIds)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int year,  Map<String, String> castNpcIds,  bool hasHappened)  $default,) {final _that = this;
 switch (_that) {
 case _EventUnlock():
-return $default(_that.year,_that.castNpcIds);}
+return $default(_that.year,_that.castNpcIds,_that.hasHappened);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -190,10 +192,10 @@ return $default(_that.year,_that.castNpcIds);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int year,  Map<String, String> castNpcIds)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int year,  Map<String, String> castNpcIds,  bool hasHappened)?  $default,) {final _that = this;
 switch (_that) {
 case _EventUnlock() when $default != null:
-return $default(_that.year,_that.castNpcIds);case _:
+return $default(_that.year,_that.castNpcIds,_that.hasHappened);case _:
   return null;
 
 }
@@ -205,7 +207,7 @@ return $default(_that.year,_that.castNpcIds);case _:
 @JsonSerializable()
 
 class _EventUnlock implements EventUnlock {
-  const _EventUnlock({required this.year, final  Map<String, String> castNpcIds = const {}}): _castNpcIds = castNpcIds;
+  const _EventUnlock({required this.year, final  Map<String, String> castNpcIds = const {}, this.hasHappened = false}): _castNpcIds = castNpcIds;
   factory _EventUnlock.fromJson(Map<String, dynamic> json) => _$EventUnlockFromJson(json);
 
 @override final  int year;
@@ -218,6 +220,8 @@ class _EventUnlock implements EventUnlock {
   return EqualUnmodifiableMapView(_castNpcIds);
 }
 
+/// Whether a follow-up has already come.
+@override@JsonKey() final  bool hasHappened;
 
 /// Create a copy of EventUnlock
 /// with the given fields replaced by the non-null parameter values.
@@ -232,16 +236,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventUnlock&&(identical(other.year, year) || other.year == year)&&const DeepCollectionEquality().equals(other._castNpcIds, _castNpcIds));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventUnlock&&(identical(other.year, year) || other.year == year)&&const DeepCollectionEquality().equals(other._castNpcIds, _castNpcIds)&&(identical(other.hasHappened, hasHappened) || other.hasHappened == hasHappened));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,year,const DeepCollectionEquality().hash(_castNpcIds));
+int get hashCode => Object.hash(runtimeType,year,const DeepCollectionEquality().hash(_castNpcIds),hasHappened);
 
 @override
 String toString() {
-  return 'EventUnlock(year: $year, castNpcIds: $castNpcIds)';
+  return 'EventUnlock(year: $year, castNpcIds: $castNpcIds, hasHappened: $hasHappened)';
 }
 
 
@@ -252,7 +256,7 @@ abstract mixin class _$EventUnlockCopyWith<$Res> implements $EventUnlockCopyWith
   factory _$EventUnlockCopyWith(_EventUnlock value, $Res Function(_EventUnlock) _then) = __$EventUnlockCopyWithImpl;
 @override @useResult
 $Res call({
- int year, Map<String, String> castNpcIds
+ int year, Map<String, String> castNpcIds, bool hasHappened
 });
 
 
@@ -269,11 +273,12 @@ class __$EventUnlockCopyWithImpl<$Res>
 
 /// Create a copy of EventUnlock
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? year = null,Object? castNpcIds = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? year = null,Object? castNpcIds = null,Object? hasHappened = null,}) {
   return _then(_EventUnlock(
 year: null == year ? _self.year : year // ignore: cast_nullable_to_non_nullable
 as int,castNpcIds: null == castNpcIds ? _self._castNpcIds : castNpcIds // ignore: cast_nullable_to_non_nullable
-as Map<String, String>,
+as Map<String, String>,hasHappened: null == hasHappened ? _self.hasHappened : hasHappened // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

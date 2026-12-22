@@ -12,6 +12,7 @@ import 'package:alma/core/engine/health_engine.dart';
 import 'package:alma/core/engine/seeded_random.dart';
 import 'package:alma/core/rules/trait_rules.dart';
 import 'package:alma/core/rules/habit_rules.dart';
+import 'package:alma/core/models/event.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/action.dart';
 import 'package:alma/core/models/skill.dart';
@@ -21,15 +22,19 @@ import 'package:alma/core/models/enums/skill_type.dart';
 import 'package:alma/core/models/enums/hidden_metric_type.dart';
 import 'package:alma/app/constants/time_constants.dart';
 
+import '../../helpers/event_fixtures.dart';
+
 void main() {
   late ActionProcessor processor;
+  late EventEngine eventEngine;
   late SeededRandom rng;
 
   setUp(() {
     final probabilityEngine = ProbabilityEngine();
-    final eventEngine = EventEngine(
+    eventEngine = EventEngine(
       probabilityEngine: probabilityEngine,
       socialEngine: SocialEngine(),
+      eventChance: 1,
     );
     processor = ActionProcessor(
       timeEngine: TimeEngine(),
@@ -62,6 +67,48 @@ void main() {
   }
 
   group('ActionProcessor', () {
+    GameAction actionCalled(String id, {int healthEffect = 0}) => GameAction(
+      id: id,
+      name: id,
+      description: id,
+      category: ActionCategory.education,
+      timeCost: 10,
+      healthEffect: healthEffect,
+    );
+
+    test('an event that follows an action comes after that one only', () {
+      eventEngine.loadEvents([
+        buildEvent(
+          id: 'exam_leak',
+          conditions: const EventTriggerConditions(
+            triggerAfterActionIds: ['study'],
+          ),
+        ),
+      ]);
+      String? eventAfter(String actionId) => processor
+          .performAction(createTestState(), actionCalled(actionId), rng)
+          .pendingEvent
+          ?.id;
+      expect(eventAfter('study'), 'exam_leak');
+      expect(eventAfter('sleep'), isNull);
+    });
+
+    test('a life that ends gets no more events', () {
+      eventEngine.loadEvents([
+        for (final phase in EventTriggerPhase.values)
+          buildEvent(
+            id: phase.name,
+            conditions: EventTriggerConditions(triggerPhase: phase),
+          ),
+      ]);
+      final LifeState dying = processor.performAction(
+        createTestState().copyWith(health: 5),
+        actionCalled('fall', healthEffect: -10),
+        rng,
+      );
+      expect((dying.isDead, dying.pendingEvent), (true, null));
+    });
+
     test('performAction reduces time', () {
       final state = createTestState();
       final action = GameAction(

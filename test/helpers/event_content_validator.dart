@@ -10,6 +10,8 @@ import 'package:alma/core/models/event_option.dart';
 import 'package:alma/core/models/event_outcome.dart';
 import 'package:alma/core/models/social/relationship_type.dart';
 
+import 'event_grammar.dart';
+
 /// An outcome that unlocks a follow-up: its event and who it brought.
 typedef _Unlock = ({GameEvent event, Map<String, EventNewPerson> newPeople});
 
@@ -136,6 +138,7 @@ class EventContentValidator {
       if (RegExp('[{}]').hasMatch(EventTextResolver.withoutPlaceholders(text))) {
         yield 'malformed placeholder in "$text"';
       }
+      yield* EventGrammar.findProblems(text);
     }
   }
 

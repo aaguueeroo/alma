@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:alma/core/models/enums/npc_role.dart';
 import 'package:alma/core/models/npc.dart';
 import 'package:alma/core/models/social/relationship_state.dart';
 import 'package:alma/app/constants/game_constants.dart';
@@ -39,9 +40,15 @@ sealed class Relationship with _$Relationship {
   }
 
   /// The same person as another type of relationship. This year's actions
-  /// belonged to the old type, so they are picked again.
-  Relationship changedToType(String typeId) =>
-      copyWith(relationshipTypeId: typeId, actionIdsThisYear: []);
+  /// belonged to the old type: [actionIds] are the ones that take their place.
+  Relationship changedToType(
+    String typeId, {
+    List<String> actionIds = const [],
+  }) => copyWith(
+    relationshipTypeId: typeId,
+    npc: npc.copyWith(role: NpcRole.forRelationshipType(typeId)),
+    actionIdsThisYear: actionIds,
+  );
 
   /// No longer part of the player's life.
   Relationship ended() => copyWith(isActive: false);

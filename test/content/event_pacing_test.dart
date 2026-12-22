@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:alma/core/models/life.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/life_simulator.dart';
@@ -5,6 +8,11 @@ import '../helpers/life_simulator.dart';
 /// The pacing of the shipped events, over whole simulated lives. If it fails
 /// after adding or removing events, retune `kBaseEventChance` with the numbers
 /// this test prints.
+///
+/// The limits below are INTERIM: they hold today's content in place, and green
+/// does not mean that the pacing meets the spec. When the full content lands
+/// they become the targets of docs/features/events/life-events.md (200 lives,
+/// 30 to 55 events each, at least 2 in every decade, at most 70% shared).
 void main() {
   test('events are spread over a life, and lives differ', () {
     const int lives = 100;
@@ -13,7 +21,7 @@ void main() {
     final List<double> perDecade = List.filled(years ~/ 10, 0);
     final List<Set<String>> idsByLife = [];
     for (int seed = 1; seed <= lives; seed++) {
-      final events = simulator.play(seed, years: years);
+      final events = simulator.play(seed, years: years).events;
       for (final event in events) {
         perDecade[event.age ~/ 10] += 1 / lives;
       }
@@ -40,8 +48,28 @@ void main() {
   });
 
   test('the same seed and choices give the same life', () {
-    final LifeSimulator simulator = LifeSimulator();
-    expect(simulator.play(7, years: 80), simulator.play(7, years: 80));
+    // Everything a life holds, every year: its log, its people, its numbers.
+    List<String> record(LifeSimulator simulator, int seed) {
+      final List<String> years = [];
+      final end = simulator
+          .play(
+            seed,
+            years: 80,
+            onYear: (LifeState state) => years.add(jsonEncode(state)),
+          )
+          .end;
+      return years..add(jsonEncode(end));
+    }
+
+    final LifeSimulator first = LifeSimulator(eventChance: 0.3);
+    final LifeSimulator second = LifeSimulator(eventChance: 0.3);
+    final Set<String> ends = {};
+    for (int seed = 1; seed <= 10; seed++) {
+      final List<String> life = record(first, seed);
+      expect(record(second, seed), life, reason: 'seed $seed');
+      ends.add(life.last);
+    }
+    expect(ends, hasLength(10));
   });
 }
 

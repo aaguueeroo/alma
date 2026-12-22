@@ -14,7 +14,8 @@ During a life, events interrupt the player with a concrete scene and two or thre
 
 ### When an event appears
 
-- **After an action:** there is a fixed chance (`kBaseEventChance`) that the game looks for an event. **At the turn of the year:** the game always looks, among the year-end events only.
+- **After an action** (education, work, social and everyday actions; health actions don't look for events): there is a fixed chance (`kBaseEventChance`) that the game looks for an event. **At the turn of the year:** the game always looks, among the year-end events only.
+- **One at a time:** while an event waits for the player's choice, no other event is looked for and the year can't turn. An event that was waiting when the game closed is shown again when the life is opened.
 - **At most 3 events a year,** and each event happens **once per life**.
 - **Which one:** among the events that are true for this life (see below), follow-ups that are due go first; then all the others. Inside each group the order is shuffled with the life's seeded random, and each event is rolled with its own `baseChance` (times the trait and health modifiers). The first that succeeds is the event. Same seed and same choices give the same life.
 - **Pacing targets** with the shipped content, measured over 200 seeded lives of 80 years: a life gets 30 to 55 events; every decade from the 0s to the 70s gets at least 2 on average; two lives share at most 70% of their events.
@@ -29,7 +30,7 @@ An event is only eligible when everything it says is true:
 - `requiredSection` with `minSectionPerformance`: that section's performance is at least that value;
 - `triggerAfterActionIds`: only right after one of these actions;
 - its **cast** can be filled (next section);
-- `requiredUnlockEventId`: an earlier choice unlocked it, and at least `minYearsAfterUnlock` years have passed (default 1: never in the same year).
+- `requiredUnlockEventId`: an earlier choice unlocked it, and at least `minYearsAfterUnlock` years have passed (default 1: never in the same year). Unlocking an event that is already waiting changes nothing: the first unlock, with its people, stands.
 
 ### The cast: real people of this life
 

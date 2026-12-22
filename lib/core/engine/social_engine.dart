@@ -61,6 +61,7 @@ class SocialEngine {
     LifeState state,
     SeededRandom rng,
   ) {
+    if (!relationship.isCurrent) return [];
     final String typeId = relationship.displayTypeId;
     final List<GameAction> eligible = _socialActions.where((GameAction action) {
       if (action.relationshipTypeIds.isEmpty) return false;
@@ -83,29 +84,36 @@ class SocialEngine {
     LifeState state,
     SeededRandom rng,
   ) {
-    final List<String> idsForYear = relationship.actionIdsThisYear;
+    if (!relationship.isCurrent) return [];
+    final List<String> idsForYear = relationship.actionIdsThisYear.isNotEmpty
+        ? relationship.actionIdsThisYear
+        : pickYearlyActionIdsForNpc(relationship, state, rng);
     final Set<String> usedIds = {...relationship.usedActionIdsThisYear};
-    if (idsForYear.isNotEmpty) {
-      final Map<String, GameAction> byId = {
-        for (final GameAction a in _socialActions) a.id: a,
-      };
-      return idsForYear
-          .where((String id) => !usedIds.contains(id))
-          .map((String id) => byId[id])
-          .whereType<GameAction>()
-          .toList();
-    }
-    final String typeId = relationship.displayTypeId;
-    final List<GameAction> eligible = _socialActions.where((GameAction action) {
-      if (usedIds.contains(action.id)) return false;
-      if (action.relationshipTypeIds.isEmpty) return false;
-      if (!action.relationshipTypeIds.contains(typeId)) return false;
-      if (!_meetsAgeCondition(action, state)) return false;
-      if (!_meetsConditions(action, state)) return false;
-      if (!_isActionAllowedForRelationshipType(action, typeId)) return false;
-      return true;
-    }).toList();
-    return rng.shuffled(eligible).take(_actionsPerYear).toList();
+    final Map<String, GameAction> byId = {
+      for (final GameAction a in _socialActions) a.id: a,
+    };
+    return idsForYear
+        .where((String id) => !usedIds.contains(id))
+        .map((String id) => byId[id])
+        .whereType<GameAction>()
+        .toList();
+  }
+
+  /// The year's actions of someone who has just become a [typeId]: the ones
+  /// already used, and new ones up to the year's limit.
+  List<String> pickActionIdsForNewType(
+    Relationship relationship,
+    String typeId,
+    LifeState state,
+    SeededRandom rng,
+  ) {
+    final List<String> used = relationship.usedActionIdsThisYear;
+    final Iterable<String> unused = pickYearlyActionIdsForNpc(
+      relationship.changedToType(typeId),
+      state,
+      rng,
+    ).where((String id) => !used.contains(id));
+    return [...used, ...unused].take(_actionsPerYear).toList();
   }
 
   /// Returns the 4 generic action IDs chosen for this year (used at year start or life creation).
@@ -195,6 +203,7 @@ class SocialEngine {
       if (relIndex < 0) continue;
 
       Relationship rel = socialState.relationships[relIndex];
+      if (!rel.isCurrent) continue;
       final bool npcDeclined = _computeNpcDeclined(
         seed: seed,
         state: state,

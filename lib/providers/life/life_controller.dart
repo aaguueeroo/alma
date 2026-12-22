@@ -323,7 +323,7 @@ class LifeController extends StateNotifier<LifeControllerState> {
     GameAction action, {
     String? workJobContext,
   }) async {
-    if (state.currentLife == null) return;
+    if (state.currentLife == null || hasPendingEvent) return;
     if (action.category == ActionCategory.work && isWorkBlockedByHealth) {
       return;
     }
@@ -363,7 +363,7 @@ class LifeController extends StateNotifier<LifeControllerState> {
   }
 
   Future<void> progressYear() async {
-    if (state.currentLife == null) return;
+    if (state.currentLife == null || hasPendingEvent) return;
     try {
       final Life updatedLife = lifeEngine.progressYear(state.currentLife!);
       await lifeRepository.saveLife(updatedLife);
@@ -677,7 +677,11 @@ class LifeController extends StateNotifier<LifeControllerState> {
     GameAction action,
     List<String> targetNpcIds,
   ) async {
-    if (state.currentLife == null) return null;
+    if (state.currentLife == null || hasPendingEvent) return null;
+    final bool someoneIsLeft = socialRelationships.any(
+      (Relationship r) => r.isCurrent && targetNpcIds.contains(r.npc.id),
+    );
+    if (targetNpcIds.isNotEmpty && !someoneIsLeft) return null;
     try {
       final SeededRandom rng = SeededRandom(
         state.currentLife!.seed +

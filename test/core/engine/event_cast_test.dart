@@ -1,3 +1,4 @@
+import 'package:alma/ui/life/widgets/relation_filter_chips_widget.dart';
 import 'package:alma/core/engine/event_engine.dart';
 import 'package:alma/core/engine/probability_engine.dart';
 import 'package:alma/core/engine/seeded_random.dart';
@@ -162,6 +163,10 @@ void main() {
         const EventConsequences(relationshipTypeChanges: {'friend': 'spouse'}),
       );
       expect(ana.displayTypeId, 'spouse');
+      expect(
+        RelationFilterUtils.applyFilter([ana], RelationFilter.love),
+        [ana],
+      );
     });
 
     test('it ends', () {
@@ -248,6 +253,27 @@ void main() {
           .copyWith(currentYear: 11)
           .withUpdatedRelationship(friendId, (r) => r.ended());
       expect(_trigger(second(), later), isNull);
+    });
+
+    test('stay with the first person while they wait to come', () {
+      LifeState unlockWith(String name, LifeState state) => _resolve(
+        first.copyWith(castNpcIds: {'friend': 'npc_$name'}),
+        state,
+      );
+      final LifeState start = buildLifeState(
+        year: 10,
+        people: [for (final n in ['Ana', 'Leo', 'Kim']) buildPerson(n)],
+      );
+      final LifeState twice = unlockWith(
+        'Leo',
+        unlockWith('Ana', start).copyWith(currentYear: 11),
+      );
+      final GameEvent followUp = _trigger(second(), twice)!;
+      expect(followUp.castNpcIds['friend'], 'npc_Ana');
+
+      final LifeState afterFollowUp = _resolve(followUp, twice);
+      final LifeState again = unlockWith('Leo', afterFollowUp);
+      expect(again.eventUnlocks['second']!.castNpcIds['friend'], 'npc_Leo');
     });
   });
 }

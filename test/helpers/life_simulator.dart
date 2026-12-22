@@ -14,7 +14,9 @@ import 'package:alma/core/models/enums/action_category.dart';
 import 'package:alma/core/models/event.dart';
 import 'package:alma/core/models/health/condition_definition.dart';
 import 'package:alma/core/models/health/health_action.dart';
+import 'package:alma/core/models/health/health_action_type.dart';
 import 'package:alma/core/models/health/health_log_templates.dart';
+import 'package:alma/core/models/health/health_state.dart';
 import 'package:alma/core/models/health/symptom.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/life_maintenance_item.dart';
@@ -34,7 +36,8 @@ import 'asset_files.dart';
 import 'social_engine_fixture.dart';
 
 /// Plays whole lives with the real engines and the real content files, as a
-/// player who takes what comes: studies, works, sees people, picks any choice.
+/// player who takes what comes: studies, works, sees people, looks after their
+/// health, picks any choice.
 class LifeSimulator {
   LifeSimulator({this.eventChance = kBaseEventChance}) {
     const String data = 'assets/data';
@@ -88,6 +91,7 @@ class LifeSimulator {
   final double eventChance;
 
   static const int _actionsPerYear = 6;
+  static const int _healthActionsPerYear = 2;
   static const int _workingAge = 18;
   static const int _retirementAge = 67;
 
@@ -127,10 +131,10 @@ class LifeSimulator {
     socialEngine: _social,
   );
 
-  /// The events of a life of [years] years, with the age at which each came.
-  /// The life goes on after a death, so that every life has the same length.
-  /// [onYear] sees the life at the start of each year.
-  List<({int age, String eventId})> play(
+  /// A life until it ends, or until [years]: its events, with the age at which
+  /// each came, and how it was at the end. [onYear] sees the life at the start
+  /// of each year.
+  ({List<({int age, String eventId})> events, LifeState end}) play(
     int seed, {
     required int years,
     void Function(LifeState state)? onYear,
@@ -152,21 +156,42 @@ class LifeSimulator {
           .$1;
     }
 
-    while (life.state.age < years) {
+    while (life.state.age < years && !life.state.isDead) {
       resolvePendingEvent();
       life = life.copyWith(state: _studyOrWork(life.state, player));
+      life = life.copyWith(state: _careForHealth(life.state, player));
       onYear?.call(life.state);
-      for (int i = 0; i < _actionsPerYear; i++) {
+      for (int i = 0; i < _actionsPerYear && !life.state.isDead; i++) {
         life = _act(life, player);
         resolvePendingEvent();
       }
-      life = _engine.progressYear(life.copyWith(state: _alive(life.state)));
+      if (!life.state.isDead) life = _engine.progressYear(life);
     }
-    return happened;
+    return (events: happened, end: life.state);
   }
 
-  LifeState _alive(LifeState state) =>
-      state.copyWith(isDead: false, causeOfDeath: null);
+  /// Some of what the Health tab offers this year. It costs no time there.
+  LifeState _careForHealth(LifeState state, SeededRandom player) {
+    HealthState? health = state.healthState;
+    for (int i = 0; i < _healthActionsPerYear && health != null; i++) {
+      final List<HealthAction> offered = [
+        ..._health.getAvailableHospitalActions(health),
+        ..._health
+            .getHealthActionsByIds(health.generalActionIdsThisYear)
+            .where((HealthAction a) => a.requiresDiagnosedConditionIds.isEmpty)
+            .where(
+              (HealthAction a) =>
+                  !health!.performedGeneralActionIdsThisYear.contains(a.id),
+            ),
+      ];
+      if (offered.isEmpty) break;
+      final HealthAction action = player.pickRandom(offered);
+      health = action.type == HealthActionType.hospital
+          ? _health.performHospitalAction(health, action, state, player)
+          : _health.performGeneralAction(health, action, player);
+    }
+    return state.copyWith(healthState: health);
+  }
 
   LifeState _studyOrWork(LifeState state, SeededRandom player) {
     final List<EducationProgram> programs =

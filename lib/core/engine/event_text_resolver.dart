@@ -10,9 +10,11 @@ class EventTextResolver {
     r'\{(\w+?)(?:_(role|subject|object|possessive))?\}',
   );
 
-  /// True when what follows starts a sentence or a quoted sentence.
+  /// True when what follows starts a sentence or a quoted sentence. After a
+  /// quote that ends in ?, ! or … it can't tell a new sentence from who says it
+  /// (`"Why?" he asked`), so the content test asks for the name there.
   static final RegExp _sentenceStart = RegExp(
-    r'''(?:^|["“]|[.!?…]["”'’)]*\s+|\n)["“'‘(]*$''',
+    r'''(?:^|\n|[.!?…]["”'’)]*\s+|[:,]\s+(?=["“'‘]))["“'‘(]*$''',
   );
 
   static String resolve(String text, Map<String, EventCastMember> cast) {

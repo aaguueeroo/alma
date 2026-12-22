@@ -13,7 +13,12 @@ _EventUnlock _$EventUnlockFromJson(Map<String, dynamic> json) => _EventUnlock(
         (k, e) => MapEntry(k, e as String),
       ) ??
       const {},
+  hasHappened: json['hasHappened'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$EventUnlockToJson(_EventUnlock instance) =>
-    <String, dynamic>{'year': instance.year, 'castNpcIds': instance.castNpcIds};
+    <String, dynamic>{
+      'year': instance.year,
+      'castNpcIds': instance.castNpcIds,
+      'hasHappened': instance.hasHappened,
+    };

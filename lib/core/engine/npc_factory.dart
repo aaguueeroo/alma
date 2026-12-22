@@ -36,7 +36,7 @@ class NpcFactory {
     final String firstName = _pickName(repo, gender, rng);
     final String lastName = rng.pickRandom(repo.lastNames);
     final String fullName = '$firstName $lastName';
-    final NpcRole role = _roleFromTypeId(relationshipTypeId);
+    final NpcRole role = NpcRole.forRelationshipType(relationshipTypeId);
     final int typicalAge = generateAge(
       rng,
       relationshipTypeId,
@@ -156,53 +156,5 @@ class NpcFactory {
       picked.add(available.removeAt(index));
     }
     return picked;
-  }
-
-  NpcRole _roleFromTypeId(String typeId) {
-    switch (typeId) {
-      case 'mother':
-      case 'father':
-        return NpcRole.parent;
-      case 'sibling':
-        return NpcRole.sibling;
-      case 'grandparent':
-        return NpcRole.grandparent;
-      case 'uncle_aunt':
-        return NpcRole.uncle;
-      case 'cousin':
-        return NpcRole.cousin;
-      case 'child':
-        return NpcRole.child;
-      case 'nephew_niece':
-        return NpcRole.nephew;
-      case 'grandchild':
-        return NpcRole.grandchild;
-      case 'acquaintance':
-        return NpcRole.acquaintance;
-      case 'friend':
-        return NpcRole.friend;
-      case 'best_friend':
-        return NpcRole.bestFriend;
-      case 'classmate':
-        return NpcRole.classmate;
-      case 'colleague':
-        return NpcRole.coworker;
-      case 'boss':
-        return NpcRole.boss;
-      case 'work_spouse':
-        return NpcRole.workSpouse;
-      case 'situationship':
-        return NpcRole.partner;
-      case 'boyfriend_girlfriend':
-        return NpcRole.partner;
-      case 'fiance':
-        return NpcRole.fiance;
-      case 'spouse':
-        return NpcRole.spouse;
-      case 'ex':
-        return NpcRole.ex;
-      default:
-        return NpcRole.acquaintance;
-    }
   }
 }

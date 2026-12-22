@@ -82,15 +82,14 @@ class ActionProcessor {
     if (action.category != ActionCategory.social) {
       state = _logAction(state, action, workJobContext: workJobContext);
     }
-    state = eventEngine.checkTriggers(
+    state = _checkDeathConditions(state, rng);
+    if (state.isDead) return state;
+    return eventEngine.checkTriggers(
       state,
       rng,
       lastActionId: action.id,
       triggerPhaseFilter: EventTriggerPhase.afterAction,
     );
-    if (state.pendingEvent != null) return state;
-    state = _checkDeathConditions(state, rng);
-    return state;
   }
 
   LifeState processNextYear(LifeState state, SeededRandom rng) {
@@ -109,17 +108,17 @@ class ActionProcessor {
       category: LogCategory.life,
     );
     state = educationEngine.checkAutoEnrollment(state);
-    state = eventEngine.checkTriggers(
-      state,
-      rng,
-      triggerPhaseFilter: EventTriggerPhase.yearEnd,
-    );
     if (healthEngine.isLoaded) {
       state = healthEngine.checkDeath(state, rng);
     } else {
       state = _checkAgeBasedDeath(state, rng);
     }
-    return state;
+    if (state.isDead) return state;
+    return eventEngine.checkTriggers(
+      state,
+      rng,
+      triggerPhaseFilter: EventTriggerPhase.yearEnd,
+    );
   }
 
   LifeState _applySkillChanges(LifeState state, GameAction action) {

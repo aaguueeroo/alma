@@ -16,7 +16,6 @@ EventContentValidator _buildValidator() {
     jobIds: _idsIn(['assets/data/work/jobs.json']),
     programIds: _idsIn(['assets/data/education/programs.json']),
     actionIds: _idsIn([
-      'assets/data/actions.json',
       'assets/data/education/education_actions.json',
       'assets/data/work/work_actions.json',
       'assets/data/social/social_actions.json',
@@ -115,6 +114,25 @@ void main() {
                 event('visit',
                     cast: {...friend, 'boss': <String, dynamic>{}},
                     conditions: {'requiredUnlockEventId': 'visit'}),
+                for (final (int i, String text) in [
+                  '{friend_subject} needs you.',
+                  '{friend_subject} was gone.',
+                  '{friend_subject} doesn’t answer.',
+                  "{friend_subject}'s late.",
+                  'And {friend_subject} always calls.',
+                ].indexed)
+                  event('they_$i', description: text, cast: friend),
+                event('they_fine',
+                    description: '{friend_subject} always knew. '
+                        '{friend_subject} perhaps left. "Why?" {friend} '
+                        'asked. "No," {friend_subject} said.',
+                    cast: friend),
+                event('after_quote',
+                    description: '"Why?" {friend_subject} asked.',
+                    cast: friend),
+                event('never_offered', conditions: {
+                  'triggerAfterActionIds': ['study'],
+                }),
                 event('no_role_slot', description: 'Your {friend_role}.'),
                 event('late_name',
                     description: '{baby} cries.',
@@ -176,6 +194,9 @@ void main() {
         'stranger: unknown cast slot "$slot"',
       'killer: unlocks visit, which needs {friend}',
       'visit: slot boss is not in killer',
+      for (int i = 0; i < 5; i++) 'they_$i: "',
+      'after_quote: use the name after the quote',
+      'never_offered: unknown action "study"',
       'no_role_slot: placeholder {friend} has no cast slot',
       'late_name: placeholder {baby} has no cast slot',
       'late_name: unknown relationship type "heir"',
@@ -186,6 +207,7 @@ void main() {
     ]) {
       expect(problems, contains(expected));
     }
+    expect(problems, isNot(contains('they_fine')));
     expect(problems, isNot(contains('birth:')));
     expect(problems, isNot(contains('slot baby is not in birth')));
   });
