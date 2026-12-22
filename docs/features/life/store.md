@@ -84,11 +84,11 @@ Every effect is shown in numbers on the item before buying. Effects of everythin
 
 ### Each year end
 
-In this order, before education, work and health are worked out:
+In this order:
 
-1. **Wear:** an object that has reached its years breaks, is removed, and the log says so.
-2. **Yearly costs:** the home first, then the rest in the order bought. Each one you can pay is paid. One you can't pay is lost: a rented home is left (its home objects are sold), an owned home is sold at its current value (its home objects are sold), a membership is cancelled, an object with a yearly cost (the car) is sold. Money from something sold this way counts for the costs that come after it the same year. The log says what was paid in total and each thing that was lost.
-3. **Effects** are applied as above. One log line a year sums up what your things did, only if something was owned.
+1. **Yearly costs**, before education, work and health are worked out: the home first, then the rest in the order bought. Each one you can pay is paid. One you can't pay is lost: a rented home is left (its home objects are sold), an owned home is sold at its current value (its home objects are sold), a membership is cancelled, an object with a yearly cost (the car) is sold. Money from something sold this way counts for the costs that come after it the same year. The log says what was paid in total and each thing that was lost.
+2. **Effects** are applied as above. One log line a year sums up what your things did, only if something was owned.
+3. **Wear**, last, once the new year has started: an object that has given its effect for all its years breaks, is removed, and the log says so. An object that lasts 5 years counts at 5 year ends.
 
 ### My things
 
