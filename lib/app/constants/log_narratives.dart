@@ -97,8 +97,6 @@ class LogNarratives {
       'cost.';
   static String storeYearlyEffects(List<String> effects) =>
       'What you own made a difference this year: ${effects.join(', ')}.';
-  static const String storeNoYearlyEffects =
-      'What you own made no difference this year.';
 
   /// One effect inside [storeYearlyEffects].
   static String storeEffect(StoreEffectType type, double value) {

@@ -87,7 +87,7 @@ Every effect is shown in numbers on the item before buying. Effects of everythin
 In this order:
 
 1. **Yearly costs**, before education, work and health are worked out: the home first, then the rest in the order bought. Each one you can pay is paid. One you can't pay is lost: a rented home is left (its home objects are sold), an owned home is sold at its current value (its home objects are sold), a membership is cancelled, an object with a yearly cost (the car) is sold. Money from something sold this way counts for the costs that come after it the same year. The log says what was paid in total and each thing that was lost.
-2. **Effects** are applied as above. One log line a year sums up what your things did, only if something was owned.
+2. **Effects** are applied as above. One log line sums up what your things did. In a year when nothing you own had an effect, there is no line.
 3. **Wear**, last, once the new year has started: an object that has given its effect for all its years breaks, is removed, and the log says so. An object that lasts 5 years counts at 5 year ends.
 
 ### My things
@@ -324,7 +324,6 @@ Log lines, as functions in `LogNarratives`:
 | `storeLostMembership` | membership not paid | You couldn't pay for your {item}, so it was cancelled. |
 | `storeLostObject` | an object's yearly cost not paid (the car) | You sold your {item} for {amount} because you couldn't pay its yearly cost. |
 | `storeYearlyEffects` | year end, at least one effect counted | What you own made a difference this year: {effects}. |
-| `storeNoYearlyEffects` | year end, something owned but no effect counted | What you own made no difference this year. |
 
 - `{effects}` is the year's totals after the caps, as effect lines in lower case joined by commas: "work performance +7, 8 more free days, stress −3". Only effects that counted: no work performance in a year without a job.
 - When moving home, the order is: old home sold or left, objects that didn't fit, new home.
@@ -377,7 +376,7 @@ Store, item and My Things are full screens, so there is room for large text and 
 - App bar with the standard back arrow that Flutter adds (it already has its screen reader label) and the title. Keep `DebugAppBarButton` as today on the store screen.
 - **Money bar** fixed under the app bar, never scrolls away: wallet icon (`account_balance_wallet_outlined`, as on the life screen) and `storeMoney` in `titleMedium`, on `surface`, with an `outlineVariant` line below. It changes as soon as something is bought or sold.
 - Content scrolls with `kPaddingScreen`; 8 between cards, 24 between groups.
-- **Bottom bar** in the Scaffold's `bottomNavigationBar` slot: `kPaddingAll16` and `SafeArea`. In that slot, a message at the bottom sits above the button and never covers it.
+- **Bottom bar** in the Scaffold's `bottomNavigationBar` slot: `kPaddingAll16` and `SafeArea`. A message at the bottom has its own place above it, between the content and the button.
 
 ### Store screen
 
@@ -510,9 +509,9 @@ Memberships
 
 ### After buying, selling or cancelling
 
-- After buying, renting or signing up, the player is back on the shelf they were on: the item now says it's theirs, the money bar has the new amount, and a `SnackBar` shows the log line. After selling, leaving or cancelling, they stay in My Things and the card is gone.
+- After buying, renting or signing up, the player is back on the shelf they were on: the item now says it's theirs, the money bar has the new amount, and a message at the bottom (`StoreMessageWidget`) shows the log line. After selling, leaving or cancelling, they stay in My Things and the card is gone.
 - When an action writes several log lines, the message shows only its main one: the new home when moving, "sold" or "moved out" when leaving a home. The dialog has just explained the rest, and the log keeps every line.
-- The message has no button and lasts 6 seconds. A new one replaces the one showing. It never covers the bottom bar.
+- The message has no button and lasts 6 seconds. A new one replaces the one showing. It has its own place under the content, which gets shorter meanwhile, so it covers neither the content nor the bottom bar. It goes when the player leaves the screen or a dialog opens.
 - No sounds, confetti or number animations.
 
 ### Empty, loading, error, closed
@@ -539,7 +538,7 @@ Memberships
   - An item card is one button read with `storeItemSemantics`; everything inside it is hidden from the reader, including icons. The locked panel on the item's screen reads `storeItemLocked` before the reason.
   - Buttons in My Things read `storeSellSemantics`, `storeCancelSemantics` or `storeMoveOutSemantics`. Each fact row is read as one, label and value.
   - Section titles, the item's name and the dialog's title are headers. The wallet and status icons are hidden from the reader.
-  - The `SnackBar` announces the result by itself; don't announce the money bar too.
+  - The message announces the result by itself; don't announce the money bar too.
 - **Motion:** only the platform's own transitions.
 
 ### Changes to existing screens
@@ -564,6 +563,8 @@ New, one per file, in `lib/ui/life/store/widgets/`:
 | `StoreFactRowWidget` | label and value |
 | `StoreEffectsCardWidget` | "Each year" card |
 | `StoreConfirmDialogWidget` | every confirmation |
+| `StoreMessageWidget` | what was just bought or let go |
+| `StoreMessageHostWidget` | keeps that message for one screen |
 | `OwnedItemCardWidget` | card in My Things |
 | `HomeSpacesWidget` | squares and text for the spaces |
 
@@ -604,7 +605,7 @@ Design checks:
 - **Decided by the team lead:** furniture lasts for life; objects sell at half price; no general cost of living; every number in the catalogue is a first guess to tune.
 - **Saved state** lives in the life's free data map (`LifeState.lifeData`, key `store`), not in a new field of `life.dart`: the founder has uncommitted arcade mode changes to that file. Move it to a typed field once those land.
 - **Events about store objects** are a later part: wait for the event stories work (branch `feature/event-stories`). Until then nothing here touches `assets/data/events*`, the event engine or the relationships code.
-- **Design, what must not change:** confirmations keep their title inside the scroll and their buttons outside it, or large text hides the buttons. Items that can't be bought stay readable and tappable. The bottom bars stay in the `bottomNavigationBar` slot, or messages cover them. The theme's elevated and outlined buttons ask for the full width, so a button beside a text needs its own `minimumSize`.
+- **Design, what must not change:** confirmations keep their title inside the scroll and their buttons outside it, or large text hides the buttons. Items that can't be bought stay readable and tappable. The store's messages take their own place in the page: a `SnackBar` covers the last card and follows the player to other screens. The theme's elevated and outlined buttons ask for the full width, so a button beside a text needs its own `minimumSize`.
 - **Country:** the life's country comes from its template (`templateId` → `LifeTemplate.country`). The rest of the game still loads the `default` country config.
 - **Money so far:** before the store nothing cost money. Salaries are 16,000–55,000 a year at entry level, up to ×2.5 with promotions.
 - **Effects are never stored:** the work, education and time engines ask the store's engine for the totals each year, from what is owned at that moment. That is why the store's year end starts before theirs, and why things wear out only once the new year has started (the free days are used last). The health given back, and the log line that sums up the year, come right after the health engine: only then is it known what was lost.

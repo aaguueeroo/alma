@@ -160,7 +160,6 @@ class StoreYearEndProcessor {
     HealthState? healthBefore,
   ) {
     final StoreHoldings holdings = _holdings(state);
-    if (holdings.isEmpty) return state;
     final double slower = _effects.total(
       holdings,
       StoreEffectType.slowerDecline,
@@ -172,14 +171,13 @@ class StoreYearEndProcessor {
       ...yearEnd.counted,
       if (eased != health) StoreEffectType.slowerDecline: slower,
     };
+    if (counted.isEmpty) return state;
     return StoreLogger.log(
       state.copyWith(healthState: eased),
-      counted.isEmpty
-          ? LogNarratives.storeNoYearlyEffects
-          : LogNarratives.storeYearlyEffects([
-              for (final MapEntry<StoreEffectType, double> e in counted.entries)
-                LogNarratives.storeEffect(e.key, e.value),
-            ]),
+      LogNarratives.storeYearlyEffects([
+        for (final MapEntry<StoreEffectType, double> e in counted.entries)
+          LogNarratives.storeEffect(e.key, e.value),
+      ]),
     );
   }
 

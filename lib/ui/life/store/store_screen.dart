@@ -7,6 +7,7 @@ import 'package:alma/l10n/app_localizations.dart';
 import 'package:alma/ui/debug/widgets/debug_app_bar_button.dart';
 import 'package:alma/ui/life/store/store_view.dart';
 import 'package:alma/ui/life/store/widgets/store_item_tile_widget.dart';
+import 'package:alma/ui/life/store/widgets/store_message_host_widget.dart';
 import 'package:alma/ui/life/store/widgets/store_page_widget.dart';
 import 'package:alma/ui/life/store/widgets/store_shelf_chips_widget.dart';
 import 'package:alma/ui/shared/empty_message_widget.dart';
@@ -76,9 +77,19 @@ class _StoreScreenState extends State<StoreScreen> {
           item: item,
           block: view.engine.blockFor(view.life, item),
           texts: view.texts,
-          onTap: () => context.push('/life/store/item/${item.id}'),
+          onTap: () => _openItem(context, item),
         );
       },
     );
+  }
+
+  /// An item that is bought comes back with the message about it.
+  Future<void> _openItem(BuildContext context, StoreItem item) async {
+    final String? message = await context.push<String>(
+      '/life/store/item/${item.id}',
+    );
+    if (message != null && context.mounted) {
+      StoreMessageHostWidget.show(context, message);
+    }
   }
 }

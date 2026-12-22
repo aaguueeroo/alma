@@ -9,7 +9,6 @@ import 'package:alma/core/models/store/store_item_kind.dart';
 import 'package:alma/l10n/app_localizations.dart';
 import 'package:alma/providers/store/store_controller.dart';
 import 'package:alma/ui/life/store/store_confirmation_builder.dart';
-import 'package:alma/ui/life/store/store_message.dart';
 import 'package:alma/ui/life/store/store_view.dart';
 import 'package:alma/ui/life/store/widgets/store_confirm_dialog_widget.dart';
 import 'package:alma/ui/life/store/widgets/store_effects_card_widget.dart';
@@ -18,7 +17,8 @@ import 'package:alma/ui/life/store/widgets/store_item_status_widget.dart';
 import 'package:alma/ui/life/store/widgets/store_page_widget.dart';
 import 'package:alma/ui/shared/empty_message_widget.dart';
 
-/// One item of the store: everything needed to decide whether to buy it.
+/// One item of the store: everything needed to decide whether to buy it. Once
+/// bought it goes back with the message to show.
 class StoreItemScreen extends ConsumerWidget {
   const StoreItemScreen({super.key, required this.itemId});
 
@@ -124,9 +124,7 @@ class StoreItemScreen extends ConsumerWidget {
     );
     if (!confirmed || !context.mounted) return;
     final String? message = ref.read(storeControllerProvider).buy(item);
-    if (message == null) return;
-    showStoreMessage(context, message);
-    if (context.canPop()) context.pop();
+    if (message != null && context.canPop()) context.pop(message);
   }
 
   /// My Things answers true when the player asked to go back to the shelves.

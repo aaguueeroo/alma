@@ -59,6 +59,10 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
   void initState() {
     super.initState();
     _pageController = PageController(initialPage: _defaultTabIndex);
+    // An event left without an answer when the app was closed is asked again.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _showEventDialog(context);
+    });
   }
 
   @override
@@ -70,10 +74,6 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
   @override
   Widget build(BuildContext context) {
     final LifeControllerState lifeState = ref.watch(lifeControllerProvider);
-    final Life? life = lifeState.currentLife;
-    if (life == null) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
-    }
     ref.listen<LifeControllerState>(lifeControllerProvider, (prev, next) {
       if (next.error != null && prev?.error != next.error) {
         final String okLabel = AppLocalizations.of(context)?.ok ?? 'OK';
@@ -106,6 +106,10 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
         context.push('/life/summary');
       }
     });
+    final Life? life = lifeState.currentLife;
+    if (life == null) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
     final AppLocalizations l10n = AppLocalizations.of(context)!;
     final LifeState state = life.state;
     return PopScope(

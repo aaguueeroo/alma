@@ -63,12 +63,13 @@ class _TestSeedLoader extends SeedLoader {
   Future<List<StoreItem>> loadStoreItems() async => testItems;
 }
 
-/// Opens the store of a life in the real app, with the fixtures' catalogue.
+/// Opens the store of a life, or another [location], in the real app, with the fixtures' catalogue.
 Future<FakeLifeRepository> pumpStore(
   WidgetTester tester,
   LifeState state, {
   Size size = const Size(393, 852),
   double textScale = 1,
+  String location = '/life/store',
   String templateId = 'the_scholar',
   ThemeData? theme,
   SeedLoader? seedLoader,
@@ -99,7 +100,7 @@ Future<FakeLifeRepository> pumpStore(
           ),
         ),
   );
-  appRouter.go('/life/store');
+  appRouter.go(location);
   await tester.pumpWidget(
     UncontrolledProviderScope(
       container: container,

@@ -255,16 +255,13 @@ void main() {
       );
     });
 
-    test('that change nothing are not in the summary', () {
+    test('that change nothing leave no line', () {
       final LifeState calm = testLife(money: 9000, home: flat, owned: [laptop]);
       final LifeState state = endStoreYear(
         engine,
         calm.copyWith(healthState: calm.healthState!.copyWith(stress: 0)),
       );
-      expect(
-        storeLogsOf(state).last,
-        'What you own made no difference this year.',
-      );
+      expect(storeLogsOf(state), [r'You paid $5,000 in yearly costs.']);
     });
 
     test('nothing owned, nothing logged', () {

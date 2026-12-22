@@ -16,6 +16,8 @@ import 'package:alma/providers/store/store_loader.dart';
 import 'package:alma/ui/life/store/store_texts.dart';
 import 'package:alma/ui/life/store/store_view.dart';
 import 'package:alma/ui/life/store/widgets/store_exit_widget.dart';
+import 'package:alma/ui/life/store/widgets/store_message_host_widget.dart';
+import 'package:alma/ui/life/store/widgets/store_message_widget.dart';
 import 'package:alma/ui/life/store/widgets/store_money_bar_widget.dart';
 import 'package:alma/ui/life/store/widgets/store_notice_widget.dart';
 import 'package:alma/ui/shared/loading_widget.dart';
@@ -43,7 +45,12 @@ class StorePageWidget extends ConsumerWidget {
   final bool isStoreEntrance;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context, WidgetRef ref) => StoreMessageHostWidget(
+    builder: (BuildContext context, String? message) =>
+        _buildPage(context, ref, message),
+  );
+
+  Widget _buildPage(BuildContext context, WidgetRef ref, String? message) {
     final AppLocalizations l10n = AppLocalizations.of(context)!;
     final LifeState? life = ref
         .watch(lifeControllerProvider)
@@ -69,6 +76,7 @@ class StorePageWidget extends ConsumerWidget {
                 ? buildBody(context, view)
                 : _buildUnavailable(ref, l10n, engine, life, status),
           ),
+          if (message != null) StoreMessageWidget(text: message),
         ],
       ),
       bottomNavigationBar: bottomBar == null

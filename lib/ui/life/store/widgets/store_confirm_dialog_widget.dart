@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:alma/app/constants/spacing.dart';
 import 'package:alma/ui/life/store/store_confirmation.dart';
 import 'package:alma/ui/life/store/widgets/store_bullet_row_widget.dart';
+import 'package:alma/ui/shared/tap_shield_widget.dart';
 
 /// Asks before anything is bought or let go. The title scrolls with the text
 /// and the buttons stay outside, so large text can never hide them.
@@ -106,6 +107,7 @@ class _StoreConfirmDialogWidgetState extends State<StoreConfirmDialogWidget> {
   /// Answers once: a second quick tap finds the dialog already closing.
   void _close(bool confirmed) {
     if (ModalRoute.of(context)?.isCurrent ?? false) {
+      TapShieldWidget.show(context);
       Navigator.of(context).pop(confirmed);
     }
   }

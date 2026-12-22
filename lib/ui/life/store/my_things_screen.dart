@@ -7,11 +7,11 @@ import 'package:alma/core/models/store/store_holdings.dart';
 import 'package:alma/l10n/app_localizations.dart';
 import 'package:alma/providers/store/store_controller.dart';
 import 'package:alma/ui/life/store/store_confirmation_builder.dart';
-import 'package:alma/ui/life/store/store_message.dart';
 import 'package:alma/ui/life/store/store_view.dart';
 import 'package:alma/ui/life/store/widgets/family_home_card_widget.dart';
 import 'package:alma/ui/life/store/widgets/owned_item_card_widget.dart';
 import 'package:alma/ui/life/store/widgets/store_confirm_dialog_widget.dart';
+import 'package:alma/ui/life/store/widgets/store_message_host_widget.dart';
 import 'package:alma/ui/life/store/widgets/store_page_widget.dart';
 import 'package:alma/ui/shared/empty_message_widget.dart';
 
@@ -115,6 +115,6 @@ class MyThingsScreen extends ConsumerWidget {
     final String? message = ref
         .read(storeControllerProvider)
         .letGo(holding.item);
-    if (message != null) showStoreMessage(context, message);
+    if (message != null) StoreMessageHostWidget.show(context, message);
   }
 }
