@@ -124,6 +124,120 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get settings;
 
+  /// No description provided for @settingsGroupReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get settingsGroupReading;
+
+  /// No description provided for @settingsTextSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get settingsTextSize;
+
+  /// No description provided for @settingsTextSizeSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get settingsTextSizeSmall;
+
+  /// No description provided for @settingsTextSizeDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get settingsTextSizeDefault;
+
+  /// No description provided for @settingsTextSizeLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get settingsTextSizeLarge;
+
+  /// No description provided for @settingsGroupFeel.
+  ///
+  /// In en, this message translates to:
+  /// **'Feel'**
+  String get settingsGroupFeel;
+
+  /// No description provided for @settingsHaptics.
+  ///
+  /// In en, this message translates to:
+  /// **'Haptics'**
+  String get settingsHaptics;
+
+  /// No description provided for @settingsComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get settingsComingSoon;
+
+  /// No description provided for @settingsGroupTesting.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing'**
+  String get settingsGroupTesting;
+
+  /// No description provided for @settingsDebugButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Debug button'**
+  String get settingsDebugButton;
+
+  /// No description provided for @settingsDebugButtonDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows the bug icon at the top of every screen.'**
+  String get settingsDebugButtonDetail;
+
+  /// No description provided for @settingsGroupData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get settingsGroupData;
+
+  /// No description provided for @settingsDeleteAllData.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all data'**
+  String get settingsDeleteAllData;
+
+  /// No description provided for @settingsDeleteAllDataDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Every soul, every life and the Archive.'**
+  String get settingsDeleteAllDataDetail;
+
+  /// No description provided for @settingsDeleteAllDataConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all data?'**
+  String get settingsDeleteAllDataConfirmTitle;
+
+  /// No description provided for @settingsDeleteAllDataConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every soul and every life will be gone, and the Archive will be locked again. This can\'t be undone.'**
+  String get settingsDeleteAllDataConfirmMessage;
+
+  /// No description provided for @settingsDataDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'All data deleted.'**
+  String get settingsDataDeleted;
+
+  /// No description provided for @settingsDataDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'The data could not be deleted. Try again.'**
+  String get settingsDataDeleteError;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} ({build})'**
+  String settingsVersion(String version, String build);
+
   /// No description provided for @continueSoul.
   ///
   /// In en, this message translates to:
@@ -417,6 +531,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
 
   /// No description provided for @confirm.
   ///

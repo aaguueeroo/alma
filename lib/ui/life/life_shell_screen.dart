@@ -167,6 +167,11 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
           onPressed: () => context.push('/life/store'),
         ),
         IconButton(
+          icon: const Icon(Icons.settings_outlined),
+          tooltip: l10n.settings,
+          onPressed: () => context.push('/life/settings'),
+        ),
+        IconButton(
           icon: const Icon(Icons.logout_outlined),
           tooltip: l10n.exitLife,
           onPressed: () => _showExitDialog(context, l10n),

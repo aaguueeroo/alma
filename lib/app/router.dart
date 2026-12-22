@@ -128,6 +128,15 @@ final GoRouter appRouter = GoRouter(
           },
         ),
         GoRoute(
+          path: 'settings',
+          pageBuilder: (BuildContext context, GoRouterState state) {
+            return buildPageWithSwipeBack(
+              state,
+              const SettingsScreen(canDeleteData: false),
+            );
+          },
+        ),
+        GoRoute(
           path: 'summary',
           pageBuilder: (BuildContext context, GoRouterState state) {
             return buildPageWithSwipeBack(state, const LifeSummaryScreen());

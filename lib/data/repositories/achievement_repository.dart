@@ -31,6 +31,12 @@ class AchievementRepository {
     );
   }
 
+  Future<void> lockAllAchievements() async {
+    await database
+        .update(database.achievementsTable)
+        .write(const AchievementsTableCompanion(unlockedAt: Value(null)));
+  }
+
   Future<void> seedAchievements(List<Achievement> achievements) async {
     final List<AchievementsTableData> existing = await database
         .getAllAchievements();

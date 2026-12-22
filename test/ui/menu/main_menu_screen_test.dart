@@ -8,8 +8,10 @@ import 'package:alma/data/repositories/soul_repository.dart';
 import 'package:alma/data/seed/seed_loader.dart';
 import 'package:alma/l10n/app_localizations.dart';
 import 'package:alma/providers/game/game_state_provider.dart';
+import 'package:alma/providers/settings/settings_controller.dart';
 import 'package:alma/providers/soul/soul_controller.dart';
 import 'package:alma/ui/menu/main_menu_screen.dart';
+import '../../helpers/in_memory_settings.dart';
 
 class _FakeSoulRepository extends Fake implements SoulRepository {
   _FakeSoulRepository(this.souls);
@@ -40,6 +42,9 @@ Future<void> _pumpMenu(WidgetTester tester, List<Soul> souls) async {
         soulRepositoryProvider.overrideWithValue(_FakeSoulRepository(souls)),
         lifeRepositoryProvider.overrideWithValue(_FakeLifeRepository()),
         seedLoaderProvider.overrideWithValue(_FakeSeedLoader()),
+        settingsRepositoryProvider.overrideWithValue(
+          inMemorySettingsRepository(),
+        ),
       ],
       child: const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,

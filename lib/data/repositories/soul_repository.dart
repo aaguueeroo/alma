@@ -47,6 +47,11 @@ class SoulRepository {
     await database.deleteSoul(id);
   }
 
+  Future<void> deleteAllSouls() async {
+    await database.delete(database.livesTable).go();
+    await database.delete(database.soulsTable).go();
+  }
+
   Soul _rowToSoul(SoulsTableData row) {
     final List<dynamic> subjectsList =
         jsonDecode(row.subjectsJson) as List<dynamic>;

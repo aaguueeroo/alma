@@ -1,34 +1,63 @@
 import 'package:flutter/material.dart';
+import 'package:alma/app/constants/sizing.dart';
+import 'package:alma/app/constants/spacing.dart';
 import 'package:alma/app/theme/theme_data.dart';
 import 'package:alma/l10n/app_localizations.dart';
+import 'package:alma/ui/menu/widgets/debug_button_row.dart';
+import 'package:alma/ui/menu/widgets/delete_all_data_row.dart';
+import 'package:alma/ui/menu/widgets/haptics_row.dart';
+import 'package:alma/ui/menu/widgets/settings_group.dart';
+import 'package:alma/ui/menu/widgets/text_size_row.dart';
+import 'package:alma/ui/menu/widgets/version_footer.dart';
 import 'package:alma/ui/shared/back_button_leading.dart';
-import 'package:alma/ui/debug/widgets/debug_app_bar_button.dart';
 
 class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({super.key});
+  const SettingsScreen({super.key, this.canDeleteData = true});
+
+  /// False inside a life: deleting the life being played would leave the life
+  /// screen without its data.
+  final bool canDeleteData;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final themeExt = Theme.of(context).extension<AppThemeExtension>();
-    final padding =
-        themeExt?.screenPadding ??
-        const EdgeInsets.symmetric(horizontal: 24, vertical: 24);
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
+    final EdgeInsets padding =
+        Theme.of(context).extension<AppThemeExtension>()?.screenPadding ??
+        kPaddingAll24;
     return Scaffold(
       appBar: AppBar(
         leading: const BackButtonLeading(),
         title: Text(l10n.settings),
-        actions: const [
-          DebugAppBarButton(navigationContext: DebugNavigationContext.mainMenu),
-        ],
       ),
-      body: Padding(
-        padding: padding,
-        child: Center(
-          child: Text(
-            l10n.notImplementedYet,
-            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: padding,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: kMaxContentWidth),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  SettingsGroup(
+                    label: l10n.settingsGroupReading,
+                    child: const TextSizeRow(),
+                  ),
+                  SettingsGroup(
+                    label: l10n.settingsGroupFeel,
+                    child: const HapticsRow(),
+                  ),
+                  SettingsGroup(
+                    label: l10n.settingsGroupTesting,
+                    child: const DebugButtonRow(),
+                  ),
+                  if (canDeleteData)
+                    SettingsGroup(
+                      label: l10n.settingsGroupData,
+                      child: const DeleteAllDataRow(),
+                    ),
+                  const VersionFooter(),
+                ],
+              ),
             ),
           ),
         ),
