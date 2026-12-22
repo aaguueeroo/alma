@@ -13,7 +13,9 @@ import 'package:alma/ui/soul/game_over_screen.dart';
 import 'package:alma/ui/soul/past_lives_summary_screen.dart';
 import 'package:alma/ui/soul/past_life_detail_screen.dart';
 import 'package:alma/ui/life/life_shell_screen.dart';
-import 'package:alma/ui/life/store_placeholder_screen.dart';
+import 'package:alma/ui/life/store/my_things_screen.dart';
+import 'package:alma/ui/life/store/store_item_screen.dart';
+import 'package:alma/ui/life/store/store_screen.dart';
 import 'package:alma/ui/life/life_summary_screen.dart';
 import 'package:alma/ui/menu/settings_screen.dart';
 import 'package:alma/ui/debug/main_debug_screen.dart';
@@ -121,11 +123,25 @@ final GoRouter appRouter = GoRouter(
         GoRoute(
           path: 'store',
           pageBuilder: (BuildContext context, GoRouterState state) {
-            return buildPageWithSwipeBack(
-              state,
-              const StorePlaceholderScreen(),
-            );
+            return buildPageWithSwipeBack(state, const StoreScreen());
           },
+          routes: <RouteBase>[
+            GoRoute(
+              path: 'item/:itemId',
+              pageBuilder: (BuildContext context, GoRouterState state) {
+                return buildPageWithSwipeBack(
+                  state,
+                  StoreItemScreen(itemId: state.pathParameters['itemId']!),
+                );
+              },
+            ),
+            GoRoute(
+              path: 'my-things',
+              pageBuilder: (BuildContext context, GoRouterState state) {
+                return buildPageWithSwipeBack(state, const MyThingsScreen());
+              },
+            ),
+          ],
         ),
         GoRoute(
           path: 'summary',

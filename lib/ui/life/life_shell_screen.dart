@@ -9,6 +9,7 @@ import 'package:alma/app/constants/spacing.dart';
 import 'package:alma/app/constants/sizing.dart';
 import 'package:alma/app/constants/durations.dart';
 import 'package:alma/l10n/app_localizations.dart';
+import 'package:alma/providers/game/game_state_provider.dart';
 import 'package:alma/providers/life/life_controller.dart';
 import 'package:alma/ui/life/event_dialog.dart';
 import 'package:alma/ui/life/event_result_dialog.dart';
@@ -152,7 +153,7 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
           ),
           kHorizontalGap8,
           Text(
-            l10n.moneyAmount(state.money),
+            ref.watch(moneyFormatterProvider).formatPlain(state.money),
             style: Theme.of(context).textTheme.titleMedium,
           ),
         ],
@@ -183,6 +184,7 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
       WorkTab(
         key: const ValueKey<int>(0),
         state: state,
+        money: ref.watch(moneyFormatterProvider),
         actionsByJobId: ref
             .read(lifeControllerProvider.notifier)
             .getWorkActions(),
@@ -438,6 +440,7 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
       builder: (_) => JobApplyDialog(
         availableJobs: jobs,
         timeRemaining: timeRemaining,
+        money: ref.read(moneyFormatterProvider),
         onJobSelected: (Job job) {
           Navigator.of(context).pop();
           controller.applyToJob(job);

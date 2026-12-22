@@ -1,0 +1,23 @@
+[
+  {
+    "countryCode": "default",
+    "currencySymbol": "$",
+    "homeYearlyRate": 0.02
+  },
+  {
+    "countryCode": "Japan",
+    "currencySymbol": "¥",
+    "homeYearlyRate": -0.02,
+    "homeMinValueShare": 0.4
+  },
+  {
+    "countryCode": "Brazil",
+    "currencySymbol": "R$",
+    "homeYearlyRate": 0.03
+  },
+  {
+    "countryCode": "UK",
+    "currencySymbol": "£",
+    "homeYearlyRate": 0.04
+  }
+]

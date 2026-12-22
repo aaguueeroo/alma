@@ -1,3 +1,6 @@
+import 'package:alma/app/utils/number_format.dart';
+import 'package:alma/core/models/store/store_effect_type.dart';
+
 /// Narrative log messages for life simulation events.
 /// Used when creating user-friendly log entries (education, work, life flows).
 class LogNarratives {
@@ -43,10 +46,10 @@ class LogNarratives {
       'You were promoted to $newTitle at $jobName.';
   static String workPromotionDenied(String jobName) =>
       'Your request for a promotion at $jobName was not approved.';
-  static String workCasualCompleted(String jobName, int salary) =>
-      'Your casual role at $jobName ended. You earned \$$salary.';
-  static String workEarnedSalary(String jobName, int salary) =>
-      'You earned \$$salary from your work at $jobName.';
+  static String workCasualCompleted(String jobName, String amount) =>
+      'Your casual role at $jobName ended. You earned $amount.';
+  static String workEarnedSalary(String jobName, String amount) =>
+      'You earned $amount from your work at $jobName.';
 
   // --- Social ---
   static String socialMetNpc(String npcName, String typeLabel) =>
@@ -57,4 +60,63 @@ class LogNarratives {
       'You lost touch with $npcName.';
   static String socialRelationshipUpgraded(String npcName, String newType) =>
       'Your relationship with $npcName evolved — they are now your $newType.';
+
+  // --- Store: items are in lower case, amounts are already formatted ---
+  static String storeBought(String itemWithArticle, String amount) =>
+      'You bought $itemWithArticle for $amount.';
+  static String storeSignedUp(String itemWithArticle) =>
+      'You signed up for $itemWithArticle.';
+  static String storeBoughtHome(String itemWithArticle, String amount) =>
+      'You bought $itemWithArticle for $amount and moved in.';
+  static String storeRentedHome(String itemWithArticle, String amount) =>
+      'You moved into $itemWithArticle. The rent is $amount a year.';
+  static String storeSold(String item, String amount) =>
+      'You sold your $item for $amount.';
+  static String storeLeftHome(String item) => 'You moved out of your $item.';
+  static const String storeBackToFamilyHome =
+      'You went back to the family home.';
+  static String storeObjectsDidNotFit(String amount, List<String> items) =>
+      "You sold what didn't fit in the new home for $amount: "
+      '${_joinNames(items)}.';
+  static String storeObjectsSoldWithHome(String amount, List<String> items) =>
+      'With no space left for them, you sold your home objects for $amount: '
+      '${_joinNames(items)}.';
+  static String storeCancelled(String item) => 'You cancelled your $item.';
+  static String storeWoreOut(String item, int years) =>
+      'Your $item wore out after $years ${years == 1 ? 'year' : 'years'}.';
+  static String storeYearlyCostsPaid(String amount) =>
+      'You paid $amount in yearly costs.';
+  static String storeLostRentedHome(String item) =>
+      "You couldn't pay the rent and had to leave your $item.";
+  static String storeLostOwnedHome(String item, String amount) =>
+      "You couldn't pay the upkeep and had to sell your $item for $amount.";
+  static String storeLostMembership(String item) =>
+      "You couldn't pay for your $item, so it was cancelled.";
+  static String storeLostObject(String item, String amount) =>
+      "You sold your $item for $amount because you couldn't pay its yearly "
+      'cost.';
+  static String storeYearlyEffects(List<String> effects) =>
+      'What you own made a difference this year: ${effects.join(', ')}.';
+  static const String storeNoYearlyEffects =
+      'What you own made no difference this year.';
+
+  /// One effect inside [storeYearlyEffects].
+  static String storeEffect(StoreEffectType type, double value) {
+    final String signed = formatSignedNumber(value);
+    final int count = value.round();
+    return switch (type) {
+      StoreEffectType.workPerformance => 'work performance $signed',
+      StoreEffectType.studyPerformance => 'study performance $signed',
+      StoreEffectType.freeDays =>
+        count == 1 ? '1 more free day' : '$count more free days',
+      StoreEffectType.physical => 'physical health $signed',
+      StoreEffectType.mental => 'mental health $signed',
+      StoreEffectType.stress => 'stress $signed',
+      StoreEffectType.slowerDecline => 'health declines $count% slower',
+    };
+  }
+
+  static String _joinNames(List<String> names) => names.length < 2
+      ? names.join()
+      : '${names.take(names.length - 1).join(', ')} and ${names.last}';
 }

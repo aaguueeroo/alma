@@ -12,6 +12,7 @@ import 'package:alma/core/models/habit/habit_type.dart';
 import 'package:alma/core/models/health/health_action_type.dart';
 import 'package:alma/core/engine/game_logger.dart';
 import 'package:alma/core/engine/seeded_random.dart';
+import 'package:alma/core/engine/store/store_engine.dart';
 import 'package:alma/app/constants/game_constants.dart';
 import 'package:alma/app/constants/log_narratives.dart';
 import 'package:alma/core/models/enums/log_category.dart';
@@ -43,6 +44,9 @@ const int kNaturalDeathAgingStartAge = 60;
 const int kBadHabitStrengthThreshold = 4;
 
 class HealthEngine {
+  HealthEngine({StoreEngine? storeEngine}) : _storeEngine = storeEngine;
+
+  final StoreEngine? _storeEngine;
   List<ConditionDefinition> _conditionDefinitions = [];
   List<Symptom> _symptoms = [];
   List<HealthAction> _healthActions = [];
@@ -100,7 +104,11 @@ class HealthEngine {
   LifeState processYearEnd(LifeState state, SeededRandom rng) {
     HealthState healthState =
         state.healthState ?? _migrateFromLegacyHealth(state);
-    healthState = _applyNaturalDecay(healthState, state.age);
+    healthState = _applyNaturalDecay(
+      healthState,
+      state.age,
+      _storeEngine?.naturalDeclineFactor(state) ?? 1,
+    );
     final List<HealthModifier> modifiers = _aggregateModifiers(state);
     healthState = _applyModifiers(healthState, modifiers);
     healthState = _applyConditionEffects(healthState);
@@ -193,8 +201,12 @@ class HealthEngine {
     );
   }
 
-  HealthState _applyNaturalDecay(HealthState state, int age) {
-    final double ageDecay = age * kNaturalDecayAgeFactor;
+  HealthState _applyNaturalDecay(
+    HealthState state,
+    int age,
+    double declineFactor,
+  ) {
+    final double ageDecay = age * kNaturalDecayAgeFactor * declineFactor;
     return state.copyWith(
       physicalHealth: (state.physicalHealth - ageDecay).clamp(
         0.0,

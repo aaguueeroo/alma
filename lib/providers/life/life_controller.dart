@@ -32,6 +32,7 @@ import 'package:alma/core/engine/game_logger.dart';
 import 'package:alma/core/engine/player_name_generator.dart';
 import 'package:alma/core/models/enums/log_category.dart';
 import 'package:alma/providers/game/game_state_provider.dart';
+import 'package:alma/providers/store/store_loader.dart';
 import 'package:alma/app/utils/error_logger.dart';
 
 class LifeControllerState {
@@ -88,6 +89,7 @@ class LifeController extends StateNotifier<LifeControllerState> {
     required this.socialEngine,
     required this.npcFactory,
     required this.timeEngine,
+    required this.storeLoader,
   }) : super(const LifeControllerState());
 
   final LifeEngine lifeEngine;
@@ -100,10 +102,12 @@ class LifeController extends StateNotifier<LifeControllerState> {
   final SocialEngine socialEngine;
   final NpcFactory npcFactory;
   final TimeEngine timeEngine;
+  final StoreLoader storeLoader;
 
   Future<void> loadLife(Life life) async {
     state = state.copyWith(isLoading: true, clearError: true);
     try {
+      await storeLoader.load(life.templateId);
       final List<GameAction> actions = await seedLoader.loadActions();
       final List<GameEvent> events = await seedLoader.loadEvents();
       try {
@@ -710,6 +714,21 @@ class LifeController extends StateNotifier<LifeControllerState> {
     return socialEngine.getSubtype(typeId)?.attractionAllowed ?? true;
   }
 
+  /// Shows [newState] at once and saves it after, so two quick changes never
+  /// start from the same old state.
+  Future<void> updateLifeState(LifeState newState) async {
+    final Life? life = state.currentLife;
+    if (life == null) return;
+    final Life updatedLife = life.copyWith(state: newState);
+    state = state.copyWith(currentLife: updatedLife);
+    try {
+      await lifeRepository.saveLife(updatedLife);
+    } catch (e, stackTrace) {
+      ErrorLogger.logError(e, stackTrace, 'updateLifeState');
+      state = state.copyWith(error: e.toString());
+    }
+  }
+
   void clearLife() {
     state = state.copyWith(clearLife: true);
   }
@@ -896,5 +915,6 @@ final lifeControllerProvider =
         socialEngine: ref.watch(socialEngineProvider),
         npcFactory: ref.watch(npcFactoryProvider),
         timeEngine: ref.watch(timeEngineProvider),
+        storeLoader: ref.watch(storeLoaderProvider.notifier),
       );
     });

@@ -1,0 +1,22 @@
+{
+  "lifeStages": {
+    "child": 0,
+    "teenager": 12,
+    "adult": 18,
+    "senior": 65
+  },
+  "effectCaps": {
+    "workPerformance": 12,
+    "studyPerformance": 12,
+    "freeDays": 15,
+    "slowerDecline": 40
+  },
+  "homeKinds": [
+    {
+      "id": "house",
+      "nameWithArticle": "a house"
+    }
+  ],
+  "objectResaleShare": 0.5,
+  "homeSellingCostShare": 0.05
+}

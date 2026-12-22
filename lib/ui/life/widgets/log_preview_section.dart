@@ -5,6 +5,8 @@ import 'package:alma/core/models/social/relationship.dart';
 import 'package:alma/app/constants/spacing.dart';
 import 'package:alma/app/constants/sizing.dart';
 import 'package:alma/ui/life/widgets/log_list_widget.dart';
+import 'package:alma/ui/shared/empty_message_widget.dart';
+import 'package:alma/ui/shared/filter_chip_row_widget.dart';
 
 /// Configuration for a single filter chip option in the log preview dialog.
 class LogPreviewFilterOption {
@@ -58,7 +60,7 @@ class LogPreviewSection extends StatelessWidget {
         ),
         kVerticalGap12,
         if (isEmpty)
-          _EmptyLogMessage(message: emptyMessage)
+          EmptyMessageWidget(message: emptyMessage)
         else
           Material(
             color: Color.lerp(colors.surface, Colors.white, 0.06)!,
@@ -104,33 +106,6 @@ class LogPreviewSection extends StatelessWidget {
         relationships: relationships,
         contextNpcId: contextNpcId,
         filterOptions: filterOptions,
-      ),
-    );
-  }
-}
-
-class _EmptyLogMessage extends StatelessWidget {
-  const _EmptyLogMessage({required this.message});
-
-  final String message;
-
-  @override
-  Widget build(BuildContext context) {
-    final ColorScheme colors = Theme.of(context).colorScheme;
-    return Container(
-      width: double.infinity,
-      padding: kPaddingAll24,
-      decoration: BoxDecoration(
-        color: Color.lerp(colors.surface, Colors.white, 0.06)!,
-        borderRadius: BorderRadius.circular(kBorderRadius),
-      ),
-      child: Text(
-        message,
-        textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-          color: colors.onSurfaceVariant,
-          fontStyle: FontStyle.italic,
-        ),
       ),
     );
   }
@@ -210,27 +185,16 @@ class _LogPreviewDialogState extends State<_LogPreviewDialog> {
               if (widget.filterOptions != null &&
                   widget.filterOptions!.isNotEmpty) ...[
                 kVerticalGap12,
-                SizedBox(
-                  height: kSpacing32 + kSpacing8,
-                  child: ListView(
-                    scrollDirection: Axis.horizontal,
-                    children: widget.filterOptions!
-                        .map(
-                          (LogPreviewFilterOption option) => Padding(
-                            padding: const EdgeInsets.only(right: kSpacing8),
-                            child: FilterChip(
-                              label: Text(option.label),
-                              selected: _selectedFilter == option.category,
-                              onSelected: (_) {
-                                setState(
-                                  () => _selectedFilter = option.category,
-                                );
-                              },
-                            ),
-                          ),
-                        )
-                        .toList(),
-                  ),
+                FilterChipRowWidget<LogCategory?>(
+                  labels: {
+                    for (final LogPreviewFilterOption option
+                        in widget.filterOptions!)
+                      option.category: option.label,
+                  },
+                  selected: _selectedFilter,
+                  onChanged: (LogCategory? category) {
+                    setState(() => _selectedFilter = category);
+                  },
                 ),
               ],
               kVerticalGap12,

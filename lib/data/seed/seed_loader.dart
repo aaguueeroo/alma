@@ -16,6 +16,9 @@ import 'package:alma/core/models/health/condition_definition.dart';
 import 'package:alma/core/models/health/health_action.dart';
 import 'package:alma/core/models/health/health_log_templates.dart';
 import 'package:alma/core/models/health/symptom.dart';
+import 'package:alma/core/models/store/store_country_config.dart';
+import 'package:alma/core/models/store/store_item.dart';
+import 'package:alma/core/models/store/store_settings.dart';
 
 class SeedLoader {
   List<GameEvent>? _cachedEvents;
@@ -38,6 +41,9 @@ class SeedLoader {
   List<HealthAction>? _cachedHealthActions;
   List<GameEvent>? _cachedHealthEvents;
   HealthLogTemplates? _cachedHealthLogTemplates;
+  List<StoreItem>? _cachedStoreItems;
+  StoreSettings? _cachedStoreSettings;
+  Map<String, StoreCountryConfig>? _cachedStoreCountryConfigs;
 
   Future<List<GameEvent>> loadEvents() async {
     if (_cachedEvents != null) return _cachedEvents!;
@@ -315,5 +321,47 @@ class SeedLoader {
         jsonDecode(jsonString) as Map<String, dynamic>;
     _cachedHealthLogTemplates = HealthLogTemplates.fromJson(jsonMap);
     return _cachedHealthLogTemplates!;
+  }
+
+  Future<List<StoreItem>> loadStoreItems() async {
+    if (_cachedStoreItems != null) return _cachedStoreItems!;
+    final String jsonString = await rootBundle.loadString(
+      'assets/data/store/items.json',
+    );
+    final List<dynamic> jsonList = jsonDecode(jsonString) as List<dynamic>;
+    _cachedStoreItems = jsonList
+        .map((i) => StoreItem.fromJson(i as Map<String, dynamic>))
+        .toList();
+    return _cachedStoreItems!;
+  }
+
+  Future<StoreSettings> loadStoreSettings() async {
+    if (_cachedStoreSettings != null) return _cachedStoreSettings!;
+    final String jsonString = await rootBundle.loadString(
+      'assets/data/store/settings.json',
+    );
+    _cachedStoreSettings = StoreSettings.fromJson(
+      jsonDecode(jsonString) as Map<String, dynamic>,
+    );
+    return _cachedStoreSettings!;
+  }
+
+  /// The config of [country], or the default one when it has none of its own.
+  Future<StoreCountryConfig> loadStoreCountryConfig(String country) async {
+    if (_cachedStoreCountryConfigs == null) {
+      final String jsonString = await rootBundle.loadString(
+        'assets/data/store/country_configs.json',
+      );
+      final Iterable<StoreCountryConfig> configs =
+          (jsonDecode(jsonString) as List<dynamic>).map(
+            (c) => StoreCountryConfig.fromJson(c as Map<String, dynamic>),
+          );
+      _cachedStoreCountryConfigs = {
+        for (final StoreCountryConfig config in configs)
+          config.countryCode: config,
+      };
+    }
+    return _cachedStoreCountryConfigs![country] ??
+        _cachedStoreCountryConfigs!['default']!;
   }
 }

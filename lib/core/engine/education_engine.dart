@@ -16,12 +16,16 @@ import 'package:alma/app/constants/log_narratives.dart';
 import 'package:alma/core/engine/game_logger.dart';
 import 'package:alma/core/engine/health_engine.dart';
 import 'package:alma/core/engine/seeded_random.dart';
+import 'package:alma/core/engine/store/store_engine.dart';
 import 'package:alma/core/engine/time_commitment.dart';
 
 class EducationEngine {
-  EducationEngine({HealthEngine? healthEngine}) : _healthEngine = healthEngine;
+  EducationEngine({HealthEngine? healthEngine, StoreEngine? storeEngine})
+    : _healthEngine = healthEngine,
+      _storeEngine = storeEngine;
 
   final HealthEngine? _healthEngine;
+  final StoreEngine? _storeEngine;
   EducationCountryConfig? _countryConfig;
   List<EducationProgram> _allPrograms = [];
   List<GameAction> _educationActions = [];
@@ -59,7 +63,11 @@ class EducationEngine {
     final int basePerformance = _getEducationPerformance(state);
     final int studyPenalty =
         _healthEngine?.getStudyPerformancePenalty(state.healthState) ?? 0;
-    final int performance = (basePerformance + studyPenalty).clamp(0, 100);
+    final int storeBonus = _storeEngine?.studyPerformanceBonus(state) ?? 0;
+    final int performance = (basePerformance + studyPenalty + storeBonus).clamp(
+      0,
+      100,
+    );
     final bool passed = performance >= levelConfig.passThreshold;
     if (passed) {
       state = _handleYearPassed(state, eduState, enrollment, performance);

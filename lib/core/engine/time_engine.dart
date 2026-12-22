@@ -4,14 +4,18 @@ import 'package:alma/core/engine/health_engine.dart';
 import 'package:alma/core/models/skill.dart';
 import 'package:alma/core/models/life_maintenance_item.dart';
 import 'package:alma/core/models/enums/trait_type.dart';
+import 'package:alma/core/engine/store/store_engine.dart';
 import 'package:alma/core/engine/time_commitment.dart';
 import 'package:alma/app/constants/time_constants.dart';
 
 class TimeEngine {
-  TimeEngine({HealthEngine? healthEngine}) : _healthEngine = healthEngine;
+  TimeEngine({HealthEngine? healthEngine, StoreEngine? storeEngine})
+    : _healthEngine = healthEngine,
+      _storeEngine = storeEngine;
 
   List<LifeMaintenanceItem> _lifeMaintenance = [];
   final HealthEngine? _healthEngine;
+  final StoreEngine? _storeEngine;
 
   void loadLifeMaintenance(List<LifeMaintenanceItem> items) {
     _lifeMaintenance = List.from(items);
@@ -54,7 +58,11 @@ class TimeEngine {
     final int commitment =
         getYearStartCommitmentDays(state) +
         getLifeMaintenanceCommitmentDays(_lifeMaintenance);
-    final int available = (kDaysPerYear - commitment).clamp(0, kDaysPerYear);
+    final int extraDays = _storeEngine?.extraFreeDays(state) ?? 0;
+    final int available = (kDaysPerYear - commitment + extraDays).clamp(
+      0,
+      kDaysPerYear,
+    );
     return state.copyWith(
       currentYear: state.currentYear + 1,
       age: state.age + 1,

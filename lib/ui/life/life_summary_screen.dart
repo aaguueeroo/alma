@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/soul.dart';
-import 'package:alma/core/models/enums/log_category.dart';
 import 'package:alma/app/constants/spacing.dart';
 import 'package:alma/app/constants/sizing.dart';
 import 'package:alma/app/theme/app_colors.dart';
@@ -11,6 +10,7 @@ import 'package:alma/l10n/app_localizations.dart';
 import 'package:alma/providers/life/life_controller.dart';
 import 'package:alma/providers/soul/soul_controller.dart';
 import 'package:alma/providers/achievement/achievement_controller.dart';
+import 'package:alma/ui/life/widgets/life_log_filter_options.dart';
 import 'package:alma/ui/life/widgets/log_preview_section.dart';
 import 'package:alma/ui/shared/back_button_leading.dart';
 import 'package:alma/ui/debug/widgets/debug_app_bar_button.dart';
@@ -31,36 +31,6 @@ class _LifeSummaryScreenState extends ConsumerState<LifeSummaryScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => _processLifeEnd());
-  }
-
-  List<LogPreviewFilterOption> _buildLifeLogFilterOptions(
-    BuildContext context,
-  ) {
-    final AppLocalizations l10n = AppLocalizations.of(context)!;
-    return [
-      LogPreviewFilterOption(label: l10n.filterAll),
-      LogPreviewFilterOption(
-        label: l10n.filterLife,
-        category: LogCategory.life,
-      ),
-      LogPreviewFilterOption(
-        label: l10n.filterEducation,
-        category: LogCategory.education,
-      ),
-      LogPreviewFilterOption(label: l10n.work, category: LogCategory.work),
-      LogPreviewFilterOption(
-        label: l10n.filterHealth,
-        category: LogCategory.health,
-      ),
-      LogPreviewFilterOption(
-        label: l10n.filterSocial,
-        category: LogCategory.social,
-      ),
-      LogPreviewFilterOption(
-        label: l10n.filterEvent,
-        category: LogCategory.event,
-      ),
-    ];
   }
 
   Future<void> _processLifeEnd() async {
@@ -125,7 +95,9 @@ class _LifeSummaryScreenState extends ConsumerState<LifeSummaryScreen> {
               gameLogs: state.logs.reversed.toList(),
               relationships:
                   state.socialState?.relationships ?? state.relationships,
-              filterOptions: _buildLifeLogFilterOptions(context),
+              filterOptions: buildLifeLogFilterOptions(
+                AppLocalizations.of(context)!,
+              ),
             ),
             kVerticalGap16,
             SizedBox(

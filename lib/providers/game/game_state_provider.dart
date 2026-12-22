@@ -11,6 +11,8 @@ import 'package:alma/core/engine/education_engine.dart';
 import 'package:alma/core/engine/work_engine.dart';
 import 'package:alma/core/engine/social_engine.dart';
 import 'package:alma/core/engine/npc_factory.dart';
+import 'package:alma/core/engine/money_formatter.dart';
+import 'package:alma/core/engine/store/store_engine.dart';
 import 'package:alma/core/engine/probability_engine.dart';
 import 'package:alma/core/engine/life_engine.dart';
 import 'package:alma/core/rules/trait_rules.dart';
@@ -43,12 +45,23 @@ final achievementRepositoryProvider = Provider<AchievementRepository>((ref) {
   return AchievementRepository(database: ref.watch(databaseProvider));
 });
 
+final moneyFormatterProvider = Provider<MoneyFormatter>((ref) {
+  return MoneyFormatter();
+});
+
+final storeEngineProvider = Provider<StoreEngine>((ref) {
+  return StoreEngine(money: ref.watch(moneyFormatterProvider));
+});
+
 final healthEngineProvider = Provider<HealthEngine>((ref) {
-  return HealthEngine();
+  return HealthEngine(storeEngine: ref.watch(storeEngineProvider));
 });
 
 final timeEngineProvider = Provider<TimeEngine>((ref) {
-  return TimeEngine(healthEngine: ref.watch(healthEngineProvider));
+  return TimeEngine(
+    healthEngine: ref.watch(healthEngineProvider),
+    storeEngine: ref.watch(storeEngineProvider),
+  );
 });
 
 final probabilityEngineProvider = Provider<ProbabilityEngine>((ref) {
@@ -80,11 +93,18 @@ final habitProcessorProvider = Provider<HabitProcessor>((ref) {
 });
 
 final educationEngineProvider = Provider<EducationEngine>((ref) {
-  return EducationEngine(healthEngine: ref.watch(healthEngineProvider));
+  return EducationEngine(
+    healthEngine: ref.watch(healthEngineProvider),
+    storeEngine: ref.watch(storeEngineProvider),
+  );
 });
 
 final workEngineProvider = Provider<WorkEngine>((ref) {
-  return WorkEngine(healthEngine: ref.watch(healthEngineProvider));
+  return WorkEngine(
+    healthEngine: ref.watch(healthEngineProvider),
+    storeEngine: ref.watch(storeEngineProvider),
+    money: ref.watch(moneyFormatterProvider),
+  );
 });
 
 final npcFactoryProvider = Provider<NpcFactory>((ref) {
@@ -106,6 +126,7 @@ final actionProcessorProvider = Provider<ActionProcessor>((ref) {
     traitRules: ref.watch(traitRulesProvider),
     relationshipProcessor: ref.watch(relationshipProcessorProvider),
     habitProcessor: ref.watch(habitProcessorProvider),
+    storeEngine: ref.watch(storeEngineProvider),
   );
 });
 

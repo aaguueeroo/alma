@@ -16,6 +16,7 @@ import 'package:alma/core/engine/health_engine.dart';
 import 'package:alma/core/engine/education_engine.dart';
 import 'package:alma/core/engine/work_engine.dart';
 import 'package:alma/core/engine/social_engine.dart';
+import 'package:alma/core/engine/store/store_engine.dart';
 import 'package:alma/core/engine/game_logger.dart';
 import 'package:alma/core/engine/seeded_random.dart';
 import 'package:alma/core/rules/trait_rules.dart';
@@ -35,6 +36,7 @@ class ActionProcessor {
     required this.traitRules,
     required this.relationshipProcessor,
     required this.habitProcessor,
+    this.storeEngine,
   });
 
   final TimeEngine timeEngine;
@@ -46,6 +48,7 @@ class ActionProcessor {
   final TraitRules traitRules;
   final RelationshipProcessor relationshipProcessor;
   final HabitProcessor habitProcessor;
+  final StoreEngine? storeEngine;
 
   LifeState performAction(
     LifeState state,
@@ -96,6 +99,7 @@ class ActionProcessor {
   }
 
   LifeState processNextYear(LifeState state, SeededRandom rng) {
+    state = storeEngine?.processYearEnd(state) ?? state;
     state = educationEngine.processYearEnd(state, rng);
     state = workEngine.processYearEnd(state, rng);
     state = socialEngine.processYearEnd(state, rng);

@@ -568,6 +568,642 @@ abstract class AppLocalizations {
   /// **'Store'**
   String get store;
 
+  /// No description provided for @storeMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'You have {amount}'**
+  String storeMoney(String amount);
+
+  /// No description provided for @storeMyThings.
+  ///
+  /// In en, this message translates to:
+  /// **'My Things'**
+  String get storeMyThings;
+
+  /// No description provided for @storeShelfHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get storeShelfHome;
+
+  /// No description provided for @storeShelfWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get storeShelfWork;
+
+  /// No description provided for @storeShelfStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Study'**
+  String get storeShelfStudy;
+
+  /// No description provided for @storeShelfHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get storeShelfHealth;
+
+  /// No description provided for @storeShelfEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on this shelf yet.'**
+  String get storeShelfEmpty;
+
+  /// No description provided for @storeLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the store. Please try again.'**
+  String get storeLoadError;
+
+  /// No description provided for @storeClosedEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer this year\'s event first. Then the store will open.'**
+  String get storeClosedEvent;
+
+  /// No description provided for @storeClosedDeath.
+  ///
+  /// In en, this message translates to:
+  /// **'This life has ended, so the store is closed.'**
+  String get storeClosedDeath;
+
+  /// No description provided for @storeKindRentedHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Rented home'**
+  String get storeKindRentedHome;
+
+  /// No description provided for @storeKindOwnedHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home to buy'**
+  String get storeKindOwnedHome;
+
+  /// No description provided for @storeKindObject.
+  ///
+  /// In en, this message translates to:
+  /// **'Object'**
+  String get storeKindObject;
+
+  /// No description provided for @storeKindHomeObject.
+  ///
+  /// In en, this message translates to:
+  /// **'Home object'**
+  String get storeKindHomeObject;
+
+  /// No description provided for @storeKindMembership.
+  ///
+  /// In en, this message translates to:
+  /// **'Membership'**
+  String get storeKindMembership;
+
+  /// No description provided for @storePriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get storePriceLabel;
+
+  /// No description provided for @storeRentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent'**
+  String get storeRentLabel;
+
+  /// No description provided for @storeUpkeepLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Upkeep'**
+  String get storeUpkeepLabel;
+
+  /// No description provided for @storeYearlyCostLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly cost'**
+  String get storeYearlyCostLabel;
+
+  /// No description provided for @storeAmountPerYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a year'**
+  String storeAmountPerYear(String amount);
+
+  /// No description provided for @storeLastsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lasts'**
+  String get storeLastsLabel;
+
+  /// No description provided for @storeLastsYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 year} other{{count} years}}'**
+  String storeLastsYears(int count);
+
+  /// No description provided for @storeSpacesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Spaces'**
+  String get storeSpacesLabel;
+
+  /// No description provided for @storeHomeSpaces.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No spaces} =1{1 space} other{{count} spaces}}'**
+  String storeHomeSpaces(int count);
+
+  /// No description provided for @storeTakesSpaces.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Takes 1 space} other{Takes {count} spaces}}'**
+  String storeTakesSpaces(int count);
+
+  /// No description provided for @storeSpacesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Home objects, like a home office, each take up spaces.'**
+  String get storeSpacesHint;
+
+  /// No description provided for @storeEffectsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Each year'**
+  String get storeEffectsLabel;
+
+  /// No description provided for @storeEffectsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Effects start at the end of this year. Work and study effects only count while you work or study.'**
+  String get storeEffectsHint;
+
+  /// No description provided for @storeDaysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You get the extra days from next year.'**
+  String get storeDaysHint;
+
+  /// No description provided for @storeEffectWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work performance {value}'**
+  String storeEffectWork(String value);
+
+  /// No description provided for @storeEffectStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Study performance {value}'**
+  String storeEffectStudy(String value);
+
+  /// No description provided for @storeEffectFreeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more free day} other{{count} more free days}}'**
+  String storeEffectFreeDays(int count);
+
+  /// No description provided for @storeEffectPhysical.
+  ///
+  /// In en, this message translates to:
+  /// **'Physical health {value}'**
+  String storeEffectPhysical(String value);
+
+  /// No description provided for @storeEffectMental.
+  ///
+  /// In en, this message translates to:
+  /// **'Mental health {value}'**
+  String storeEffectMental(String value);
+
+  /// No description provided for @storeEffectStress.
+  ///
+  /// In en, this message translates to:
+  /// **'Stress {value}'**
+  String storeEffectStress(String value);
+
+  /// No description provided for @storeEffectSlowerDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Health declines {percent}% slower'**
+  String storeEffectSlowerDecline(int percent);
+
+  /// No description provided for @storeEffectUntilAge.
+  ///
+  /// In en, this message translates to:
+  /// **'{effect} until age {age}'**
+  String storeEffectUntilAge(String effect, int age);
+
+  /// No description provided for @storeEffectExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'No effect after age {age}'**
+  String storeEffectExpired(int age);
+
+  /// No description provided for @storeEffectNotAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Slower health decline doesn\'t add up with your {item}. Only the stronger one counts.'**
+  String storeEffectNotAdded(String item);
+
+  /// No description provided for @storeOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'Owned'**
+  String get storeOwned;
+
+  /// No description provided for @storeYourHome.
+  ///
+  /// In en, this message translates to:
+  /// **'You live here'**
+  String get storeYourHome;
+
+  /// No description provided for @storeMembershipActive.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re a member'**
+  String get storeMembershipActive;
+
+  /// No description provided for @storeUnlocksTeenager.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocks as a teenager'**
+  String get storeUnlocksTeenager;
+
+  /// No description provided for @storeUnlocksAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocks as an adult'**
+  String get storeUnlocksAdult;
+
+  /// No description provided for @storeUnlocksSenior.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocks as a senior'**
+  String get storeUnlocksSenior;
+
+  /// No description provided for @storeNeedsHomeKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs {homeKind}'**
+  String storeNeedsHomeKind(String homeKind);
+
+  /// No description provided for @storeNeedsHomeSpaces.
+  ///
+  /// In en, this message translates to:
+  /// **'{needed, plural, =1{Needs a home with 1 free space} other{Needs a home with {needed} free spaces}}'**
+  String storeNeedsHomeSpaces(int needed);
+
+  /// No description provided for @storeNeedsMoreSpaces.
+  ///
+  /// In en, this message translates to:
+  /// **'{needed, plural, =1{Needs 1 free space} other{Needs {needed} free spaces}}. Your home has {free}.'**
+  String storeNeedsMoreSpaces(int needed, int free);
+
+  /// No description provided for @storeNeedsMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'You need {amount} more'**
+  String storeNeedsMoney(String amount);
+
+  /// No description provided for @storeNeedsMoneyAfterSale.
+  ///
+  /// In en, this message translates to:
+  /// **'You need {amount} more, even after selling your {oldHome}'**
+  String storeNeedsMoneyAfterSale(String amount, String oldHome);
+
+  /// No description provided for @storeNeedsMoneyFirstYear.
+  ///
+  /// In en, this message translates to:
+  /// **'You need {amount} more to cover the first year'**
+  String storeNeedsMoneyFirstYear(String amount);
+
+  /// No description provided for @storeBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get storeBuy;
+
+  /// No description provided for @storeRent.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent'**
+  String get storeRent;
+
+  /// No description provided for @storeSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Up'**
+  String get storeSignUp;
+
+  /// No description provided for @storeMoveIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Move In'**
+  String get storeMoveIn;
+
+  /// No description provided for @storeMoveHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Move Home'**
+  String get storeMoveHome;
+
+  /// No description provided for @storeSell.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell'**
+  String get storeSell;
+
+  /// No description provided for @storeMoveOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Move Out'**
+  String get storeMoveOut;
+
+  /// No description provided for @storeCancelMembership.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Membership'**
+  String get storeCancelMembership;
+
+  /// No description provided for @storeKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get storeKeep;
+
+  /// No description provided for @storeStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get storeStay;
+
+  /// No description provided for @storeBuyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy {itemWithArticle}?'**
+  String storeBuyTitle(String itemWithArticle);
+
+  /// No description provided for @storeBuyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll pay {amount} now.'**
+  String storeBuyMessage(String amount);
+
+  /// No description provided for @storeSignUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up for {itemWithArticle}?'**
+  String storeSignUpTitle(String itemWithArticle);
+
+  /// No description provided for @storeYearlyCostNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'It costs {amount} at the end of each year.'**
+  String storeYearlyCostNotice(String amount);
+
+  /// No description provided for @storeUnpaidSoldNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'If you can\'t pay, it will be sold.'**
+  String get storeUnpaidSoldNotice;
+
+  /// No description provided for @storeUnpaidCancelledNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'If you can\'t pay, it will be cancelled.'**
+  String get storeUnpaidCancelledNotice;
+
+  /// No description provided for @storeMoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Move into {itemWithArticle}?'**
+  String storeMoveTitle(String itemWithArticle);
+
+  /// No description provided for @storeRentNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'The rent is {amount}, paid at the end of each year. If you can\'t pay, you\'ll have to leave.'**
+  String storeRentNotice(String amount);
+
+  /// No description provided for @storeMoveOldHomeSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {oldHome} will be sold for {amount}.'**
+  String storeMoveOldHomeSold(String oldHome, String amount);
+
+  /// No description provided for @storeMoveOldHomeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll leave your {oldHome}.'**
+  String storeMoveOldHomeLeft(String oldHome);
+
+  /// No description provided for @storeMoveSoldHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'These don\'t fit in the new home and will be sold:'**
+  String get storeMoveSoldHeader;
+
+  /// No description provided for @storeSoldRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{itemName}: {amount}'**
+  String storeSoldRow(String itemName, String amount);
+
+  /// No description provided for @storeMoveKept.
+  ///
+  /// In en, this message translates to:
+  /// **'These move with you: {items}.'**
+  String storeMoveKept(String items);
+
+  /// No description provided for @storeMoneyAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll have {amount} left.'**
+  String storeMoneyAfter(String amount);
+
+  /// No description provided for @storeSellTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell your {item}?'**
+  String storeSellTitle(String item);
+
+  /// No description provided for @storeSellMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get {amount}. You paid {price}.'**
+  String storeSellMessage(String amount, String price);
+
+  /// No description provided for @storeSellHomeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get {amount}, after a {percent}% selling cost. You paid {price}.'**
+  String storeSellHomeMessage(String amount, int percent, String price);
+
+  /// No description provided for @storeMoveOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Move out of your {item}?'**
+  String storeMoveOutTitle(String item);
+
+  /// No description provided for @storeMoveOutMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving out costs nothing.'**
+  String get storeMoveOutMessage;
+
+  /// No description provided for @storeBackToFamilyHome.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll go back to the family home.'**
+  String get storeBackToFamilyHome;
+
+  /// No description provided for @storeLeaveSoldHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'The family home has no space for these, so they will be sold:'**
+  String get storeLeaveSoldHeader;
+
+  /// No description provided for @storeLeaveTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get {amount} in total.'**
+  String storeLeaveTotal(String amount);
+
+  /// No description provided for @storeCancelMembershipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel your {item}?'**
+  String storeCancelMembershipTitle(String item);
+
+  /// No description provided for @storeCancelMembershipMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling costs nothing. You\'ll stop getting its effects.'**
+  String get storeCancelMembershipMessage;
+
+  /// No description provided for @storeMyHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get storeMyHome;
+
+  /// No description provided for @storeFamilyHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Family home'**
+  String get storeFamilyHome;
+
+  /// No description provided for @storeFamilyHomeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Free to live in, with no spaces for home objects.'**
+  String get storeFamilyHomeDescription;
+
+  /// No description provided for @storeSpacesUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {total} spaces used, {free} free'**
+  String storeSpacesUsed(int used, int total, int free);
+
+  /// No description provided for @storeNoSpaces.
+  ///
+  /// In en, this message translates to:
+  /// **'No spaces for home objects'**
+  String get storeNoSpaces;
+
+  /// No description provided for @storeMyObjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Objects'**
+  String get storeMyObjects;
+
+  /// No description provided for @storeMyMemberships.
+  ///
+  /// In en, this message translates to:
+  /// **'Memberships'**
+  String get storeMyMemberships;
+
+  /// No description provided for @storeYearsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 year left} other{{count} years left}}'**
+  String storeYearsLeft(int count);
+
+  /// No description provided for @storeSellsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Sells for {amount}'**
+  String storeSellsFor(String amount);
+
+  /// No description provided for @storeTotalYearlyCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Total yearly cost: {amount}'**
+  String storeTotalYearlyCost(String amount);
+
+  /// No description provided for @storeNoYearlyCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'No yearly costs'**
+  String get storeNoYearlyCosts;
+
+  /// No description provided for @storeMyThingsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t own any objects yet. What you buy in the store will appear here.'**
+  String get storeMyThingsEmpty;
+
+  /// No description provided for @storeGoToStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Store'**
+  String get storeGoToStore;
+
+  /// No description provided for @storeItemLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get storeItemLocked;
+
+  /// No description provided for @storeItemSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{itemName}, {cost}, {status}'**
+  String storeItemSemantics(String itemName, String cost, String status);
+
+  /// No description provided for @storeSellSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell your {item}'**
+  String storeSellSemantics(String item);
+
+  /// No description provided for @storeCancelSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel your {item}'**
+  String storeCancelSemantics(String item);
+
+  /// No description provided for @storeMoveOutSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Move out of your {item}'**
+  String storeMoveOutSemantics(String item);
+
+  /// No description provided for @storeLogFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Store'**
+  String get storeLogFilter;
+
+  /// No description provided for @storeListPair.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {last}'**
+  String storeListPair(String first, String last);
+
+  /// No description provided for @storeListMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{first}, {next}'**
+  String storeListMore(String first, String next);
+
   /// No description provided for @exitLife.
   ///
   /// In en, this message translates to:
@@ -598,12 +1234,6 @@ abstract class AppLocalizations {
   /// **'Next Year'**
   String get nextYearSkipRemaining;
 
-  /// No description provided for @moneyAmount.
-  ///
-  /// In en, this message translates to:
-  /// **'\${amount}'**
-  String moneyAmount(int amount);
-
   /// No description provided for @jobTitle.
   ///
   /// In en, this message translates to:
@@ -619,8 +1249,8 @@ abstract class AppLocalizations {
   /// No description provided for @salaryAmount.
   ///
   /// In en, this message translates to:
-  /// **'\${amount}/yr'**
-  String salaryAmount(int amount);
+  /// **'{amount}/yr'**
+  String salaryAmount(String amount);
 
   /// No description provided for @getJob.
   ///
@@ -1111,8 +1741,8 @@ abstract class AppLocalizations {
   /// No description provided for @jobSalary.
   ///
   /// In en, this message translates to:
-  /// **'\${amount}/yr'**
-  String jobSalary(int amount);
+  /// **'{amount}/yr'**
+  String jobSalary(String amount);
 
   /// No description provided for @jobNotEnoughTime.
   ///
