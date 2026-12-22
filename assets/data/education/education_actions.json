@@ -13,7 +13,7 @@
     "sectionPerformanceEffect": 8,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": 1.0}],
     "educationLevel": null,
     "educationProgramId": null,
     "logMessage": "You do Homework."
@@ -32,7 +32,7 @@
     "sectionPerformanceEffect": 10,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "wisdom", "weight": 0.5}],
     "educationLevel": null,
     "educationProgramId": null,
     "logMessage": "You study Group."
@@ -51,7 +51,7 @@
     "sectionPerformanceEffect": 6,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "humility", "weight": 1.0}, {"axis": "courage", "weight": 0.5}],
     "educationLevel": null,
     "educationProgramId": null,
     "logMessage": "You ask Teacher for Help."
@@ -70,7 +70,7 @@
     "sectionPerformanceEffect": 7,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "wisdom", "weight": 1.0}],
     "educationLevel": null,
     "educationProgramId": null,
     "logMessage": "You visit Library."
@@ -87,7 +87,7 @@
     "sectionPerformanceEffect": -8,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -1.0}],
     "educationLevel": null,
     "educationProgramId": null,
     "logMessage": "You skip Class."
@@ -106,7 +106,7 @@
     "sectionPerformanceEffect": -6,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -0.5}],
     "educationLevel": null,
     "educationProgramId": null,
     "logMessage": "You procrastinate."
@@ -123,7 +123,7 @@
     "sectionPerformanceEffect": -10,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -0.5}, {"axis": "wisdom", "weight": -0.5}, {"axis": "courage", "weight": -0.5}],
     "educationLevel": null,
     "educationProgramId": null,
     "logMessage": "You cheat on Test."
@@ -140,7 +140,7 @@
     "sectionPerformanceEffect": -12,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -1.0}],
     "educationLevel": null,
     "educationProgramId": null,
     "logMessage": "You oversleep and Miss Exam."
@@ -159,7 +159,7 @@
     "sectionPerformanceEffect": 5,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "fun", "weight": 0.5}],
     "educationLevel": "preschool",
     "educationProgramId": null,
     "logMessage": "You finger Painting."
@@ -179,7 +179,7 @@
     "sectionPerformanceEffect": 5,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "fun", "weight": 0.5}],
     "educationLevel": "preschool",
     "educationProgramId": null,
     "logMessage": "You playground Games."
@@ -198,7 +198,7 @@
     "sectionPerformanceEffect": -4,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -0.5}],
     "educationLevel": "preschool",
     "educationProgramId": null,
     "logMessage": "You throw Tantrum."
@@ -217,7 +217,7 @@
     "sectionPerformanceEffect": -3,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "compassion", "weight": -0.5}, {"axis": "humility", "weight": -0.5}],
     "educationLevel": "preschool",
     "educationProgramId": null,
     "logMessage": "You refuse to Share."
@@ -237,7 +237,7 @@
     "sectionPerformanceEffect": 8,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "wisdom", "weight": 0.5}, {"axis": "courage", "weight": 0.5}],
     "educationLevel": "middleSchool",
     "educationProgramId": null,
     "logMessage": "You join Science Fair."
@@ -256,7 +256,7 @@
     "sectionPerformanceEffect": 6,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "courage", "weight": 1.0, "wasDifficult": true}],
     "educationLevel": "middleSchool",
     "educationProgramId": null,
     "logMessage": "You practice Public Speaking."
@@ -275,7 +275,7 @@
     "sectionPerformanceEffect": -7,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "compassion", "weight": -2.0}],
     "educationLevel": "middleSchool",
     "educationProgramId": null,
     "logMessage": "You bully Classmate."
@@ -292,7 +292,7 @@
     "sectionPerformanceEffect": -5,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -0.5}, {"axis": "wisdom", "weight": -0.5}],
     "educationLevel": "middleSchool",
     "educationProgramId": null,
     "logMessage": "You copy Homework."
@@ -311,7 +311,7 @@
     "sectionPerformanceEffect": 10,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": 1.0}],
     "educationLevel": "highSchool",
     "educationProgramId": null,
     "logMessage": "You prepare for Finals."
@@ -331,7 +331,7 @@
     "sectionPerformanceEffect": 7,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "wisdom", "weight": 0.5}, {"axis": "fun", "weight": 0.5}],
     "educationLevel": "highSchool",
     "educationProgramId": null,
     "logMessage": "You join Academic Club."
@@ -348,7 +348,7 @@
     "sectionPerformanceEffect": -9,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -1.0}, {"axis": "fun", "weight": 0.5}],
     "educationLevel": "highSchool",
     "educationProgramId": null,
     "logMessage": "You skip School for Party."
@@ -365,7 +365,7 @@
     "sectionPerformanceEffect": -8,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -1.0}],
     "educationLevel": "highSchool",
     "educationProgramId": null,
     "logMessage": "You let Grades Slip."
@@ -384,7 +384,7 @@
     "sectionPerformanceEffect": 8,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "humility", "weight": 0.5}, {"axis": "wisdom", "weight": 0.5}],
     "educationLevel": "university",
     "educationProgramId": null,
     "logMessage": "You attend Office Hours."
@@ -404,7 +404,7 @@
     "sectionPerformanceEffect": 10,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "wisdom", "weight": 1.0}, {"axis": "discipline", "weight": 0.5}],
     "educationLevel": "university",
     "educationProgramId": null,
     "logMessage": "You write Research Paper."
@@ -421,7 +421,7 @@
     "sectionPerformanceEffect": -10,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "fun", "weight": 0.5}, {"axis": "discipline", "weight": -1.0}],
     "educationLevel": "university",
     "educationProgramId": null,
     "logMessage": "You party Before Exams."
@@ -438,7 +438,7 @@
     "sectionPerformanceEffect": -12,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "wisdom", "weight": -1.0}, {"axis": "courage", "weight": -0.5}],
     "educationLevel": "university",
     "educationProgramId": null,
     "logMessage": "You plagiarize Assignment."
@@ -458,7 +458,7 @@
     "sectionPerformanceEffect": 10,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "courage", "weight": 1.0, "wasDifficult": true}],
     "educationLevel": "master",
     "educationProgramId": null,
     "logMessage": "You present at Conference."
@@ -477,7 +477,7 @@
     "sectionPerformanceEffect": 12,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "wisdom", "weight": 1.0}],
     "educationLevel": "master",
     "educationProgramId": null,
     "logMessage": "You publish Journal Article."
@@ -494,7 +494,7 @@
     "sectionPerformanceEffect": -10,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -1.0}],
     "educationLevel": "master",
     "educationProgramId": null,
     "logMessage": "You neglect Thesis."
@@ -513,7 +513,7 @@
     "sectionPerformanceEffect": -8,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "humility", "weight": -1.0}],
     "educationLevel": "master",
     "educationProgramId": null,
     "logMessage": "You argue with Advisor."
@@ -533,7 +533,7 @@
     "sectionPerformanceEffect": 15,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "wisdom", "weight": 2.0}],
     "educationLevel": "doctorate",
     "educationProgramId": null,
     "logMessage": "You breakthrough Research."
@@ -552,7 +552,7 @@
     "sectionPerformanceEffect": 8,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "compassion", "weight": 0.5}, {"axis": "humility", "weight": 0.5}],
     "educationLevel": "doctorate",
     "educationProgramId": null,
     "logMessage": "You teach Undergraduate Class."
@@ -571,7 +571,7 @@
     "sectionPerformanceEffect": -15,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "wisdom", "weight": -1.0}, {"axis": "courage", "weight": -1.0}],
     "educationLevel": "doctorate",
     "educationProgramId": null,
     "logMessage": "You fabricate Data."
@@ -609,7 +609,7 @@
     "sectionPerformanceEffect": 8,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "courage", "weight": 0.5}, {"axis": "discipline", "weight": 0.5}],
     "educationLevel": "university",
     "educationProgramId": "uni_law",
     "logMessage": "You practice Mock Trial."
@@ -626,7 +626,7 @@
     "sectionPerformanceEffect": -7,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -0.5}],
     "educationLevel": "university",
     "educationProgramId": "uni_law",
     "logMessage": "You miss Court Observation."
@@ -645,7 +645,7 @@
     "sectionPerformanceEffect": 8,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "wisdom", "weight": 1.0}],
     "educationLevel": "university",
     "educationProgramId": "uni_literature",
     "logMessage": "You write Literary Analysis."
@@ -664,7 +664,7 @@
     "sectionPerformanceEffect": -6,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -0.5}, {"axis": "wisdom", "weight": -0.5}],
     "educationLevel": "university",
     "educationProgramId": "uni_literature",
     "logMessage": "You ignore Reading List."
@@ -683,7 +683,7 @@
     "sectionPerformanceEffect": 8,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "wisdom", "weight": 0.5}, {"axis": "discipline", "weight": 0.5}],
     "educationLevel": "university",
     "educationProgramId": "uni_history",
     "logMessage": "You archive Research."
@@ -700,7 +700,7 @@
     "sectionPerformanceEffect": -6,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -0.5}],
     "educationLevel": "university",
     "educationProgramId": "uni_history",
     "logMessage": "You skip Field Trip."
@@ -720,7 +720,7 @@
     "sectionPerformanceEffect": 10,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": 1.0}],
     "educationLevel": "university",
     "educationProgramId": "uni_cs",
     "logMessage": "You practice Programming."
@@ -739,7 +739,7 @@
     "sectionPerformanceEffect": -8,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -0.5}],
     "educationLevel": "university",
     "educationProgramId": "uni_cs",
     "logMessage": "You ignore Debugging."
@@ -759,7 +759,7 @@
     "sectionPerformanceEffect": 10,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "fun", "weight": 0.5}, {"axis": "wisdom", "weight": 0.5}],
     "educationLevel": "university",
     "educationProgramId": "uni_engineering",
     "logMessage": "You design Project."
@@ -776,7 +776,7 @@
     "sectionPerformanceEffect": -8,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -0.5}],
     "educationLevel": "university",
     "educationProgramId": "uni_engineering",
     "logMessage": "You skip Lab Session."
@@ -796,7 +796,7 @@
     "sectionPerformanceEffect": 10,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "compassion", "weight": 1.0}, {"axis": "discipline", "weight": 0.5}],
     "educationLevel": "university",
     "educationProgramId": "uni_medicine",
     "logMessage": "You clinical Rotation."
@@ -813,7 +813,7 @@
     "sectionPerformanceEffect": -10,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -0.5}],
     "educationLevel": "university",
     "educationProgramId": "uni_medicine",
     "logMessage": "You skip Anatomy Lab."
@@ -832,7 +832,7 @@
     "sectionPerformanceEffect": 10,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "wisdom", "weight": 1.0}],
     "educationLevel": "master",
     "educationProgramId": "master_constitutional_law",
     "logMessage": "You analyze Court Cases."
@@ -849,7 +849,7 @@
     "sectionPerformanceEffect": -8,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -0.5}],
     "educationLevel": "master",
     "educationProgramId": "master_international_law",
     "logMessage": "You skip Diplomacy Seminar."
@@ -868,7 +868,7 @@
     "sectionPerformanceEffect": 10,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": 1.0}],
     "educationLevel": "master",
     "educationProgramId": "master_creative_writing",
     "logMessage": "You complete Manuscript Chapter."
@@ -887,7 +887,7 @@
     "sectionPerformanceEffect": -8,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -0.5}],
     "educationLevel": "master",
     "educationProgramId": "master_comparative_literature",
     "logMessage": "You neglect Translation Work."
@@ -907,7 +907,7 @@
     "sectionPerformanceEffect": 10,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "wisdom", "weight": 0.5}, {"axis": "courage", "weight": 0.5}],
     "educationLevel": "master",
     "educationProgramId": "master_ancient_history",
     "logMessage": "You excavation Fieldwork."
@@ -924,7 +924,7 @@
     "sectionPerformanceEffect": -8,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -0.5}],
     "educationLevel": "master",
     "educationProgramId": "master_modern_history",
     "logMessage": "You miss Archive Deadline."
@@ -943,7 +943,7 @@
     "sectionPerformanceEffect": 12,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "wisdom", "weight": 0.5}, {"axis": "discipline", "weight": 0.5}],
     "educationLevel": "master",
     "educationProgramId": "master_ai",
     "logMessage": "You train Neural Network."
@@ -960,7 +960,7 @@
     "sectionPerformanceEffect": -10,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -1.0}],
     "educationLevel": "master",
     "educationProgramId": "master_cybersecurity",
     "logMessage": "You ignore Security Audit."
@@ -980,7 +980,7 @@
     "sectionPerformanceEffect": 10,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "fun", "weight": 0.5}, {"axis": "wisdom", "weight": 0.5}],
     "educationLevel": "master",
     "educationProgramId": "master_robotics",
     "logMessage": "You prototype Robot."
@@ -997,7 +997,7 @@
     "sectionPerformanceEffect": -8,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -1.0}],
     "educationLevel": "master",
     "educationProgramId": "master_civil_engineering",
     "logMessage": "You skip Site Inspection."
@@ -1016,7 +1016,7 @@
     "sectionPerformanceEffect": 12,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "courage", "weight": 1.0, "wasDifficult": true}, {"axis": "compassion", "weight": 0.5}],
     "educationLevel": "master",
     "educationProgramId": "master_surgery",
     "logMessage": "You perform Supervised Surgery."
@@ -1035,7 +1035,7 @@
     "sectionPerformanceEffect": -8,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -0.5}],
     "educationLevel": "master",
     "educationProgramId": "master_neuroscience",
     "logMessage": "You miss Brain Scan Analysis."
@@ -1054,7 +1054,7 @@
     "sectionPerformanceEffect": 12,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "wisdom", "weight": 1.0}],
     "educationLevel": "doctorate",
     "educationProgramId": "phd_constitutional_law",
     "logMessage": "You publish Constitutional Review."
@@ -1071,7 +1071,7 @@
     "sectionPerformanceEffect": -10,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -0.5}],
     "educationLevel": "doctorate",
     "educationProgramId": "phd_international_law",
     "logMessage": "You miss Treaty Conference."
@@ -1090,7 +1090,7 @@
     "sectionPerformanceEffect": 12,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": 1.0}, {"axis": "fun", "weight": 0.5}],
     "educationLevel": "doctorate",
     "educationProgramId": "phd_creative_writing",
     "logMessage": "You finish Creative Thesis Chapter."
@@ -1109,7 +1109,7 @@
     "sectionPerformanceEffect": -10,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -1.0}],
     "educationLevel": "doctorate",
     "educationProgramId": "phd_comparative_literature",
     "logMessage": "You abandon Translation Project."
@@ -1129,7 +1129,7 @@
     "sectionPerformanceEffect": 15,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "wisdom", "weight": 1.0}],
     "educationLevel": "doctorate",
     "educationProgramId": "phd_ancient_history",
     "logMessage": "You discover Artifact."
@@ -1146,7 +1146,7 @@
     "sectionPerformanceEffect": -12,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -0.5}],
     "educationLevel": "doctorate",
     "educationProgramId": "phd_modern_history",
     "logMessage": "You lose Research Notes."
@@ -1165,7 +1165,7 @@
     "sectionPerformanceEffect": 15,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "wisdom", "weight": 1.0}],
     "educationLevel": "doctorate",
     "educationProgramId": "phd_machine_learning",
     "logMessage": "You develop Novel Algorithm."
@@ -1204,7 +1204,7 @@
     "sectionPerformanceEffect": 15,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "wisdom", "weight": 0.5}],
     "educationLevel": "doctorate",
     "educationProgramId": "phd_autonomous_systems",
     "logMessage": "You successful Autonomous Test."
@@ -1242,7 +1242,7 @@
     "sectionPerformanceEffect": 15,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "wisdom", "weight": 1.0}, {"axis": "courage", "weight": 1.0}],
     "educationLevel": "doctorate",
     "educationProgramId": "phd_surgical_innovation",
     "logMessage": "You pioneer New Technique."
@@ -1261,7 +1261,7 @@
     "sectionPerformanceEffect": -12,
     "associatedHabit": null,
     "targetNpcId": null,
-    "moralImpactTemplates": [],
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -0.5}],
     "educationLevel": "doctorate",
     "educationProgramId": "phd_cognitive_neuroscience",
     "logMessage": "You contaminate Brain Samples."

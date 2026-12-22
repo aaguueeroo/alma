@@ -19,6 +19,9 @@ import 'package:alma/core/models/hidden_metrics.dart';
 import 'package:alma/core/models/enums/action_category.dart';
 import 'package:alma/core/models/enums/skill_type.dart';
 import 'package:alma/core/models/enums/hidden_metric_type.dart';
+import 'package:alma/core/models/enums/moral_impact_source.dart';
+import 'package:alma/core/models/enums/soul_subject_type.dart';
+import 'package:alma/core/models/moral_impact.dart';
 import 'package:alma/app/constants/time_constants.dart';
 
 void main() {
@@ -119,6 +122,25 @@ void main() {
         result.hiddenMetrics.compassion,
         greaterThan(state.hiddenMetrics.compassion),
       );
+    });
+
+    test('performAction records the action\'s moral impacts', () {
+      final state = createTestState();
+      final action = GameAction(
+        id: 'help',
+        name: 'Help',
+        description: 'Help someone',
+        category: ActionCategory.social,
+        timeCost: 11,
+        moralImpactTemplates: const [
+          MoralImpactTemplate(axis: SoulSubjectType.compassion, weight: 1.0),
+        ],
+      );
+      final result = processor.performAction(state, action, rng);
+      expect(result.moralImpacts, hasLength(1));
+      expect(result.moralImpacts.single.axis, SoulSubjectType.compassion);
+      expect(result.moralImpacts.single.source, MoralImpactSource.action);
+      expect(result.moralImpacts.single.effectiveImpact, greaterThan(0));
     });
 
     test('performAction is deterministic with same seed', () {

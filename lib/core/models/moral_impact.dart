@@ -1,11 +1,13 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:alma/core/models/enums/moral_impact_source.dart';
 import 'package:alma/core/models/enums/soul_subject_type.dart';
 
 part 'moral_impact.freezed.dart';
 part 'moral_impact.g.dart';
 
 /// A single moral impact produced by an action or event.
-/// Weight is 0.5–5.0; contextMultiplier adjusts for context (e.g. relationship, stakes).
+/// Weight is 0.5–5.0 (negative for vice); contextMultiplier adjusts for context
+/// (e.g. relationship, stakes, or the scale and yearly cap applied to actions).
 /// Effective impact = weight * contextMultiplier.
 @freezed
 sealed class MoralImpact with _$MoralImpact {
@@ -17,6 +19,7 @@ sealed class MoralImpact with _$MoralImpact {
     @Default(1.0) double contextMultiplier,
     required int year,
     @Default(false) bool wasDifficult,
+    @Default(MoralImpactSource.event) MoralImpactSource source,
   }) = _MoralImpact;
 
   factory MoralImpact.fromJson(Map<String, dynamic> json) =>
