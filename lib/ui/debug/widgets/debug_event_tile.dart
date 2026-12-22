@@ -32,7 +32,8 @@ class DebugEventTile extends ConsumerWidget {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          'Nobody in this life can fill the cast: ${event.cast.keys.join(', ')}',
+          'The life has ended, or nobody can fill the cast: '
+          '${event.cast.keys.join(', ')}',
         ),
       ),
     );

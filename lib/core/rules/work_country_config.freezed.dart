@@ -216,7 +216,7 @@ return $default(_that.countryCode,_that.maxFullTimeJobs,_that.maxPartTimeJobs,_t
 @JsonSerializable()
 
 class _WorkCountryConfig implements WorkCountryConfig {
-  const _WorkCountryConfig({required this.countryCode, this.maxFullTimeJobs = 1, this.maxPartTimeJobs = 1, this.maxWeeklyHours = 48, this.promotionBaseChance = 0.05, this.promotionPerformanceScaling = 0.01, this.jobPoolSize = 4, this.casualJobPoolSize = 2, this.promotionMinPerformance = 70, this.minAgeForNoEducationJobs = 16, this.firePerformanceThreshold = 30, this.fireAtZeroPerformance = true, this.fireBaseChance = 0.02, this.fireChanceScaling = 0.02});
+  const _WorkCountryConfig({required this.countryCode, this.maxFullTimeJobs = 1, this.maxPartTimeJobs = 1, this.maxWeeklyHours = 48, this.promotionBaseChance = 0.05, this.promotionPerformanceScaling = 0.01, this.jobPoolSize = 4, this.casualJobPoolSize = 2, this.promotionMinPerformance = 70, this.minAgeForNoEducationJobs = kMinWorkingAge, this.firePerformanceThreshold = 30, this.fireAtZeroPerformance = true, this.fireBaseChance = 0.02, this.fireChanceScaling = 0.02});
   factory _WorkCountryConfig.fromJson(Map<String, dynamic> json) => _$WorkCountryConfigFromJson(json);
 
 @override final  String countryCode;

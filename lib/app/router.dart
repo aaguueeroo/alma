@@ -88,6 +88,12 @@ final GoRouter appRouter = GoRouter(
           },
         ),
         GoRoute(
+          path: 'life-summary',
+          pageBuilder: (BuildContext context, GoRouterState state) {
+            return buildPageWithSwipeBack(state, const LifeSummaryScreen());
+          },
+        ),
+        GoRoute(
           path: 'past-lives',
           pageBuilder: (BuildContext context, GoRouterState state) {
             return buildPageWithSwipeBack(state, const PastLivesSummaryScreen());
@@ -126,12 +132,6 @@ final GoRouter appRouter = GoRouter(
               state,
               const StorePlaceholderScreen(),
             );
-          },
-        ),
-        GoRoute(
-          path: 'summary',
-          pageBuilder: (BuildContext context, GoRouterState state) {
-            return buildPageWithSwipeBack(state, const LifeSummaryScreen());
           },
         ),
       ],

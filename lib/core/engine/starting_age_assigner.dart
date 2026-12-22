@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:collection/collection.dart';
 import 'package:alma/app/constants/game_constants.dart';
 import 'package:alma/core/engine/npc_factory.dart';
 import 'package:alma/core/engine/seeded_random.dart';
@@ -43,11 +44,13 @@ class StartingAgeAssigner {
     return newState;
   }
 
+  /// The youngest, when a parent is only known as one and counts as a mother.
   static int? _motherAge(LifeState state, int playerAge) => state
       .knownRelationships
       .where((Relationship r) => r.displayTypeId == 'mother')
-      .firstOrNull
-      ?.ageWhenPlayerIs(playerAge);
+      .map((Relationship r) => r.ageWhenPlayerIs(playerAge))
+      .nonNulls
+      .minOrNull;
 
   static int _ageFor(
     Relationship person,
@@ -57,7 +60,7 @@ class StartingAgeAssigner {
   ) {
     int age = NpcFactory.generateAge(rng, person.displayTypeId, playerAge);
     if (person.displayTypeId != 'sibling') return age;
-    if (person.npc.alias?.toLowerCase().contains('older') ?? false) {
+    if (person.npc.displayName.toLowerCase().contains('older')) {
       age = max(age, playerAge + 1);
     }
     return motherAge == null

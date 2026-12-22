@@ -6,6 +6,8 @@ part 'event_cast_slot.g.dart';
 /// Who can fill a named slot of an event's cast.
 @freezed
 sealed class EventCastSlot with _$EventCastSlot {
+  const EventCastSlot._();
+
   const factory EventCastSlot({
     /// Any of these relationship types. Leave it empty only in a follow-up
     /// whose slot always comes from the event that unlocked it.
@@ -23,4 +25,16 @@ sealed class EventCastSlot with _$EventCastSlot {
 
   factory EventCastSlot.fromJson(Map<String, dynamic> json) =>
       _$EventCastSlotFromJson(json);
+
+  bool acceptsValue(int value) => _isWithin(value, minValue, maxValue);
+
+  /// An unknown age is only within no limits at all.
+  bool acceptsAge(int? age) => _isWithin(age, minAge, maxAge);
+
+  static bool _isWithin(int? value, int? min, int? max) {
+    if (min == null && max == null) return true;
+    return value != null &&
+        (min == null || value >= min) &&
+        (max == null || value <= max);
+  }
 }

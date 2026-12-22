@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:alma/app/constants/game_constants.dart';
 import 'package:alma/core/engine/event_text_resolver.dart';
 import 'package:alma/core/engine/social_engine.dart';
 import 'package:alma/core/models/event.dart';
@@ -29,6 +30,14 @@ class EventContentValidator {
   final Set<String> programIds;
   final Set<String> actionIds;
   final List<RelationshipCategory> relationshipCategories;
+
+  /// Nobody can tell from the type whether they are a baby or grown up.
+  static const Set<String> _typesThatCanBeBorn = {
+    'child',
+    'grandchild',
+    'nephew_niece',
+    'sibling',
+  };
 
   late final Map<String, RelationshipSubtype> _relationshipTypes = {
     for (final RelationshipCategory category in relationshipCategories)
@@ -155,6 +164,11 @@ class EventContentValidator {
           _relationshipTypes[newType]?.eventAppearance == null) {
         yield 'slot $name: createIfMissing is not allowed for "$newType"';
       }
+      if (slot.createIfMissing &&
+          !slot.acceptsValue(kDefaultRelationshipValue)) {
+        yield 'slot $name: createIfMissing brings someone at '
+            '$kDefaultRelationshipValue, outside its limits';
+      }
       if (_isEmptyRange(slot.minValue, slot.maxValue)) {
         yield 'slot $name: minValue is over maxValue';
       }
@@ -182,8 +196,13 @@ class EventContentValidator {
         if (event.cast.containsKey(slot)) {
           yield 'new person {$slot} is already in the cast';
         }
-        if ((c.newPeople[slot]!.age ?? 0) < 0) {
+        final EventNewPerson person = c.newPeople[slot]!;
+        if ((person.age ?? 0) < 0) {
           yield 'new person {$slot} has a negative age';
+        }
+        if (person.age == null &&
+            _typesThatCanBeBorn.contains(person.relationshipTypeId)) {
+          yield 'new person {$slot} needs an age, 0 for a birth';
         }
       }
     }

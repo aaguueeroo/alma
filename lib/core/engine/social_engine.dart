@@ -45,8 +45,7 @@ class SocialEngine {
     final List<Relationship> migrated = existingRelationships.map((
       Relationship rel,
     ) {
-      final String typeId =
-          rel.relationshipTypeId ?? _inferTypeIdFromRole(rel.npc.role.name);
+      final String typeId = rel.displayTypeId;
       return rel.copyWith(
         relationshipTypeId: typeId,
         metrics: _defaultMetricsForType(typeId, rel.value),
@@ -434,15 +433,13 @@ class SocialEngine {
   }
 
   /// Someone new of type [typeId] enters the life. Without [age], one that fits
-  /// the type, within [minAge] and [maxAge]. The player reads that they met,
-  /// except for family, who were always there, and when [announce] is false.
+  /// the type. The player reads that they met, except for family, who were
+  /// always there, and when [announce] is false.
   (LifeState, Relationship) meetPerson(
     LifeState state,
     String typeId,
     SeededRandom rng, {
     int? age,
-    int? minAge,
-    int? maxAge,
     bool announce = true,
   }) {
     final String country =
@@ -453,8 +450,6 @@ class SocialEngine {
       relationshipTypeId: typeId,
       playerAge: state.age,
       age: age,
-      minAge: minAge,
-      maxAge: maxAge,
     );
     final Relationship newRel = Relationship(
       npc: npc,
@@ -886,55 +881,6 @@ class SocialEngine {
     if (allowed == null) return true;
     final String actionType = action.socialActionType ?? 'friendly';
     return allowed.contains(actionType);
-  }
-
-  String _inferTypeIdFromRole(String roleName) {
-    switch (roleName) {
-      case 'parent':
-        return 'mother';
-      case 'sibling':
-        return 'sibling';
-      case 'friend':
-        return 'friend';
-      case 'partner':
-        return 'boyfriend_girlfriend';
-      case 'coworker':
-        return 'colleague';
-      case 'mentor':
-        return 'colleague';
-      case 'rival':
-        return 'acquaintance';
-      case 'child':
-        return 'child';
-      case 'grandparent':
-        return 'grandparent';
-      case 'uncle':
-        return 'uncle_aunt';
-      case 'cousin':
-        return 'cousin';
-      case 'nephew':
-        return 'nephew_niece';
-      case 'grandchild':
-        return 'grandchild';
-      case 'acquaintance':
-        return 'acquaintance';
-      case 'bestFriend':
-        return 'best_friend';
-      case 'classmate':
-        return 'classmate';
-      case 'boss':
-        return 'boss';
-      case 'workSpouse':
-        return 'work_spouse';
-      case 'fiance':
-        return 'fiance';
-      case 'spouse':
-        return 'spouse';
-      case 'ex':
-        return 'ex';
-      default:
-        return 'acquaintance';
-    }
   }
 
   String _labelForTypeId(String typeId) {

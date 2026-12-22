@@ -149,6 +149,31 @@ void main() {
                     'createIfMissing': true,
                   },
                 }),
+                event('far_cousin', cast: {
+                  'cousin': {
+                    'relationshipTypeIds': ['cousin'],
+                    'createIfMissing': true,
+                    'minValue': 70,
+                  },
+                }),
+                for (final String type in [
+                  'child',
+                  'grandchild',
+                  'nephew_niece',
+                  'sibling',
+                ])
+                  event('ageless_$type', consequences: {
+                    'newPeople': {
+                      'baby': {'relationshipTypeId': type},
+                    },
+                  }),
+                event('quoted_role',
+                    description: 'You are the "{friend_role}" here.',
+                    cast: friend),
+                event('quoted_fine',
+                    description: 'He says: "{friend_role} of mine." He smiles. '
+                        '"{friend_role}, come."',
+                    cast: friend),
                 event('birth', consequences: {
                   'newPeople': {
                     'baby': {'relationshipTypeId': 'child', 'age': 0},
@@ -202,12 +227,17 @@ void main() {
       'late_name: unknown relationship type "heir"',
       'late_name: new person {friend} is already in the cast',
       'conjured_friend: slot pal: createIfMissing is not allowed for "friend"',
+      'far_cousin: slot cousin: createIfMissing brings someone at 50',
+      for (final type in ['child', 'grandchild', 'nephew_niece', 'sibling'])
+        'ageless_$type: new person {baby} needs an age',
+      'quoted_role: role word quoted',
       'grown_up: turns family {baby} into "spouse"',
       'unlock cycle: loop_a > loop_b > loop_a',
     ]) {
       expect(problems, contains(expected));
     }
     expect(problems, isNot(contains('they_fine')));
+    expect(problems, isNot(contains('quoted_fine')));
     expect(problems, isNot(contains('birth:')));
     expect(problems, isNot(contains('slot baby is not in birth')));
   });

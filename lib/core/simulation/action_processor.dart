@@ -53,6 +53,7 @@ class ActionProcessor {
     SeededRandom rng, {
     String? workJobContext,
   }) {
+    if (state.isDead) return state;
     final int adjustedCost = timeEngine.calculateAdjustedTimeCost(state, action);
     if (state.timeRemaining < adjustedCost) {
       throw StateError(
@@ -93,6 +94,7 @@ class ActionProcessor {
   }
 
   LifeState processNextYear(LifeState state, SeededRandom rng) {
+    if (state.isDead) return state;
     state = educationEngine.processYearEnd(state, rng);
     state = workEngine.processYearEnd(state, rng);
     state = socialEngine.processYearEnd(state, rng);

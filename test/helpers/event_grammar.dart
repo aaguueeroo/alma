@@ -25,6 +25,7 @@ class EventGrammar {
   static List<String> findProblems(String text) => [
     ..._changesWithThey(text),
     ..._capitalUnknown(text),
+    ..._quotedRoles(text),
   ];
 
   /// "They needs": the pronoun can be "they", which takes another verb form.
@@ -53,4 +54,21 @@ class EventGrammar {
   static Iterable<String> _capitalUnknown(String text) => _afterQuestion
       .allMatches(text)
       .map((RegExpMatch m) => 'use the name after the quote in "${m.group(0)}"');
+
+  static final RegExp _quotedRole = RegExp(
+    r'''(?:^|(\S)(\s+))["“'‘]\{\w+?_role\}''',
+  );
+
+  /// The game may write a capital after an opening quote, which is wrong in the
+  /// middle of a sentence.
+  static Iterable<String> _quotedRoles(String text) sync* {
+    for (final RegExpMatch match in _quotedRole.allMatches(text)) {
+      final String? before = match.group(1);
+      final bool startsSentence =
+          before == null ||
+          ',:.!?…'.contains(before) ||
+          match.group(2)!.contains('\n');
+      if (!startsSentence) yield 'role word quoted in "${match.group(0)}"';
+    }
+  }
 }

@@ -155,7 +155,7 @@ class LifeEngine {
   }
 
   /// Makes [event] happen now, whatever its conditions (for debug use). Null
-  /// when nobody in the life can fill its cast.
+  /// when nobody in the life can fill its cast, or the life has ended.
   Life? triggerEvent(Life life, GameEvent event) {
     final LifeState? newState = eventEngine.forceEvent(
       life.state,

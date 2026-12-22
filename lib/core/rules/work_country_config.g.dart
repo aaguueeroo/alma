@@ -21,7 +21,7 @@ _WorkCountryConfig _$WorkCountryConfigFromJson(Map<String, dynamic> json) =>
       promotionMinPerformance:
           (json['promotionMinPerformance'] as num?)?.toInt() ?? 70,
       minAgeForNoEducationJobs:
-          (json['minAgeForNoEducationJobs'] as num?)?.toInt() ?? 16,
+          (json['minAgeForNoEducationJobs'] as num?)?.toInt() ?? kMinWorkingAge,
       firePerformanceThreshold:
           (json['firePerformanceThreshold'] as num?)?.toInt() ?? 30,
       fireAtZeroPerformance: json['fireAtZeroPerformance'] as bool? ?? true,

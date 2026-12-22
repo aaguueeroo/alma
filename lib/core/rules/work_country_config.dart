@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:alma/app/constants/game_constants.dart';
 
 part 'work_country_config.freezed.dart';
 part 'work_country_config.g.dart';
@@ -15,7 +16,7 @@ sealed class WorkCountryConfig with _$WorkCountryConfig {
     @Default(4) int jobPoolSize,
     @Default(2) int casualJobPoolSize,
     @Default(70) int promotionMinPerformance,
-    @Default(16) int minAgeForNoEducationJobs,
+    @Default(kMinWorkingAge) int minAgeForNoEducationJobs,
     @Default(30) int firePerformanceThreshold,
     @Default(true) bool fireAtZeroPerformance,
     @Default(0.02) double fireBaseChance,

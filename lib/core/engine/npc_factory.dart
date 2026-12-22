@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:alma/core/models/npc.dart';
 import 'package:alma/core/models/name_repository.dart';
 import 'package:alma/core/models/enums/npc_role.dart';
@@ -7,6 +9,9 @@ import 'package:alma/core/models/enums/pronoun.dart';
 import 'package:alma/core/engine/seeded_random.dart';
 import 'package:uuid/data.dart';
 import 'package:uuid/uuid.dart';
+
+/// From the youngest to the oldest, both included.
+typedef AgeRange = ({int min, int max});
 
 class NpcFactory {
   NpcFactory();
@@ -28,8 +33,6 @@ class NpcFactory {
     required String relationshipTypeId,
     int? playerAge,
     int? age,
-    int? minAge,
-    int? maxAge,
   }) {
     final NameRepository repo = _nameRepos[country] ?? _nameRepos['default']!;
     final Gender gender = _randomGender(rng);
@@ -41,7 +44,7 @@ class NpcFactory {
       rng,
       relationshipTypeId,
       playerAge ?? 20,
-    ).clamp(minAge ?? 0, maxAge ?? double.infinity).toInt();
+    );
     final List<TraitType> visibleTraits = _pickTraits(rng, 1, 2);
     final List<TraitType> hiddenTraits = _pickTraits(
       rng,
@@ -112,33 +115,31 @@ class NpcFactory {
 
   /// An age that fits what a person is to a player of [playerAge].
   static int generateAge(SeededRandom rng, String typeId, int playerAge) {
-    switch (typeId) {
-      case 'mother':
-      case 'father':
-        return playerAge + 20 + rng.nextInt(15);
-      case 'grandparent':
-        return playerAge + 45 + rng.nextInt(15);
-      case 'sibling':
-        return (playerAge + rng.nextInt(8) - 4).clamp(0, 100);
-      case 'child':
-      case 'nephew_niece':
-        return (playerAge - 20 - rng.nextInt(10)).clamp(0, 100);
-      case 'grandchild':
-        return (playerAge - 45 - rng.nextInt(15)).clamp(0, 100);
-      case 'uncle_aunt':
-        return playerAge + 15 + rng.nextInt(20);
-      case 'cousin':
-        return (playerAge + rng.nextInt(10) - 5).clamp(0, 100);
-      case 'classmate':
-        return (playerAge + rng.nextInt(4) - 2).clamp(0, 100);
-      case 'colleague':
-      case 'boss':
-      case 'work_spouse':
-        return playerAge + rng.nextInt(20) - 5;
-      default:
-        return (playerAge + rng.nextInt(16) - 8).clamp(0, 100);
-    }
+    final (int youngest, int years) = _ageOffsets(typeId);
+    return max(0, playerAge + youngest + rng.nextInt(years));
   }
+
+  /// The ages [generateAge] picks from.
+  static AgeRange ageRange(String typeId, int playerAge) {
+    final (int youngest, int years) = _ageOffsets(typeId);
+    final int min = playerAge + youngest;
+    return (min: max(0, min), max: max(0, min + years - 1));
+  }
+
+  /// The youngest a person can be compared with the player, and how many years
+  /// there are to choose from.
+  static (int, int) _ageOffsets(String typeId) => switch (typeId) {
+    'mother' || 'father' => (20, 15),
+    'grandparent' => (45, 15),
+    'sibling' => (-4, 8),
+    'child' || 'nephew_niece' => (-29, 10),
+    'grandchild' => (-59, 15),
+    'uncle_aunt' => (15, 20),
+    'cousin' => (-5, 10),
+    'classmate' => (-2, 4),
+    'colleague' || 'boss' || 'work_spouse' => (-5, 20),
+    _ => (-8, 16),
+  };
 
   List<TraitType> _pickTraits(
     SeededRandom rng,

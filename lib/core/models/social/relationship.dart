@@ -54,5 +54,7 @@ sealed class Relationship with _$Relationship {
   Relationship ended() => copyWith(isActive: false);
 
   String get displayTypeId =>
-      relationshipTypeId ?? npc.relationshipTypeId ?? npc.role.name;
+      relationshipTypeId ??
+      npc.relationshipTypeId ??
+      npc.role.relationshipTypeId;
 }

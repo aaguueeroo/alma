@@ -1,3 +1,12 @@
+import 'dart:async';
+
+import 'package:alma/app/constants/game_constants.dart';
+import 'package:alma/app/router.dart';
+import 'package:alma/core/models/event.dart';
+import 'package:alma/providers/game/game_state_provider.dart';
+import 'package:alma/providers/soul/soul_controller.dart';
+import 'package:alma/ui/life/life_summary_screen.dart';
+import 'package:alma/ui/soul/soul_home_screen.dart';
 import 'package:alma/core/models/education/education_prompt.dart';
 import 'package:alma/core/models/education/education_state.dart';
 import 'package:alma/core/models/event_option.dart';
@@ -21,16 +30,24 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/event_fixtures.dart';
+import '../../helpers/fake_repositories.dart';
 import '../../helpers/life_container.dart';
 
 /// Opens the life screen with a life already loaded, as Continue does.
 Future<ProviderContainer> _openLife(
   WidgetTester tester, {
   LifeState Function(LifeState state)? change,
+  FakeLifeRepository? lives,
+  FakeSoulRepository? souls,
 }) async {
   await tester.binding.setSurfaceSize(const Size(430, 932));
   addTearDown(() => tester.binding.setSurfaceSize(null));
-  final ProviderContainer container = buildLifeContainer();
+  final ProviderContainer container = buildLifeContainer(
+    lives: lives,
+    souls: souls,
+  );
+  await container.read(soulRepositoryProvider).updateSoul(buildSoul());
+  await container.read(soulControllerProvider.notifier).selectSoul(kSoulId);
   final LifeState state = buildLifeState(
     people: [buildPerson('Leo', gender: Gender.male)],
   ).copyWith(lifeData: {'name': 'Player'});
@@ -40,14 +57,8 @@ Future<ProviderContainer> _openLife(
         .loadLife(buildLife(change?.call(state) ?? state)),
   );
   final GoRouter router = GoRouter(
-    initialLocation: '/life',
-    routes: [
-      GoRoute(path: '/life', builder: (_, _) => const LifeShellScreen()),
-      GoRoute(
-        path: '/life/summary',
-        builder: (_, _) => const Scaffold(body: Text('Summary')),
-      ),
-    ],
+    initialLocation: '/soul',
+    routes: appRouter.configuration.routes,
   );
   addTearDown(router.dispose);
   await tester.pumpWidget(
@@ -61,7 +72,53 @@ Future<ProviderContainer> _openLife(
     ),
   );
   await tester.pumpAndSettle();
+  unawaited(router.push('/life'));
+  await tester.pumpAndSettle();
   return container;
+}
+
+/// The summary is open and has cost one life. Leaving it goes back to the soul,
+/// and nothing can happen in that life any more, nor cost another one.
+Future<void> _leaveSummaryOnce(
+  WidgetTester tester,
+  ProviderContainer container,
+  FakeLifeRepository lives,
+  FakeSoulRepository souls,
+) async {
+  void expectOneLifeSpent() {
+    expect(souls.souls[kSoulId]!.remainingLives, kDefaultMaxLives - 1);
+    expect(souls.souls[kSoulId]!.metaStats['totalLivesLived'], 1);
+    expect(lives.lives[kLifeId]!.isComplete, isTrue);
+  }
+
+  expect(find.byType(LifeSummaryScreen), findsOneWidget);
+  expect(find.byType(LifeShellScreen, skipOffstage: false), findsNothing);
+  expectOneLifeSpent();
+
+  await tester.tap(find.byIcon(Icons.arrow_back));
+  await tester.pumpAndSettle();
+  expect(find.byType(SoulHomeScreen), findsOneWidget);
+  expect(find.byType(LifeSummaryScreen), findsNothing);
+
+  final LifeController life = container.read(lifeControllerProvider.notifier);
+  final Life ended = container.read(lifeControllerProvider).currentLife!;
+  expect(ended.isComplete, isTrue);
+  expect(ended.state.pendingEvent, isNull);
+  expect(
+    await container
+        .read(debugControllerProvider)
+        .debugTriggerEvent(buildEvent()),
+    isFalse,
+  );
+  await life.progressYear();
+  await life.performAction(life.getNpcActions('npc_Leo').first);
+  await tester.pumpAndSettle();
+  expect(container.read(lifeControllerProvider).currentLife, ended);
+  expect(
+    await container.read(soulControllerProvider.notifier).completeLife(ended),
+    isNull,
+  );
+  expectOneLifeSpent();
 }
 
 void main() {
@@ -112,38 +169,70 @@ void main() {
     expect(happenedWithNobody, isFalse);
   });
 
-  testWidgets('a deadly outcome is read before the life summary opens', (
-    WidgetTester tester,
-  ) async {
-    final ProviderContainer container = await _openLife(tester);
-    await container
-        .read(debugControllerProvider)
-        .debugTriggerEvent(
-          buildEvent(
-            outcomes: const [
-              EventOutcome(
-                resultDialogText: 'The ice broke.',
-                consequences: EventConsequences(causesDeath: true),
-              ),
-            ],
-          ),
-        );
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Choose.'));
-    await tester.pumpAndSettle();
-    expect(find.text('The ice broke.'), findsOneWidget);
-    expect(find.text('Summary'), findsNothing);
+  for (final (String how, EventConsequences deadly) in [
+    ('an outcome', const EventConsequences(causesDeath: true)),
+    ('health at 0', const EventConsequences(healthChange: -100)),
+  ]) {
+    testWidgets('a life ended by $how shows the result, then its summary, and '
+        'costs the soul one life', (WidgetTester tester) async {
+      final FakeLifeRepository lives = FakeLifeRepository();
+      final FakeSoulRepository souls = FakeSoulRepository();
+      final ProviderContainer container = await _openLife(
+        tester,
+        lives: lives,
+        souls: souls,
+      );
+      final DebugController debug = container.read(debugControllerProvider);
+      await debug.debugTriggerEvent(
+        buildEvent(
+          outcomes: [
+            EventOutcome(
+              resultDialogText: 'The ice broke.',
+              consequences: deadly,
+            ),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Choose.'));
+      await tester.pumpAndSettle();
+      expect(find.text('The ice broke.'), findsOneWidget);
+      expect(find.byType(LifeSummaryScreen), findsNothing);
 
-    await tester.tap(find.text('OK'));
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      await _leaveSummaryOnce(tester, container, lives, souls);
+    });
+  }
+
+  testWidgets('a life ended by the turn of the year leaves no event waiting '
+      'and costs one life', (WidgetTester tester) async {
+    final FakeLifeRepository lives = FakeLifeRepository();
+    final FakeSoulRepository souls = FakeSoulRepository();
+    final ProviderContainer container = await _openLife(
+      tester,
+      change: (LifeState s) => s.copyWith(age: kMaxAge - 1),
+      lives: lives,
+      souls: souls,
+    );
+    container.read(eventEngineProvider).loadEvents([
+      buildEvent(
+        conditions: const EventTriggerConditions(
+          triggerPhase: EventTriggerPhase.yearEnd,
+        ),
+      ),
+    ]);
+    await container.read(lifeControllerProvider.notifier).progressYear();
     await tester.pumpAndSettle();
-    expect(find.text('Summary'), findsOneWidget);
+    expect(find.byType(EventDialog), findsNothing);
+    await _leaveSummaryOnce(tester, container, lives, souls);
   });
 
   testWidgets('a life left during its deadly result opens its summary', (
     WidgetTester tester,
   ) async {
     await _openLife(tester, change: (s) => s.copyWith(isDead: true));
-    expect(find.text('Summary'), findsOneWidget);
+    expect(find.byType(LifeSummaryScreen), findsOneWidget);
   });
 
   testWidgets('a life saved by an older version gets its country and ages', (

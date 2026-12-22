@@ -211,8 +211,8 @@ return $default(_that.relationshipTypeIds,_that.minValue,_that.maxValue,_that.mi
 /// @nodoc
 @JsonSerializable()
 
-class _EventCastSlot implements EventCastSlot {
-  const _EventCastSlot({final  List<String> relationshipTypeIds = const [], this.minValue, this.maxValue, this.minAge, this.maxAge, this.createIfMissing = false}): _relationshipTypeIds = relationshipTypeIds;
+class _EventCastSlot extends EventCastSlot {
+  const _EventCastSlot({final  List<String> relationshipTypeIds = const [], this.minValue, this.maxValue, this.minAge, this.maxAge, this.createIfMissing = false}): _relationshipTypeIds = relationshipTypeIds,super._();
   factory _EventCastSlot.fromJson(Map<String, dynamic> json) => _$EventCastSlotFromJson(json);
 
 /// Any of these relationship types. Leave it empty only in a follow-up

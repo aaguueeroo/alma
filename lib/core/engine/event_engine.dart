@@ -72,7 +72,8 @@ class EventEngine {
     String? lastActionId,
     EventTriggerPhase? triggerPhaseFilter,
   }) {
-    if (state.pendingEvent != null ||
+    if (state.isDead ||
+        state.pendingEvent != null ||
         state.eventsTriggeredThisYear >= kMaxEventsPerYear) {
       return state;
     }
@@ -106,9 +107,11 @@ class EventEngine {
   }
 
   /// Makes [event] happen now, whatever its conditions. Null when there is
-  /// nobody for one of its slots.
-  LifeState? forceEvent(LifeState state, GameEvent event, SeededRandom rng) =>
-      _caster.cast(event, state, _momentRng(state, rng, _kSelectionSalt));
+  /// nobody for one of its slots, or the life has ended.
+  LifeState? forceEvent(LifeState state, GameEvent event, SeededRandom rng) {
+    if (state.isDead) return null;
+    return _caster.cast(event, state, _momentRng(state, rng, _kSelectionSalt));
+  }
 
   /// Applies one of the choice's outcomes and says which one it was, with the
   /// names of the people it brought.

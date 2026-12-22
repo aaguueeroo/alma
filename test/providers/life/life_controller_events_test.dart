@@ -4,6 +4,7 @@ import 'package:alma/core/engine/seeded_random.dart';
 import 'package:alma/core/models/action.dart';
 import 'package:alma/core/models/event_consequences.dart';
 import 'package:alma/core/models/life.dart';
+import 'package:alma/core/models/name_repository.dart';
 import 'package:alma/core/models/social/life_relationships.dart';
 import 'package:alma/core/models/social/relationship.dart';
 import 'package:alma/providers/debug/debug_controller.dart';
@@ -11,7 +12,9 @@ import 'package:alma/providers/life/life_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/asset_files.dart';
 import '../../helpers/event_fixtures.dart';
+import '../../helpers/fake_repositories.dart';
 import '../../helpers/life_container.dart';
 
 const String _ana = 'npc_Ana';
@@ -52,7 +55,7 @@ void main() {
 
   test('someone who becomes something else still has four actions a year', () async {
     final FakeLifeRepository repository = FakeLifeRepository();
-    final ProviderContainer container = buildLifeContainer(repository);
+    final ProviderContainer container = buildLifeContainer(lives: repository);
     final LifeController controller = await _open(container, _lifeWithAna());
     final List<GameAction> asFiancee = controller.getNpcActions(_ana);
     expect(asFiancee, hasLength(4));
@@ -69,7 +72,7 @@ void main() {
     expect(asSpouse, hasLength(3));
     expect(asSpouse, isNot(contains(asFiancee.first.id)));
 
-    final Life saved = repository.saved!;
+    final Life saved = repository.lives[kLifeId]!;
     final LifeController reopened = await _open(
       buildLifeContainer(),
       saved.copyWith(
@@ -134,5 +137,62 @@ void main() {
     await controller.resolveEvent(0);
     await controller.progressYear();
     expect(_stateOf(container).age, waiting.age + 1);
+  });
+
+  test('people are named from the country of the life', () async {
+    final ProviderContainer container = buildLifeContainer();
+    final LifeController controller = await _open(container, _lifeWithAna());
+    final NameRepository japan = NameRepository.fromJson(
+      readJsonMap('assets/data/social/names/japan.json'),
+    );
+    final List<String> firstNames = [
+      ...japan.firstNames.male,
+      ...japan.firstNames.female,
+    ];
+    for (int seed = 0; seed < 10; seed++) {
+      final (_, Relationship person) = controller.socialEngine.meetPerson(
+        _stateOf(container),
+        'acquaintance',
+        SeededRandom(seed),
+      );
+      expect(firstNames, contains(person.npc.firstName));
+      expect(japan.lastNames, contains(person.npc.name.split(' ').last));
+    }
+  });
+
+  test('a life from before people had a relationship type gets a mother of the '
+      'right age', () async {
+    for (int seed = 0; seed < 30; seed++) {
+      final Map<String, dynamic> state =
+          jsonDecode(jsonEncode(buildLifeState(age: 30)))
+                as Map<String, dynamic>
+            ..remove('socialState')
+            ..['relationships'] = [
+              for (final (String name, String role) in [
+                ('Older Brother', 'sibling'),
+                ('Mother', 'parent'),
+                ('Little Sister', 'sibling'),
+              ])
+                {
+                  'npc': {'id': name, 'name': name, 'role': role},
+                  'value': 50,
+                },
+            ];
+      final ProviderContainer container = buildLifeContainer();
+      await _open(
+        container,
+        buildLife(LifeState.fromJson(state)).copyWith(seed: seed),
+      );
+      final Map<String, int> ageAtBirth = {
+        for (final Relationship r in _stateOf(container).knownRelationships)
+          r.npc.name: r.ageWhenPlayerIs(0)!,
+      };
+      final int mother = ageAtBirth['Mother']!;
+      expect(mother, inInclusiveRange(20, 34));
+      expect(ageAtBirth['Older Brother'], greaterThan(0));
+      for (final String child in ['Older Brother', 'Little Sister']) {
+        expect(mother - ageAtBirth[child]!, greaterThanOrEqualTo(16));
+      }
+    }
   });
 }

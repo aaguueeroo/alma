@@ -107,6 +107,20 @@ void main() {
         rng,
       );
       expect((dying.isDead, dying.pendingEvent), (true, null));
+      expect(processor.processNextYear(dying, rng), dying);
+      expect(processor.performAction(dying, actionCalled('study'), rng), dying);
+    });
+
+    test('an event that was already waiting does not save from death', () {
+      final LifeState after = processor.performAction(
+        createTestState().copyWith(
+          health: 5,
+          pendingEvent: buildEvent(id: 'waiting'),
+        ),
+        actionCalled('fall', healthEffect: -10),
+        rng,
+      );
+      expect(after.isDead, isTrue);
     });
 
     test('performAction reduces time', () {

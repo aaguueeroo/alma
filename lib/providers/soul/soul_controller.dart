@@ -200,17 +200,22 @@ class SoulController extends StateNotifier<SoulState> {
     return life;
   }
 
-  Future<void> completeLife(Life life) async {
-    final Soul soul = state.currentSoul!;
+  /// Evaluates the soul with a life that has ended and returns both. A
+  /// life is evaluated once: null when it is no longer the soul's current life.
+  Future<(Life, Soul)?> completeLife(Life life) async {
+    final Soul? soul = state.currentSoul;
+    if (soul == null || soul.currentLifeId != life.id) return null;
     final LifeSummary summary = soulEvaluator.generateLifeSummary(life.state);
     final Life completedLife = life.copyWith(
       isComplete: true,
       summary: summary,
     );
-    await lifeRepository.saveLife(completedLife);
     final Soul updatedSoul = soulEvaluator.applySoulProgress(soul, summary);
-    await soulRepository.updateSoul(updatedSoul);
+    // Before any wait, so that a second call finds the life already evaluated.
     state = state.copyWith(currentSoul: updatedSoul);
+    await lifeRepository.saveLife(completedLife);
+    await soulRepository.updateSoul(updatedSoul);
+    return (completedLife, updatedSoul);
   }
 
   void clearSoul() {

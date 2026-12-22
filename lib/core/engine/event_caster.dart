@@ -78,9 +78,9 @@ class EventCaster {
     );
   }
 
-  /// A different person for each slot, someone new only when nobody else fits,
-  /// or null when there is no way to fill them all. [order] decides who is
-  /// tried first.
+  /// A different person for each slot, with as few new people as possible, or
+  /// null when there is no way to fill them all. [order] decides who is tried
+  /// first.
   _Assignment? _assign(
     GameEvent event,
     LifeState state,
@@ -107,7 +107,7 @@ class EventCaster {
     final List<String> openSlots = event.cast.keys
         .where((String slot) => !cast.containsKey(slot))
         .toList();
-    bool fillFrom(int index) {
+    bool fillFrom(int index, int newPeopleLeft) {
       if (index == openSlots.length) return true;
       final String name = openSlots[index];
       final EventCastSlot slot = event.cast[name]!;
@@ -116,39 +116,40 @@ class EventCaster {
           .where((Relationship r) => !taken.contains(r.npc.id))
           .where((Relationship r) => _fits(r, slot, state.age))
           .toList();
-      final bool canBringSomeone = people.canAppear(
-        slot,
-        state,
-        alreadyComing: [
-          for (final MapEntry(key: other, value: person) in cast.entries)
-            if (person == null) event.cast[other]!.relationshipTypeIds.first,
-        ],
-      );
+      final bool canBringSomeone =
+          newPeopleLeft > 0 &&
+          people.canAppear(
+            slot,
+            state,
+            alreadyComing: [
+              for (final MapEntry(key: other, value: person) in cast.entries)
+                if (person == null)
+                  event.cast[other]!.relationshipTypeIds.first,
+            ],
+          );
       for (final Relationship? choice in [
         ...order(candidates),
         if (canBringSomeone) null,
       ]) {
         cast[name] = choice;
-        if (fillFrom(index + 1)) return true;
+        final int left = newPeopleLeft - (choice == null ? 1 : 0);
+        if (fillFrom(index + 1, left)) return true;
         cast.remove(name);
       }
       return false;
     }
 
-    return fillFrom(0) ? cast : null;
+    final int mostNewPeople = openSlots
+        .where((String slot) => event.cast[slot]!.createIfMissing)
+        .length;
+    for (int newPeople = 0; newPeople <= mostNewPeople; newPeople++) {
+      if (fillFrom(0, newPeople)) return cast;
+    }
+    return null;
   }
 
-  bool _fits(Relationship person, EventCastSlot slot, int playerAge) {
-    return slot.relationshipTypeIds.contains(person.displayTypeId) &&
-        _isWithin(person.value, slot.minValue, slot.maxValue) &&
-        _isWithin(person.ageWhenPlayerIs(playerAge), slot.minAge, slot.maxAge);
-  }
-
-  /// An unknown [value] is only within no limits at all.
-  bool _isWithin(int? value, int? min, int? max) {
-    if (min == null && max == null) return true;
-    return value != null &&
-        (min == null || value >= min) &&
-        (max == null || value <= max);
-  }
+  bool _fits(Relationship person, EventCastSlot slot, int playerAge) =>
+      slot.relationshipTypeIds.contains(person.displayTypeId) &&
+      slot.acceptsValue(person.value) &&
+      slot.acceptsAge(person.ageWhenPlayerIs(playerAge));
 }

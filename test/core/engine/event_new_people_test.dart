@@ -13,6 +13,9 @@ import 'package:alma/core/models/event_outcome.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/social/life_relationships.dart';
 import 'package:alma/core/models/social/relationship.dart';
+import 'package:alma/core/models/work/employment.dart';
+import 'package:alma/core/models/work/job_type.dart';
+import 'package:alma/core/models/work/work_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/event_fixtures.dart';
@@ -44,14 +47,14 @@ GameEvent _eventBringing(String type, {int? minAge, int? maxAge}) => buildEvent(
 void main() {
   group('a slot that can bring someone', () {
     test('brings family in silence, of the age it asks for', () {
-      final GameEvent event = _eventBringing('cousin', minAge: 40, maxAge: 42);
+      final GameEvent event = _eventBringing('cousin', minAge: 22, maxAge: 24);
       final Set<String> ids = {};
       for (int seed = 0; seed < 20; seed++) {
         final LifeState state = _trigger(event, buildLifeState(), seed: seed);
         final Relationship cousin = state.knownRelationships.single;
         ids.add(cousin.npc.id);
         expect(cousin.displayTypeId, 'cousin');
-        expect(cousin.ageWhenPlayerIs(state.age), inInclusiveRange(40, 42));
+        expect(cousin.ageWhenPlayerIs(state.age), inInclusiveRange(22, 24));
         expect(state.pendingEvent!.castNpcIds, {'person': cousin.npc.id});
         expect(
           state.pendingEvent!.description,
@@ -117,6 +120,94 @@ void main() {
       );
       expect(happens('grandparent', withDeadGrandparents(3)), isTrue);
       expect(happens('grandparent', withDeadGrandparents(4)), isFalse);
+
+      final LifeState working = buildLifeState(age: 16).copyWith(
+        workState: const WorkState(
+          currentEmployments: [
+            Employment(
+              jobId: 'job_waiter',
+              jobName: 'Waiter',
+              type: JobType.fullTime,
+              startAge: 16,
+              salary: 1,
+            ),
+          ],
+        ),
+      );
+      for (final String type in ['colleague', 'boss']) {
+        for (int seed = 0; seed < 30; seed++) {
+          final LifeState after = _trigger(
+            _eventBringing(type),
+            working,
+            seed: seed,
+          );
+          final Relationship person = after.knownRelationships.single;
+          expect(person.displayTypeId, type);
+          expect(person.ageWhenPlayerIs(16), greaterThanOrEqualTo(16));
+        }
+      }
+
+      const EventCastSlot grandparent = EventCastSlot(
+        relationshipTypeIds: ['grandparent'],
+        createIfMissing: true,
+      );
+      final GameEvent both = buildEvent(
+        cast: {'one': grandparent, 'other': grandparent},
+      );
+      expect(_trigger(both, withDeadGrandparents(3)).pendingEvent, isNull);
+      expect(
+        _trigger(both, withDeadGrandparents(2)).knownRelationships,
+        hasLength(4),
+      );
+    });
+
+    test('brings nobody who would not fit in it', () {
+      bool happens(EventCastSlot slot, {int age = 70}) =>
+          _trigger(
+            buildEvent(cast: {'x': slot.copyWith(createIfMissing: true)}),
+            buildLifeState(age: age),
+          ).pendingEvent !=
+          null;
+      const EventCastSlot cousin = EventCastSlot(
+        relationshipTypeIds: ['cousin'],
+      );
+      expect(happens(cousin), isTrue);
+      expect(happens(cousin.copyWith(minValue: 51)), isFalse);
+      expect(happens(cousin.copyWith(maxValue: 49)), isFalse);
+      const EventCastSlot grandparent = EventCastSlot(
+        relationshipTypeIds: ['grandparent'],
+        maxAge: 90,
+      );
+      expect(happens(grandparent, age: 70), isFalse);
+      expect(happens(grandparent, age: 45), isTrue);
+    });
+
+    test('brings nobody when the people in the life can fill every slot', () {
+      final GameEvent event = buildEvent(
+        cast: const {
+          'elder': EventCastSlot(
+            relationshipTypeIds: ['uncle_aunt', 'grandparent'],
+          ),
+          'granny': EventCastSlot(
+            relationshipTypeIds: ['grandparent'],
+            createIfMissing: true,
+          ),
+        },
+      );
+      final LifeState life = buildLifeState(
+        people: [
+          buildPerson('Uncle', type: 'uncle_aunt'),
+          buildPerson('Granny', type: 'grandparent'),
+        ],
+      );
+      for (int seed = 0; seed < 30; seed++) {
+        final LifeState after = _trigger(event, life, seed: seed);
+        expect(after.knownRelationships, life.knownRelationships);
+        expect(after.pendingEvent!.castNpcIds, {
+          'elder': 'npc_Uncle',
+          'granny': 'npc_Granny',
+        });
+      }
     });
   });
 
@@ -202,5 +293,27 @@ void main() {
       text(person('spouse', Gender.male).changedToType('ex')),
       'Ex Kim and your ex.',
     );
+  });
+
+  test('meeting someone through an outcome is told once, by the outcome', () {
+    final GameEvent event = buildEvent(
+      outcomes: const [
+        EventOutcome(
+          resultDialogText: 'You talk to {stranger}.',
+          logMessage: 'You met {stranger} at the station.',
+          consequences: EventConsequences(
+            newPeople: {
+              'stranger': EventNewPerson(relationshipTypeId: 'acquaintance'),
+            },
+          ),
+        ),
+      ],
+    );
+    final LifeState before = _trigger(event, buildLifeState());
+    final LifeState after = _engine
+        .resolveEvent(before, before.pendingEvent!, 0, SeededRandom(1))
+        .$1;
+    final String name = after.knownRelationships.single.npc.firstName;
+    expect(after.logs.single.message, 'You met $name at the station.');
   });
 }

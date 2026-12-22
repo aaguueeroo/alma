@@ -69,4 +69,27 @@ enum NpcRole {
         return NpcRole.acquaintance;
     }
   }
+
+  /// What someone is to the player in lives and templates that only have roles.
+  String get relationshipTypeId => switch (this) {
+    parent => 'mother',
+    sibling => 'sibling',
+    friend => 'friend',
+    partner => 'boyfriend_girlfriend',
+    coworker || mentor => 'colleague',
+    rival || acquaintance => 'acquaintance',
+    child => 'child',
+    grandparent => 'grandparent',
+    uncle => 'uncle_aunt',
+    cousin => 'cousin',
+    nephew => 'nephew_niece',
+    grandchild => 'grandchild',
+    bestFriend => 'best_friend',
+    classmate => 'classmate',
+    boss => 'boss',
+    workSpouse => 'work_spouse',
+    fiance => 'fiance',
+    spouse => 'spouse',
+    ex => 'ex',
+  };
 }

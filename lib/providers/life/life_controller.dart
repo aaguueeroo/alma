@@ -323,7 +323,7 @@ class LifeController extends StateNotifier<LifeControllerState> {
     GameAction action, {
     String? workJobContext,
   }) async {
-    if (state.currentLife == null || hasPendingEvent) return;
+    if (!_canAct) return;
     if (action.category == ActionCategory.work && isWorkBlockedByHealth) {
       return;
     }
@@ -363,7 +363,7 @@ class LifeController extends StateNotifier<LifeControllerState> {
   }
 
   Future<void> progressYear() async {
-    if (state.currentLife == null || hasPendingEvent) return;
+    if (!_canAct) return;
     try {
       final Life updatedLife = lifeEngine.progressYear(state.currentLife!);
       await lifeRepository.saveLife(updatedLife);
@@ -460,6 +460,10 @@ class LifeController extends StateNotifier<LifeControllerState> {
   }
 
   bool get isLifeOver => state.currentLife?.state.isDead ?? false;
+
+  /// A life goes on only while it hasn't ended and no event waits.
+  bool get _canAct =>
+      state.currentLife != null && !isLifeOver && !hasPendingEvent;
 
   bool get hasPendingEvent => state.currentLife?.state.pendingEvent != null;
 
@@ -677,7 +681,7 @@ class LifeController extends StateNotifier<LifeControllerState> {
     GameAction action,
     List<String> targetNpcIds,
   ) async {
-    if (state.currentLife == null || hasPendingEvent) return null;
+    if (!_canAct) return null;
     final bool someoneIsLeft = socialRelationships.any(
       (Relationship r) => r.isCurrent && targetNpcIds.contains(r.npc.id),
     );
@@ -724,6 +728,11 @@ class LifeController extends StateNotifier<LifeControllerState> {
   bool isAttractionAllowedForRelationshipType(String typeId) {
     if (!socialEngine.isLoaded) return true;
     return socialEngine.getSubtype(typeId)?.attractionAllowed ?? true;
+  }
+
+  /// Takes back the life once its soul has been evaluated and it is saved.
+  void setCompletedLife(Life life) {
+    state = state.copyWith(currentLife: life);
   }
 
   void clearLife() {
@@ -805,7 +814,9 @@ class LifeController extends StateNotifier<LifeControllerState> {
   }
 
   Future<void> performHealthAction(HealthAction action) async {
-    if (state.currentLife == null || !healthEngine.isLoaded) return;
+    if (state.currentLife == null || isLifeOver || !healthEngine.isLoaded) {
+      return;
+    }
     try {
       final Life life = state.currentLife!;
       final SeededRandom rng = SeededRandom(

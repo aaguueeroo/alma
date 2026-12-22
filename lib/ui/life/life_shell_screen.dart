@@ -346,7 +346,8 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
     final LifeState? state = ref.read(lifeControllerProvider).currentLife?.state;
     if (state == null) return false;
     if (state.isDead) {
-      if (!_isSummaryOpen) context.push('/life/summary');
+      // It takes the place of the ended life and of whatever is open over it.
+      if (!_isSummaryOpen) context.go('/soul/life-summary');
       _isSummaryOpen = true;
       return false;
     }

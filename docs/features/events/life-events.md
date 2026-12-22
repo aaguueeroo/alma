@@ -39,7 +39,10 @@ An event is only eligible when everything it says is true:
 - If a slot can't be filled, the event doesn't appear, unless the slot can bring someone new (`createIfMissing`, below).
 - Texts use the slot's name as a placeholder: `{friend}` is the person's first name (never the alias "Mother" or "Older Brother"), `{friend_role}` what they are to the player, by relationship type and gender ("sister", "grandfather", "husband", "girlfriend", "best friend", "boss"; the words live in `relationship_types.json`), `{friend_subject}` he / she / they, `{friend_object}` him / her / them, `{friend_possessive}` his / her / their. A pronoun that starts a sentence is capitalized. The player sees the final text in the event, in the result and in the log.
 - **A slot can bring a new person into the life** (`"createIfMissing": true`): when nobody fits, a new person of the slot's first relationship type enters the life at the moment the event is chosen (never while the game is only checking which events are possible). Only the types marked for it in `relationship_types.json`: grandparents, uncles and aunts and cousins (family the game had not shown yet; at most four grandparents in a life), acquaintances, classmates (only while the player is enrolled), colleagues and bosses (only while the player has a job). Family appears with no line in the log; everyone else gets the usual "You met…" line before the event's own. Partners, friends, parents, siblings and children never appear this way: they come from what the player lives.
-- **An outcome can bring a new person** (`newPeople`): a child is born, the stranger the player helped becomes an acquaintance. The person gets a slot name that this outcome's result and log, and its follow-ups, can use.
+- **The people the player already has come first:** someone new is brought only when the people in the life can't fill every slot, whatever order the slots are written in.
+- **A new person fits the slot they were brought for.** Their age is one that suits both what they are to the player and the slot's `minAge` and `maxAge`; when no age suits both, nobody is brought and the event doesn't appear. Colleagues and bosses are at least 16. A new relationship starts at 50, so a slot whose `minValue` or `maxValue` leaves 50 out can't bring anyone, and the content test rejects that combination.
+- **An outcome can bring a new person** (`newPeople`): a child is born, the stranger the player helped becomes an acquaintance. The person gets a slot name that this outcome's result and log, and its follow-ups, can use. For family (a child, a grandchild, a nephew or niece, a sibling) the outcome says the age, `"age": 0` for a birth; the content test rejects one without it.
+- **Names:** everyone who comes into a life is named from the life's country.
 - An outcome can change the relationship with a cast member: how close they are (`relationshipChanges`), what they are to the player (`relationshipTypeChanges`: a partner becomes an ex, a fiancé a spouse), whether they live together (`cohabitingChanges`), or end the relationship (`relationshipEnds`).
 - An outcome can end a cast member's life (`castDeaths`): they are marked as dead like any other death in the life, with a line in the log.
 - The log entry of an event is tagged with every cast member, so it shows in that person's history.
@@ -49,6 +52,7 @@ An event is only eligible when everything it says is true:
 
 - Every choice is something the player does. A choice has one or more **outcomes**, each with a `weight`; with several, the life's seeded random picks one. The player never picks their own fate (dying, surviving, winning) from a button.
 - When an outcome ends the life, the player reads its result first, and the life summary opens after.
+- **A life ends once.** Its summary opens and the soul is evaluated a single time, whatever the player does around the summary. A life that has ended gets no more events, actions or years; if the turn of the year ends the life, no event is looked for.
 - Each outcome has the text of the result dialog, the log line, and the consequences: skills, hidden metrics, health, money, trait chances, moral impacts on the soul's subjects, relationship changes, deaths, and the follow-up it unlocks (`unlockEventId`).
 - The old format (a choice with `consequences`, `logMessage` and `resultDialogText` directly on it) still loads, as a choice with a single outcome.
 
@@ -97,6 +101,8 @@ An event is only eligible when everything it says is true:
 }
 ```
 
+A birth is written `"newPeople": { "baby": { "relationshipTypeId": "child", "age": 0 } }`.
+
 ## Copy
 
 The texts are the event files themselves. Rules for every event:
@@ -110,7 +116,8 @@ The texts are the event files themselves. Rules for every event:
 - **Tone:** quiet and serious for moral moments, light humour for everyday and childhood moments.
 - **People:** your mother and father are "your mother", "your father". Other family goes by the role word and the name: "your {sibling_role} {sibling}", "your {grandparent_role}". Friends, partners, colleagues and bosses go by name. No invented proper names, place names or currencies.
 - **"They":** a person's pronoun can be "they", so no present-tense verb right after `{slot_subject}` ("{friend_subject} needs" becomes "They needs"). Use the name, or the past tense.
-- **Age:** the scene fits every age between `minAge` and `maxAge`.
+- **After a quotation:** no pronoun or role word right after a quotation that ends in ?, ! or … (`"Are you coming?" {friend_subject} asked.` is shown as "She asked."). Use the name: `"Are you coming?" {friend} asked.` And no role word right after an opening quote in the middle of a sentence.
+- **Age:** the scene fits every age between `minAge` and `maxAge`, the player's and each cast member's. Nobody dies of old age yet, so a slot for a parent, a grandparent, an uncle or an aunt has a `maxAge` of 90 at most: the scene needs them alive.
 
 ## How to test
 

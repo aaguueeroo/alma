@@ -1,3 +1,7 @@
+import 'dart:math';
+
+import 'package:alma/app/constants/game_constants.dart';
+import 'package:alma/core/engine/npc_factory.dart';
 import 'package:alma/core/engine/seeded_random.dart';
 import 'package:alma/core/engine/social_engine.dart';
 import 'package:alma/core/models/enums/event_appearance_requirement.dart';
@@ -17,8 +21,8 @@ class EventPeople {
 
   final SocialEngine socialEngine;
 
-  /// Whether an event may bring someone new for [slot]. [alreadyComing] are
-  /// the types of the people the same event is already bringing.
+  /// Whether an event may bring someone new for [slot], who would fit in it.
+  /// [alreadyComing] are the types of the people it brings for its other slots.
   bool canAppear(
     EventCastSlot slot,
     LifeState state, {
@@ -37,29 +41,51 @@ class EventPeople {
         state.workState?.currentEmployments.isNotEmpty ?? false,
       null => true,
     };
-    if (!meetsRequirement) return false;
-    final int? max = appearance.maxInLife;
-    if (max == null) return true;
+    if (!meetsRequirement ||
+        !slot.acceptsValue(kDefaultRelationshipValue) ||
+        _agesFor(slot, state) == null) {
+      return false;
+    }
+    final int? limit = appearance.maxInLife;
+    if (limit == null) return true;
     final int count =
         state.knownRelationships
             .where((Relationship r) => r.displayTypeId == typeId)
             .length +
         alreadyComing.where((String id) => id == typeId).length;
-    return count < max;
+    return count < limit;
   }
 
-  /// Someone new for a slot nobody fits.
+  /// Someone new for a slot nobody fits. Only for a slot that [canAppear].
   (LifeState, Relationship) bringForSlot(
     EventCastSlot slot,
     LifeState state,
     SeededRandom rng,
-  ) => socialEngine.meetPerson(
-    state,
-    slot.relationshipTypeIds.first,
-    rng,
-    minAge: slot.minAge,
-    maxAge: slot.maxAge,
-  );
+  ) {
+    final AgeRange ages = _agesFor(slot, state)!;
+    return socialEngine.meetPerson(
+      state,
+      slot.relationshipTypeIds.first,
+      rng,
+      age: ages.min + rng.nextInt(ages.max - ages.min + 1),
+    );
+  }
+
+  /// The ages that suit both what the person is to the player and the slot.
+  AgeRange? _agesFor(EventCastSlot slot, LifeState state) {
+    final String typeId = slot.relationshipTypeIds.first;
+    final bool works =
+        socialEngine.getSubtype(typeId)?.eventAppearance?.requires ==
+        EventAppearanceRequirement.employment;
+    final AgeRange typical = NpcFactory.ageRange(typeId, state.age);
+    final int youngest = [
+      typical.min,
+      slot.minAge ?? 0,
+      if (works) kMinWorkingAge,
+    ].reduce(max);
+    final int oldest = min(typical.max, slot.maxAge ?? typical.max);
+    return youngest > oldest ? null : (min: youngest, max: oldest);
+  }
 
   /// Someone new who comes with an outcome. The outcome's own log line tells
   /// how they came, so there is no other.
