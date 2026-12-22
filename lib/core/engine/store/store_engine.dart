@@ -103,8 +103,14 @@ class StoreEngine {
     return StoreActionResult(state: newState, message: message);
   }
 
+  /// Pays the yearly costs and applies the effects. Runs before the other
+  /// engines end their year.
   LifeState processYearEnd(LifeState state) =>
       _catalogue == null ? state : _yearEnd.process(state);
+
+  /// Breaks what has reached its years. Runs once the new year has started.
+  LifeState wearOut(LifeState state) =>
+      _catalogue == null ? state : _yearEnd.wearOut(state);
 
   int workPerformanceBonus(LifeState state) =>
       _total(state, StoreEffectType.workPerformance).round();

@@ -15,8 +15,8 @@ import 'package:alma/core/models/store/store_holding.dart';
 import 'package:alma/core/models/store/store_holdings.dart';
 import 'package:alma/core/models/store/store_item.dart';
 
-/// The end of a year for what a life owns: things wear out, the yearly costs
-/// are paid, then the effects count.
+/// The end of a year for what a life owns: the yearly costs are paid and the
+/// effects count. Once the other engines have used them, things wear out.
 class StoreYearEndProcessor {
   const StoreYearEndProcessor(
     this._catalogue,
@@ -32,11 +32,7 @@ class StoreYearEndProcessor {
   final StoreEffectsCalculator _effects;
   final MoneyFormatter _money;
 
-  LifeState process(LifeState state) {
-    state = _wearOut(state);
-    state = _payYearlyCosts(state);
-    return _applyEffects(state);
-  }
+  LifeState process(LifeState state) => _applyEffects(_payYearlyCosts(state));
 
   StoreHoldings _holdings(LifeState state) =>
       _catalogue.holdingsOf(state.storeState);
@@ -44,9 +40,11 @@ class StoreYearEndProcessor {
   /// The year that ends has been lived in full, so things are a year older.
   int _yearAfter(LifeState state) => state.currentYear + 1;
 
-  LifeState _wearOut(LifeState state) {
+  /// Removes what has no years left. For the new year, once it has started, so
+  /// the last year of an object counts in full.
+  LifeState wearOut(LifeState state) {
     final List<StoreHolding> worn = _holdings(state).items
-        .where((StoreHolding h) => h.yearsLeft(_yearAfter(state)) == 0)
+        .where((StoreHolding h) => h.yearsLeft(state.currentYear) == 0)
         .toList();
     if (worn.isEmpty) return state;
     state = state.withStoreState(

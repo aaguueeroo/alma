@@ -20,6 +20,7 @@ import 'package:alma/core/models/enums/section_type.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/section.dart';
 import 'package:alma/core/models/store/life_store_state.dart';
+import 'package:alma/core/models/store/store_holding.dart';
 import 'package:alma/core/models/store/store_item.dart';
 import 'package:alma/core/models/work/employment.dart';
 import 'package:alma/core/models/work/job_type.dart';
@@ -62,20 +63,60 @@ void main() {
 
   setUp(() => engine = testStoreEngine());
 
+  ActionProcessor processorWithStore() {
+    final SocialEngine social = SocialEngine();
+    return ActionProcessor(
+      timeEngine: TimeEngine(storeEngine: engine),
+      healthEngine: HealthEngine(),
+      eventEngine: EventEngine(probabilityEngine: ProbabilityEngine()),
+      educationEngine: EducationEngine(),
+      workEngine: WorkEngine()
+        ..loadData(
+          countryConfig: const WorkCountryConfig(countryCode: 'default'),
+          jobs: const [],
+          workActions: const [],
+        ),
+      socialEngine: social,
+      traitRules: TraitRules(),
+      relationshipProcessor: RelationshipProcessor(socialEngine: social),
+      habitProcessor: HabitProcessor(habitRules: HabitRules()),
+      storeEngine: engine,
+    );
+  }
+
   group('wear', () {
-    test('an object breaks at the end of its last year, before it counts', () {
-      LifeState state = engine.buy(testLife(money: 1500), laptop)!.state;
-      for (int year = 1; year < 5; year++) {
-        state = engine.processYearEnd(state);
-        state = state.copyWith(currentYear: state.currentYear + 1);
-        expect(ownedIdsOf(state), ['laptop']);
+    test('an object counts at every year end it lasts, and then breaks', () {
+      final ActionProcessor processor = processorWithStore();
+      LifeState state = engine
+          .buy(_working(testLife(money: 1500)), laptop)!
+          .state;
+      for (int yearsLeft = 5; yearsLeft > 0; yearsLeft--) {
+        final StoreHolding owned = engine.holdings(state).byId('laptop')!;
+        expect(owned.yearsLeft(state.currentYear), yearsLeft);
+        expect(engine.sellValue(state, owned), 150 * yearsLeft);
+        state = processor.processNextYear(state, SeededRandom(1));
       }
-      final int logsBefore = storeLogsOf(state).length;
-      state = engine.processYearEnd(state);
       expect(ownedIdsOf(state), isEmpty);
-      expect(storeLogsOf(state).skip(logsBefore), [
-        'Your laptop wore out after 5 years.',
-      ]);
+      expect(
+        storeLogsOf(
+          state,
+        ).where((String line) => line.contains('work performance +3')),
+        hasLength(5),
+      );
+      expect(storeLogsOf(state).last, 'Your laptop wore out after 5 years.');
+    });
+
+    test('the free days of the last year are given before it breaks', () {
+      final LifeState state = processorWithStore().processNextYear(
+        _working(testLife(money: 1000, owned: [car], boughtYear: 22)),
+        SeededRandom(1),
+      );
+      final LifeState without = processorWithStore().processNextYear(
+        _working(testLife()),
+        SeededRandom(1),
+      );
+      expect(ownedIdsOf(state), isEmpty);
+      expect(state.timeRemaining, without.timeRemaining + 8);
     });
   });
 
@@ -190,25 +231,7 @@ void main() {
   });
 
   test('the year of the store ends before the salary comes in', () {
-    final SocialEngine social = SocialEngine();
-    final ActionProcessor processor = ActionProcessor(
-      timeEngine: TimeEngine(),
-      healthEngine: HealthEngine(),
-      eventEngine: EventEngine(probabilityEngine: ProbabilityEngine()),
-      educationEngine: EducationEngine(),
-      workEngine: WorkEngine()
-        ..loadData(
-          countryConfig: const WorkCountryConfig(countryCode: 'default'),
-          jobs: const [],
-          workActions: const [],
-        ),
-      socialEngine: social,
-      traitRules: TraitRules(),
-      relationshipProcessor: RelationshipProcessor(socialEngine: social),
-      habitProcessor: HabitProcessor(habitRules: HabitRules()),
-      storeEngine: engine,
-    );
-    final LifeState state = processor.processNextYear(
+    final LifeState state = processorWithStore().processNextYear(
       _working(testLife(money: 599, owned: [gym])),
       SeededRandom(1),
     );

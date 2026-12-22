@@ -122,7 +122,7 @@ class JobApplyDialog extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: kSpacing8),
             child: _JobChoiceButton(
               job: job,
-              salary: l10n.jobSalary(money.formatPlain(job.baseSalary)),
+              salary: l10n.jobSalary(money.format(job.baseSalary)),
               l10n: l10n,
               canApply: canApply,
               commitmentDays: commitmentDays,

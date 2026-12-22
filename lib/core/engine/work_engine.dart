@@ -180,7 +180,7 @@ class WorkEngine {
             type: WorkPromptType.interviewResult,
             title: 'Completed!',
             description:
-                'You completed the casual work at ${job.name} and earned ${_money.formatPlain(salary)}.',
+                'You completed the casual work at ${job.name} and earned ${_money.format(salary)}.',
             targetJob: job,
             accepted: true,
           ),
@@ -190,7 +190,7 @@ class WorkEngine {
         state,
         message: LogNarratives.workCasualCompleted(
           job.name,
-          _money.formatPlain(salary),
+          _money.format(salary),
         ),
         category: LogCategory.work,
         tags: ['job:${job.id}'],
@@ -228,7 +228,7 @@ class WorkEngine {
           type: WorkPromptType.interviewResult,
           title: 'Hired!',
           description:
-              'Congratulations! You have been hired as ${firstLevel.title} at ${job.name} with a salary of ${_money.formatPlain(salary)}/yr.',
+              'Congratulations! You have been hired as ${firstLevel.title} at ${job.name} with a salary of ${_money.format(salary)}/yr.',
           targetJob: job,
           accepted: true,
         ),
@@ -356,7 +356,7 @@ class WorkEngine {
         state,
         message: LogNarratives.workEarnedSalary(
           employment.jobName,
-          _money.formatPlain(employment.salary),
+          _money.format(employment.salary),
         ),
         category: LogCategory.work,
         tags: ['job:${employment.jobId}'],
@@ -379,7 +379,7 @@ class WorkEngine {
             type: WorkPromptType.promotionResult,
             title: 'Promotion!',
             description:
-                'Your hard work at ${updated.jobName} has paid off! You have been promoted to ${result.newTitle} with a new salary of ${_money.formatPlain(updated.salary)}/yr.',
+                'Your hard work at ${updated.jobName} has paid off! You have been promoted to ${result.newTitle} with a new salary of ${_money.format(updated.salary)}/yr.',
             accepted: true,
           );
           state = GameLogger.addLog(
@@ -460,7 +460,7 @@ class WorkEngine {
             type: WorkPromptType.promotionResult,
             title: 'Promotion!',
             description:
-                'Your request was approved! You have been promoted to ${result.newTitle} at ${employment.jobName} with a salary of ${_money.formatPlain(result.employment.salary)}/yr.',
+                'Your request was approved! You have been promoted to ${result.newTitle} at ${employment.jobName} with a salary of ${_money.format(result.employment.salary)}/yr.',
             accepted: true,
           ),
         ),

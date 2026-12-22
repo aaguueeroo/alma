@@ -64,7 +64,7 @@ class WorkTab extends StatelessWidget {
             name: state.lifeData['name'] as String? ?? 'Unknown',
             subtitle: subtitle,
             detail: totalSalary > 0
-                ? l10n.salaryAmount(money.formatPlain(totalSalary))
+                ? l10n.salaryAmount(money.format(totalSalary))
                 : '',
           ),
           kVerticalGap24,
@@ -286,7 +286,7 @@ class _EmploymentCard extends StatelessWidget {
               ),
               kVerticalGap8,
               Text(
-                '${l10n.jobLevel(employment.currentLevel)} • ${l10n.jobSalary(money.formatPlain(employment.salary))}',
+                '${l10n.jobLevel(employment.currentLevel)} • ${l10n.jobSalary(money.format(employment.salary))}',
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),

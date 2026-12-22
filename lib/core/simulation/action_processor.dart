@@ -114,6 +114,7 @@ class ActionProcessor {
       message: LogNarratives.lifeTurnedAge(state.age),
       category: LogCategory.life,
     );
+    state = storeEngine?.wearOut(state) ?? state;
     state = educationEngine.checkAutoEnrollment(state);
     final yearEndEvent = eventEngine.checkTriggers(
       state,

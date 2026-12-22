@@ -153,7 +153,7 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
           ),
           kHorizontalGap8,
           Text(
-            ref.watch(moneyFormatterProvider).formatPlain(state.money),
+            ref.watch(moneyFormatterProvider).format(state.money),
             style: Theme.of(context).textTheme.titleMedium,
           ),
         ],
