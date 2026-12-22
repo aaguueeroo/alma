@@ -94,4 +94,4 @@ Follows the screens the game already has (Obsidian and Ivory theme, the theme's 
 - **Not included on purpose:** reduce motion, sound, themes and languages (the game has one theme, one language and no sound). Haptics is a placeholder row until the game has haptics; when it does, the row becomes a real switch.
 - **Debug button:** hidden by default so players never see a testing tool. The debug routes still exist; only the entry icon is hidden.
 - **Delete all data is not offered inside a life:** deleting the life being played would leave the life screen without its data.
-- **Text size** is applied once, at the app's root, so every screen follows it. Screens must not set their own text scale. It multiplies the device's own font size, never replaces it.
+- **Text size** is applied once, at the app's root, so every screen follows it. Screens must not set their own text scale. The one exception is the life screen's bottom bar, capped at the normal scale because its five labels would break mid-word. It multiplies the device's own font size, never replaces it.

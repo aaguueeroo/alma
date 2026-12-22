@@ -130,7 +130,11 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
             ),
           ],
         ),
-        bottomNavigationBar: _buildBottomNav(context, l10n),
+        // Five labels share the width: larger text would break them mid-word.
+        bottomNavigationBar: MediaQuery.withClampedTextScaling(
+          maxScaleFactor: 1,
+          child: _buildBottomNav(context, l10n),
+        ),
       ),
     );
   }

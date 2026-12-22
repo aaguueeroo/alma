@@ -8,6 +8,7 @@ import 'package:alma/core/models/soul.dart';
 import 'package:alma/l10n/app_localizations.dart';
 import 'package:alma/providers/soul/soul_controller.dart';
 import 'package:alma/ui/shared/back_button_leading.dart';
+import 'package:alma/ui/shared/confirm_dialog.dart';
 import 'package:alma/ui/shared/loading_widget.dart';
 import 'package:alma/ui/debug/widgets/debug_app_bar_button.dart';
 
@@ -72,31 +73,16 @@ class _SaveSlotsScreenState extends ConsumerState<SaveSlotsScreen> {
     }
   }
 
-  void _showDeleteDialog(Soul soul) {
+  Future<void> _showDeleteDialog(Soul soul) async {
     final l10n = AppLocalizations.of(context)!;
-    showDialog<void>(
-      context: context,
-      builder: (BuildContext context) => AlertDialog(
-        title: Text(l10n.deleteSoul),
-        content: Text(l10n.confirmDelete),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(l10n.cancel),
-          ),
-          TextButton(
-            onPressed: () {
-              ref.read(soulControllerProvider.notifier).deleteSoul(soul.id);
-              Navigator.of(context).pop();
-            },
-            child: Text(
-              l10n.confirm,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
-            ),
-          ),
-        ],
-      ),
+    final bool confirmed = await ConfirmDialog.show(
+      context,
+      title: l10n.deleteSoul,
+      message: l10n.confirmDelete,
+      confirmLabel: l10n.confirm,
     );
+    if (!confirmed || !mounted) return;
+    await ref.read(soulControllerProvider.notifier).deleteSoul(soul.id);
   }
 }
 

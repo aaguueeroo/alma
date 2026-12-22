@@ -31,6 +31,8 @@ class TextSizeRow extends ConsumerWidget {
             showSelectedIcon: false,
             // The default fill is the card's own colour.
             style: SegmentedButton.styleFrom(
+              // Keeps each label on one line on small phones with Large text.
+              padding: const EdgeInsets.symmetric(horizontal: kSpacing4),
               selectedBackgroundColor: colorScheme.primary,
               selectedForegroundColor: colorScheme.onPrimary,
             ),
