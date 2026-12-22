@@ -361,6 +361,218 @@ Log lines, as functions in `LogNarratives`:
 | Home gym | a home gym | Weights and a bench at home. Rain is no longer an excuse. |
 | Garden | a garden | Tomatoes in summer, weeds all year and a quiet place to sit. |
 
+## Design
+
+**Who and when:** someone between two years of a life, phone in one hand, who has some money and wants to know: what can I get, what does it do for me, can I afford it. Phone, portrait, one theme. The store looks like the life tabs: dark cards, ivory text, no pictures, no colour per shelf.
+
+### Flow
+
+```
+Life ──store icon──▶ Store ──tap an item──▶ Item ──Buy / Rent / Sign Up──▶ Confirm (dialog)
+                       │                                                      │ done
+                       │◀───── back on the same shelf, message at the bottom ─┘
+                       └──My Things──▶ My Things ──Sell / Move Out / Cancel──▶ Confirm (dialog) ──▶ My Things
+```
+
+Store, item and My Things are full screens, so there is room for large text and the money is never covered by another screen. Only confirmations are dialogs, as elsewhere in the game. Routes: `/life/store`, `/life/store/item/:itemId`, `/life/store/my-things`.
+
+**The same on the three screens:**
+
+- App bar with the standard back arrow that Flutter adds (it already has its screen reader label) and the title. Keep `DebugAppBarButton` as today on the store screen.
+- **Money bar** fixed under the app bar, never scrolls away: wallet icon (`account_balance_wallet_outlined`, as on the life screen) and `storeMoney` in `titleMedium`, on `surface`, with an `outlineVariant` line below. It changes as soon as something is bought or sold.
+- Content scrolls with `kPaddingScreen`; 8 between cards, 24 between groups.
+- **Bottom bar** in the Scaffold's `bottomNavigationBar` slot: `kPaddingAll16` and `SafeArea`. In that slot, a message at the bottom sits above the button and never covers it.
+
+### Store screen
+
+**Purpose:** see what there is and what is within reach.
+
+```
+[←  Store]
+[wallet  You have $3,200]                       fixed
+[Home] [Work] [Study] [Health]                  fixed, chips, scroll sideways
+[Laptop                               $1,500]   card
+[Work performance +3 • Study performance +2 ]
+[Professional tools                   $3,000]   card, locked
+[Work performance +4                        ]
+[lock  Unlocks as an adult                  ]
+...
+[My Things]                                     fixed at the bottom, OutlinedButton, full width
+```
+
+- **Shelves:** one at a time, chosen with chips that look like `RelationFilterChipsWidget` (`FilterChip` with its check mark, in a sideways scrolling row, no fixed height). One is always selected; tapping it again does nothing. The store opens on the first shelf with an item the life stage has unlocked, so a child starts on Study and not on a shelf where everything is locked. The chosen shelf and its scroll position are kept while the store is open. Changing shelf starts at the top.
+- **Order in a shelf:** the catalogue's order, always. Items don't move when they are bought or unlocked.
+- **Item card** (`StoreItemTileWidget`, a theme `Card` with `InkWell`, padding 16, whole card tappable, at least 48 high):
+  1. Name (`titleMedium`) on the left; cost (`labelLarge`) on the right: the price or, without one, `storeAmountPerYear`. If both don't fit on one line, the cost goes under the name (`Wrap`, `spaceBetween`).
+  2. Effects (`bodySmall`), joined with " • " as on the job card.
+  3. The status line, only when there is one: 16 px icon and text (`bodySmall`).
+
+The description and the rest are on the item's screen.
+
+| State | Card | Name | Cost | Status line |
+|:--|:--|:--|:--|:--|
+| Can be bought | filled, as every card | `onSurface` | `onSurface` | none |
+| Not enough money | filled | `onSurface` | `onSurfaceVariant` | wallet icon and the money reason, `onSurfaceVariant` |
+| Needs a home, or more spaces | filled | `onSurface` | `onSurfaceVariant` | `home_outlined` and the reason, `onSurfaceVariant` |
+| Locked by life stage | not filled: `surface` with a 1 px `outlineVariant` border | `onSurfaceVariant` | `onSurfaceVariant` | `lock_outline` and the stage reason, `onSurfaceVariant` |
+| Owned, living here, member | filled | `onSurface` | `onSurfaceVariant` | `check_circle_outline` and the status, both in `secondary` (gold) |
+
+Every state opens the item's screen: what is locked is worth reading about. Never use the 38% opacity of disabled tiles here, because the texts have to be read.
+
+### Item screen
+
+**Purpose:** decide whether it's worth it. The app bar's title stays `store`; the item's name is in the content, where it can wrap.
+
+```
+[←  Store]
+[wallet  You have $19,500]                fixed
+Car                                       headlineSmall, header
+Object                                    labelMedium
+No more waiting for the bus, so more…     narrativeBodyLarge
+
+[Price                          $18,000]  card with facts
+[Yearly cost              $1,200 a year]
+[Lasts                         10 years]
+
+[Each year                             ]  card with effects
+[8 more free days                      ]
+[You get the extra days from next year.]
+
+[Buy]                                     fixed at the bottom
+```
+
+- **Facts card:** one `StoreFactRowWidget` per fact that applies, in this order: price, rent / upkeep / yearly cost, lasts, spaces. Label `bodyMedium` in `onSurfaceVariant` on the left, value `bodyMedium` in `onSurface` on the right; the value goes under the label when they don't fit. A home has `storeSpacesHint` under its spaces (`bodySmall`). A home object that requires a kind of home always shows `storeNeedsHomeKind` under its spaces, also when you can buy it.
+- **Effects card:** `storeEffectsLabel` (`titleSmall`), one effect per line (`bodyMedium`), then `storeEffectNotAdded` when it applies and the hint (`bodySmall`). An expired effect shows `storeEffectExpired`. No green or red: the number and its sign say it. No card when the item has no effects.
+- **Bottom bar,** one of these:
+  - *Can be bought:* `ElevatedButton`, full width: `storeBuy`, `storeRent` or `storeSignUp`. Opens the confirmation.
+  - *Can't be bought:* no button. In its place, a panel with the same icon and reason as the card (`StoreItemStatusWidget`: `surfaceContainerHighest`, radius 12, padding 16, `bodyMedium` in `onSurface`). A greyed-out button would say no without saying why.
+  - *Already yours:* the same panel with the status in gold and, under it, an `OutlinedButton` `storeMyThings`, where it can be sold or cancelled. Coming from here, back returns to the item.
+
+### Confirmations
+
+All use one dialog, `StoreConfirmDialogWidget`, built on `AlertDialog`:
+
+```
+┌──────────────────────────────────┐
+│ Move into a rented flat?         │ ┐
+│ The rent is $9,000, paid at…     │ │ scrolls as one,
+│ Your house will be sold for…     │ │ with a scrollbar
+│ These don't fit in the new home… │ │ when it doesn't fit
+│  • Home gym: $6,000              │ │
+│  • Garden: $4,500                │ │
+│ These move with you: study room. │ │
+│                                  │ │
+│ You'll have $301,500 left.       │ ┘
+│              [Stay]  [Move Home] │   always visible
+└──────────────────────────────────┘
+```
+
+- **Always-visible buttons:** the title goes inside the scrolling content, as its first line (`titleLarge`, marked as a header), and is also passed as `semanticLabel`. Then a long title at a large text size never squeezes the rest. The content is a `Scrollbar` with `thumbVisibility: true` around a `SingleChildScrollView`, sharing a controller: the bar only shows when something is hidden, and tells the player there is more to read before confirming. The buttons are the dialog's `actions`, outside the scroll.
+- **Content:** the lines of the Copy section in their order, `bodyMedium`, 12 between them. Sold objects are bullet rows like the log's (4 px dot, 8 between rows), and wrap. The last line (`storeMoneyAfter`, `storeLeaveTotal`) stands apart: 16 above it, `titleMedium`.
+- **Buttons:** `TextButton`, dismiss first and confirm last, as in the game's other dialogs. The confirm text is in `secondary` with weight 600. If they don't fit side by side they stack with the confirm button on top (`actionsOverflowDirection: VerticalDirection.up`), 8 apart. Don't use the theme's `error` for Sell: as text it is too dark to read (3:1).
+- **Behaviour:** tapping outside or going back means no. The confirm button closes the dialog before anything else, so two quick taps can't buy twice.
+
+Moving out of or selling a home uses the same dialog with its own lines.
+
+### My Things
+
+**Purpose:** see what you have, what it does and what it costs to keep, and let go of it.
+
+```
+[←  My Things]
+[wallet  You have $3,200]                 fixed
+Total yearly cost: $9,600                 titleMedium
+
+Home                                      section title, header
+[Rented flat                           ]  card
+[▪▫  1 of 2 spaces used, 1 free        ]
+[Stress −2                             ]
+[Rent                    $9,000 a year ]
+[                           [Move Out] ]
+
+Objects
+[Laptop                                ]  card
+[Work performance +3 • Study perfor…   ]
+[3 years left                          ]
+[Sells for $450                 [Sell] ]
+
+Memberships
+[Gym membership                        ]  card
+[Physical health +1 • Health declines… ]
+[Yearly cost               $600 a year ]
+[                  [Cancel Membership] ]
+```
+
+- **Total** first: `storeTotalYearlyCost` or `storeNoYearlyCosts`.
+- **Section titles** like `LogPreviewSection`'s (`titleMedium`, weight 600). A section with nothing in it isn't shown, except Home.
+- **Owned card** (`OwnedItemCardWidget`, one for the three sections): name (`titleMedium`), effects (`bodySmall`, wrapping, never cut), then only the lines that apply: spaces, spaces taken (`storeTakesSpaces`), rent / upkeep / yearly cost (`StoreFactRowWidget`), years left. The last row has `storeSellsFor` on the left and the button on the right, so the amount is next to the action; the button goes under it when they don't fit. The card itself isn't tappable.
+- **Button:** `OutlinedButton` as wide as its text, with `minimumSize` 88 × 48 (the theme's fills the width).
+- **Spaces** (`HomeSpacesWidget`): one 12 px square per space, 4 apart, radius 2, wrapping onto more lines if a mod has many. Used ones are filled with `secondary`; free ones only have a 1 px `onSurfaceVariant` border. The text (`storeSpacesUsed`) always goes under them and the squares are hidden from the screen reader.
+- **Family home:** the Home card shows `storeFamilyHome`, `storeFamilyHomeDescription` and no button.
+- **Order:** objects and memberships in the order bought.
+- **Empty** (no objects or memberships): the Home card, whatever the home is, then a message panel with `storeMyThingsEmpty`, and `storeGoToStore` as an `OutlinedButton` under it, which goes back to the shelves (closing the item's screen if you came from it).
+
+### After buying, selling or cancelling
+
+- After buying, renting or signing up, the player is back on the shelf they were on: the item now says it's theirs, the money bar has the new amount, and a `SnackBar` shows the log line. After selling, leaving or cancelling, they stay in My Things and the card is gone.
+- When an action writes several log lines, the message shows only its main one: the new home when moving, "sold" or "moved out" when leaving a home. The dialog has just explained the rest, and the log keeps every line.
+- The message has no button and lasts 6 seconds. A new one replaces the one showing. It never covers the bottom bar.
+- No sounds, confetti or number animations.
+
+### Empty, loading, error, closed
+
+- **Loading:** load the catalogue with the life, so the store opens already filled. If it isn't ready, `LoadingWidget` under the money bar, with no chips or bottom bar until the items are there.
+- **Error:** `storeLoadError` centred, with an `OutlinedButton` `retry` under it. The money bar stays.
+- **Closed** (event waiting, or after death): the same layout with `storeClosedEvent` or `storeClosedDeath` and no button. No shelves or My Things. The item and My Things screens return to it if the store closes while they are open.
+- **Empty shelf** (mods): the message panel with `storeShelfEmpty`; the chips stay.
+- **Message panel:** the log's empty message box (`_EmptyLogMessage` in `log_preview_section.dart`), taken out into `lib/ui/shared/empty_message_widget.dart` and used in both places.
+
+### Log type
+
+- New value `store` in `LogCategory`. Its filter, `storeLogFilter`, goes after Social and before Event: All, Life, Education, Work, Health, Social, **Store**, Event. The areas of life stay together and events close the row.
+- It needs no colour or icon: no log type has one, and lines are told apart by the filter.
+- Store lines show in the life log and not in the logs of the Work, Education and Health tabs.
+
+### Accessibility
+
+- **Text size:** nothing has a fixed height, a maximum number of lines or an ellipsis. Everything grows and wraps up to 200%, also at 320 px wide. Only the content scrolls; the money bar, chips and bottom bar are kept to a line or a button each so there is room left for it.
+- **Touch:** every button and chip is at least 48 × 48, including what surrounds the chip. Buttons are 8 or more apart.
+- **Contrast:** use only the pairs named here, all 4.5:1 or more: `onSurface` 11:1, `secondary` 6:1 and `onSurfaceVariant` 4.9:1 on a card. `outline`, `outlineVariant` and `error` are never used for text.
+- **Never only colour:** each state has its icon and its text; a selected chip has its check mark.
+- **Screen reader:**
+  - An item card is one button read with `storeItemSemantics`; everything inside it is hidden from the reader, including icons. The locked panel on the item's screen reads `storeItemLocked` before the reason.
+  - Buttons in My Things read `storeSellSemantics`, `storeCancelSemantics` or `storeMoveOutSemantics`. Each fact row is read as one, label and value.
+  - Section titles, the item's name and the dialog's title are headers. The wallet and status icons are hidden from the reader.
+  - The `SnackBar` announces the result by itself; don't announce the money bar too.
+- **Motion:** only the platform's own transitions.
+
+### Changes to existing screens
+
+- **Life screen:** the store icon stays where it is. Only the currency symbol changes.
+- **Life summary** (`life_summary_screen.dart`) **and past life** (`past_life_detail_screen.dart`): the Store filter in the log.
+- **Log dialog** (`log_preview_section.dart`): its chips sit in a row 40 px high, which cuts large text and is under the 48 px of a comfortable touch. Use a sideways scrolling `Row` without a fixed height, as in `RelationFilterChipsWidget`.
+
+### Widgets
+
+Screens in `lib/ui/life/store/`: `store_screen.dart` (replaces `store_placeholder_screen.dart`, which is deleted), `store_item_screen.dart`, `my_things_screen.dart`.
+
+New, one per file, in `lib/ui/life/store/widgets/`:
+
+| Widget | What it is |
+|:--|:--|
+| `StoreMoneyBarWidget` | fixed money line |
+| `StoreShelfChipsWidget` | the four shelves |
+| `StoreItemTileWidget` | item card on a shelf, with its states |
+| `StoreStatusLineWidget` | icon and reason or status, used by the card and the panel |
+| `StoreItemStatusWidget` | panel in place of the button on the item's screen |
+| `StoreFactRowWidget` | label and value |
+| `StoreEffectsCardWidget` | "Each year" card |
+| `StoreConfirmDialogWidget` | every confirmation |
+| `OwnedItemCardWidget` | card in My Things |
+| `HomeSpacesWidget` | squares and text for the spaces |
+
+Shared: `EmptyMessageWidget` (moved, above). Reused: `LoadingWidget`, `DebugAppBarButton`, the theme's `Card`, buttons and dialog, `spacing.dart` and `sizing.dart`. `ActionTileWidget`, `LifeActionTileWidget` and `SectionCardWidget` are the model for the look but aren't reused: the first two are built around a cost in days and grey out what is disabled, and the third around a percentage. No new colours, text styles or other tokens.
+
 ## How to test
 
 Automated: `flutter analyze`, `flutter test` (the store's engine has unit tests for every rule above).
@@ -378,6 +590,16 @@ By hand, in a new life (the debug screen can set money and age):
 9. Close and reopen the app mid-life: everything owned is still there.
 10. Open a life saved before the store existed: it loads, nothing owned.
 
+Design checks:
+
+1. As a child the store opens on Study; as an adult, on Home. Items keep their place after buying one.
+2. See every state of an item: can be bought, not enough money, needs a home, locked, owned. Each has its text and icon, opens its screen, and shows the reason there instead of a button.
+3. On the smallest phone (320 px wide) with text at 200%: nothing is cut on the store, an item, My Things and the log filters; prices and buttons move under their text when they don't fit.
+4. In the same conditions, move from a house with several home objects to a rented flat: the text scrolls with a visible scrollbar, both buttons are visible all the time, and the title can be scrolled away.
+5. The money is visible on the store, the item and My Things while scrolling, and changes at once after buying and selling. The message at the bottom doesn't cover a button.
+6. Tap a confirm button twice quickly: it is bought once.
+7. With the screen reader: an item is read as one (name, cost, status), every Sell button says what it sells, and the result of buying is read aloud.
+
 ---
 
 ## Context for agents
@@ -386,5 +608,6 @@ By hand, in a new life (the debug screen can set money and age):
 - **Decided by the team lead:** furniture lasts for life; objects sell at half price; no general cost of living; every number in the catalogue is a first guess to tune.
 - **Saved state** lives in the life's free data map (`LifeState.lifeData`, key `store`), not in a new field of `life.dart`: the founder has uncommitted arcade mode changes to that file. Move it to a typed field once those land.
 - **Events about store objects** are a later part: wait for the event stories work (branch `feature/event-stories`). Until then nothing here touches `assets/data/events*`, the event engine or the relationships code.
+- **Design, what must not change:** confirmations keep their title inside the scroll and their buttons outside it, or large text hides the buttons. Items that can't be bought stay readable and tappable. The bottom bars stay in the `bottomNavigationBar` slot, or messages cover them. The theme's elevated and outlined buttons ask for the full width, so a button beside a text needs its own `minimumSize`.
 - **Country:** the life's country comes from its template (`templateId` → `LifeTemplate.country`). The rest of the game still loads the `default` country config.
 - **Money so far:** before the store nothing cost money. Salaries are 16,000–55,000 a year at entry level, up to ×2.5 with promotions.
