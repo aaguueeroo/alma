@@ -59,6 +59,8 @@ class DebugEventTile extends ConsumerWidget {
         'becomes${c.relationshipTypeChanges}',
       if (c.relationshipEnds.isNotEmpty) 'ends${c.relationshipEnds}',
       if (c.cohabitingChanges.isNotEmpty) 'cohabits${c.cohabitingChanges}',
+      for (final MapEntry(:key, :value) in c.newPeople.entries)
+        'new $key (${value.relationshipTypeId})',
       if (c.castDeaths.isNotEmpty) 'dies${c.castDeaths}',
       if (c.causesDeath) 'you die',
       if (c.unlockEventId != null) 'unlocks ${c.unlockEventId}',

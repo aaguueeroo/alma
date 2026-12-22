@@ -11,6 +11,7 @@ import 'package:alma/core/models/life.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/event_fixtures.dart';
+import '../../helpers/social_engine_fixture.dart';
 
 const Map<String, dynamic> _oldEvent = {
   'id': 'old_event',
@@ -45,7 +46,7 @@ void main() {
           ..['pendingEvent'] = _oldEvent;
     final LifeState loaded = LifeState.fromJson(saved);
     final EventEngine engine =
-        EventEngine(probabilityEngine: ProbabilityEngine(), eventChance: 1)
+        EventEngine(probabilityEngine: ProbabilityEngine(), socialEngine: buildSocialEngine(), eventChance: 1)
           ..loadEvents([
             buildEvent(
               id: 'follow_up',
@@ -61,7 +62,7 @@ void main() {
       SeededRandom(1),
     );
     expect(after.logs.single.message, 'You paid.');
-    expect(engine.checkTriggers(after, SeededRandom(1))?.id, 'follow_up');
+    expect(engine.checkTriggers(after, SeededRandom(1)).pendingEvent?.id, 'follow_up');
   });
 
   test('a waiting event and its unlocks survive a save', () {

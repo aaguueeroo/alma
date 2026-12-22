@@ -11,13 +11,15 @@ import 'package:alma/core/models/skill.dart';
 import 'package:alma/core/models/hidden_metrics.dart';
 import 'package:alma/app/constants/time_constants.dart';
 
+import '../../helpers/social_engine_fixture.dart';
+
 void main() {
   late EventEngine eventEngine;
   late SeededRandom rng;
 
   setUp(() {
     eventEngine = EventEngine(
-      probabilityEngine: ProbabilityEngine(),
+      probabilityEngine: ProbabilityEngine(), socialEngine: buildSocialEngine(),
       eventChance: 1,
     );
     rng = SeededRandom(12345);
@@ -78,13 +80,13 @@ void main() {
       final stateAlreadyTriggered = createTestState(
         eventIdsTriggeredThisYear: ['once_per_year'],
       );
-      expect(eventEngine.checkTriggers(stateFresh, rng), isNotNull);
+      expect(eventEngine.checkTriggers(stateFresh, rng).pendingEvent, isNotNull);
       expect(
         eventEngine.checkTriggers(
           stateAlreadyTriggered,
           rng,
           triggerPhaseFilter: EventTriggerPhase.afterAction,
-        ),
+        ).pendingEvent,
         isNull,
       );
     });
@@ -101,12 +103,12 @@ void main() {
         state,
         rng,
         triggerPhaseFilter: EventTriggerPhase.afterAction,
-      );
+      ).pendingEvent;
       final resultYearEnd = eventEngine.checkTriggers(
         state,
         rng,
         triggerPhaseFilter: EventTriggerPhase.yearEnd,
-      );
+      ).pendingEvent;
       expect(resultAfterAction?.id, 'after_action');
       expect(resultYearEnd?.id, 'year_end_event');
     });
@@ -127,13 +129,13 @@ void main() {
       final stateAlreadyTriggeredInLife = createTestState(
         eventIdsTriggeredInLife: ['once_per_life'],
       );
-      expect(eventEngine.checkTriggers(stateNeverTriggered, rng), isNotNull);
+      expect(eventEngine.checkTriggers(stateNeverTriggered, rng).pendingEvent, isNotNull);
       expect(
         eventEngine.checkTriggers(
           stateAlreadyTriggeredInLife,
           rng,
           triggerPhaseFilter: EventTriggerPhase.afterAction,
-        ),
+        ).pendingEvent,
         isNull,
       );
     });

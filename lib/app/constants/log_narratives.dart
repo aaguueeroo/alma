@@ -49,7 +49,8 @@ class LogNarratives {
       'You earned \$$salary from your work at $jobName.';
 
   // --- Social ---
-  static String socialPersonDied(String npcName) => '$npcName died.';
+  static String socialPersonDied(String role, String name) =>
+      'Your $role, $name, died.';
   static String socialMetNpc(String npcName, String typeLabel) =>
       'You met $npcName, a new $typeLabel.';
   static String socialActionDeclined(String npcName, String actionName) =>

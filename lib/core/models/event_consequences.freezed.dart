@@ -15,7 +15,9 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$EventConsequences {
 
- Map<SkillType, int> get skillChanges; Map<HiddenMetricType, double> get hiddenMetricChanges; int get healthChange; int get moneyChange; Map<TraitType, double> get traitChance;/// Cast slot name to the change in that relationship's value.
+ Map<SkillType, int> get skillChanges; Map<HiddenMetricType, double> get hiddenMetricChanges; int get healthChange; int get moneyChange; Map<TraitType, double> get traitChance;/// Slot name to someone who enters the life with this outcome. The rest of
+/// the outcome can name that slot like the ones of the event's cast.
+ Map<String, EventNewPerson> get newPeople;/// Cast slot name to the change in that relationship's value.
  Map<String, int> get relationshipChanges;/// Cast slot name to the type that relationship becomes.
  Map<String, String> get relationshipTypeChanges;/// Cast slot names of the people who leave the player's life.
  List<String> get relationshipEnds;/// Cast slot name to whether that person lives with the player from now on.
@@ -35,16 +37,16 @@ $EventConsequencesCopyWith<EventConsequences> get copyWith => _$EventConsequence
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventConsequences&&const DeepCollectionEquality().equals(other.skillChanges, skillChanges)&&const DeepCollectionEquality().equals(other.hiddenMetricChanges, hiddenMetricChanges)&&(identical(other.healthChange, healthChange) || other.healthChange == healthChange)&&(identical(other.moneyChange, moneyChange) || other.moneyChange == moneyChange)&&const DeepCollectionEquality().equals(other.traitChance, traitChance)&&const DeepCollectionEquality().equals(other.relationshipChanges, relationshipChanges)&&const DeepCollectionEquality().equals(other.relationshipTypeChanges, relationshipTypeChanges)&&const DeepCollectionEquality().equals(other.relationshipEnds, relationshipEnds)&&const DeepCollectionEquality().equals(other.cohabitingChanges, cohabitingChanges)&&const DeepCollectionEquality().equals(other.castDeaths, castDeaths)&&(identical(other.relationshipTargetId, relationshipTargetId) || other.relationshipTargetId == relationshipTargetId)&&(identical(other.relationshipChange, relationshipChange) || other.relationshipChange == relationshipChange)&&(identical(other.unlockEventId, unlockEventId) || other.unlockEventId == unlockEventId)&&(identical(other.causesDeath, causesDeath) || other.causesDeath == causesDeath)&&const DeepCollectionEquality().equals(other.moralImpactTemplates, moralImpactTemplates));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventConsequences&&const DeepCollectionEquality().equals(other.skillChanges, skillChanges)&&const DeepCollectionEquality().equals(other.hiddenMetricChanges, hiddenMetricChanges)&&(identical(other.healthChange, healthChange) || other.healthChange == healthChange)&&(identical(other.moneyChange, moneyChange) || other.moneyChange == moneyChange)&&const DeepCollectionEquality().equals(other.traitChance, traitChance)&&const DeepCollectionEquality().equals(other.newPeople, newPeople)&&const DeepCollectionEquality().equals(other.relationshipChanges, relationshipChanges)&&const DeepCollectionEquality().equals(other.relationshipTypeChanges, relationshipTypeChanges)&&const DeepCollectionEquality().equals(other.relationshipEnds, relationshipEnds)&&const DeepCollectionEquality().equals(other.cohabitingChanges, cohabitingChanges)&&const DeepCollectionEquality().equals(other.castDeaths, castDeaths)&&(identical(other.relationshipTargetId, relationshipTargetId) || other.relationshipTargetId == relationshipTargetId)&&(identical(other.relationshipChange, relationshipChange) || other.relationshipChange == relationshipChange)&&(identical(other.unlockEventId, unlockEventId) || other.unlockEventId == unlockEventId)&&(identical(other.causesDeath, causesDeath) || other.causesDeath == causesDeath)&&const DeepCollectionEquality().equals(other.moralImpactTemplates, moralImpactTemplates));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(skillChanges),const DeepCollectionEquality().hash(hiddenMetricChanges),healthChange,moneyChange,const DeepCollectionEquality().hash(traitChance),const DeepCollectionEquality().hash(relationshipChanges),const DeepCollectionEquality().hash(relationshipTypeChanges),const DeepCollectionEquality().hash(relationshipEnds),const DeepCollectionEquality().hash(cohabitingChanges),const DeepCollectionEquality().hash(castDeaths),relationshipTargetId,relationshipChange,unlockEventId,causesDeath,const DeepCollectionEquality().hash(moralImpactTemplates));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(skillChanges),const DeepCollectionEquality().hash(hiddenMetricChanges),healthChange,moneyChange,const DeepCollectionEquality().hash(traitChance),const DeepCollectionEquality().hash(newPeople),const DeepCollectionEquality().hash(relationshipChanges),const DeepCollectionEquality().hash(relationshipTypeChanges),const DeepCollectionEquality().hash(relationshipEnds),const DeepCollectionEquality().hash(cohabitingChanges),const DeepCollectionEquality().hash(castDeaths),relationshipTargetId,relationshipChange,unlockEventId,causesDeath,const DeepCollectionEquality().hash(moralImpactTemplates));
 
 @override
 String toString() {
-  return 'EventConsequences(skillChanges: $skillChanges, hiddenMetricChanges: $hiddenMetricChanges, healthChange: $healthChange, moneyChange: $moneyChange, traitChance: $traitChance, relationshipChanges: $relationshipChanges, relationshipTypeChanges: $relationshipTypeChanges, relationshipEnds: $relationshipEnds, cohabitingChanges: $cohabitingChanges, castDeaths: $castDeaths, relationshipTargetId: $relationshipTargetId, relationshipChange: $relationshipChange, unlockEventId: $unlockEventId, causesDeath: $causesDeath, moralImpactTemplates: $moralImpactTemplates)';
+  return 'EventConsequences(skillChanges: $skillChanges, hiddenMetricChanges: $hiddenMetricChanges, healthChange: $healthChange, moneyChange: $moneyChange, traitChance: $traitChance, newPeople: $newPeople, relationshipChanges: $relationshipChanges, relationshipTypeChanges: $relationshipTypeChanges, relationshipEnds: $relationshipEnds, cohabitingChanges: $cohabitingChanges, castDeaths: $castDeaths, relationshipTargetId: $relationshipTargetId, relationshipChange: $relationshipChange, unlockEventId: $unlockEventId, causesDeath: $causesDeath, moralImpactTemplates: $moralImpactTemplates)';
 }
 
 
@@ -55,7 +57,7 @@ abstract mixin class $EventConsequencesCopyWith<$Res>  {
   factory $EventConsequencesCopyWith(EventConsequences value, $Res Function(EventConsequences) _then) = _$EventConsequencesCopyWithImpl;
 @useResult
 $Res call({
- Map<SkillType, int> skillChanges, Map<HiddenMetricType, double> hiddenMetricChanges, int healthChange, int moneyChange, Map<TraitType, double> traitChance, Map<String, int> relationshipChanges, Map<String, String> relationshipTypeChanges, List<String> relationshipEnds, Map<String, bool> cohabitingChanges, List<String> castDeaths, String? relationshipTargetId, int relationshipChange, String? unlockEventId, bool causesDeath, List<MoralImpactTemplate> moralImpactTemplates
+ Map<SkillType, int> skillChanges, Map<HiddenMetricType, double> hiddenMetricChanges, int healthChange, int moneyChange, Map<TraitType, double> traitChance, Map<String, EventNewPerson> newPeople, Map<String, int> relationshipChanges, Map<String, String> relationshipTypeChanges, List<String> relationshipEnds, Map<String, bool> cohabitingChanges, List<String> castDeaths, String? relationshipTargetId, int relationshipChange, String? unlockEventId, bool causesDeath, List<MoralImpactTemplate> moralImpactTemplates
 });
 
 
@@ -72,14 +74,15 @@ class _$EventConsequencesCopyWithImpl<$Res>
 
 /// Create a copy of EventConsequences
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? skillChanges = null,Object? hiddenMetricChanges = null,Object? healthChange = null,Object? moneyChange = null,Object? traitChance = null,Object? relationshipChanges = null,Object? relationshipTypeChanges = null,Object? relationshipEnds = null,Object? cohabitingChanges = null,Object? castDeaths = null,Object? relationshipTargetId = freezed,Object? relationshipChange = null,Object? unlockEventId = freezed,Object? causesDeath = null,Object? moralImpactTemplates = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? skillChanges = null,Object? hiddenMetricChanges = null,Object? healthChange = null,Object? moneyChange = null,Object? traitChance = null,Object? newPeople = null,Object? relationshipChanges = null,Object? relationshipTypeChanges = null,Object? relationshipEnds = null,Object? cohabitingChanges = null,Object? castDeaths = null,Object? relationshipTargetId = freezed,Object? relationshipChange = null,Object? unlockEventId = freezed,Object? causesDeath = null,Object? moralImpactTemplates = null,}) {
   return _then(_self.copyWith(
 skillChanges: null == skillChanges ? _self.skillChanges : skillChanges // ignore: cast_nullable_to_non_nullable
 as Map<SkillType, int>,hiddenMetricChanges: null == hiddenMetricChanges ? _self.hiddenMetricChanges : hiddenMetricChanges // ignore: cast_nullable_to_non_nullable
 as Map<HiddenMetricType, double>,healthChange: null == healthChange ? _self.healthChange : healthChange // ignore: cast_nullable_to_non_nullable
 as int,moneyChange: null == moneyChange ? _self.moneyChange : moneyChange // ignore: cast_nullable_to_non_nullable
 as int,traitChance: null == traitChance ? _self.traitChance : traitChance // ignore: cast_nullable_to_non_nullable
-as Map<TraitType, double>,relationshipChanges: null == relationshipChanges ? _self.relationshipChanges : relationshipChanges // ignore: cast_nullable_to_non_nullable
+as Map<TraitType, double>,newPeople: null == newPeople ? _self.newPeople : newPeople // ignore: cast_nullable_to_non_nullable
+as Map<String, EventNewPerson>,relationshipChanges: null == relationshipChanges ? _self.relationshipChanges : relationshipChanges // ignore: cast_nullable_to_non_nullable
 as Map<String, int>,relationshipTypeChanges: null == relationshipTypeChanges ? _self.relationshipTypeChanges : relationshipTypeChanges // ignore: cast_nullable_to_non_nullable
 as Map<String, String>,relationshipEnds: null == relationshipEnds ? _self.relationshipEnds : relationshipEnds // ignore: cast_nullable_to_non_nullable
 as List<String>,cohabitingChanges: null == cohabitingChanges ? _self.cohabitingChanges : cohabitingChanges // ignore: cast_nullable_to_non_nullable
@@ -171,10 +174,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Map<SkillType, int> skillChanges,  Map<HiddenMetricType, double> hiddenMetricChanges,  int healthChange,  int moneyChange,  Map<TraitType, double> traitChance,  Map<String, int> relationshipChanges,  Map<String, String> relationshipTypeChanges,  List<String> relationshipEnds,  Map<String, bool> cohabitingChanges,  List<String> castDeaths,  String? relationshipTargetId,  int relationshipChange,  String? unlockEventId,  bool causesDeath,  List<MoralImpactTemplate> moralImpactTemplates)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Map<SkillType, int> skillChanges,  Map<HiddenMetricType, double> hiddenMetricChanges,  int healthChange,  int moneyChange,  Map<TraitType, double> traitChance,  Map<String, EventNewPerson> newPeople,  Map<String, int> relationshipChanges,  Map<String, String> relationshipTypeChanges,  List<String> relationshipEnds,  Map<String, bool> cohabitingChanges,  List<String> castDeaths,  String? relationshipTargetId,  int relationshipChange,  String? unlockEventId,  bool causesDeath,  List<MoralImpactTemplate> moralImpactTemplates)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _EventConsequences() when $default != null:
-return $default(_that.skillChanges,_that.hiddenMetricChanges,_that.healthChange,_that.moneyChange,_that.traitChance,_that.relationshipChanges,_that.relationshipTypeChanges,_that.relationshipEnds,_that.cohabitingChanges,_that.castDeaths,_that.relationshipTargetId,_that.relationshipChange,_that.unlockEventId,_that.causesDeath,_that.moralImpactTemplates);case _:
+return $default(_that.skillChanges,_that.hiddenMetricChanges,_that.healthChange,_that.moneyChange,_that.traitChance,_that.newPeople,_that.relationshipChanges,_that.relationshipTypeChanges,_that.relationshipEnds,_that.cohabitingChanges,_that.castDeaths,_that.relationshipTargetId,_that.relationshipChange,_that.unlockEventId,_that.causesDeath,_that.moralImpactTemplates);case _:
   return orElse();
 
 }
@@ -192,10 +195,10 @@ return $default(_that.skillChanges,_that.hiddenMetricChanges,_that.healthChange,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Map<SkillType, int> skillChanges,  Map<HiddenMetricType, double> hiddenMetricChanges,  int healthChange,  int moneyChange,  Map<TraitType, double> traitChance,  Map<String, int> relationshipChanges,  Map<String, String> relationshipTypeChanges,  List<String> relationshipEnds,  Map<String, bool> cohabitingChanges,  List<String> castDeaths,  String? relationshipTargetId,  int relationshipChange,  String? unlockEventId,  bool causesDeath,  List<MoralImpactTemplate> moralImpactTemplates)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Map<SkillType, int> skillChanges,  Map<HiddenMetricType, double> hiddenMetricChanges,  int healthChange,  int moneyChange,  Map<TraitType, double> traitChance,  Map<String, EventNewPerson> newPeople,  Map<String, int> relationshipChanges,  Map<String, String> relationshipTypeChanges,  List<String> relationshipEnds,  Map<String, bool> cohabitingChanges,  List<String> castDeaths,  String? relationshipTargetId,  int relationshipChange,  String? unlockEventId,  bool causesDeath,  List<MoralImpactTemplate> moralImpactTemplates)  $default,) {final _that = this;
 switch (_that) {
 case _EventConsequences():
-return $default(_that.skillChanges,_that.hiddenMetricChanges,_that.healthChange,_that.moneyChange,_that.traitChance,_that.relationshipChanges,_that.relationshipTypeChanges,_that.relationshipEnds,_that.cohabitingChanges,_that.castDeaths,_that.relationshipTargetId,_that.relationshipChange,_that.unlockEventId,_that.causesDeath,_that.moralImpactTemplates);}
+return $default(_that.skillChanges,_that.hiddenMetricChanges,_that.healthChange,_that.moneyChange,_that.traitChance,_that.newPeople,_that.relationshipChanges,_that.relationshipTypeChanges,_that.relationshipEnds,_that.cohabitingChanges,_that.castDeaths,_that.relationshipTargetId,_that.relationshipChange,_that.unlockEventId,_that.causesDeath,_that.moralImpactTemplates);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -209,10 +212,10 @@ return $default(_that.skillChanges,_that.hiddenMetricChanges,_that.healthChange,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Map<SkillType, int> skillChanges,  Map<HiddenMetricType, double> hiddenMetricChanges,  int healthChange,  int moneyChange,  Map<TraitType, double> traitChance,  Map<String, int> relationshipChanges,  Map<String, String> relationshipTypeChanges,  List<String> relationshipEnds,  Map<String, bool> cohabitingChanges,  List<String> castDeaths,  String? relationshipTargetId,  int relationshipChange,  String? unlockEventId,  bool causesDeath,  List<MoralImpactTemplate> moralImpactTemplates)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Map<SkillType, int> skillChanges,  Map<HiddenMetricType, double> hiddenMetricChanges,  int healthChange,  int moneyChange,  Map<TraitType, double> traitChance,  Map<String, EventNewPerson> newPeople,  Map<String, int> relationshipChanges,  Map<String, String> relationshipTypeChanges,  List<String> relationshipEnds,  Map<String, bool> cohabitingChanges,  List<String> castDeaths,  String? relationshipTargetId,  int relationshipChange,  String? unlockEventId,  bool causesDeath,  List<MoralImpactTemplate> moralImpactTemplates)?  $default,) {final _that = this;
 switch (_that) {
 case _EventConsequences() when $default != null:
-return $default(_that.skillChanges,_that.hiddenMetricChanges,_that.healthChange,_that.moneyChange,_that.traitChance,_that.relationshipChanges,_that.relationshipTypeChanges,_that.relationshipEnds,_that.cohabitingChanges,_that.castDeaths,_that.relationshipTargetId,_that.relationshipChange,_that.unlockEventId,_that.causesDeath,_that.moralImpactTemplates);case _:
+return $default(_that.skillChanges,_that.hiddenMetricChanges,_that.healthChange,_that.moneyChange,_that.traitChance,_that.newPeople,_that.relationshipChanges,_that.relationshipTypeChanges,_that.relationshipEnds,_that.cohabitingChanges,_that.castDeaths,_that.relationshipTargetId,_that.relationshipChange,_that.unlockEventId,_that.causesDeath,_that.moralImpactTemplates);case _:
   return null;
 
 }
@@ -224,7 +227,7 @@ return $default(_that.skillChanges,_that.hiddenMetricChanges,_that.healthChange,
 @JsonSerializable()
 
 class _EventConsequences implements EventConsequences {
-  const _EventConsequences({final  Map<SkillType, int> skillChanges = const {}, final  Map<HiddenMetricType, double> hiddenMetricChanges = const {}, this.healthChange = 0, this.moneyChange = 0, final  Map<TraitType, double> traitChance = const {}, final  Map<String, int> relationshipChanges = const {}, final  Map<String, String> relationshipTypeChanges = const {}, final  List<String> relationshipEnds = const [], final  Map<String, bool> cohabitingChanges = const {}, final  List<String> castDeaths = const [], this.relationshipTargetId, this.relationshipChange = 0, this.unlockEventId, this.causesDeath = false, final  List<MoralImpactTemplate> moralImpactTemplates = const []}): _skillChanges = skillChanges,_hiddenMetricChanges = hiddenMetricChanges,_traitChance = traitChance,_relationshipChanges = relationshipChanges,_relationshipTypeChanges = relationshipTypeChanges,_relationshipEnds = relationshipEnds,_cohabitingChanges = cohabitingChanges,_castDeaths = castDeaths,_moralImpactTemplates = moralImpactTemplates;
+  const _EventConsequences({final  Map<SkillType, int> skillChanges = const {}, final  Map<HiddenMetricType, double> hiddenMetricChanges = const {}, this.healthChange = 0, this.moneyChange = 0, final  Map<TraitType, double> traitChance = const {}, final  Map<String, EventNewPerson> newPeople = const {}, final  Map<String, int> relationshipChanges = const {}, final  Map<String, String> relationshipTypeChanges = const {}, final  List<String> relationshipEnds = const [], final  Map<String, bool> cohabitingChanges = const {}, final  List<String> castDeaths = const [], this.relationshipTargetId, this.relationshipChange = 0, this.unlockEventId, this.causesDeath = false, final  List<MoralImpactTemplate> moralImpactTemplates = const []}): _skillChanges = skillChanges,_hiddenMetricChanges = hiddenMetricChanges,_traitChance = traitChance,_newPeople = newPeople,_relationshipChanges = relationshipChanges,_relationshipTypeChanges = relationshipTypeChanges,_relationshipEnds = relationshipEnds,_cohabitingChanges = cohabitingChanges,_castDeaths = castDeaths,_moralImpactTemplates = moralImpactTemplates;
   factory _EventConsequences.fromJson(Map<String, dynamic> json) => _$EventConsequencesFromJson(json);
 
  final  Map<SkillType, int> _skillChanges;
@@ -248,6 +251,17 @@ class _EventConsequences implements EventConsequences {
   if (_traitChance is EqualUnmodifiableMapView) return _traitChance;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableMapView(_traitChance);
+}
+
+/// Slot name to someone who enters the life with this outcome. The rest of
+/// the outcome can name that slot like the ones of the event's cast.
+ final  Map<String, EventNewPerson> _newPeople;
+/// Slot name to someone who enters the life with this outcome. The rest of
+/// the outcome can name that slot like the ones of the event's cast.
+@override@JsonKey() Map<String, EventNewPerson> get newPeople {
+  if (_newPeople is EqualUnmodifiableMapView) return _newPeople;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_newPeople);
 }
 
 /// Cast slot name to the change in that relationship's value.
@@ -322,16 +336,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventConsequences&&const DeepCollectionEquality().equals(other._skillChanges, _skillChanges)&&const DeepCollectionEquality().equals(other._hiddenMetricChanges, _hiddenMetricChanges)&&(identical(other.healthChange, healthChange) || other.healthChange == healthChange)&&(identical(other.moneyChange, moneyChange) || other.moneyChange == moneyChange)&&const DeepCollectionEquality().equals(other._traitChance, _traitChance)&&const DeepCollectionEquality().equals(other._relationshipChanges, _relationshipChanges)&&const DeepCollectionEquality().equals(other._relationshipTypeChanges, _relationshipTypeChanges)&&const DeepCollectionEquality().equals(other._relationshipEnds, _relationshipEnds)&&const DeepCollectionEquality().equals(other._cohabitingChanges, _cohabitingChanges)&&const DeepCollectionEquality().equals(other._castDeaths, _castDeaths)&&(identical(other.relationshipTargetId, relationshipTargetId) || other.relationshipTargetId == relationshipTargetId)&&(identical(other.relationshipChange, relationshipChange) || other.relationshipChange == relationshipChange)&&(identical(other.unlockEventId, unlockEventId) || other.unlockEventId == unlockEventId)&&(identical(other.causesDeath, causesDeath) || other.causesDeath == causesDeath)&&const DeepCollectionEquality().equals(other._moralImpactTemplates, _moralImpactTemplates));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventConsequences&&const DeepCollectionEquality().equals(other._skillChanges, _skillChanges)&&const DeepCollectionEquality().equals(other._hiddenMetricChanges, _hiddenMetricChanges)&&(identical(other.healthChange, healthChange) || other.healthChange == healthChange)&&(identical(other.moneyChange, moneyChange) || other.moneyChange == moneyChange)&&const DeepCollectionEquality().equals(other._traitChance, _traitChance)&&const DeepCollectionEquality().equals(other._newPeople, _newPeople)&&const DeepCollectionEquality().equals(other._relationshipChanges, _relationshipChanges)&&const DeepCollectionEquality().equals(other._relationshipTypeChanges, _relationshipTypeChanges)&&const DeepCollectionEquality().equals(other._relationshipEnds, _relationshipEnds)&&const DeepCollectionEquality().equals(other._cohabitingChanges, _cohabitingChanges)&&const DeepCollectionEquality().equals(other._castDeaths, _castDeaths)&&(identical(other.relationshipTargetId, relationshipTargetId) || other.relationshipTargetId == relationshipTargetId)&&(identical(other.relationshipChange, relationshipChange) || other.relationshipChange == relationshipChange)&&(identical(other.unlockEventId, unlockEventId) || other.unlockEventId == unlockEventId)&&(identical(other.causesDeath, causesDeath) || other.causesDeath == causesDeath)&&const DeepCollectionEquality().equals(other._moralImpactTemplates, _moralImpactTemplates));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_skillChanges),const DeepCollectionEquality().hash(_hiddenMetricChanges),healthChange,moneyChange,const DeepCollectionEquality().hash(_traitChance),const DeepCollectionEquality().hash(_relationshipChanges),const DeepCollectionEquality().hash(_relationshipTypeChanges),const DeepCollectionEquality().hash(_relationshipEnds),const DeepCollectionEquality().hash(_cohabitingChanges),const DeepCollectionEquality().hash(_castDeaths),relationshipTargetId,relationshipChange,unlockEventId,causesDeath,const DeepCollectionEquality().hash(_moralImpactTemplates));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_skillChanges),const DeepCollectionEquality().hash(_hiddenMetricChanges),healthChange,moneyChange,const DeepCollectionEquality().hash(_traitChance),const DeepCollectionEquality().hash(_newPeople),const DeepCollectionEquality().hash(_relationshipChanges),const DeepCollectionEquality().hash(_relationshipTypeChanges),const DeepCollectionEquality().hash(_relationshipEnds),const DeepCollectionEquality().hash(_cohabitingChanges),const DeepCollectionEquality().hash(_castDeaths),relationshipTargetId,relationshipChange,unlockEventId,causesDeath,const DeepCollectionEquality().hash(_moralImpactTemplates));
 
 @override
 String toString() {
-  return 'EventConsequences(skillChanges: $skillChanges, hiddenMetricChanges: $hiddenMetricChanges, healthChange: $healthChange, moneyChange: $moneyChange, traitChance: $traitChance, relationshipChanges: $relationshipChanges, relationshipTypeChanges: $relationshipTypeChanges, relationshipEnds: $relationshipEnds, cohabitingChanges: $cohabitingChanges, castDeaths: $castDeaths, relationshipTargetId: $relationshipTargetId, relationshipChange: $relationshipChange, unlockEventId: $unlockEventId, causesDeath: $causesDeath, moralImpactTemplates: $moralImpactTemplates)';
+  return 'EventConsequences(skillChanges: $skillChanges, hiddenMetricChanges: $hiddenMetricChanges, healthChange: $healthChange, moneyChange: $moneyChange, traitChance: $traitChance, newPeople: $newPeople, relationshipChanges: $relationshipChanges, relationshipTypeChanges: $relationshipTypeChanges, relationshipEnds: $relationshipEnds, cohabitingChanges: $cohabitingChanges, castDeaths: $castDeaths, relationshipTargetId: $relationshipTargetId, relationshipChange: $relationshipChange, unlockEventId: $unlockEventId, causesDeath: $causesDeath, moralImpactTemplates: $moralImpactTemplates)';
 }
 
 
@@ -342,7 +356,7 @@ abstract mixin class _$EventConsequencesCopyWith<$Res> implements $EventConseque
   factory _$EventConsequencesCopyWith(_EventConsequences value, $Res Function(_EventConsequences) _then) = __$EventConsequencesCopyWithImpl;
 @override @useResult
 $Res call({
- Map<SkillType, int> skillChanges, Map<HiddenMetricType, double> hiddenMetricChanges, int healthChange, int moneyChange, Map<TraitType, double> traitChance, Map<String, int> relationshipChanges, Map<String, String> relationshipTypeChanges, List<String> relationshipEnds, Map<String, bool> cohabitingChanges, List<String> castDeaths, String? relationshipTargetId, int relationshipChange, String? unlockEventId, bool causesDeath, List<MoralImpactTemplate> moralImpactTemplates
+ Map<SkillType, int> skillChanges, Map<HiddenMetricType, double> hiddenMetricChanges, int healthChange, int moneyChange, Map<TraitType, double> traitChance, Map<String, EventNewPerson> newPeople, Map<String, int> relationshipChanges, Map<String, String> relationshipTypeChanges, List<String> relationshipEnds, Map<String, bool> cohabitingChanges, List<String> castDeaths, String? relationshipTargetId, int relationshipChange, String? unlockEventId, bool causesDeath, List<MoralImpactTemplate> moralImpactTemplates
 });
 
 
@@ -359,14 +373,15 @@ class __$EventConsequencesCopyWithImpl<$Res>
 
 /// Create a copy of EventConsequences
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? skillChanges = null,Object? hiddenMetricChanges = null,Object? healthChange = null,Object? moneyChange = null,Object? traitChance = null,Object? relationshipChanges = null,Object? relationshipTypeChanges = null,Object? relationshipEnds = null,Object? cohabitingChanges = null,Object? castDeaths = null,Object? relationshipTargetId = freezed,Object? relationshipChange = null,Object? unlockEventId = freezed,Object? causesDeath = null,Object? moralImpactTemplates = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? skillChanges = null,Object? hiddenMetricChanges = null,Object? healthChange = null,Object? moneyChange = null,Object? traitChance = null,Object? newPeople = null,Object? relationshipChanges = null,Object? relationshipTypeChanges = null,Object? relationshipEnds = null,Object? cohabitingChanges = null,Object? castDeaths = null,Object? relationshipTargetId = freezed,Object? relationshipChange = null,Object? unlockEventId = freezed,Object? causesDeath = null,Object? moralImpactTemplates = null,}) {
   return _then(_EventConsequences(
 skillChanges: null == skillChanges ? _self._skillChanges : skillChanges // ignore: cast_nullable_to_non_nullable
 as Map<SkillType, int>,hiddenMetricChanges: null == hiddenMetricChanges ? _self._hiddenMetricChanges : hiddenMetricChanges // ignore: cast_nullable_to_non_nullable
 as Map<HiddenMetricType, double>,healthChange: null == healthChange ? _self.healthChange : healthChange // ignore: cast_nullable_to_non_nullable
 as int,moneyChange: null == moneyChange ? _self.moneyChange : moneyChange // ignore: cast_nullable_to_non_nullable
 as int,traitChance: null == traitChance ? _self._traitChance : traitChance // ignore: cast_nullable_to_non_nullable
-as Map<TraitType, double>,relationshipChanges: null == relationshipChanges ? _self._relationshipChanges : relationshipChanges // ignore: cast_nullable_to_non_nullable
+as Map<TraitType, double>,newPeople: null == newPeople ? _self._newPeople : newPeople // ignore: cast_nullable_to_non_nullable
+as Map<String, EventNewPerson>,relationshipChanges: null == relationshipChanges ? _self._relationshipChanges : relationshipChanges // ignore: cast_nullable_to_non_nullable
 as Map<String, int>,relationshipTypeChanges: null == relationshipTypeChanges ? _self._relationshipTypeChanges : relationshipTypeChanges // ignore: cast_nullable_to_non_nullable
 as Map<String, String>,relationshipEnds: null == relationshipEnds ? _self._relationshipEnds : relationshipEnds // ignore: cast_nullable_to_non_nullable
 as List<String>,cohabitingChanges: null == cohabitingChanges ? _self._cohabitingChanges : cohabitingChanges // ignore: cast_nullable_to_non_nullable

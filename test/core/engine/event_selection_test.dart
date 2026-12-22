@@ -14,10 +14,11 @@ import 'package:alma/core/models/work/work_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/event_fixtures.dart';
+import '../../helpers/social_engine_fixture.dart';
 
 EventEngine _engineWith(List<GameEvent> events, {double eventChance = 1}) =>
     EventEngine(
-      probabilityEngine: ProbabilityEngine(),
+      probabilityEngine: ProbabilityEngine(), socialEngine: buildSocialEngine(),
       eventChance: eventChance,
     )..loadEvents(events);
 
@@ -34,6 +35,7 @@ String? _pick(
       lastActionId: lastActionId,
       triggerPhaseFilter: phase,
     )
+    .pendingEvent
     ?.id;
 
 /// Whether an event with [conditions] can happen in [state].

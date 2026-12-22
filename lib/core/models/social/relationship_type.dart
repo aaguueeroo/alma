@@ -1,4 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:alma/core/models/social/relationship_event_appearance.dart';
+import 'package:alma/core/models/social/relationship_role_names.dart';
 
 part 'relationship_type.freezed.dart';
 part 'relationship_type.g.dart';
@@ -26,6 +28,12 @@ sealed class RelationshipSubtype with _$RelationshipSubtype {
     @Default(false) bool requiresActionToTransition,
     String? transitionsTo,
     int? autoTransitionThreshold,
+
+    /// The [label] is used when missing.
+    RelationshipRoleNames? roleNames,
+
+    /// Null when events can't bring people of this type into a life.
+    RelationshipEventAppearance? eventAppearance,
 
     /// When false, attraction is always 0 and never changed by actions (e.g. family).
     @Default(true) bool attractionAllowed,

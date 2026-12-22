@@ -59,6 +59,10 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
   void initState() {
     super.initState();
     _pageController = PageController(initialPage: _defaultTabIndex);
+    // A life left while its deadly result was on screen opens already over.
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _showSummaryIfDead(context),
+    );
   }
 
   @override
@@ -101,9 +105,12 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
           prev?.currentLife?.state.workState?.pendingPrompt == null) {
         _showWorkPrompt(context);
       }
-      if (next.currentLife?.state.isDead == true &&
-          prev?.currentLife?.state.isDead != true) {
-        context.push('/life/summary');
+      // A deadly choice opens the summary itself, after its result is read.
+      final bool eventWasResolved =
+          prev?.currentLife?.state.pendingEvent != null &&
+          next.currentLife?.state.pendingEvent == null;
+      if (prev?.currentLife?.state.isDead != true && !eventWasResolved) {
+        _showSummaryIfDead(context);
       }
     });
     final AppLocalizations l10n = AppLocalizations.of(context)!;
@@ -344,25 +351,30 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
         event: event,
         onChoiceSelected: (index) {
           Navigator.of(context).pop();
-          ref.read(lifeControllerProvider.notifier).resolveEvent(index).then(
-            (EventOutcome? outcome) {
-              final String? resultText = outcome?.resultDialogText;
-              if (context.mounted &&
-                  outcome != null &&
-                  resultText != null &&
-                  resultText.isNotEmpty &&
-                  !outcome.consequences.causesDeath) {
-                showDialog(
-                  context: context,
-                  barrierDismissible: false,
-                  builder: (_) => EventResultDialog(message: resultText),
-                );
-              }
-            },
-          );
+          _resolveEvent(context, index);
         },
       ),
     );
+  }
+
+  Future<void> _resolveEvent(BuildContext context, int choiceIndex) async {
+    final EventOutcome? outcome = await ref
+        .read(lifeControllerProvider.notifier)
+        .resolveEvent(choiceIndex);
+    final String resultText = outcome?.resultDialogText ?? '';
+    if (resultText.isNotEmpty && context.mounted) {
+      await showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => EventResultDialog(message: resultText),
+      );
+    }
+    if (context.mounted) _showSummaryIfDead(context);
+  }
+
+  void _showSummaryIfDead(BuildContext context) {
+    final Life? life = ref.read(lifeControllerProvider).currentLife;
+    if (life?.state.isDead ?? false) context.push('/life/summary');
   }
 
   void _showEducationPrompt(BuildContext context) {

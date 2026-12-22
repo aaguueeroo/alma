@@ -12,15 +12,16 @@ import 'package:alma/core/models/social/relationship.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/event_fixtures.dart';
+import '../../helpers/social_engine_fixture.dart';
 
 final EventEngine _engine = EventEngine(
-  probabilityEngine: ProbabilityEngine(),
+  probabilityEngine: ProbabilityEngine(), socialEngine: buildSocialEngine(),
   eventChance: 1,
 );
 
 GameEvent? _trigger(GameEvent event, LifeState state, {int seed = 1}) {
   _engine.loadEvents([event]);
-  return _engine.checkTriggers(state, SeededRandom(seed));
+  return _engine.checkTriggers(state, SeededRandom(seed)).pendingEvent;
 }
 
 LifeState _resolve(GameEvent event, LifeState state) =>
@@ -189,7 +190,7 @@ void main() {
       final LifeState after = _resolve(event, state);
       expect(after.knownRelationships.single.npc.isAlive, isFalse);
       expect(after.knownRelationships.single.isCurrent, isFalse);
-      expect(after.logs.last.message, 'Ana died.');
+      expect(after.logs.last.message, 'Your friend, Ana, died.');
       expect(after.logs.last.tags, ['npc:npc_Ana']);
     });
   });

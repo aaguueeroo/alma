@@ -16,9 +16,11 @@ import 'package:alma/core/models/enums/log_category.dart';
 import 'package:alma/core/models/enums/trait_type.dart';
 import 'package:alma/core/engine/event_caster.dart';
 import 'package:alma/core/engine/event_eligibility.dart';
+import 'package:alma/core/engine/event_people.dart';
 import 'package:alma/core/engine/game_logger.dart';
 import 'package:alma/core/engine/seeded_random.dart';
 import 'package:alma/core/engine/probability_engine.dart';
+import 'package:alma/core/engine/social_engine.dart';
 import 'package:alma/app/constants/game_constants.dart';
 import 'package:alma/app/constants/log_narratives.dart';
 
@@ -29,18 +31,18 @@ const int _kResolutionSalt = 2;
 class EventEngine {
   EventEngine({
     required this.probabilityEngine,
+    required SocialEngine socialEngine,
     this.eventChance = kBaseEventChance,
-  });
+  }) : _people = EventPeople(socialEngine: socialEngine);
 
   final ProbabilityEngine probabilityEngine;
 
   /// Chance that the game looks for an event after an action.
   final double eventChance;
 
-  static const EventCaster _caster = EventCaster();
-  static const EventEligibility _eligibility = EventEligibility(
-    caster: _caster,
-  );
+  final EventPeople _people;
+  late final EventCaster _caster = EventCaster(people: _people);
+  late final EventEligibility _eligibility = EventEligibility(caster: _caster);
   List<GameEvent> _events = [];
   Set<String> _healthEventIds = const {};
   HealthLogTemplates? _logTemplates;
@@ -61,19 +63,20 @@ class EventEngine {
 
   bool isHealthEvent(String eventId) => _healthEventIds.contains(eventId);
 
-  /// Looks for an event in this moment of the life. [rng] is the life's random
-  /// for the current year.
-  GameEvent? checkTriggers(
+  /// Looks for an event in this moment of the life. When there is one, it waits
+  /// in the returned life as its pending event. [rng] is the life's random for
+  /// the current year.
+  LifeState checkTriggers(
     LifeState state,
     SeededRandom rng, {
     String? lastActionId,
     EventTriggerPhase? triggerPhaseFilter,
   }) {
-    if (state.eventsTriggeredThisYear >= kMaxEventsPerYear) return null;
+    if (state.eventsTriggeredThisYear >= kMaxEventsPerYear) return state;
     final SeededRandom momentRng = _momentRng(state, rng, _kSelectionSalt);
     if (triggerPhaseFilter == EventTriggerPhase.afterAction &&
         !momentRng.chance(eventChance)) {
-      return null;
+      return state;
     }
     final List<GameEvent> eligible = _events
         .where(
@@ -93,18 +96,19 @@ class EventEngine {
     ];
     for (final GameEvent event in inOrder) {
       if (probabilityEngine.rollEvent(event, state, momentRng)) {
-        return castEvent(event, state, momentRng);
+        return _caster.cast(event, state, momentRng) ?? state;
       }
     }
-    return null;
+    return state;
   }
 
-  /// The event with people of this life in its cast and its texts, or null
-  /// when there is nobody for one of its slots.
-  GameEvent? castEvent(GameEvent event, LifeState state, SeededRandom rng) =>
-      _caster.cast(event, state, rng);
+  /// Makes [event] happen now, whatever its conditions. Null when there is
+  /// nobody for one of its slots.
+  LifeState? forceEvent(LifeState state, GameEvent event, SeededRandom rng) =>
+      _caster.cast(event, state, _momentRng(state, rng, _kSelectionSalt));
 
-  /// Applies one of the choice's outcomes and says which one it was.
+  /// Applies one of the choice's outcomes and says which one it was, with the
+  /// names of the people it brought.
   (LifeState, EventOutcome) resolveEvent(
     LifeState state,
     GameEvent event,
@@ -113,9 +117,30 @@ class EventEngine {
   ) {
     final SeededRandom momentRng = _momentRng(state, rng, _kResolutionSalt);
     final EventOption choice = event.choices[choiceIndex];
-    final EventOutcome outcome = _rollOutcome(choice, momentRng);
-    final EventConsequences consequences = outcome.consequences;
-    LifeState newState = state.copyWith(
+    final EventOutcome rolled = _rollOutcome(choice, momentRng);
+    final EventConsequences consequences = rolled.consequences;
+    LifeState newState = state;
+    final Map<String, Relationship> newPeople = {};
+    for (final MapEntry(key: slot, value: person)
+        in consequences.newPeople.entries) {
+      final Relationship relationship;
+      (newState, relationship) = _people.bringForOutcome(
+        person,
+        newState,
+        momentRng,
+      );
+      newPeople[slot] = relationship;
+    }
+    final EventOutcome outcome = _caster.nameIn(rolled, newPeople);
+    // From here on, the people it brought are part of the event's cast.
+    event = event.copyWith(
+      castNpcIds: {
+        ...event.castNpcIds,
+        for (final MapEntry(key: slot, value: person) in newPeople.entries)
+          slot: person.npc.id,
+      },
+    );
+    newState = newState.copyWith(
       pendingEvent: null,
       eventsTriggeredThisYear: state.eventsTriggeredThisYear + 1,
       eventIdsTriggeredThisYear: [...state.eventIdsTriggeredThisYear, event.id],
@@ -292,7 +317,10 @@ class EventEngine {
       );
       newState = GameLogger.addLog(
         newState,
-        message: LogNarratives.socialPersonDied(person.npc.displayName),
+        message: LogNarratives.socialPersonDied(
+          _people.socialEngine.roleOf(person),
+          person.npc.firstName,
+        ),
         category: LogCategory.social,
         tags: [_npcTag(person.npc.id)],
       );

@@ -12,6 +12,9 @@ List<Map<String, dynamic>> readJsonList(String path) =>
     (jsonDecode(File(path).readAsStringSync()) as List<dynamic>)
         .cast<Map<String, dynamic>>();
 
+Map<String, dynamic> readJsonMap(String path) =>
+    jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
+
 List<T> readModels<T>(String path, T Function(Map<String, dynamic>) fromJson) =>
     readJsonList(path).map(fromJson).toList();
 

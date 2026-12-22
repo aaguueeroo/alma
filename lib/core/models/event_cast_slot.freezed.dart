@@ -18,7 +18,8 @@ mixin _$EventCastSlot {
 /// Any of these relationship types. Leave it empty only in a follow-up
 /// whose slot always comes from the event that unlocked it.
  List<String> get relationshipTypeIds; int? get minValue; int? get maxValue;/// The person's own age. Someone whose age is unknown fits no age limit.
- int? get minAge; int? get maxAge;
+ int? get minAge; int? get maxAge;/// When nobody fits, the event brings someone new of the first type.
+ bool get createIfMissing;
 /// Create a copy of EventCastSlot
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -31,16 +32,16 @@ $EventCastSlotCopyWith<EventCastSlot> get copyWith => _$EventCastSlotCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventCastSlot&&const DeepCollectionEquality().equals(other.relationshipTypeIds, relationshipTypeIds)&&(identical(other.minValue, minValue) || other.minValue == minValue)&&(identical(other.maxValue, maxValue) || other.maxValue == maxValue)&&(identical(other.minAge, minAge) || other.minAge == minAge)&&(identical(other.maxAge, maxAge) || other.maxAge == maxAge));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventCastSlot&&const DeepCollectionEquality().equals(other.relationshipTypeIds, relationshipTypeIds)&&(identical(other.minValue, minValue) || other.minValue == minValue)&&(identical(other.maxValue, maxValue) || other.maxValue == maxValue)&&(identical(other.minAge, minAge) || other.minAge == minAge)&&(identical(other.maxAge, maxAge) || other.maxAge == maxAge)&&(identical(other.createIfMissing, createIfMissing) || other.createIfMissing == createIfMissing));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(relationshipTypeIds),minValue,maxValue,minAge,maxAge);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(relationshipTypeIds),minValue,maxValue,minAge,maxAge,createIfMissing);
 
 @override
 String toString() {
-  return 'EventCastSlot(relationshipTypeIds: $relationshipTypeIds, minValue: $minValue, maxValue: $maxValue, minAge: $minAge, maxAge: $maxAge)';
+  return 'EventCastSlot(relationshipTypeIds: $relationshipTypeIds, minValue: $minValue, maxValue: $maxValue, minAge: $minAge, maxAge: $maxAge, createIfMissing: $createIfMissing)';
 }
 
 
@@ -51,7 +52,7 @@ abstract mixin class $EventCastSlotCopyWith<$Res>  {
   factory $EventCastSlotCopyWith(EventCastSlot value, $Res Function(EventCastSlot) _then) = _$EventCastSlotCopyWithImpl;
 @useResult
 $Res call({
- List<String> relationshipTypeIds, int? minValue, int? maxValue, int? minAge, int? maxAge
+ List<String> relationshipTypeIds, int? minValue, int? maxValue, int? minAge, int? maxAge, bool createIfMissing
 });
 
 
@@ -68,14 +69,15 @@ class _$EventCastSlotCopyWithImpl<$Res>
 
 /// Create a copy of EventCastSlot
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? relationshipTypeIds = null,Object? minValue = freezed,Object? maxValue = freezed,Object? minAge = freezed,Object? maxAge = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? relationshipTypeIds = null,Object? minValue = freezed,Object? maxValue = freezed,Object? minAge = freezed,Object? maxAge = freezed,Object? createIfMissing = null,}) {
   return _then(_self.copyWith(
 relationshipTypeIds: null == relationshipTypeIds ? _self.relationshipTypeIds : relationshipTypeIds // ignore: cast_nullable_to_non_nullable
 as List<String>,minValue: freezed == minValue ? _self.minValue : minValue // ignore: cast_nullable_to_non_nullable
 as int?,maxValue: freezed == maxValue ? _self.maxValue : maxValue // ignore: cast_nullable_to_non_nullable
 as int?,minAge: freezed == minAge ? _self.minAge : minAge // ignore: cast_nullable_to_non_nullable
 as int?,maxAge: freezed == maxAge ? _self.maxAge : maxAge // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,createIfMissing: null == createIfMissing ? _self.createIfMissing : createIfMissing // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -157,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<String> relationshipTypeIds,  int? minValue,  int? maxValue,  int? minAge,  int? maxAge)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<String> relationshipTypeIds,  int? minValue,  int? maxValue,  int? minAge,  int? maxAge,  bool createIfMissing)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _EventCastSlot() when $default != null:
-return $default(_that.relationshipTypeIds,_that.minValue,_that.maxValue,_that.minAge,_that.maxAge);case _:
+return $default(_that.relationshipTypeIds,_that.minValue,_that.maxValue,_that.minAge,_that.maxAge,_that.createIfMissing);case _:
   return orElse();
 
 }
@@ -178,10 +180,10 @@ return $default(_that.relationshipTypeIds,_that.minValue,_that.maxValue,_that.mi
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<String> relationshipTypeIds,  int? minValue,  int? maxValue,  int? minAge,  int? maxAge)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<String> relationshipTypeIds,  int? minValue,  int? maxValue,  int? minAge,  int? maxAge,  bool createIfMissing)  $default,) {final _that = this;
 switch (_that) {
 case _EventCastSlot():
-return $default(_that.relationshipTypeIds,_that.minValue,_that.maxValue,_that.minAge,_that.maxAge);}
+return $default(_that.relationshipTypeIds,_that.minValue,_that.maxValue,_that.minAge,_that.maxAge,_that.createIfMissing);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -195,10 +197,10 @@ return $default(_that.relationshipTypeIds,_that.minValue,_that.maxValue,_that.mi
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<String> relationshipTypeIds,  int? minValue,  int? maxValue,  int? minAge,  int? maxAge)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<String> relationshipTypeIds,  int? minValue,  int? maxValue,  int? minAge,  int? maxAge,  bool createIfMissing)?  $default,) {final _that = this;
 switch (_that) {
 case _EventCastSlot() when $default != null:
-return $default(_that.relationshipTypeIds,_that.minValue,_that.maxValue,_that.minAge,_that.maxAge);case _:
+return $default(_that.relationshipTypeIds,_that.minValue,_that.maxValue,_that.minAge,_that.maxAge,_that.createIfMissing);case _:
   return null;
 
 }
@@ -210,7 +212,7 @@ return $default(_that.relationshipTypeIds,_that.minValue,_that.maxValue,_that.mi
 @JsonSerializable()
 
 class _EventCastSlot implements EventCastSlot {
-  const _EventCastSlot({final  List<String> relationshipTypeIds = const [], this.minValue, this.maxValue, this.minAge, this.maxAge}): _relationshipTypeIds = relationshipTypeIds;
+  const _EventCastSlot({final  List<String> relationshipTypeIds = const [], this.minValue, this.maxValue, this.minAge, this.maxAge, this.createIfMissing = false}): _relationshipTypeIds = relationshipTypeIds;
   factory _EventCastSlot.fromJson(Map<String, dynamic> json) => _$EventCastSlotFromJson(json);
 
 /// Any of these relationship types. Leave it empty only in a follow-up
@@ -229,6 +231,8 @@ class _EventCastSlot implements EventCastSlot {
 /// The person's own age. Someone whose age is unknown fits no age limit.
 @override final  int? minAge;
 @override final  int? maxAge;
+/// When nobody fits, the event brings someone new of the first type.
+@override@JsonKey() final  bool createIfMissing;
 
 /// Create a copy of EventCastSlot
 /// with the given fields replaced by the non-null parameter values.
@@ -243,16 +247,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventCastSlot&&const DeepCollectionEquality().equals(other._relationshipTypeIds, _relationshipTypeIds)&&(identical(other.minValue, minValue) || other.minValue == minValue)&&(identical(other.maxValue, maxValue) || other.maxValue == maxValue)&&(identical(other.minAge, minAge) || other.minAge == minAge)&&(identical(other.maxAge, maxAge) || other.maxAge == maxAge));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventCastSlot&&const DeepCollectionEquality().equals(other._relationshipTypeIds, _relationshipTypeIds)&&(identical(other.minValue, minValue) || other.minValue == minValue)&&(identical(other.maxValue, maxValue) || other.maxValue == maxValue)&&(identical(other.minAge, minAge) || other.minAge == minAge)&&(identical(other.maxAge, maxAge) || other.maxAge == maxAge)&&(identical(other.createIfMissing, createIfMissing) || other.createIfMissing == createIfMissing));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_relationshipTypeIds),minValue,maxValue,minAge,maxAge);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_relationshipTypeIds),minValue,maxValue,minAge,maxAge,createIfMissing);
 
 @override
 String toString() {
-  return 'EventCastSlot(relationshipTypeIds: $relationshipTypeIds, minValue: $minValue, maxValue: $maxValue, minAge: $minAge, maxAge: $maxAge)';
+  return 'EventCastSlot(relationshipTypeIds: $relationshipTypeIds, minValue: $minValue, maxValue: $maxValue, minAge: $minAge, maxAge: $maxAge, createIfMissing: $createIfMissing)';
 }
 
 
@@ -263,7 +267,7 @@ abstract mixin class _$EventCastSlotCopyWith<$Res> implements $EventCastSlotCopy
   factory _$EventCastSlotCopyWith(_EventCastSlot value, $Res Function(_EventCastSlot) _then) = __$EventCastSlotCopyWithImpl;
 @override @useResult
 $Res call({
- List<String> relationshipTypeIds, int? minValue, int? maxValue, int? minAge, int? maxAge
+ List<String> relationshipTypeIds, int? minValue, int? maxValue, int? minAge, int? maxAge, bool createIfMissing
 });
 
 
@@ -280,14 +284,15 @@ class __$EventCastSlotCopyWithImpl<$Res>
 
 /// Create a copy of EventCastSlot
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? relationshipTypeIds = null,Object? minValue = freezed,Object? maxValue = freezed,Object? minAge = freezed,Object? maxAge = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? relationshipTypeIds = null,Object? minValue = freezed,Object? maxValue = freezed,Object? minAge = freezed,Object? maxAge = freezed,Object? createIfMissing = null,}) {
   return _then(_EventCastSlot(
 relationshipTypeIds: null == relationshipTypeIds ? _self._relationshipTypeIds : relationshipTypeIds // ignore: cast_nullable_to_non_nullable
 as List<String>,minValue: freezed == minValue ? _self.minValue : minValue // ignore: cast_nullable_to_non_nullable
 as int?,maxValue: freezed == maxValue ? _self.maxValue : maxValue // ignore: cast_nullable_to_non_nullable
 as int?,minAge: freezed == minAge ? _self.minAge : minAge // ignore: cast_nullable_to_non_nullable
 as int?,maxAge: freezed == maxAge ? _self.maxAge : maxAge // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,createIfMissing: null == createIfMissing ? _self.createIfMissing : createIfMissing // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

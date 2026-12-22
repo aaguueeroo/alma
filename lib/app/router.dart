@@ -17,6 +17,7 @@ import 'package:alma/ui/life/store_placeholder_screen.dart';
 import 'package:alma/ui/life/life_summary_screen.dart';
 import 'package:alma/ui/menu/settings_screen.dart';
 import 'package:alma/ui/debug/main_debug_screen.dart';
+import 'package:alma/ui/debug/events_debug_screen.dart';
 import 'package:alma/ui/debug/health_debug_screen.dart';
 import 'package:alma/ui/debug/work_debug_screen.dart';
 import 'package:alma/ui/debug/education_debug_screen.dart';
@@ -141,6 +142,12 @@ final GoRouter appRouter = GoRouter(
         return buildPageWithSwipeBack(state, const MainDebugScreen());
       },
       routes: <RouteBase>[
+        GoRoute(
+          path: 'events',
+          pageBuilder: (BuildContext context, GoRouterState state) {
+            return buildPageWithSwipeBack(state, const EventsDebugScreen());
+          },
+        ),
         GoRoute(
           path: 'health',
           pageBuilder: (BuildContext context, GoRouterState state) {

@@ -27,7 +27,10 @@ void main() {
 
   setUp(() {
     final probabilityEngine = ProbabilityEngine();
-    final eventEngine = EventEngine(probabilityEngine: probabilityEngine);
+    final eventEngine = EventEngine(
+      probabilityEngine: probabilityEngine,
+      socialEngine: SocialEngine(),
+    );
     processor = ActionProcessor(
       timeEngine: TimeEngine(),
       healthEngine: HealthEngine(),

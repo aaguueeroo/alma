@@ -31,6 +31,12 @@ _EventConsequences _$EventConsequencesFromJson(
             MapEntry($enumDecode(_$TraitTypeEnumMap, k), (e as num).toDouble()),
       ) ??
       const {},
+  newPeople:
+      (json['newPeople'] as Map<String, dynamic>?)?.map(
+        (k, e) =>
+            MapEntry(k, EventNewPerson.fromJson(e as Map<String, dynamic>)),
+      ) ??
+      const {},
   relationshipChanges:
       (json['relationshipChanges'] as Map<String, dynamic>?)?.map(
         (k, e) => MapEntry(k, (e as num).toInt()),
@@ -80,6 +86,7 @@ Map<String, dynamic> _$EventConsequencesToJson(_EventConsequences instance) =>
       'traitChance': instance.traitChance.map(
         (k, e) => MapEntry(_$TraitTypeEnumMap[k]!, e),
       ),
+      'newPeople': instance.newPeople,
       'relationshipChanges': instance.relationshipChanges,
       'relationshipTypeChanges': instance.relationshipTypeChanges,
       'relationshipEnds': instance.relationshipEnds,

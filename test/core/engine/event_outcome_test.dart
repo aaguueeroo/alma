@@ -10,9 +10,10 @@ import 'package:alma/core/models/life.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/event_fixtures.dart';
+import '../../helpers/social_engine_fixture.dart';
 
 final EventEngine _engine = EventEngine(
-  probabilityEngine: ProbabilityEngine(),
+  probabilityEngine: ProbabilityEngine(), socialEngine: buildSocialEngine(),
 );
 
 void main() {
@@ -52,7 +53,7 @@ void main() {
 
   test('the luck that brought an event does not decide its outcome', () {
     final EventEngine engine = EventEngine(
-      probabilityEngine: ProbabilityEngine(),
+      probabilityEngine: ProbabilityEngine(), socialEngine: buildSocialEngine(),
       eventChance: 0.1,
     );
     final GameEvent event = buildEvent(
@@ -66,11 +67,13 @@ void main() {
     int happened = 0;
     int heads = 0;
     for (int seed = 0; seed < 4000; seed++) {
-      final GameEvent? pending = engine.checkTriggers(
-        state,
-        SeededRandom(seed),
-        triggerPhaseFilter: EventTriggerPhase.afterAction,
-      );
+      final GameEvent? pending = engine
+          .checkTriggers(
+            state,
+            SeededRandom(seed),
+            triggerPhaseFilter: EventTriggerPhase.afterAction,
+          )
+          .pendingEvent;
       if (pending == null) continue;
       happened++;
       final EventOutcome outcome = engine

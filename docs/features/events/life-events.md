@@ -34,8 +34,11 @@ An event is only eligible when everything it says is true:
 ### The cast: real people of this life
 
 - An event can declare a **cast**: named slots, each filled with a living person the player still has a relationship with, chosen by relationship type (`relationshipTypeIds`, any of them) and, optionally, by how close they are (`minValue`, `maxValue` of the relationship) and by the person's own age (`minAge`, `maxAge`; a person whose age is unknown doesn't fill a slot with an age limit). With several candidates, the pick is seeded.
-- If a slot can't be filled, the event doesn't appear.
-- Texts use the slot's name as a placeholder: `{friend}` is the person's name, `{friend_subject}` he / she / they, `{friend_object}` him / her / them, `{friend_possessive}` his / her / their. A pronoun that starts a sentence is capitalized. The player sees the final text in the event, in the result and in the log.
+- **Everyone has an age.** The people a life starts with get one at birth, by what they are to the player; people met later get one when they are met. Ages advance with the years.
+- If a slot can't be filled, the event doesn't appear, unless the slot can bring someone new (`createIfMissing`, below).
+- Texts use the slot's name as a placeholder: `{friend}` is the person's first name (never the alias "Mother" or "Older Brother"), `{friend_role}` what they are to the player, by relationship type and gender ("sister", "grandfather", "husband", "girlfriend", "best friend", "boss"; the words live in `relationship_types.json`), `{friend_subject}` he / she / they, `{friend_object}` him / her / them, `{friend_possessive}` his / her / their. A pronoun that starts a sentence is capitalized. The player sees the final text in the event, in the result and in the log.
+- **A slot can bring a new person into the life** (`"createIfMissing": true`): when nobody fits, a new person of the slot's first relationship type enters the life at the moment the event is chosen (never while the game is only checking which events are possible). Only the types marked for it in `relationship_types.json`: grandparents, uncles and aunts and cousins (family the game had not shown yet; at most four grandparents in a life), acquaintances, classmates (only while the player is enrolled), colleagues and bosses (only while the player has a job). Family appears with no line in the log; everyone else gets the usual "You met…" line before the event's own. Partners, friends, parents, siblings and children never appear this way: they come from what the player lives.
+- **An outcome can bring a new person** (`newPeople`): a child is born, the stranger the player helped becomes an acquaintance. The person gets a slot name that this outcome's result and log, and its follow-ups, can use.
 - An outcome can change the relationship with a cast member: how close they are (`relationshipChanges`), what they are to the player (`relationshipTypeChanges`: a partner becomes an ex, a fiancé a spouse), whether they live together (`cohabitingChanges`), or end the relationship (`relationshipEnds`).
 - An outcome can end a cast member's life (`castDeaths`): they are marked as dead like any other death in the life, with a line in the log.
 - The log entry of an event is tagged with every cast member, so it shows in that person's history.
@@ -44,6 +47,7 @@ An event is only eligible when everything it says is true:
 ### Choices and outcomes
 
 - Every choice is something the player does. A choice has one or more **outcomes**, each with a `weight`; with several, the life's seeded random picks one. The player never picks their own fate (dying, surviving, winning) from a button.
+- When an outcome ends the life, the player reads its result first, and the life summary opens after.
 - Each outcome has the text of the result dialog, the log line, and the consequences: skills, hidden metrics, health, money, trait chances, moral impacts on the soul's subjects, relationship changes, deaths, and the follow-up it unlocks (`unlockEventId`).
 - The old format (a choice with `consequences`, `logMessage` and `resultDialogText` directly on it) still loads, as a choice with a single outcome.
 
@@ -59,9 +63,10 @@ An event is only eligible when everything it says is true:
 {
   "id": "friend_asks_for_alibi",
   "title": "…",
-  "description": "{friend} calls at midnight. {friend_subject} needs you to say …",
+  "description": "{friend} calls at midnight and needs you to say …",
   "cast": {
-    "friend": { "relationshipTypeIds": ["friend", "best_friend"], "minValue": 50 }
+    "friend": { "relationshipTypeIds": ["friend", "best_friend"], "minValue": 20, "minAge": 18 },
+    "cousin": { "relationshipTypeIds": ["cousin"], "createIfMissing": true }
   },
   "triggerConditions": {
     "minAge": 20, "maxAge": 45, "baseChance": 0.2,
@@ -80,6 +85,8 @@ An event is only eligible when everything it says is true:
             "hiddenMetricChanges": { "loyalty": 0.2, "integrity": -0.2 },
             "moralImpactTemplates": [{ "axis": "courage", "weight": 1.0, "wasDifficult": true }],
             "relationshipChanges": { "friend": 15 },
+            "relationshipTypeChanges": { "friend": "best_friend" },
+            "newPeople": { "officer": { "relationshipTypeId": "acquaintance" } },
             "unlockEventId": "alibi_comes_back"
           }
         }
@@ -100,13 +107,15 @@ The texts are the event files themselves. Rules for every event:
 - **Result:** 1 to 3 sentences, past tense, says what happened because of the choice.
 - **Log line:** one sentence, past tense, that can be read years later without the event and still says what happened ("You gave your coat to a man sleeping in a doorway."). Never "something in you shifted".
 - **Tone:** quiet and serious for moral moments, light humour for everyday and childhood moments.
-- **People:** family is "your mother", "your grandfather"; friends, partners, colleagues and bosses go by name through the cast. No invented proper names, place names or currencies.
+- **People:** your mother and father are "your mother", "your father". Other family goes by the role word and the name: "your {sibling_role} {sibling}", "your {grandparent_role}". Friends, partners, colleagues and bosses go by name. No invented proper names, place names or currencies.
+- **"They":** a person's pronoun can be "they", so no present-tense verb right after `{slot_subject}` ("{friend_subject} needs" becomes "They needs"). Use the name, or the past tense.
 - **Age:** the scene fits every age between `minAge` and `maxAge`.
 
 ## How to test
 
 - **Checks:** `flutter analyze` and `flutter test`, including the content test over the real files and the pacing test.
-- **By hand, from the debug screens:** trigger an event with a cast and check the names and pronouns in the event, the result and the log, and the entry in that person's history.
+- **By hand, from the debug screens** (any event can be triggered there): trigger an event with a cast and check the names, role words and pronouns in the event, the result and the log, and the entry in that person's history.
+- **New people:** an event whose slot brings a new cousin adds that cousin to Relations with an age that makes sense; an outcome with a birth adds the child.
 - **A chain:** choose the option that unlocks a follow-up, advance a year, and check the follow-up appears with the same person; check it doesn't appear in the same year.
 - **Premises:** a life with no job gets no work event; a child gets no adult event; with no friend, no event about a friend.
 - **Outcomes:** the same seed and choices give the same outcome; an event with a deadly outcome ends the life with the right log lines.
@@ -126,4 +135,7 @@ The texts are the event files themselves. Rules for every event:
 - **Each moment has its own random numbers.** Every action of a year starts from the same seed, so the event engine derives its numbers from the time left and the events so far, and apart for picking an event and for rolling its outcome. Without that, a year's actions would all pass or fail the gate together, and the roll that let an event in would also decide how it ends.
 - **NPC ids are seeded too:** the social engine reads them to decide how a person reacts, so a random id makes the same seed give different lives.
 - **A person's age** is stored as it was when they met the player; read it with `Relationship.ageWhenPlayerIs`, never from `Npc.age`.
+- **Ages of the people a life starts with** depend only on the life's seed, so lives saved before people had ages get, when they load, the same ages they would have been born with. Changing `StartingAgeAssigner` changes them only for lives not loaded yet.
+- **The role word is fixed when the text is written:** an event's texts are filled in when it is chosen, so after a proposal the result and the log still say what the person was in the scene; later events say what they are now.
+- **A deadly choice** is the one death that doesn't open the summary by itself: the life screen waits until the result is closed. A life left at that moment opens its summary when it is loaded again.
 - **The pacing test** (`test/content/event_pacing_test.dart`) prints the numbers to retune `kBaseEventChance`. Year-end events skip the gate, so their own `baseChance` is all that keeps them from happening in every life.

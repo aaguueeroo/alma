@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:alma/core/models/enums/skill_type.dart';
 import 'package:alma/core/models/enums/trait_type.dart';
 import 'package:alma/core/models/enums/hidden_metric_type.dart';
+import 'package:alma/core/models/event_new_person.dart';
 import 'package:alma/core/models/moral_impact.dart';
 
 part 'event_consequences.freezed.dart';
@@ -15,6 +16,10 @@ sealed class EventConsequences with _$EventConsequences {
     @Default(0) int healthChange,
     @Default(0) int moneyChange,
     @Default({}) Map<TraitType, double> traitChance,
+
+    /// Slot name to someone who enters the life with this outcome. The rest of
+    /// the outcome can name that slot like the ones of the event's cast.
+    @Default({}) Map<String, EventNewPerson> newPeople,
 
     /// Cast slot name to the change in that relationship's value.
     @Default({}) Map<String, int> relationshipChanges,

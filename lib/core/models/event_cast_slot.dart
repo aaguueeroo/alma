@@ -16,6 +16,9 @@ sealed class EventCastSlot with _$EventCastSlot {
     /// The person's own age. Someone whose age is unknown fits no age limit.
     int? minAge,
     int? maxAge,
+
+    /// When nobody fits, the event brings someone new of the first type.
+    @Default(false) bool createIfMissing,
   }) = _EventCastSlot;
 
   factory EventCastSlot.fromJson(Map<String, dynamic> json) =>

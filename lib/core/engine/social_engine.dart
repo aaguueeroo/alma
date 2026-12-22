@@ -16,6 +16,9 @@ import 'package:alma/core/engine/seeded_random.dart';
 import 'package:alma/core/engine/npc_factory.dart';
 import 'package:alma/app/constants/game_constants.dart';
 
+/// The category of [RelationshipCategory] whose people are always family.
+const String kFamilyCategory = 'family';
+
 class SocialEngine {
   SocialCountryConfig? _countryConfig;
   List<RelationshipCategory> _relationshipTypes = [];
@@ -418,13 +421,31 @@ class SocialEngine {
 
   LifeState meetNewNpc(LifeState state, String environment, SeededRandom rng) {
     if (_npcFactory == null || _countryConfig == null) return state;
-    final String country = state.lifeData['country'] as String? ?? 'default';
-    final String typeId = _typeIdForEnvironment(environment, rng);
+    return meetPerson(state, _typeIdForEnvironment(environment, rng), rng).$1;
+  }
+
+  /// Someone new of type [typeId] enters the life. Without [age], one that fits
+  /// the type, within [minAge] and [maxAge]. The player reads that they met,
+  /// except for family, who were always there, and when [announce] is false.
+  (LifeState, Relationship) meetPerson(
+    LifeState state,
+    String typeId,
+    SeededRandom rng, {
+    int? age,
+    int? minAge,
+    int? maxAge,
+    bool announce = true,
+  }) {
+    final String country =
+        state.lifeData[kLifeDataCountry] as String? ?? 'default';
     final Npc npc = _npcFactory!.generateNpc(
       rng: rng,
       country: country,
       relationshipTypeId: typeId,
       playerAge: state.age,
+      age: age,
+      minAge: minAge,
+      maxAge: maxAge,
     );
     final Relationship newRel = Relationship(
       npc: npc,
@@ -434,25 +455,19 @@ class SocialEngine {
       metAt: state.age,
     );
 
-    SocialState socialState = state.socialState ?? const SocialState();
-    socialState = socialState.copyWith(
-      relationships: [...socialState.relationships, newRel],
+    final Relationship withActions = newRel.copyWith(
+      actionIdsThisYear: pickYearlyActionIdsForNpc(newRel, state, rng),
     );
-    state = state.copyWith(socialState: socialState);
-    final List<String> newRelActionIds = pickYearlyActionIdsForNpc(
-      newRel,
-      state,
-      rng,
-    );
-    final List<Relationship> updatedRels = List<Relationship>.from(
-      socialState.relationships,
-    );
-    updatedRels[updatedRels.length - 1] = updatedRels.last.copyWith(
-      actionIdsThisYear: newRelActionIds,
-    );
+    final SocialState socialState =
+        state.socialState ?? SocialState(relationships: state.relationships);
     state = state.copyWith(
-      socialState: state.socialState!.copyWith(relationships: updatedRels),
+      socialState: socialState.copyWith(
+        relationships: [...socialState.relationships, withActions],
+      ),
     );
+    if (!announce || getCategoryForTypeId(typeId) == kFamilyCategory) {
+      return (state, withActions);
+    }
     final List<String> tags = ['npc:${npc.id}'];
     if (typeId == 'classmate') tags.add('show_in_education');
     if (typeId == 'colleague' || typeId == 'boss' || typeId == 'work_spouse') {
@@ -464,7 +479,14 @@ class SocialEngine {
       category: LogCategory.social,
       tags: tags,
     );
-    return state;
+    return (state, withActions);
+  }
+
+  /// What a person is to the player now, as said in a sentence.
+  String roleOf(Relationship relationship) {
+    final RelationshipSubtype? subtype = getSubtype(relationship.displayTypeId);
+    return subtype?.roleNames?.forGender(relationship.npc.gender) ??
+        _labelForTypeId(relationship.displayTypeId).toLowerCase();
   }
 
   RelationshipSubtype? getSubtype(String typeId) {
@@ -565,7 +587,7 @@ class SocialEngine {
     return relationships.map((Relationship rel) {
       if (!rel.isActive) return rel;
       final String category = getCategoryForTypeId(rel.displayTypeId);
-      if (category == 'family') return rel;
+      if (category == kFamilyCategory) return rel;
       if (rel.metrics.overallValue <= kForgottenThreshold) {
         return rel.ended();
       }

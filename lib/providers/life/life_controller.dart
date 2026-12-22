@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/legacy.dart';
+import 'package:alma/app/constants/game_constants.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/life_template.dart';
-import 'package:alma/core/models/name_repository.dart';
 import 'package:alma/core/models/action.dart';
 import 'package:alma/core/models/health/health_state.dart';
 import 'package:alma/core/models/health/health_predisposition.dart';
@@ -105,6 +105,8 @@ class LifeController extends StateNotifier<LifeControllerState> {
   Future<void> loadLife(Life life) async {
     state = state.copyWith(isLoading: true, clearError: true);
     try {
+      Life lifeToSet = await _withMissingBasics(life);
+      if (lifeToSet != life) await lifeRepository.saveLife(lifeToSet);
       final List<GameAction> actions = await seedLoader.loadActions();
       final List<GameEvent> events = await seedLoader.loadEvents();
       try {
@@ -151,7 +153,9 @@ class LifeController extends StateNotifier<LifeControllerState> {
         final socialCountryConfig = await seedLoader.loadSocialCountryConfig(
           country,
         );
-        final nameRepo = await seedLoader.loadNameRepository(country);
+        final nameRepo = await seedLoader.loadNameRepository(
+          lifeToSet.state.lifeData[kLifeDataCountry] as String? ?? country,
+        );
         npcFactory.loadNameRepository(nameRepo);
         final defaultNameRepo = await seedLoader.loadNameRepository('default');
         npcFactory.loadNameRepository(defaultNameRepo);
@@ -179,35 +183,6 @@ class LifeController extends StateNotifier<LifeControllerState> {
         eventEngine.loadLogTemplates(logTemplates);
       } catch (e) {
         print('Health data not loaded (asset missing or invalid): $e');
-      }
-      Life lifeToSet = life;
-      final String? existingName = life.state.lifeData['name'] as String?;
-      if (existingName == null ||
-          existingName.isEmpty ||
-          existingName == 'Unknown') {
-        try {
-          final List<LifeTemplate> templates =
-              await seedLoader.loadLifeTemplates();
-          final LifeTemplate? template = templates
-              .where((LifeTemplate t) => t.id == life.templateId)
-              .firstOrNull;
-          final String country = template?.country ?? 'default';
-          final NameRepository nameRepo =
-              await seedLoader.loadNameRepository(country);
-          final String name = PlayerNameGenerator.generate(
-            nameRepo,
-            SeededRandom(life.seed),
-          );
-          final Map<String, dynamic> updatedLifeData =
-              Map<String, dynamic>.from(life.state.lifeData);
-          updatedLifeData['name'] = name;
-          lifeToSet = life.copyWith(
-            state: life.state.copyWith(lifeData: updatedLifeData),
-          );
-          await lifeRepository.saveLife(lifeToSet);
-        } catch (e, stackTrace) {
-          ErrorLogger.logError(e, stackTrace, 'loadLife: backfillName');
-        }
       }
       if (lifeToSet.state.healthState == null && healthEngine.isLoaded) {
         final double h = lifeToSet.state.health.toDouble().clamp(0.0, 100.0);
@@ -296,6 +271,39 @@ class LifeController extends StateNotifier<LifeControllerState> {
     } catch (e, stackTrace) {
       ErrorLogger.logError(e, stackTrace, 'loadLife');
       state = state.copyWith(isLoading: false, error: e.toString());
+    }
+  }
+
+  /// Fills in what lives saved by older versions don't have: the player's name,
+  /// the country and the ages of the people they started with.
+  Future<Life> _withMissingBasics(Life life) async {
+    final Life withAges = lifeEngine.withPeopleAges(life);
+    final Map<String, dynamic> lifeData = Map.of(life.state.lifeData);
+    final String? name = lifeData['name'] as String?;
+    final bool hasName =
+        name != null && name.isNotEmpty && name != 'Unknown';
+    if (hasName && lifeData.containsKey(kLifeDataCountry)) return withAges;
+    try {
+      final List<LifeTemplate> templates = await seedLoader.loadLifeTemplates();
+      final String country =
+          templates
+              .where((LifeTemplate t) => t.id == life.templateId)
+              .firstOrNull
+              ?.country ??
+          'default';
+      lifeData.putIfAbsent(kLifeDataCountry, () => country);
+      if (!hasName) {
+        lifeData['name'] = PlayerNameGenerator.generate(
+          await seedLoader.loadNameRepository(country),
+          SeededRandom(life.seed),
+        );
+      }
+      return withAges.copyWith(
+        state: withAges.state.copyWith(lifeData: lifeData),
+      );
+    } catch (e, stackTrace) {
+      ErrorLogger.logError(e, stackTrace, 'loadLife: missing basics');
+      return withAges;
     }
   }
 

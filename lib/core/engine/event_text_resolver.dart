@@ -1,12 +1,13 @@
-import 'package:alma/core/models/npc.dart';
+import 'package:alma/core/models/event_cast_member.dart';
 
 /// Replaces the cast placeholders of an event's texts with real people:
-/// `{slot}`, `{slot_subject}`, `{slot_object}` and `{slot_possessive}`.
+/// `{slot}`, `{slot_role}`, `{slot_subject}`, `{slot_object}` and
+/// `{slot_possessive}`. Placeholders of people not in the cast stay as they are.
 class EventTextResolver {
   EventTextResolver._();
 
   static final RegExp _placeholder = RegExp(
-    r'\{(\w+?)(?:_(subject|object|possessive))?\}',
+    r'\{(\w+?)(?:_(role|subject|object|possessive))?\}',
   );
 
   /// True when what follows starts a sentence or a quoted sentence.
@@ -14,20 +15,20 @@ class EventTextResolver {
     r'''(?:^|["“]|[.!?…]["”'’)]*\s+|\n)["“'‘(]*$''',
   );
 
-  static String resolve(String text, Map<String, Npc> cast) {
+  static String resolve(String text, Map<String, EventCastMember> cast) {
     return text.replaceAllMapped(_placeholder, (Match match) {
-      final Npc? npc = cast[match.group(1)];
-      if (npc == null) return match.group(0)!;
-      final String? pronoun = switch (match.group(2)) {
-        'subject' => npc.effectivePronoun.subjectForm,
-        'object' => npc.effectivePronoun.objectForm,
-        'possessive' => npc.effectivePronoun.possessiveForm,
-        _ => null,
+      final EventCastMember? person = cast[match.group(1)];
+      if (person == null) return match.group(0)!;
+      final String word = switch (match.group(2)) {
+        'role' => person.role,
+        'subject' => person.pronounSubject,
+        'object' => person.pronounObject,
+        'possessive' => person.pronounPossessive,
+        _ => person.name,
       };
-      if (pronoun == null) return npc.displayName;
       return _sentenceStart.hasMatch(text.substring(0, match.start))
-          ? pronoun[0].toUpperCase() + pronoun.substring(1)
-          : pronoun;
+          ? word[0].toUpperCase() + word.substring(1)
+          : word;
     });
   }
 

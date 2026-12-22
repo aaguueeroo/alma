@@ -5,6 +5,9 @@ const int kMaxSubjectScore = 100;
 const int kStartingAge = 0;
 const int kMaxAge = 100;
 
+/// Key of [LifeState.lifeData] with the country the life happens in.
+const String kLifeDataCountry = 'country';
+
 const int kMinSkillValue = 0;
 const int kMaxSkillValue = 100;
 const int kDefaultSkillValue = 20;

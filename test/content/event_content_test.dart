@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:alma/core/models/social/relationship_type.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/asset_files.dart';
@@ -20,9 +21,10 @@ EventContentValidator _buildValidator() {
       'assets/data/work/work_actions.json',
       'assets/data/social/social_actions.json',
     ]),
-    relationshipTypeIds: readJsonList(
+    relationshipCategories: readModels(
       'assets/data/social/relationship_types.json',
-    ).expand((c) => c['subtypes'] as List).map((s) => s['id'] as String).toSet(),
+      RelationshipCategory.fromJson,
+    ),
   );
 }
 
@@ -113,6 +115,37 @@ void main() {
                 event('visit',
                     cast: {...friend, 'boss': <String, dynamic>{}},
                     conditions: {'requiredUnlockEventId': 'visit'}),
+                event('no_role_slot', description: 'Your {friend_role}.'),
+                event('late_name',
+                    description: '{baby} cries.',
+                    cast: friend,
+                    consequences: {
+                      'newPeople': {
+                        'baby': {'relationshipTypeId': 'heir'},
+                        'friend': {'relationshipTypeId': 'friend'},
+                      },
+                    }),
+                event('conjured_friend', cast: {
+                  'pal': {
+                    'relationshipTypeIds': ['friend'],
+                    'createIfMissing': true,
+                  },
+                }),
+                event('birth', consequences: {
+                  'newPeople': {
+                    'baby': {'relationshipTypeId': 'child', 'age': 0},
+                  },
+                  'unlockEventId': 'grown_up',
+                }, outcome: {
+                  'logMessage': '{baby} was born.',
+                }),
+                event('grown_up',
+                    description: '{baby} calls.',
+                    cast: {'baby': <String, dynamic>{}},
+                    conditions: {'requiredUnlockEventId': 'grown_up'},
+                    consequences: {
+                      'relationshipTypeChanges': {'baby': 'spouse'},
+                    }),
                 event('loop_a',
                     conditions: {'requiredUnlockEventId': 'a'},
                     consequences: {'unlockEventId': 'b'}),
@@ -143,9 +176,17 @@ void main() {
         'stranger: unknown cast slot "$slot"',
       'killer: unlocks visit, which needs {friend}',
       'visit: slot boss is not in killer',
+      'no_role_slot: placeholder {friend} has no cast slot',
+      'late_name: placeholder {baby} has no cast slot',
+      'late_name: unknown relationship type "heir"',
+      'late_name: new person {friend} is already in the cast',
+      'conjured_friend: slot pal: createIfMissing is not allowed for "friend"',
+      'grown_up: turns family {baby} into "spouse"',
       'unlock cycle: loop_a > loop_b > loop_a',
     ]) {
       expect(problems, contains(expected));
     }
+    expect(problems, isNot(contains('birth:')));
+    expect(problems, isNot(contains('slot baby is not in birth')));
   });
 }

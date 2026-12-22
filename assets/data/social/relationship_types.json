@@ -5,6 +5,7 @@
       {
         "id": "mother",
         "label": "Mother",
+        "roleNames": { "male": "mother", "female": "mother", "neutral": "mother" },
         "decayRate": 1,
         "autoImproveWhenCohabiting": true,
         "canChangeAutomatically": false,
@@ -15,6 +16,7 @@
       {
         "id": "father",
         "label": "Father",
+        "roleNames": { "male": "father", "female": "father", "neutral": "father" },
         "decayRate": 1,
         "autoImproveWhenCohabiting": true,
         "canChangeAutomatically": false,
@@ -25,6 +27,7 @@
       {
         "id": "sibling",
         "label": "Sibling",
+        "roleNames": { "male": "brother", "female": "sister", "neutral": "sibling" },
         "decayRate": 2,
         "autoImproveWhenCohabiting": true,
         "canChangeAutomatically": false,
@@ -35,6 +38,8 @@
       {
         "id": "grandparent",
         "label": "Grandparent",
+        "roleNames": { "male": "grandfather", "female": "grandmother", "neutral": "grandparent" },
+        "eventAppearance": { "maxInLife": 4 },
         "decayRate": 1,
         "autoImproveWhenCohabiting": true,
         "canChangeAutomatically": false,
@@ -45,6 +50,8 @@
       {
         "id": "uncle_aunt",
         "label": "Uncle/Aunt",
+        "roleNames": { "male": "uncle", "female": "aunt", "neutral": "relative" },
+        "eventAppearance": {},
         "decayRate": 3,
         "autoImproveWhenCohabiting": false,
         "canChangeAutomatically": false,
@@ -55,6 +62,8 @@
       {
         "id": "cousin",
         "label": "Cousin",
+        "roleNames": { "male": "cousin", "female": "cousin", "neutral": "cousin" },
+        "eventAppearance": {},
         "decayRate": 3,
         "autoImproveWhenCohabiting": false,
         "canChangeAutomatically": false,
@@ -65,6 +74,7 @@
       {
         "id": "child",
         "label": "Son/Daughter",
+        "roleNames": { "male": "son", "female": "daughter", "neutral": "child" },
         "decayRate": 1,
         "autoImproveWhenCohabiting": true,
         "canChangeAutomatically": false,
@@ -75,6 +85,7 @@
       {
         "id": "nephew_niece",
         "label": "Nephew/Niece",
+        "roleNames": { "male": "nephew", "female": "niece", "neutral": "relative" },
         "decayRate": 3,
         "autoImproveWhenCohabiting": false,
         "canChangeAutomatically": false,
@@ -85,6 +96,7 @@
       {
         "id": "grandchild",
         "label": "Grandchild",
+        "roleNames": { "male": "grandson", "female": "granddaughter", "neutral": "grandchild" },
         "decayRate": 2,
         "autoImproveWhenCohabiting": true,
         "canChangeAutomatically": false,
@@ -100,6 +112,8 @@
       {
         "id": "acquaintance",
         "label": "Acquaintance",
+        "roleNames": { "male": "acquaintance", "female": "acquaintance", "neutral": "acquaintance" },
+        "eventAppearance": {},
         "decayRate": 6,
         "autoImproveWhenCohabiting": false,
         "canChangeAutomatically": true,
@@ -110,6 +124,7 @@
       {
         "id": "friend",
         "label": "Friend",
+        "roleNames": { "male": "friend", "female": "friend", "neutral": "friend" },
         "decayRate": 4,
         "autoImproveWhenCohabiting": false,
         "canChangeAutomatically": true,
@@ -120,6 +135,7 @@
       {
         "id": "best_friend",
         "label": "Best Friend",
+        "roleNames": { "male": "best friend", "female": "best friend", "neutral": "best friend" },
         "decayRate": 2,
         "autoImproveWhenCohabiting": true,
         "canChangeAutomatically": false,
@@ -133,6 +149,8 @@
       {
         "id": "classmate",
         "label": "Classmate",
+        "roleNames": { "male": "classmate", "female": "classmate", "neutral": "classmate" },
+        "eventAppearance": { "requires": "enrollment" },
         "decayRate": 5,
         "autoImproveWhenCohabiting": false,
         "autoImproveWhenCoworking": true,
@@ -142,6 +160,8 @@
       {
         "id": "colleague",
         "label": "Colleague",
+        "roleNames": { "male": "colleague", "female": "colleague", "neutral": "colleague" },
+        "eventAppearance": { "requires": "employment" },
         "decayRate": 4,
         "autoImproveWhenCohabiting": false,
         "autoImproveWhenCoworking": true,
@@ -151,6 +171,8 @@
       {
         "id": "boss",
         "label": "Boss",
+        "roleNames": { "male": "boss", "female": "boss", "neutral": "boss" },
+        "eventAppearance": { "requires": "employment" },
         "decayRate": 3,
         "autoImproveWhenCohabiting": false,
         "autoImproveWhenCoworking": true,
@@ -160,6 +182,7 @@
       {
         "id": "work_spouse",
         "label": "Work Husband/Wife",
+        "roleNames": { "male": "work husband", "female": "work wife", "neutral": "work spouse" },
         "decayRate": 3,
         "autoImproveWhenCohabiting": false,
         "autoImproveWhenCoworking": true,
@@ -175,6 +198,7 @@
       {
         "id": "situationship",
         "label": "Situationship",
+        "roleNames": { "male": "situationship", "female": "situationship", "neutral": "situationship" },
         "decayRate": 5,
         "autoImproveWhenCohabiting": true,
         "canChangeAutomatically": false,
@@ -183,6 +207,7 @@
       {
         "id": "boyfriend_girlfriend",
         "label": "Boyfriend/Girlfriend",
+        "roleNames": { "male": "boyfriend", "female": "girlfriend", "neutral": "partner" },
         "decayRate": 3,
         "autoImproveWhenCohabiting": true,
         "canChangeAutomatically": false,
@@ -191,6 +216,7 @@
       {
         "id": "fiance",
         "label": "Fiancé",
+        "roleNames": { "male": "fiancé", "female": "fiancée", "neutral": "fiancé" },
         "decayRate": 3,
         "autoImproveWhenCohabiting": true,
         "canChangeAutomatically": false,
@@ -199,6 +225,7 @@
       {
         "id": "spouse",
         "label": "Spouse",
+        "roleNames": { "male": "husband", "female": "wife", "neutral": "spouse" },
         "decayRate": 2,
         "autoImproveWhenCohabiting": true,
         "canChangeAutomatically": false,
@@ -207,6 +234,7 @@
       {
         "id": "ex",
         "label": "Ex",
+        "roleNames": { "male": "ex", "female": "ex", "neutral": "ex" },
         "decayRate": 4,
         "autoImproveWhenCohabiting": false,
         "canChangeAutomatically": false,

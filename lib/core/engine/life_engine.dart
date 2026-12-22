@@ -19,6 +19,7 @@ import 'package:alma/core/engine/education_engine.dart';
 import 'package:alma/core/engine/work_engine.dart';
 import 'package:alma/core/engine/social_engine.dart';
 import 'package:alma/core/engine/seeded_random.dart';
+import 'package:alma/core/engine/starting_age_assigner.dart';
 import 'package:alma/app/constants/game_constants.dart';
 import 'package:alma/app/constants/time_constants.dart';
 import 'package:uuid/uuid.dart';
@@ -67,8 +68,10 @@ class LifeEngine {
       final SeededRandom rng = SeededRandom(seed);
       healthState = healthEngine.initializeHealth(rng, template.startingHealth);
     }
-    final Map<String, dynamic> lifeData =
-        name != null ? <String, dynamic>{'name': name} : <String, dynamic>{};
+    final Map<String, dynamic> lifeData = <String, dynamic>{
+      kLifeDataCountry: template.country,
+      'name': ?name,
+    };
     LifeState initialState = LifeState(
       currentYear: 1,
       age: kStartingAge,
@@ -94,6 +97,8 @@ class LifeEngine {
         ),
       ],
     );
+    initialState = StartingAgeAssigner.assign(initialState, seed);
+    socialState = initialState.socialState;
     if (socialState != null && socialEngine.isLoaded) {
       final SeededRandom rng = SeededRandom(
         seed + 1 * _kSocialGenericActionRngOffset + kStartingAge,
@@ -152,14 +157,17 @@ class LifeEngine {
   /// Makes [event] happen now, whatever its conditions (for debug use). Null
   /// when nobody in the life can fill its cast.
   Life? triggerEvent(Life life, GameEvent event) {
-    final GameEvent? castEvent = eventEngine.castEvent(
-      event,
+    final LifeState? newState = eventEngine.forceEvent(
       life.state,
+      event,
       _createRng(life),
     );
-    if (castEvent == null) return null;
-    return life.copyWith(state: life.state.copyWith(pendingEvent: castEvent));
+    return newState == null ? null : life.copyWith(state: newState);
   }
+
+  /// Gives an age to the people of lives saved before everyone had one.
+  Life withPeopleAges(Life life) =>
+      life.copyWith(state: StartingAgeAssigner.assign(life.state, life.seed));
 
   Life progressYear(Life life) {
     final SeededRandom rng = _createRng(life);

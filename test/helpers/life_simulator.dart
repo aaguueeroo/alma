@@ -1,12 +1,8 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:alma/app/constants/game_constants.dart';
 import 'package:alma/core/engine/education_engine.dart';
 import 'package:alma/core/engine/event_engine.dart';
 import 'package:alma/core/engine/health_engine.dart';
 import 'package:alma/core/engine/life_engine.dart';
-import 'package:alma/core/engine/npc_factory.dart';
 import 'package:alma/core/engine/probability_engine.dart';
 import 'package:alma/core/engine/seeded_random.dart';
 import 'package:alma/core/engine/social_engine.dart';
@@ -23,11 +19,8 @@ import 'package:alma/core/models/health/symptom.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/life_maintenance_item.dart';
 import 'package:alma/core/models/life_template.dart';
-import 'package:alma/core/models/name_repository.dart';
 import 'package:alma/core/models/social/life_relationships.dart';
 import 'package:alma/core/models/social/relationship.dart';
-import 'package:alma/core/models/social/relationship_type.dart';
-import 'package:alma/core/models/social/social_country_config.dart';
 import 'package:alma/core/models/work/job.dart';
 import 'package:alma/core/rules/education_country_config.dart';
 import 'package:alma/core/rules/habit_rules.dart';
@@ -38,33 +31,15 @@ import 'package:alma/core/simulation/habit_processor.dart';
 import 'package:alma/core/simulation/relationship_processor.dart';
 
 import 'asset_files.dart';
+import 'social_engine_fixture.dart';
 
 /// Plays whole lives with the real engines and the real content files, as a
 /// player who takes what comes: studies, works, sees people, picks any choice.
 class LifeSimulator {
-  LifeSimulator({double eventChance = kBaseEventChance})
-    : _events = EventEngine(
-        probabilityEngine: ProbabilityEngine(),
-        eventChance: eventChance,
-      ) {
+  LifeSimulator({this.eventChance = kBaseEventChance}) {
     const String data = 'assets/data';
     T first<T>(String path, T Function(Map<String, dynamic>) fromJson) =>
         readModels(path, fromJson).first;
-    _social.loadData(
-      countryConfig: first(
-        '$data/social/social_country_config.json',
-        SocialCountryConfig.fromJson,
-      ),
-      relationshipTypes: readModels(
-        '$data/social/relationship_types.json',
-        RelationshipCategory.fromJson,
-      ),
-      socialActions: _socialActions,
-      npcFactory: NpcFactory()
-        ..loadNameRepository(
-          NameRepository.fromJson(_readMap('$data/social/names/default.json')),
-        ),
-    );
     _education.loadData(
       countryConfig: first(
         '$data/education/country_configs.json',
@@ -101,7 +76,7 @@ class LifeSimulator {
         HealthAction.fromJson,
       ),
       logTemplates: HealthLogTemplates.fromJson(
-        _readMap('$data/health/health_log_templates.json'),
+        readJsonMap('$data/health/health_log_templates.json'),
       ),
     );
     _time.loadLifeMaintenance(
@@ -110,22 +85,24 @@ class LifeSimulator {
     _events.loadEvents([...readLifeEvents(), ...readHealthEvents()]);
   }
 
+  final double eventChance;
+
   static const int _actionsPerYear = 6;
   static const int _workingAge = 18;
   static const int _retirementAge = 67;
 
-  final List<GameAction> _socialActions = readModels(
-    'assets/data/social/social_actions.json',
-    GameAction.fromJson,
-  );
   final List<LifeTemplate> _templates = readModels(
     'assets/data/life_templates.json',
     LifeTemplate.fromJson,
   );
 
   final HealthEngine _health = HealthEngine();
-  final SocialEngine _social = SocialEngine();
-  final EventEngine _events;
+  final SocialEngine _social = buildSocialEngine();
+  late final EventEngine _events = EventEngine(
+    probabilityEngine: ProbabilityEngine(),
+    socialEngine: _social,
+    eventChance: eventChance,
+  );
   late final TimeEngine _time = TimeEngine(healthEngine: _health);
   late final EducationEngine _education = EducationEngine(
     healthEngine: _health,
@@ -254,7 +231,4 @@ class LifeSimulator {
       workJobContext: option.jobId,
     );
   }
-
-  static Map<String, dynamic> _readMap(String path) =>
-      jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
 }

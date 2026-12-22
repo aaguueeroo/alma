@@ -1,11 +1,17 @@
 import 'dart:convert';
 
 import 'package:alma/core/engine/event_text_resolver.dart';
+import 'package:alma/core/engine/social_engine.dart';
 import 'package:alma/core/models/event.dart';
 import 'package:alma/core/models/event_cast_slot.dart';
 import 'package:alma/core/models/event_consequences.dart';
+import 'package:alma/core/models/event_new_person.dart';
 import 'package:alma/core/models/event_option.dart';
 import 'package:alma/core/models/event_outcome.dart';
+import 'package:alma/core/models/social/relationship_type.dart';
+
+/// An outcome that unlocks a follow-up: its event and who it brought.
+typedef _Unlock = ({GameEvent event, Map<String, EventNewPerson> newPeople});
 
 /// Finds what is wrong in the event files: everything that would make an event
 /// break, never appear, or show a placeholder to the player.
@@ -14,13 +20,24 @@ class EventContentValidator {
     required this.jobIds,
     required this.programIds,
     required this.actionIds,
-    required this.relationshipTypeIds,
+    required this.relationshipCategories,
   });
 
   final Set<String> jobIds;
   final Set<String> programIds;
   final Set<String> actionIds;
-  final Set<String> relationshipTypeIds;
+  final List<RelationshipCategory> relationshipCategories;
+
+  late final Map<String, RelationshipSubtype> _relationshipTypes = {
+    for (final RelationshipCategory category in relationshipCategories)
+      for (final RelationshipSubtype type in category.subtypes) type.id: type,
+  };
+
+  Set<String> _typesIn(String category) => relationshipCategories
+      .where((RelationshipCategory c) => c.category == category)
+      .expand((RelationshipCategory c) => c.subtypes)
+      .map((RelationshipSubtype type) => type.id)
+      .toSet();
 
   List<String> findProblems(List<Map<String, dynamic>> json) {
     final List<String> problems = [];
@@ -92,22 +109,29 @@ class EventContentValidator {
   }
 
   Iterable<String> _textProblems(GameEvent event) sync* {
-    final Iterable<String> texts = [
+    final Set<String> cast = event.cast.keys.toSet();
+    yield* _placeholderProblems([
       event.title,
       event.description,
-      for (final EventOption choice in event.choices) ...[
-        choice.description,
-        for (final EventOutcome outcome in choice.outcomes) ...[
+      for (final EventOption choice in event.choices) choice.description,
+    ], cast);
+    for (final EventOption choice in event.choices) {
+      for (final EventOutcome outcome in choice.outcomes) {
+        yield* _placeholderProblems([
           outcome.resultDialogText ?? '',
           outcome.logMessage ?? '',
-        ],
-      ],
-    ];
+        ], {...cast, ...outcome.consequences.newPeople.keys});
+      }
+    }
+  }
+
+  Iterable<String> _placeholderProblems(
+    List<String> texts,
+    Set<String> slots,
+  ) sync* {
     for (final String text in texts) {
       for (final String slot in EventTextResolver.slotsIn(text)) {
-        if (!event.cast.containsKey(slot)) {
-          yield 'placeholder {$slot} has no cast slot';
-        }
+        if (!slots.contains(slot)) yield 'placeholder {$slot} has no cast slot';
       }
       if (RegExp('[{}]').hasMatch(EventTextResolver.withoutPlaceholders(text))) {
         yield 'malformed placeholder in "$text"';
@@ -121,8 +145,13 @@ class EventContentValidator {
       yield* _unknown(
         'relationship type',
         slot.relationshipTypeIds,
-        relationshipTypeIds,
+        _relationshipTypes.keys.toSet(),
       );
+      final String? newType = slot.relationshipTypeIds.firstOrNull;
+      if (slot.createIfMissing &&
+          _relationshipTypes[newType]?.eventAppearance == null) {
+        yield 'slot $name: createIfMissing is not allowed for "$newType"';
+      }
       if (_isEmptyRange(slot.minValue, slot.maxValue)) {
         yield 'slot $name: minValue is over maxValue';
       }
@@ -137,12 +166,23 @@ class EventContentValidator {
     }
     for (final EventConsequences c in _consequencesOf(event)) {
       final Set<String> named = _slotsNamedBy(c);
-      yield* _unknown('cast slot', named, event.cast.keys.toSet());
-      yield* _unknown(
-        'relationship type',
-        c.relationshipTypeChanges.values,
-        relationshipTypeIds,
-      );
+      yield* _unknown('cast slot', named, {
+        ...event.cast.keys,
+        ...c.newPeople.keys,
+      });
+      yield* _unknown('relationship type', [
+        ...c.relationshipTypeChanges.values,
+        for (final EventNewPerson person in c.newPeople.values)
+          person.relationshipTypeId,
+      ], _relationshipTypes.keys.toSet());
+      for (final String slot in c.newPeople.keys) {
+        if (event.cast.containsKey(slot)) {
+          yield 'new person {$slot} is already in the cast';
+        }
+        if ((c.newPeople[slot]!.age ?? 0) < 0) {
+          yield 'new person {$slot} has a negative age';
+        }
+      }
     }
   }
 
@@ -152,12 +192,15 @@ class EventContentValidator {
       final String? unlockId = event.triggerConditions.requiredUnlockEventId;
       if (unlockId != null) followUps.putIfAbsent(unlockId, () => []).add(event);
     }
-    final Map<String, List<GameEvent>> unlockers = {};
+    final Map<String, List<_Unlock>> unlockers = {};
     for (final GameEvent event in events) {
       for (final EventConsequences c in _consequencesOf(event)) {
         final String? unlockId = c.unlockEventId;
         if (unlockId == null) continue;
-        unlockers.putIfAbsent(unlockId, () => []).add(event);
+        unlockers.putIfAbsent(unlockId, () => []).add((
+          event: event,
+          newPeople: c.newPeople,
+        ));
         final List<GameEvent> unlocked = followUps[unlockId] ?? const [];
         if (unlocked.isEmpty) {
           yield '${event.id}: unlocks "$unlockId", which no event requires';
@@ -172,7 +215,7 @@ class EventContentValidator {
       }
     }
     for (final MapEntry(key: unlockId, value: unlocked) in followUps.entries) {
-      final List<GameEvent> from = unlockers[unlockId] ?? const [];
+      final List<_Unlock> from = unlockers[unlockId] ?? const [];
       for (final GameEvent followUp in unlocked) {
         if (from.isEmpty) {
           yield '${followUp.id}: nobody unlocks "$unlockId"';
@@ -180,6 +223,7 @@ class EventContentValidator {
         yield* _inheritanceProblems(followUp, from);
       }
     }
+    yield* _familyRomanceProblems(events, unlockers);
     yield* _cycleProblems(events, followUps);
   }
 
@@ -188,19 +232,58 @@ class EventContentValidator {
   /// fills it can only be inherited.
   Iterable<String> _inheritanceProblems(
     GameEvent followUp,
-    List<GameEvent> unlockers,
+    List<_Unlock> unlockers,
   ) sync* {
     for (final MapEntry(key: name, value: EventCastSlot slot)
         in followUp.cast.entries) {
-      final Iterable<GameEvent> without = unlockers.where(
-        (GameEvent e) => !e.cast.containsKey(name),
+      final Iterable<_Unlock> without = unlockers.where(
+        (_Unlock u) =>
+            !u.event.cast.containsKey(name) && !u.newPeople.containsKey(name),
       );
       final bool isInherited =
           slot.relationshipTypeIds.isEmpty || without.length < unlockers.length;
       if (!isInherited) continue;
-      for (final GameEvent unlocker in without) {
-        yield '${followUp.id}: slot $name is not in ${unlocker.id}, '
+      for (final _Unlock unlock in without) {
+        yield '${followUp.id}: slot $name is not in ${unlock.event.id}, '
             'which unlocks it';
+      }
+    }
+  }
+
+  /// Nobody's family becomes their partner, also when the person was chosen by
+  /// an earlier event of the story.
+  Iterable<String> _familyRomanceProblems(
+    List<GameEvent> events,
+    Map<String, List<_Unlock>> unlockers,
+  ) sync* {
+    final Set<String> family = _typesIn(kFamilyCategory);
+    final Set<String> romantic = _typesIn('romantic');
+    Set<String> typesOf(GameEvent event, String slot, Set<String> seen) {
+      if (!seen.add(event.id)) return const {};
+      return {
+        ...?event.cast[slot]?.relationshipTypeIds,
+        for (final _Unlock unlock
+            in unlockers[event.triggerConditions.requiredUnlockEventId] ??
+                const <_Unlock>[]) ...[
+          ?unlock.newPeople[slot]?.relationshipTypeId,
+          ...typesOf(unlock.event, slot, seen),
+        ],
+      };
+    }
+
+    for (final GameEvent event in events) {
+      for (final EventConsequences c in _consequencesOf(event)) {
+        for (final MapEntry(key: slot, value: newType)
+            in c.relationshipTypeChanges.entries) {
+          final Set<String> types = {
+            ?c.newPeople[slot]?.relationshipTypeId,
+            ...typesOf(event, slot, {}),
+          };
+          if (romantic.contains(newType) &&
+              types.intersection(family).isNotEmpty) {
+            yield '${event.id}: turns family {$slot} into "$newType"';
+          }
+        }
       }
     }
   }

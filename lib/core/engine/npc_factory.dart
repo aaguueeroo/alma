@@ -27,6 +27,9 @@ class NpcFactory {
     required String country,
     required String relationshipTypeId,
     int? playerAge,
+    int? age,
+    int? minAge,
+    int? maxAge,
   }) {
     final NameRepository repo = _nameRepos[country] ?? _nameRepos['default']!;
     final Gender gender = _randomGender(rng);
@@ -34,7 +37,11 @@ class NpcFactory {
     final String lastName = rng.pickRandom(repo.lastNames);
     final String fullName = '$firstName $lastName';
     final NpcRole role = _roleFromTypeId(relationshipTypeId);
-    final int age = _generateAge(rng, relationshipTypeId, playerAge ?? 20);
+    final int typicalAge = generateAge(
+      rng,
+      relationshipTypeId,
+      playerAge ?? 20,
+    ).clamp(minAge ?? 0, maxAge ?? double.infinity).toInt();
     final List<TraitType> visibleTraits = _pickTraits(rng, 1, 2);
     final List<TraitType> hiddenTraits = _pickTraits(
       rng,
@@ -53,7 +60,7 @@ class NpcFactory {
       hiddenTraits: hiddenTraits,
       compatibilityFactor: double.parse(compatibility.toStringAsFixed(2)),
       relationshipTypeId: relationshipTypeId,
-      age: age,
+      age: age ?? typicalAge,
       gender: gender,
       pronoun: pronoun,
       country: country,
@@ -103,7 +110,8 @@ class NpcFactory {
     return rng.pickRandom(names);
   }
 
-  int _generateAge(SeededRandom rng, String typeId, int playerAge) {
+  /// An age that fits what a person is to a player of [playerAge].
+  static int generateAge(SeededRandom rng, String typeId, int playerAge) {
     switch (typeId) {
       case 'mother':
       case 'father':
@@ -113,7 +121,10 @@ class NpcFactory {
       case 'sibling':
         return (playerAge + rng.nextInt(8) - 4).clamp(0, 100);
       case 'child':
+      case 'nephew_niece':
         return (playerAge - 20 - rng.nextInt(10)).clamp(0, 100);
+      case 'grandchild':
+        return (playerAge - 45 - rng.nextInt(15)).clamp(0, 100);
       case 'uncle_aunt':
         return playerAge + 15 + rng.nextInt(20);
       case 'cousin':
