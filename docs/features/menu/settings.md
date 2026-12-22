@@ -2,7 +2,7 @@
 type: feature
 project: Alma
 tags: [feature, project/alma]
-status: in-progress
+status: needs-review
 updated: 2026-12-22
 ---
 

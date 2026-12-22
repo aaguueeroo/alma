@@ -11,4 +11,4 @@ Every user-facing capability of Alma, grouped by area. Agents read this file fir
 
 ## Menu
 
-- [[settings]]: text size, debug button, delete all data and version · `in-progress`
+- [[settings]]: text size, debug button, delete all data and version · `needs-review`
