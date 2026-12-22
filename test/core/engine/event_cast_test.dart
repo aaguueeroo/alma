@@ -7,6 +7,7 @@ import 'package:alma/core/models/enums/log_category.dart';
 import 'package:alma/core/models/event.dart';
 import 'package:alma/core/models/event_cast_slot.dart';
 import 'package:alma/core/models/event_consequences.dart';
+import 'package:alma/core/models/event_new_person.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/social/life_relationships.dart';
 import 'package:alma/core/models/social/relationship.dart';
@@ -87,6 +88,18 @@ void main() {
       expect(fits(metAsChildren, adult, playerAge: 20), isTrue);
       expect(fits(metAsChildren, adult, playerAge: 33), isFalse);
       expect(fits(buildPerson('Ana'), adult), isFalse);
+    });
+
+    test('someone who lives with the player, or who does not', () {
+      EventCastSlot living({required bool together}) => kFriendSlot.copyWith(
+        cohabiting: together,
+      );
+      final Relationship apart = buildPerson('Ana');
+      final Relationship together = apart.copyWith(cohabiting: true);
+      expect(fits(together, living(together: true)), isTrue);
+      expect(fits(apart, living(together: true)), isFalse);
+      expect(fits(together, living(together: false)), isFalse);
+      expect(fits(apart, living(together: false)), isTrue);
     });
 
     test('a different person each, whatever the order', () {
@@ -206,9 +219,12 @@ void main() {
       cast: {'friend': kFriendSlot},
       consequences: const EventConsequences(unlockEventId: 'second'),
     );
-    GameEvent second({int? years}) => buildEvent(
+    GameEvent second({
+      int? years,
+      EventCastSlot friend = const EventCastSlot(),
+    }) => buildEvent(
       id: 'second',
-      cast: {'friend': kFriendSlot, 'witness': kFriendSlot},
+      cast: {'friend': friend, 'witness': kFriendSlot},
       conditions: years == null
           ? const EventTriggerConditions(requiredUnlockEventId: 'second')
           : EventTriggerConditions(
@@ -246,6 +262,72 @@ void main() {
         expect(event.castNpcIds['friend'], friendId);
         expect(event.castNpcIds['witness'], isNot(friendId));
       }
+    });
+
+    test('wait until that person fits what the slot says', () {
+      GameEvent? follow(EventCastSlot slot, [Relationship Function(Relationship)? change]) =>
+          _trigger(
+            second(friend: slot),
+            unlocked
+                .copyWith(currentYear: 11)
+                .withUpdatedRelationship(friendId, change ?? (r) => r),
+          );
+      expect(follow(kFriendSlot)!.castNpcIds['friend'], friendId);
+      expect(follow(kFriendSlot, (r) => r.changedToType('ex')), isNull);
+      expect(follow(const EventCastSlot(minValue: 60)), isNull);
+      expect(
+        follow(const EventCastSlot(minValue: 60), (r) => r.copyWith(value: 60)),
+        isNotNull,
+      );
+      expect(follow(const EventCastSlot(cohabiting: true)), isNull);
+      expect(
+        follow(
+          const EventCastSlot(cohabiting: true),
+          (r) => r.copyWith(cohabiting: true),
+        ),
+        isNotNull,
+      );
+    });
+
+    test('of a birth come when the child is old enough', () {
+      final GameEvent school = buildEvent(
+        id: 'school',
+        cast: const {
+          'child': EventCastSlot(
+            relationshipTypeIds: ['child'],
+            minAge: 6,
+            maxAge: 7,
+          ),
+        },
+        conditions: const EventTriggerConditions(
+          requiredUnlockEventId: 'school',
+        ),
+      );
+      final LifeState born = _resolve(
+        buildEvent(
+          consequences: const EventConsequences(
+            newPeople: {
+              'child': EventNewPerson(relationshipTypeId: 'child', age: 0),
+            },
+            unlockEventId: 'school',
+          ),
+        ),
+        buildLifeState(
+          age: 30,
+          year: 30,
+          people: [buildPerson('Older', type: 'child', age: 6, metAt: 30)],
+        ),
+      );
+      final String babyId = born.eventUnlocks['school']!.castNpcIds['child']!;
+      GameEvent? after(int years) => _trigger(
+        school,
+        born.copyWith(age: 30 + years, currentYear: 30 + years),
+      );
+      expect(after(1), isNull);
+      expect(after(5), isNull);
+      expect(after(6)!.castNpcIds['child'], babyId);
+      expect(after(7), isNotNull);
+      expect(after(8), isNull);
     });
 
     test('never come if that person is gone', () {

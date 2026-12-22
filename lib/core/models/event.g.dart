@@ -79,6 +79,11 @@ _EventTriggerConditions _$EventTriggerConditionsFromJson(
       .toList(),
   requiredUnlockEventId: json['requiredUnlockEventId'] as String?,
   minYearsAfterUnlock: (json['minYearsAfterUnlock'] as num?)?.toInt() ?? 1,
+  forbiddenRelationshipTypeIds:
+      (json['forbiddenRelationshipTypeIds'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const [],
 );
 
 Map<String, dynamic> _$EventTriggerConditionsToJson(
@@ -104,6 +109,7 @@ Map<String, dynamic> _$EventTriggerConditionsToJson(
   'requiredProgramIds': instance.requiredProgramIds,
   'requiredUnlockEventId': instance.requiredUnlockEventId,
   'minYearsAfterUnlock': instance.minYearsAfterUnlock,
+  'forbiddenRelationshipTypeIds': instance.forbiddenRelationshipTypeIds,
 };
 
 const _$TraitTypeEnumMap = {

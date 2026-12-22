@@ -189,6 +189,76 @@ void main() {
                     consequences: {
                       'relationshipTypeChanges': {'baby': 'spouse'},
                     }),
+                event('forbidden_pal', conditions: {
+                  'forbiddenRelationshipTypeIds': ['pal'],
+                }),
+                event('new_flatmate', cast: {
+                  'cousin': {
+                    'relationshipTypeIds': ['cousin'],
+                    'createIfMissing': true,
+                    'cohabiting': true,
+                  },
+                }),
+                for (final (String id, List<int> player, List<int> person) in [
+                  ('love_adults', [18, 100], [18, 100]),
+                  ('love_teens', [14, 17], [14, 17]),
+                  ('love_child', [18, 100], [17, 100]),
+                  ('love_as_child', [0, 100], [18, 100]),
+                  ('love_teen_adult', [14, 17], [14, 18]),
+                  ('love_teen_child', [14, 17], [13, 17]),
+                  ('love_as_little', [13, 17], [14, 17]),
+                ])
+                  event(id, cast: {
+                    'friend': {
+                      'relationshipTypeIds': ['friend'],
+                      'minAge': person.first,
+                      'maxAge': person.last,
+                    },
+                  }, conditions: {
+                    'minAge': player.first,
+                    'maxAge': player.last,
+                  }, consequences: {
+                    'relationshipTypeChanges': {'friend': 'situationship'},
+                  }),
+                for (final (String id, int age) in [
+                  ('stranger_adult', 18),
+                  ('stranger_teen', 17),
+                ])
+                  event(id, conditions: {
+                    'minAge': 18,
+                  }, consequences: {
+                    'newPeople': {
+                      'date': {
+                        'relationshipTypeId': 'boyfriend_girlfriend',
+                        'age': age,
+                      },
+                    },
+                  }),
+                // Who a slot inherits decides, through the whole story.
+                for (final (String story, int age) in [
+                  ('grown', 18),
+                  ('young', 17),
+                ]) ...[
+                  event('${story}_1', cast: {
+                    'friend': {
+                      'relationshipTypeIds': ['friend'],
+                      'minAge': age,
+                    },
+                  }, consequences: {'unlockEventId': '${story}_2'}),
+                  event('${story}_2',
+                      cast: {'friend': <String, dynamic>{}},
+                      conditions: {'requiredUnlockEventId': '${story}_2'},
+                      consequences: {'unlockEventId': '${story}_3'}),
+                  event('${story}_3',
+                      cast: {'friend': <String, dynamic>{}},
+                      conditions: {
+                        'minAge': 18,
+                        'requiredUnlockEventId': '${story}_3',
+                      },
+                      consequences: {
+                        'relationshipTypeChanges': {'friend': 'spouse'},
+                      }),
+                ],
                 event('loop_a',
                     conditions: {'requiredUnlockEventId': 'a'},
                     consequences: {'unlockEventId': 'b'}),
@@ -232,12 +302,33 @@ void main() {
         'ageless_$type: new person {baby} needs an age',
       'quoted_role: role word quoted',
       'grown_up: turns family {baby} into "spouse"',
+      'forbidden_pal: unknown relationship type "pal"',
+      'new_flatmate: slot cousin: createIfMissing brings someone who does not '
+          'live with the player',
+      for (final String id in [
+        'love_child',
+        'love_as_child',
+        'love_teen_adult',
+        'love_teen_child',
+        'love_as_little',
+        'young_3',
+      ])
+        '$id: romance with {friend}',
+      'stranger_teen: romance with {date}',
       'unlock cycle: loop_a > loop_b > loop_a',
     ]) {
       expect(problems, contains(expected));
     }
     expect(problems, isNot(contains('they_fine')));
     expect(problems, isNot(contains('quoted_fine')));
+    for (final String fine in [
+      'love_adults',
+      'love_teens',
+      'stranger_adult',
+      'grown_3',
+    ]) {
+      expect(problems, isNot(contains(fine)));
+    }
     expect(problems, isNot(contains('birth:')));
     expect(problems, isNot(contains('slot baby is not in birth')));
   });

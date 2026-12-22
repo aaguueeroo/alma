@@ -19,12 +19,18 @@ sealed class EventCastSlot with _$EventCastSlot {
     int? minAge,
     int? maxAge,
 
+    /// Whether the person lives with the player. Null when it doesn't matter.
+    bool? cohabiting,
+
     /// When nobody fits, the event brings someone new of the first type.
     @Default(false) bool createIfMissing,
   }) = _EventCastSlot;
 
   factory EventCastSlot.fromJson(Map<String, dynamic> json) =>
       _$EventCastSlotFromJson(json);
+
+  bool acceptsCohabiting(bool isCohabiting) =>
+      cohabiting == null || cohabiting == isCohabiting;
 
   bool acceptsValue(int value) => _isWithin(value, minValue, maxValue);
 

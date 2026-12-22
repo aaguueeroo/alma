@@ -85,7 +85,10 @@ class LifeSimulator {
     _time.loadLifeMaintenance(
       readModels('$data/life_maintenance.json', LifeMaintenanceItem.fromJson),
     );
-    _events.loadEvents([...readLifeEvents(), ...readHealthEvents()]);
+    final List<GameEvent> healthEvents = readHealthEvents();
+    _events
+      ..loadEvents([...readLifeEvents(), ...healthEvents])
+      ..loadHealthEventIds(healthEvents.map((GameEvent e) => e.id).toSet());
   }
 
   final double eventChance;

@@ -39,6 +39,16 @@ class EventContentValidator {
     'sibling',
   };
 
+  static const Set<String> _partnerTypes = {
+    'situationship',
+    'boyfriend_girlfriend',
+    'fiance',
+    'spouse',
+  };
+
+  static const int _adultAge = 18;
+  static const int _teenLoveAge = 14;
+
   late final Map<String, RelationshipSubtype> _relationshipTypes = {
     for (final RelationshipCategory category in relationshipCategories)
       for (final RelationshipSubtype type in category.subtypes) type.id: type,
@@ -92,6 +102,11 @@ class EventContentValidator {
     yield* _unknown('job', c.requiredJobIds, jobIds);
     yield* _unknown('program', c.requiredProgramIds, programIds);
     yield* _unknown('action', c.triggerAfterActionIds, actionIds);
+    yield* _unknown(
+      'relationship type',
+      c.forbiddenRelationshipTypeIds,
+      _relationshipTypes.keys.toSet(),
+    );
     final bool neverAfterAnAction =
         c.triggerPhase == EventTriggerPhase.yearEnd &&
         (c.triggerAfterActionIds?.isNotEmpty ?? false);
@@ -168,6 +183,10 @@ class EventContentValidator {
           !slot.acceptsValue(kDefaultRelationshipValue)) {
         yield 'slot $name: createIfMissing brings someone at '
             '$kDefaultRelationshipValue, outside its limits';
+      }
+      if (slot.createIfMissing && !slot.acceptsCohabiting(false)) {
+        yield 'slot $name: createIfMissing brings someone who does not live '
+            'with the player';
       }
       if (_isEmptyRange(slot.minValue, slot.maxValue)) {
         yield 'slot $name: minValue is over maxValue';
@@ -246,6 +265,7 @@ class EventContentValidator {
       }
     }
     yield* _familyRomanceProblems(events, unlockers);
+    yield* _romanceAgeProblems(events, unlockers);
     yield* _cycleProblems(events, followUps);
   }
 
@@ -305,6 +325,65 @@ class EventContentValidator {
               types.intersection(family).isNotEmpty) {
             yield '${event.id}: turns family {$slot} into "$newType"';
           }
+        }
+      }
+    }
+  }
+
+  /// Partners are two adults or two teenagers, whoever fills the slot and
+  /// however long the story waited: the player's age comes from the event, the
+  /// other person's from the slot, or from the events before when the slot only
+  /// inherits. A lower limit still holds years later, an upper one doesn't.
+  Iterable<String> _romanceAgeProblems(
+    List<GameEvent> events,
+    Map<String, List<_Unlock>> unlockers,
+  ) sync* {
+    bool isAtLeast(int age, GameEvent event, String slot, Set<String> seen) {
+      final EventCastSlot? own = event.cast[slot];
+      if (own == null || !seen.add(event.id)) return false;
+      if ((own.minAge ?? 0) >= age) return true;
+      if (own.relationshipTypeIds.isNotEmpty) return false;
+      final List<_Unlock> from =
+          unlockers[event.triggerConditions.requiredUnlockEventId] ?? const [];
+      return from.isNotEmpty &&
+          from.every(
+            (_Unlock unlock) =>
+                (unlock.newPeople[slot]?.age ?? 0) >= age ||
+                isAtLeast(age, unlock.event, slot, {...seen}),
+          );
+    }
+
+    for (final GameEvent event in events) {
+      final EventTriggerConditions player = event.triggerConditions;
+      final bool isAdult = player.minAge >= _adultAge;
+      final bool isTeen =
+          player.minAge >= _teenLoveAge && player.maxAge < _adultAge;
+      bool isAllowed(String slot, EventNewPerson? newPerson) {
+        if (newPerson != null) {
+          return isAdult && (newPerson.age ?? 0) >= _adultAge;
+        }
+        final int? oldest = event.cast[slot]?.maxAge;
+        return isAdult && isAtLeast(_adultAge, event, slot, {}) ||
+            isTeen &&
+                oldest != null &&
+                oldest < _adultAge &&
+                isAtLeast(_teenLoveAge, event, slot, {});
+      }
+
+      for (final EventConsequences c in _consequencesOf(event)) {
+        final Set<String> partners = {
+          for (final MapEntry(key: slot, value: type)
+              in c.relationshipTypeChanges.entries)
+            if (_partnerTypes.contains(type)) slot,
+          for (final MapEntry(key: slot, value: person) in c.newPeople.entries)
+            if (_partnerTypes.contains(person.relationshipTypeId)) slot,
+        };
+        for (final String slot in partners) {
+          if (isAllowed(slot, c.newPeople[slot])) continue;
+          yield '${event.id}: romance with {$slot} needs two adults '
+              '(minAge $_adultAge in the event and in the slot, or age) or two '
+              'teenagers (minAge $_teenLoveAge and maxAge ${_adultAge - 1} in '
+              'both)';
         }
       }
     }

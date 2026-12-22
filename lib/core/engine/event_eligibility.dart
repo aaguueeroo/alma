@@ -5,6 +5,8 @@ import 'package:alma/core/models/enums/section_type.dart';
 import 'package:alma/core/models/event.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/section.dart';
+import 'package:alma/core/models/social/life_relationships.dart';
+import 'package:alma/core/models/social/relationship.dart';
 import 'package:alma/core/models/work/employment.dart';
 
 /// Whether everything an event says is true for a life right now.
@@ -33,6 +35,7 @@ class EventEligibility {
         _meetsWork(conditions, state) &&
         _meetsEducation(conditions, state) &&
         _meetsSection(conditions, state) &&
+        !_hasForbiddenRelationship(conditions, state) &&
         _isUnlocked(conditions, state) &&
         caster.canCast(event, state);
   }
@@ -84,6 +87,17 @@ class EventEligibility {
 
   List<Employment> _employments(LifeState state) =>
       state.workState?.currentEmployments ?? const [];
+
+  bool _hasForbiddenRelationship(
+    EventTriggerConditions conditions,
+    LifeState state,
+  ) {
+    final List<String> typeIds = conditions.forbiddenRelationshipTypeIds;
+    return typeIds.isNotEmpty &&
+        state.knownRelationships.any(
+          (Relationship r) => r.isCurrent && typeIds.contains(r.displayTypeId),
+        );
+  }
 
   bool _isUnlocked(EventTriggerConditions conditions, LifeState state) {
     final String? unlockId = conditions.requiredUnlockEventId;

@@ -9,6 +9,7 @@ import 'package:alma/core/models/enums/trait_type.dart';
 import 'package:alma/core/models/event.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/section.dart';
+import 'package:alma/core/models/social/relationship.dart';
 import 'package:alma/core/models/work/employment.dart';
 import 'package:alma/core/models/work/job_type.dart';
 import 'package:alma/core/models/work/work_state.dart';
@@ -130,6 +131,48 @@ void main() {
     for (int seed = 0; seed < 20; seed++) {
       expect(_pick(engine, state, seed: seed), 'follow_up');
     }
+  });
+
+  test('at the turn of the year, health goes before the stories', () {
+    const EventTriggerConditions yearEnd = EventTriggerConditions(
+      triggerPhase: EventTriggerPhase.yearEnd,
+    );
+    final EventEngine engine = _engineWith([
+      buildEvent(
+        id: 'follow_up',
+        conditions: yearEnd.copyWith(requiredUnlockEventId: 'follow_up'),
+      ),
+      buildEvent(id: 'flu', conditions: yearEnd),
+      buildEvent(id: 'stroke', conditions: yearEnd),
+    ])..loadHealthEventIds({'flu', 'stroke'});
+    final LifeState state = buildLifeState().copyWith(
+      unlockedEventIds: ['follow_up'],
+    );
+    expect(
+      {
+        for (int seed = 0; seed < 30; seed++)
+          _pick(engine, state, seed: seed, phase: EventTriggerPhase.yearEnd),
+      },
+      {'flu', 'stroke'},
+    );
+  });
+
+  test('a relationship the player has can rule an event out', () {
+    const EventTriggerConditions single = EventTriggerConditions(
+      forbiddenRelationshipTypeIds: ['boyfriend_girlfriend', 'spouse'],
+    );
+    bool isSingle(List<Relationship> people) =>
+        _canHappen(single, buildLifeState(people: people));
+    final Relationship spouse = buildPerson('Ana', type: 'spouse');
+    expect(isSingle([]), isTrue);
+    expect(isSingle([buildPerson('Leo')]), isTrue);
+    expect(isSingle([buildPerson('Leo'), spouse]), isFalse);
+    expect(isSingle([spouse.ended()]), isTrue);
+    expect(isSingle([spouse.changedToType('ex')]), isTrue);
+    expect(
+      isSingle([spouse.copyWith(npc: spouse.npc.copyWith(isAlive: false))]),
+      isTrue,
+    );
   });
 
   test('work events need a job, or one of their jobs', () {

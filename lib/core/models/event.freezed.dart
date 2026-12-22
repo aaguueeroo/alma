@@ -335,7 +335,8 @@ $EventTriggerConditionsCopyWith<$Res> get triggerConditions {
 /// @nodoc
 mixin _$EventTriggerConditions {
 
- int get minAge; int get maxAge; List<TraitType> get requiredTraits; List<TraitType> get forbiddenTraits; int get minHealth; double get baseChance; SectionType? get requiredSection; int? get minSectionPerformance; EventTriggerPhase? get triggerPhase; List<String>? get triggerAfterActionIds; bool get requiresEmployment; List<String>? get requiredJobIds; bool get requiresEnrollment; List<String>? get requiredProgramIds; String? get requiredUnlockEventId; int get minYearsAfterUnlock;
+ int get minAge; int get maxAge; List<TraitType> get requiredTraits; List<TraitType> get forbiddenTraits; int get minHealth; double get baseChance; SectionType? get requiredSection; int? get minSectionPerformance; EventTriggerPhase? get triggerPhase; List<String>? get triggerAfterActionIds; bool get requiresEmployment; List<String>? get requiredJobIds; bool get requiresEnrollment; List<String>? get requiredProgramIds; String? get requiredUnlockEventId; int get minYearsAfterUnlock;/// The player has nobody alive who is one of these to them now.
+ List<String> get forbiddenRelationshipTypeIds;
 /// Create a copy of EventTriggerConditions
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -348,16 +349,16 @@ $EventTriggerConditionsCopyWith<EventTriggerConditions> get copyWith => _$EventT
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventTriggerConditions&&(identical(other.minAge, minAge) || other.minAge == minAge)&&(identical(other.maxAge, maxAge) || other.maxAge == maxAge)&&const DeepCollectionEquality().equals(other.requiredTraits, requiredTraits)&&const DeepCollectionEquality().equals(other.forbiddenTraits, forbiddenTraits)&&(identical(other.minHealth, minHealth) || other.minHealth == minHealth)&&(identical(other.baseChance, baseChance) || other.baseChance == baseChance)&&(identical(other.requiredSection, requiredSection) || other.requiredSection == requiredSection)&&(identical(other.minSectionPerformance, minSectionPerformance) || other.minSectionPerformance == minSectionPerformance)&&(identical(other.triggerPhase, triggerPhase) || other.triggerPhase == triggerPhase)&&const DeepCollectionEquality().equals(other.triggerAfterActionIds, triggerAfterActionIds)&&(identical(other.requiresEmployment, requiresEmployment) || other.requiresEmployment == requiresEmployment)&&const DeepCollectionEquality().equals(other.requiredJobIds, requiredJobIds)&&(identical(other.requiresEnrollment, requiresEnrollment) || other.requiresEnrollment == requiresEnrollment)&&const DeepCollectionEquality().equals(other.requiredProgramIds, requiredProgramIds)&&(identical(other.requiredUnlockEventId, requiredUnlockEventId) || other.requiredUnlockEventId == requiredUnlockEventId)&&(identical(other.minYearsAfterUnlock, minYearsAfterUnlock) || other.minYearsAfterUnlock == minYearsAfterUnlock));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventTriggerConditions&&(identical(other.minAge, minAge) || other.minAge == minAge)&&(identical(other.maxAge, maxAge) || other.maxAge == maxAge)&&const DeepCollectionEquality().equals(other.requiredTraits, requiredTraits)&&const DeepCollectionEquality().equals(other.forbiddenTraits, forbiddenTraits)&&(identical(other.minHealth, minHealth) || other.minHealth == minHealth)&&(identical(other.baseChance, baseChance) || other.baseChance == baseChance)&&(identical(other.requiredSection, requiredSection) || other.requiredSection == requiredSection)&&(identical(other.minSectionPerformance, minSectionPerformance) || other.minSectionPerformance == minSectionPerformance)&&(identical(other.triggerPhase, triggerPhase) || other.triggerPhase == triggerPhase)&&const DeepCollectionEquality().equals(other.triggerAfterActionIds, triggerAfterActionIds)&&(identical(other.requiresEmployment, requiresEmployment) || other.requiresEmployment == requiresEmployment)&&const DeepCollectionEquality().equals(other.requiredJobIds, requiredJobIds)&&(identical(other.requiresEnrollment, requiresEnrollment) || other.requiresEnrollment == requiresEnrollment)&&const DeepCollectionEquality().equals(other.requiredProgramIds, requiredProgramIds)&&(identical(other.requiredUnlockEventId, requiredUnlockEventId) || other.requiredUnlockEventId == requiredUnlockEventId)&&(identical(other.minYearsAfterUnlock, minYearsAfterUnlock) || other.minYearsAfterUnlock == minYearsAfterUnlock)&&const DeepCollectionEquality().equals(other.forbiddenRelationshipTypeIds, forbiddenRelationshipTypeIds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,minAge,maxAge,const DeepCollectionEquality().hash(requiredTraits),const DeepCollectionEquality().hash(forbiddenTraits),minHealth,baseChance,requiredSection,minSectionPerformance,triggerPhase,const DeepCollectionEquality().hash(triggerAfterActionIds),requiresEmployment,const DeepCollectionEquality().hash(requiredJobIds),requiresEnrollment,const DeepCollectionEquality().hash(requiredProgramIds),requiredUnlockEventId,minYearsAfterUnlock);
+int get hashCode => Object.hash(runtimeType,minAge,maxAge,const DeepCollectionEquality().hash(requiredTraits),const DeepCollectionEquality().hash(forbiddenTraits),minHealth,baseChance,requiredSection,minSectionPerformance,triggerPhase,const DeepCollectionEquality().hash(triggerAfterActionIds),requiresEmployment,const DeepCollectionEquality().hash(requiredJobIds),requiresEnrollment,const DeepCollectionEquality().hash(requiredProgramIds),requiredUnlockEventId,minYearsAfterUnlock,const DeepCollectionEquality().hash(forbiddenRelationshipTypeIds));
 
 @override
 String toString() {
-  return 'EventTriggerConditions(minAge: $minAge, maxAge: $maxAge, requiredTraits: $requiredTraits, forbiddenTraits: $forbiddenTraits, minHealth: $minHealth, baseChance: $baseChance, requiredSection: $requiredSection, minSectionPerformance: $minSectionPerformance, triggerPhase: $triggerPhase, triggerAfterActionIds: $triggerAfterActionIds, requiresEmployment: $requiresEmployment, requiredJobIds: $requiredJobIds, requiresEnrollment: $requiresEnrollment, requiredProgramIds: $requiredProgramIds, requiredUnlockEventId: $requiredUnlockEventId, minYearsAfterUnlock: $minYearsAfterUnlock)';
+  return 'EventTriggerConditions(minAge: $minAge, maxAge: $maxAge, requiredTraits: $requiredTraits, forbiddenTraits: $forbiddenTraits, minHealth: $minHealth, baseChance: $baseChance, requiredSection: $requiredSection, minSectionPerformance: $minSectionPerformance, triggerPhase: $triggerPhase, triggerAfterActionIds: $triggerAfterActionIds, requiresEmployment: $requiresEmployment, requiredJobIds: $requiredJobIds, requiresEnrollment: $requiresEnrollment, requiredProgramIds: $requiredProgramIds, requiredUnlockEventId: $requiredUnlockEventId, minYearsAfterUnlock: $minYearsAfterUnlock, forbiddenRelationshipTypeIds: $forbiddenRelationshipTypeIds)';
 }
 
 
@@ -368,7 +369,7 @@ abstract mixin class $EventTriggerConditionsCopyWith<$Res>  {
   factory $EventTriggerConditionsCopyWith(EventTriggerConditions value, $Res Function(EventTriggerConditions) _then) = _$EventTriggerConditionsCopyWithImpl;
 @useResult
 $Res call({
- int minAge, int maxAge, List<TraitType> requiredTraits, List<TraitType> forbiddenTraits, int minHealth, double baseChance, SectionType? requiredSection, int? minSectionPerformance, EventTriggerPhase? triggerPhase, List<String>? triggerAfterActionIds, bool requiresEmployment, List<String>? requiredJobIds, bool requiresEnrollment, List<String>? requiredProgramIds, String? requiredUnlockEventId, int minYearsAfterUnlock
+ int minAge, int maxAge, List<TraitType> requiredTraits, List<TraitType> forbiddenTraits, int minHealth, double baseChance, SectionType? requiredSection, int? minSectionPerformance, EventTriggerPhase? triggerPhase, List<String>? triggerAfterActionIds, bool requiresEmployment, List<String>? requiredJobIds, bool requiresEnrollment, List<String>? requiredProgramIds, String? requiredUnlockEventId, int minYearsAfterUnlock, List<String> forbiddenRelationshipTypeIds
 });
 
 
@@ -385,7 +386,7 @@ class _$EventTriggerConditionsCopyWithImpl<$Res>
 
 /// Create a copy of EventTriggerConditions
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? minAge = null,Object? maxAge = null,Object? requiredTraits = null,Object? forbiddenTraits = null,Object? minHealth = null,Object? baseChance = null,Object? requiredSection = freezed,Object? minSectionPerformance = freezed,Object? triggerPhase = freezed,Object? triggerAfterActionIds = freezed,Object? requiresEmployment = null,Object? requiredJobIds = freezed,Object? requiresEnrollment = null,Object? requiredProgramIds = freezed,Object? requiredUnlockEventId = freezed,Object? minYearsAfterUnlock = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? minAge = null,Object? maxAge = null,Object? requiredTraits = null,Object? forbiddenTraits = null,Object? minHealth = null,Object? baseChance = null,Object? requiredSection = freezed,Object? minSectionPerformance = freezed,Object? triggerPhase = freezed,Object? triggerAfterActionIds = freezed,Object? requiresEmployment = null,Object? requiredJobIds = freezed,Object? requiresEnrollment = null,Object? requiredProgramIds = freezed,Object? requiredUnlockEventId = freezed,Object? minYearsAfterUnlock = null,Object? forbiddenRelationshipTypeIds = null,}) {
   return _then(_self.copyWith(
 minAge: null == minAge ? _self.minAge : minAge // ignore: cast_nullable_to_non_nullable
 as int,maxAge: null == maxAge ? _self.maxAge : maxAge // ignore: cast_nullable_to_non_nullable
@@ -403,7 +404,8 @@ as List<String>?,requiresEnrollment: null == requiresEnrollment ? _self.requires
 as bool,requiredProgramIds: freezed == requiredProgramIds ? _self.requiredProgramIds : requiredProgramIds // ignore: cast_nullable_to_non_nullable
 as List<String>?,requiredUnlockEventId: freezed == requiredUnlockEventId ? _self.requiredUnlockEventId : requiredUnlockEventId // ignore: cast_nullable_to_non_nullable
 as String?,minYearsAfterUnlock: null == minYearsAfterUnlock ? _self.minYearsAfterUnlock : minYearsAfterUnlock // ignore: cast_nullable_to_non_nullable
-as int,
+as int,forbiddenRelationshipTypeIds: null == forbiddenRelationshipTypeIds ? _self.forbiddenRelationshipTypeIds : forbiddenRelationshipTypeIds // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
@@ -485,10 +487,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int minAge,  int maxAge,  List<TraitType> requiredTraits,  List<TraitType> forbiddenTraits,  int minHealth,  double baseChance,  SectionType? requiredSection,  int? minSectionPerformance,  EventTriggerPhase? triggerPhase,  List<String>? triggerAfterActionIds,  bool requiresEmployment,  List<String>? requiredJobIds,  bool requiresEnrollment,  List<String>? requiredProgramIds,  String? requiredUnlockEventId,  int minYearsAfterUnlock)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int minAge,  int maxAge,  List<TraitType> requiredTraits,  List<TraitType> forbiddenTraits,  int minHealth,  double baseChance,  SectionType? requiredSection,  int? minSectionPerformance,  EventTriggerPhase? triggerPhase,  List<String>? triggerAfterActionIds,  bool requiresEmployment,  List<String>? requiredJobIds,  bool requiresEnrollment,  List<String>? requiredProgramIds,  String? requiredUnlockEventId,  int minYearsAfterUnlock,  List<String> forbiddenRelationshipTypeIds)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _EventTriggerConditions() when $default != null:
-return $default(_that.minAge,_that.maxAge,_that.requiredTraits,_that.forbiddenTraits,_that.minHealth,_that.baseChance,_that.requiredSection,_that.minSectionPerformance,_that.triggerPhase,_that.triggerAfterActionIds,_that.requiresEmployment,_that.requiredJobIds,_that.requiresEnrollment,_that.requiredProgramIds,_that.requiredUnlockEventId,_that.minYearsAfterUnlock);case _:
+return $default(_that.minAge,_that.maxAge,_that.requiredTraits,_that.forbiddenTraits,_that.minHealth,_that.baseChance,_that.requiredSection,_that.minSectionPerformance,_that.triggerPhase,_that.triggerAfterActionIds,_that.requiresEmployment,_that.requiredJobIds,_that.requiresEnrollment,_that.requiredProgramIds,_that.requiredUnlockEventId,_that.minYearsAfterUnlock,_that.forbiddenRelationshipTypeIds);case _:
   return orElse();
 
 }
@@ -506,10 +508,10 @@ return $default(_that.minAge,_that.maxAge,_that.requiredTraits,_that.forbiddenTr
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int minAge,  int maxAge,  List<TraitType> requiredTraits,  List<TraitType> forbiddenTraits,  int minHealth,  double baseChance,  SectionType? requiredSection,  int? minSectionPerformance,  EventTriggerPhase? triggerPhase,  List<String>? triggerAfterActionIds,  bool requiresEmployment,  List<String>? requiredJobIds,  bool requiresEnrollment,  List<String>? requiredProgramIds,  String? requiredUnlockEventId,  int minYearsAfterUnlock)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int minAge,  int maxAge,  List<TraitType> requiredTraits,  List<TraitType> forbiddenTraits,  int minHealth,  double baseChance,  SectionType? requiredSection,  int? minSectionPerformance,  EventTriggerPhase? triggerPhase,  List<String>? triggerAfterActionIds,  bool requiresEmployment,  List<String>? requiredJobIds,  bool requiresEnrollment,  List<String>? requiredProgramIds,  String? requiredUnlockEventId,  int minYearsAfterUnlock,  List<String> forbiddenRelationshipTypeIds)  $default,) {final _that = this;
 switch (_that) {
 case _EventTriggerConditions():
-return $default(_that.minAge,_that.maxAge,_that.requiredTraits,_that.forbiddenTraits,_that.minHealth,_that.baseChance,_that.requiredSection,_that.minSectionPerformance,_that.triggerPhase,_that.triggerAfterActionIds,_that.requiresEmployment,_that.requiredJobIds,_that.requiresEnrollment,_that.requiredProgramIds,_that.requiredUnlockEventId,_that.minYearsAfterUnlock);}
+return $default(_that.minAge,_that.maxAge,_that.requiredTraits,_that.forbiddenTraits,_that.minHealth,_that.baseChance,_that.requiredSection,_that.minSectionPerformance,_that.triggerPhase,_that.triggerAfterActionIds,_that.requiresEmployment,_that.requiredJobIds,_that.requiresEnrollment,_that.requiredProgramIds,_that.requiredUnlockEventId,_that.minYearsAfterUnlock,_that.forbiddenRelationshipTypeIds);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -523,10 +525,10 @@ return $default(_that.minAge,_that.maxAge,_that.requiredTraits,_that.forbiddenTr
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int minAge,  int maxAge,  List<TraitType> requiredTraits,  List<TraitType> forbiddenTraits,  int minHealth,  double baseChance,  SectionType? requiredSection,  int? minSectionPerformance,  EventTriggerPhase? triggerPhase,  List<String>? triggerAfterActionIds,  bool requiresEmployment,  List<String>? requiredJobIds,  bool requiresEnrollment,  List<String>? requiredProgramIds,  String? requiredUnlockEventId,  int minYearsAfterUnlock)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int minAge,  int maxAge,  List<TraitType> requiredTraits,  List<TraitType> forbiddenTraits,  int minHealth,  double baseChance,  SectionType? requiredSection,  int? minSectionPerformance,  EventTriggerPhase? triggerPhase,  List<String>? triggerAfterActionIds,  bool requiresEmployment,  List<String>? requiredJobIds,  bool requiresEnrollment,  List<String>? requiredProgramIds,  String? requiredUnlockEventId,  int minYearsAfterUnlock,  List<String> forbiddenRelationshipTypeIds)?  $default,) {final _that = this;
 switch (_that) {
 case _EventTriggerConditions() when $default != null:
-return $default(_that.minAge,_that.maxAge,_that.requiredTraits,_that.forbiddenTraits,_that.minHealth,_that.baseChance,_that.requiredSection,_that.minSectionPerformance,_that.triggerPhase,_that.triggerAfterActionIds,_that.requiresEmployment,_that.requiredJobIds,_that.requiresEnrollment,_that.requiredProgramIds,_that.requiredUnlockEventId,_that.minYearsAfterUnlock);case _:
+return $default(_that.minAge,_that.maxAge,_that.requiredTraits,_that.forbiddenTraits,_that.minHealth,_that.baseChance,_that.requiredSection,_that.minSectionPerformance,_that.triggerPhase,_that.triggerAfterActionIds,_that.requiresEmployment,_that.requiredJobIds,_that.requiresEnrollment,_that.requiredProgramIds,_that.requiredUnlockEventId,_that.minYearsAfterUnlock,_that.forbiddenRelationshipTypeIds);case _:
   return null;
 
 }
@@ -538,7 +540,7 @@ return $default(_that.minAge,_that.maxAge,_that.requiredTraits,_that.forbiddenTr
 @JsonSerializable()
 
 class _EventTriggerConditions implements EventTriggerConditions {
-  const _EventTriggerConditions({this.minAge = 0, this.maxAge = 100, final  List<TraitType> requiredTraits = const [], final  List<TraitType> forbiddenTraits = const [], this.minHealth = 0, this.baseChance = 1.0, this.requiredSection, this.minSectionPerformance, this.triggerPhase, final  List<String>? triggerAfterActionIds, this.requiresEmployment = false, final  List<String>? requiredJobIds, this.requiresEnrollment = false, final  List<String>? requiredProgramIds, this.requiredUnlockEventId, this.minYearsAfterUnlock = 1}): _requiredTraits = requiredTraits,_forbiddenTraits = forbiddenTraits,_triggerAfterActionIds = triggerAfterActionIds,_requiredJobIds = requiredJobIds,_requiredProgramIds = requiredProgramIds;
+  const _EventTriggerConditions({this.minAge = 0, this.maxAge = 100, final  List<TraitType> requiredTraits = const [], final  List<TraitType> forbiddenTraits = const [], this.minHealth = 0, this.baseChance = 1.0, this.requiredSection, this.minSectionPerformance, this.triggerPhase, final  List<String>? triggerAfterActionIds, this.requiresEmployment = false, final  List<String>? requiredJobIds, this.requiresEnrollment = false, final  List<String>? requiredProgramIds, this.requiredUnlockEventId, this.minYearsAfterUnlock = 1, final  List<String> forbiddenRelationshipTypeIds = const []}): _requiredTraits = requiredTraits,_forbiddenTraits = forbiddenTraits,_triggerAfterActionIds = triggerAfterActionIds,_requiredJobIds = requiredJobIds,_requiredProgramIds = requiredProgramIds,_forbiddenRelationshipTypeIds = forbiddenRelationshipTypeIds;
   factory _EventTriggerConditions.fromJson(Map<String, dynamic> json) => _$EventTriggerConditionsFromJson(json);
 
 @override@JsonKey() final  int minAge;
@@ -593,6 +595,15 @@ class _EventTriggerConditions implements EventTriggerConditions {
 
 @override final  String? requiredUnlockEventId;
 @override@JsonKey() final  int minYearsAfterUnlock;
+/// The player has nobody alive who is one of these to them now.
+ final  List<String> _forbiddenRelationshipTypeIds;
+/// The player has nobody alive who is one of these to them now.
+@override@JsonKey() List<String> get forbiddenRelationshipTypeIds {
+  if (_forbiddenRelationshipTypeIds is EqualUnmodifiableListView) return _forbiddenRelationshipTypeIds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_forbiddenRelationshipTypeIds);
+}
+
 
 /// Create a copy of EventTriggerConditions
 /// with the given fields replaced by the non-null parameter values.
@@ -607,16 +618,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventTriggerConditions&&(identical(other.minAge, minAge) || other.minAge == minAge)&&(identical(other.maxAge, maxAge) || other.maxAge == maxAge)&&const DeepCollectionEquality().equals(other._requiredTraits, _requiredTraits)&&const DeepCollectionEquality().equals(other._forbiddenTraits, _forbiddenTraits)&&(identical(other.minHealth, minHealth) || other.minHealth == minHealth)&&(identical(other.baseChance, baseChance) || other.baseChance == baseChance)&&(identical(other.requiredSection, requiredSection) || other.requiredSection == requiredSection)&&(identical(other.minSectionPerformance, minSectionPerformance) || other.minSectionPerformance == minSectionPerformance)&&(identical(other.triggerPhase, triggerPhase) || other.triggerPhase == triggerPhase)&&const DeepCollectionEquality().equals(other._triggerAfterActionIds, _triggerAfterActionIds)&&(identical(other.requiresEmployment, requiresEmployment) || other.requiresEmployment == requiresEmployment)&&const DeepCollectionEquality().equals(other._requiredJobIds, _requiredJobIds)&&(identical(other.requiresEnrollment, requiresEnrollment) || other.requiresEnrollment == requiresEnrollment)&&const DeepCollectionEquality().equals(other._requiredProgramIds, _requiredProgramIds)&&(identical(other.requiredUnlockEventId, requiredUnlockEventId) || other.requiredUnlockEventId == requiredUnlockEventId)&&(identical(other.minYearsAfterUnlock, minYearsAfterUnlock) || other.minYearsAfterUnlock == minYearsAfterUnlock));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventTriggerConditions&&(identical(other.minAge, minAge) || other.minAge == minAge)&&(identical(other.maxAge, maxAge) || other.maxAge == maxAge)&&const DeepCollectionEquality().equals(other._requiredTraits, _requiredTraits)&&const DeepCollectionEquality().equals(other._forbiddenTraits, _forbiddenTraits)&&(identical(other.minHealth, minHealth) || other.minHealth == minHealth)&&(identical(other.baseChance, baseChance) || other.baseChance == baseChance)&&(identical(other.requiredSection, requiredSection) || other.requiredSection == requiredSection)&&(identical(other.minSectionPerformance, minSectionPerformance) || other.minSectionPerformance == minSectionPerformance)&&(identical(other.triggerPhase, triggerPhase) || other.triggerPhase == triggerPhase)&&const DeepCollectionEquality().equals(other._triggerAfterActionIds, _triggerAfterActionIds)&&(identical(other.requiresEmployment, requiresEmployment) || other.requiresEmployment == requiresEmployment)&&const DeepCollectionEquality().equals(other._requiredJobIds, _requiredJobIds)&&(identical(other.requiresEnrollment, requiresEnrollment) || other.requiresEnrollment == requiresEnrollment)&&const DeepCollectionEquality().equals(other._requiredProgramIds, _requiredProgramIds)&&(identical(other.requiredUnlockEventId, requiredUnlockEventId) || other.requiredUnlockEventId == requiredUnlockEventId)&&(identical(other.minYearsAfterUnlock, minYearsAfterUnlock) || other.minYearsAfterUnlock == minYearsAfterUnlock)&&const DeepCollectionEquality().equals(other._forbiddenRelationshipTypeIds, _forbiddenRelationshipTypeIds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,minAge,maxAge,const DeepCollectionEquality().hash(_requiredTraits),const DeepCollectionEquality().hash(_forbiddenTraits),minHealth,baseChance,requiredSection,minSectionPerformance,triggerPhase,const DeepCollectionEquality().hash(_triggerAfterActionIds),requiresEmployment,const DeepCollectionEquality().hash(_requiredJobIds),requiresEnrollment,const DeepCollectionEquality().hash(_requiredProgramIds),requiredUnlockEventId,minYearsAfterUnlock);
+int get hashCode => Object.hash(runtimeType,minAge,maxAge,const DeepCollectionEquality().hash(_requiredTraits),const DeepCollectionEquality().hash(_forbiddenTraits),minHealth,baseChance,requiredSection,minSectionPerformance,triggerPhase,const DeepCollectionEquality().hash(_triggerAfterActionIds),requiresEmployment,const DeepCollectionEquality().hash(_requiredJobIds),requiresEnrollment,const DeepCollectionEquality().hash(_requiredProgramIds),requiredUnlockEventId,minYearsAfterUnlock,const DeepCollectionEquality().hash(_forbiddenRelationshipTypeIds));
 
 @override
 String toString() {
-  return 'EventTriggerConditions(minAge: $minAge, maxAge: $maxAge, requiredTraits: $requiredTraits, forbiddenTraits: $forbiddenTraits, minHealth: $minHealth, baseChance: $baseChance, requiredSection: $requiredSection, minSectionPerformance: $minSectionPerformance, triggerPhase: $triggerPhase, triggerAfterActionIds: $triggerAfterActionIds, requiresEmployment: $requiresEmployment, requiredJobIds: $requiredJobIds, requiresEnrollment: $requiresEnrollment, requiredProgramIds: $requiredProgramIds, requiredUnlockEventId: $requiredUnlockEventId, minYearsAfterUnlock: $minYearsAfterUnlock)';
+  return 'EventTriggerConditions(minAge: $minAge, maxAge: $maxAge, requiredTraits: $requiredTraits, forbiddenTraits: $forbiddenTraits, minHealth: $minHealth, baseChance: $baseChance, requiredSection: $requiredSection, minSectionPerformance: $minSectionPerformance, triggerPhase: $triggerPhase, triggerAfterActionIds: $triggerAfterActionIds, requiresEmployment: $requiresEmployment, requiredJobIds: $requiredJobIds, requiresEnrollment: $requiresEnrollment, requiredProgramIds: $requiredProgramIds, requiredUnlockEventId: $requiredUnlockEventId, minYearsAfterUnlock: $minYearsAfterUnlock, forbiddenRelationshipTypeIds: $forbiddenRelationshipTypeIds)';
 }
 
 
@@ -627,7 +638,7 @@ abstract mixin class _$EventTriggerConditionsCopyWith<$Res> implements $EventTri
   factory _$EventTriggerConditionsCopyWith(_EventTriggerConditions value, $Res Function(_EventTriggerConditions) _then) = __$EventTriggerConditionsCopyWithImpl;
 @override @useResult
 $Res call({
- int minAge, int maxAge, List<TraitType> requiredTraits, List<TraitType> forbiddenTraits, int minHealth, double baseChance, SectionType? requiredSection, int? minSectionPerformance, EventTriggerPhase? triggerPhase, List<String>? triggerAfterActionIds, bool requiresEmployment, List<String>? requiredJobIds, bool requiresEnrollment, List<String>? requiredProgramIds, String? requiredUnlockEventId, int minYearsAfterUnlock
+ int minAge, int maxAge, List<TraitType> requiredTraits, List<TraitType> forbiddenTraits, int minHealth, double baseChance, SectionType? requiredSection, int? minSectionPerformance, EventTriggerPhase? triggerPhase, List<String>? triggerAfterActionIds, bool requiresEmployment, List<String>? requiredJobIds, bool requiresEnrollment, List<String>? requiredProgramIds, String? requiredUnlockEventId, int minYearsAfterUnlock, List<String> forbiddenRelationshipTypeIds
 });
 
 
@@ -644,7 +655,7 @@ class __$EventTriggerConditionsCopyWithImpl<$Res>
 
 /// Create a copy of EventTriggerConditions
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? minAge = null,Object? maxAge = null,Object? requiredTraits = null,Object? forbiddenTraits = null,Object? minHealth = null,Object? baseChance = null,Object? requiredSection = freezed,Object? minSectionPerformance = freezed,Object? triggerPhase = freezed,Object? triggerAfterActionIds = freezed,Object? requiresEmployment = null,Object? requiredJobIds = freezed,Object? requiresEnrollment = null,Object? requiredProgramIds = freezed,Object? requiredUnlockEventId = freezed,Object? minYearsAfterUnlock = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? minAge = null,Object? maxAge = null,Object? requiredTraits = null,Object? forbiddenTraits = null,Object? minHealth = null,Object? baseChance = null,Object? requiredSection = freezed,Object? minSectionPerformance = freezed,Object? triggerPhase = freezed,Object? triggerAfterActionIds = freezed,Object? requiresEmployment = null,Object? requiredJobIds = freezed,Object? requiresEnrollment = null,Object? requiredProgramIds = freezed,Object? requiredUnlockEventId = freezed,Object? minYearsAfterUnlock = null,Object? forbiddenRelationshipTypeIds = null,}) {
   return _then(_EventTriggerConditions(
 minAge: null == minAge ? _self.minAge : minAge // ignore: cast_nullable_to_non_nullable
 as int,maxAge: null == maxAge ? _self.maxAge : maxAge // ignore: cast_nullable_to_non_nullable
@@ -662,7 +673,8 @@ as List<String>?,requiresEnrollment: null == requiresEnrollment ? _self.requires
 as bool,requiredProgramIds: freezed == requiredProgramIds ? _self._requiredProgramIds : requiredProgramIds // ignore: cast_nullable_to_non_nullable
 as List<String>?,requiredUnlockEventId: freezed == requiredUnlockEventId ? _self.requiredUnlockEventId : requiredUnlockEventId // ignore: cast_nullable_to_non_nullable
 as String?,minYearsAfterUnlock: null == minYearsAfterUnlock ? _self.minYearsAfterUnlock : minYearsAfterUnlock // ignore: cast_nullable_to_non_nullable
-as int,
+as int,forbiddenRelationshipTypeIds: null == forbiddenRelationshipTypeIds ? _self._forbiddenRelationshipTypeIds : forbiddenRelationshipTypeIds // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 

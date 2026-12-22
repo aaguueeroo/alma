@@ -101,7 +101,9 @@ class EventCaster {
       final Relationship? person = known
           .where((Relationship r) => r.npc.id == npcId)
           .firstOrNull;
-      if (person == null) return null;
+      if (person == null || !_stillFits(person, event.cast[slot]!, state.age)) {
+        return null;
+      }
       cast[slot] = person;
     }
     final List<String> openSlots = event.cast.keys
@@ -150,6 +152,21 @@ class EventCaster {
 
   bool _fits(Relationship person, EventCastSlot slot, int playerAge) =>
       slot.relationshipTypeIds.contains(person.displayTypeId) &&
+      _isWithinLimits(person, slot, playerAge);
+
+  /// For someone the unlocking event chose: a slot without types takes them
+  /// whatever they are to the player now.
+  bool _stillFits(Relationship person, EventCastSlot slot, int playerAge) =>
+      slot.relationshipTypeIds.isEmpty
+      ? _isWithinLimits(person, slot, playerAge)
+      : _fits(person, slot, playerAge);
+
+  bool _isWithinLimits(
+    Relationship person,
+    EventCastSlot slot,
+    int playerAge,
+  ) =>
       slot.acceptsValue(person.value) &&
-      slot.acceptsAge(person.ageWhenPlayerIs(playerAge));
+      slot.acceptsAge(person.ageWhenPlayerIs(playerAge)) &&
+      slot.acceptsCohabiting(person.cohabiting);
 }

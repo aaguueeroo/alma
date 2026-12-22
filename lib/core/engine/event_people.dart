@@ -43,6 +43,7 @@ class EventPeople {
     };
     if (!meetsRequirement ||
         !slot.acceptsValue(kDefaultRelationshipValue) ||
+        !slot.acceptsCohabiting(false) ||
         _agesFor(slot, state) == null) {
       return false;
     }

@@ -49,6 +49,9 @@ sealed class EventTriggerConditions with _$EventTriggerConditions {
     List<String>? requiredProgramIds,
     String? requiredUnlockEventId,
     @Default(1) int minYearsAfterUnlock,
+
+    /// The player has nobody alive who is one of these to them now.
+    @Default([]) List<String> forbiddenRelationshipTypeIds,
   }) = _EventTriggerConditions;
 
   factory EventTriggerConditions.fromJson(Map<String, dynamic> json) =>

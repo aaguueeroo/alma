@@ -92,11 +92,16 @@ class EventEngine {
           ),
         )
         .toList();
+    final bool isYearEnd = triggerPhaseFilter == EventTriggerPhase.yearEnd;
+    // Health leads at the year end, so the stories don't lower its chances.
+    bool isUrgent(GameEvent event) => isYearEnd && isHealthEvent(event.id);
     bool isFollowUp(GameEvent event) =>
         event.triggerConditions.requiredUnlockEventId != null;
+    final List<GameEvent> others = eligible.whereNot(isUrgent).toList();
     final List<GameEvent> inOrder = [
-      ...momentRng.shuffled(eligible.where(isFollowUp).toList()),
-      ...momentRng.shuffled(eligible.whereNot(isFollowUp).toList()),
+      ...momentRng.shuffled(eligible.where(isUrgent).toList()),
+      ...momentRng.shuffled(others.where(isFollowUp).toList()),
+      ...momentRng.shuffled(others.whereNot(isFollowUp).toList()),
     ];
     for (final GameEvent event in inOrder) {
       if (probabilityEngine.rollEvent(event, state, momentRng)) {
