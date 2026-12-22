@@ -54,7 +54,7 @@ final storeEngineProvider = Provider<StoreEngine>((ref) {
 });
 
 final healthEngineProvider = Provider<HealthEngine>((ref) {
-  return HealthEngine(storeEngine: ref.watch(storeEngineProvider));
+  return HealthEngine();
 });
 
 final timeEngineProvider = Provider<TimeEngine>((ref) {

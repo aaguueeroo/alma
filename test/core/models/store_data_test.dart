@@ -35,7 +35,8 @@ void main() {
 
   test('what a mod took out of the catalogue is ignored', () {
     final StoreItem gone = testItem('gone', yearlyCost: 10);
-    final LifeState state = testStoreEngine().processYearEnd(
+    final LifeState state = endStoreYear(
+      testStoreEngine(),
       testLife(money: 100, owned: [gone]),
     );
     expect(state.money, 100);

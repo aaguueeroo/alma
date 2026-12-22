@@ -11,12 +11,18 @@ import 'package:alma/core/simulation/relationship_processor.dart';
 import 'package:alma/core/engine/health_engine.dart';
 import 'package:alma/core/engine/seeded_random.dart';
 import 'package:alma/core/engine/store/store_engine.dart';
+import 'package:alma/core/engine/store/store_year_end.dart';
 import 'package:alma/core/engine/time_engine.dart';
 import 'package:alma/core/engine/work_engine.dart';
 import 'package:alma/core/models/education/education_level.dart';
 import 'package:alma/core/models/education/education_state.dart';
 import 'package:alma/core/models/education/enrollment.dart';
 import 'package:alma/core/models/enums/section_type.dart';
+import 'package:alma/core/models/health/condition_definition.dart';
+import 'package:alma/core/models/health/condition_type.dart';
+import 'package:alma/core/models/health/health_action.dart';
+import 'package:alma/core/models/health/health_action_type.dart';
+import 'package:alma/core/models/health/health_state.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/section.dart';
 import 'package:alma/core/models/store/life_store_state.dart';
@@ -67,7 +73,28 @@ void main() {
     final SocialEngine social = SocialEngine();
     return ActionProcessor(
       timeEngine: TimeEngine(storeEngine: engine),
-      healthEngine: HealthEngine(),
+      healthEngine: HealthEngine()
+        ..loadData(
+          conditionDefinitions: const [
+            ConditionDefinition(
+              id: 'never',
+              name: 'Never',
+              type: ConditionType.physical,
+              isChronic: false,
+              severity: 1,
+            ),
+          ],
+          symptoms: const [],
+          healthActions: const [
+            HealthAction(
+              id: 'rest',
+              name: 'Rest',
+              description: 'Rest.',
+              type: HealthActionType.general,
+              timeCost: 1,
+            ),
+          ],
+        ),
       eventEngine: EventEngine(probabilityEngine: ProbabilityEngine()),
       educationEngine: EducationEngine(),
       workEngine: WorkEngine()
@@ -122,7 +149,8 @@ void main() {
 
   group('yearly costs', () {
     test('are paid by the home first, then in the order bought', () {
-      final LifeState state = engine.processYearEnd(
+      final LifeState state = endStoreYear(
+        engine,
         testLife(money: 5700, home: flat, owned: [gym, car], boughtYear: 30),
       );
       // 5,700 − 5,000 of rent − 600 of gym: the car is sold after two years.
@@ -136,7 +164,8 @@ void main() {
     });
 
     test('a lost rent sells the home objects and pays what comes after', () {
-      final LifeState state = engine.processYearEnd(
+      final LifeState state = endStoreYear(
+        engine,
         testLife(money: 200, home: flat, owned: [office, gym]),
       );
       expect(state.money, 200 + 500 - 600);
@@ -151,7 +180,7 @@ void main() {
     });
 
     test('an unpaid upkeep sells the home and an unpaid membership ends', () {
-      final LifeState home = engine.processYearEnd(testLife(home: house));
+      final LifeState home = endStoreYear(engine, testLife(home: house));
       expect(home.money, 96900);
       expect(home.storeState.home, isNull);
       expect(
@@ -159,7 +188,7 @@ void main() {
         "You couldn't pay the upkeep and had to sell your house for "
         r'$96,900.',
       );
-      final LifeState member = engine.processYearEnd(testLife(owned: [gym]));
+      final LifeState member = endStoreYear(engine, testLife(owned: [gym]));
       expect(member.money, 0);
       expect(storeLogsOf(member), [
         "You couldn't pay for your gym, so it was cancelled.",
@@ -167,7 +196,8 @@ void main() {
     });
 
     test('never take money that is already below zero', () {
-      final LifeState state = engine.processYearEnd(
+      final LifeState state = endStoreYear(
+        engine,
         testLife(money: -50, owned: [gym]),
       );
       expect(state.money, -50);
@@ -182,7 +212,18 @@ void main() {
 
     test('of the same exclusive group only count the strongest', () {
       final LifeState state = testLife(owned: [gym, weights, kitchen]);
-      expect(engine.naturalDeclineFactor(state), closeTo(0.7, 1e-9));
+      final HealthState health = state.healthState!;
+      final LifeState after = engine.finishYearEnd(
+        state,
+        StoreYearEnd(state: state),
+        health.copyWith(physicalHealth: 60, mentalHealth: 40),
+      );
+      // 30% of the 10 lost comes back; what was gained is untouched.
+      expect(after.healthState!.physicalHealth, closeTo(53, 1e-9));
+      expect(after.healthState!.mentalHealth, 50);
+      expect(storeLogsOf(after), [
+        'What you own made a difference this year: health declines 30% slower.',
+      ]);
       expect(engine.slowerDeclineRival(state, gym), weights);
       expect(engine.slowerDeclineRival(state, kitchen), isNull);
     });
@@ -199,7 +240,8 @@ void main() {
     });
 
     test('change health once and are summed up in one line', () {
-      final LifeState state = engine.processYearEnd(
+      final LifeState state = endStoreYear(
+        engine,
         _working(
           testLife(money: 9000, home: flat, owned: [gym, laptop, books]),
         ),
@@ -209,13 +251,14 @@ void main() {
       expect(
         storeLogsOf(state).last,
         'What you own made a difference this year: work performance +3, '
-        'physical health +1, stress −2, health declines 15% slower.',
+        'physical health +1, stress −2.',
       );
     });
 
     test('that change nothing are not in the summary', () {
       final LifeState calm = testLife(money: 9000, home: flat, owned: [laptop]);
-      final LifeState state = engine.processYearEnd(
+      final LifeState state = endStoreYear(
+        engine,
         calm.copyWith(healthState: calm.healthState!.copyWith(stress: 0)),
       );
       expect(
@@ -226,7 +269,7 @@ void main() {
 
     test('nothing owned, nothing logged', () {
       final LifeState state = testLife(money: 100);
-      expect(engine.processYearEnd(state), state);
+      expect(endStoreYear(engine, state), state);
     });
   });
 
@@ -301,19 +344,26 @@ void main() {
       expect(withCar.timeRemaining - without.timeRemaining, 8);
     });
 
-    test('the natural decline of health is slower', () {
-      double lost(HealthEngine health, LifeState state) =>
-          50 -
-          health
-              .processYearEnd(state, SeededRandom(1))
-              .healthState!
-              .physicalHealth;
-      final LifeState state = testLife(owned: [weights, kitchen]);
-      expect(lost(HealthEngine(), state), closeTo(0.03, 1e-9));
-      expect(
-        lost(HealthEngine(storeEngine: engine), state),
-        closeTo(0.021, 1e-9),
+    test('part of all the health lost in the year is given back', () {
+      final ActionProcessor processor = processorWithStore();
+      HealthState yearAfter(LifeState life) =>
+          processor.processNextYear(life, SeededRandom(1)).healthState!;
+      final HealthState without = yearAfter(_working(testLife()));
+      final HealthState withKitchen = yearAfter(
+        _working(testLife(owned: [kitchen])),
       );
+      // Most of what is lost comes from the job, not from age.
+      expect(50 - without.physicalHealth, greaterThan(1));
+      expect(50 - without.mentalHealth, greaterThan(1));
+      expect(
+        50 - withKitchen.physicalHealth,
+        closeTo((50 - without.physicalHealth) * 0.9, 1e-9),
+      );
+      expect(
+        50 - withKitchen.mentalHealth,
+        closeTo((50 - without.mentalHealth) * 0.9, 1e-9),
+      );
+      expect(withKitchen.stress, without.stress);
     });
   });
 }

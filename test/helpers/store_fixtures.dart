@@ -1,5 +1,6 @@
 import 'package:alma/app/constants/time_constants.dart';
 import 'package:alma/core/engine/store/store_engine.dart';
+import 'package:alma/core/engine/store/store_year_end.dart';
 import 'package:alma/core/models/enums/log_category.dart';
 import 'package:alma/core/models/game_log.dart';
 import 'package:alma/core/models/health/health_predisposition.dart';
@@ -208,6 +209,13 @@ StoreCatalogue testCatalogue({StoreCountryConfig country = testCountry}) =>
 
 StoreEngine testStoreEngine({StoreCountryConfig country = testCountry}) =>
     StoreEngine()..loadCatalogue(testCatalogue(country: country));
+
+/// The year end of the store alone, in a year that takes no health.
+LifeState endStoreYear(StoreEngine engine, LifeState life) {
+  final StoreYearEnd yearEnd = engine.startYearEnd(life);
+  final LifeState state = yearEnd.state;
+  return engine.finishYearEnd(state, yearEnd, state.healthState);
+}
 
 LifeState testLife({
   int money = 0,

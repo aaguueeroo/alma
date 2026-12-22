@@ -188,10 +188,6 @@ One reason at a time, the first that applies in this order: already yours, stage
 
 | Key | Element | When it shows | English | Limit |
 |:--|:--|:--|:--|:--|
-| `storeStageChild` | Stage name | 0–11 | Child | 12 |
-| `storeStageTeenager` | Stage name | 12–17 | Teenager | 12 |
-| `storeStageAdult` | Stage name | 18–64 | Adult | 12 |
-| `storeStageSenior` | Stage name | 65+ | Senior | 12 |
 | `storeOwned` | Reason and status | an object you own | Owned | 16 |
 | `storeYourHome` | Reason and status | the home you live in | You live here | 16 |
 | `storeMembershipActive` | Reason and status | a membership you have | You're a member | 16 |
@@ -611,4 +607,4 @@ Design checks:
 - **Design, what must not change:** confirmations keep their title inside the scroll and their buttons outside it, or large text hides the buttons. Items that can't be bought stay readable and tappable. The bottom bars stay in the `bottomNavigationBar` slot, or messages cover them. The theme's elevated and outlined buttons ask for the full width, so a button beside a text needs its own `minimumSize`.
 - **Country:** the life's country comes from its template (`templateId` → `LifeTemplate.country`). The rest of the game still loads the `default` country config.
 - **Money so far:** before the store nothing cost money. Salaries are 16,000–55,000 a year at entry level, up to ×2.5 with promotions.
-- **Effects are never stored:** the work, education, time and health engines ask the store's engine for the totals each year, from what is owned at that moment. That is why the store's year end runs before theirs, and why things wear out only once the new year has started (the free days are used last).
+- **Effects are never stored:** the work, education and time engines ask the store's engine for the totals each year, from what is owned at that moment. That is why the store's year end starts before theirs, and why things wear out only once the new year has started (the free days are used last). The health given back, and the log line that sums up the year, come right after the health engine: only then is it known what was lost.

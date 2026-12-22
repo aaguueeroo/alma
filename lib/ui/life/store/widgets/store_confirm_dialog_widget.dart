@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:alma/app/constants/spacing.dart';
 import 'package:alma/ui/life/store/store_confirmation.dart';
+import 'package:alma/ui/life/store/widgets/store_bullet_row_widget.dart';
 
 /// Asks before anything is bought or let go. The title scrolls with the text
 /// and the buttons stay outside, so large text can never hide them.
@@ -90,7 +91,7 @@ class _StoreConfirmDialogWidgetState extends State<StoreConfirmDialogWidget> {
           if (soldHeader != null) ...[kVerticalGap12, Text(soldHeader)],
           for (final String row in confirmation.soldRows) ...[
             kVerticalGap8,
-            _BulletRow(text: row),
+            StoreBulletRowWidget(text: row),
           ],
         ],
         if (keptMessage != null) ...[kVerticalGap12, Text(keptMessage)],
@@ -107,30 +108,5 @@ class _StoreConfirmDialogWidgetState extends State<StoreConfirmDialogWidget> {
     if (ModalRoute.of(context)?.isCurrent ?? false) {
       Navigator.of(context).pop(confirmed);
     }
-  }
-}
-
-class _BulletRow extends StatelessWidget {
-  const _BulletRow({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(top: kSpacing8),
-          child: Icon(
-            Icons.circle,
-            size: kSpacing4,
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-          ),
-        ),
-        kHorizontalGap12,
-        Expanded(child: Text(text)),
-      ],
-    );
   }
 }

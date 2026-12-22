@@ -9,7 +9,9 @@ import 'package:alma/core/engine/store/store_home_mover.dart';
 import 'package:alma/core/engine/store/store_logger.dart';
 import 'package:alma/core/engine/store/store_purchase_rules.dart';
 import 'package:alma/core/engine/store/store_valuation.dart';
+import 'package:alma/core/engine/store/store_year_end.dart';
 import 'package:alma/core/engine/store/store_year_end_processor.dart';
+import 'package:alma/core/models/health/health_state.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/store/life_store_state.dart';
 import 'package:alma/core/models/store/owned_store_item.dart';
@@ -105,8 +107,18 @@ class StoreEngine {
 
   /// Pays the yearly costs and applies the effects. Runs before the other
   /// engines end their year.
-  LifeState processYearEnd(LifeState state) =>
-      _catalogue == null ? state : _yearEnd.process(state);
+  StoreYearEnd startYearEnd(LifeState state) =>
+      _catalogue == null ? StoreYearEnd(state: state) : _yearEnd.start(state);
+
+  /// Gives back a share of the health lost since [healthBefore] and logs what
+  /// the things owned did. Runs right after the health engine ends its year.
+  LifeState finishYearEnd(
+    LifeState state,
+    StoreYearEnd yearEnd,
+    HealthState? healthBefore,
+  ) => _catalogue == null
+      ? state
+      : _yearEnd.finish(state, yearEnd, healthBefore);
 
   /// Breaks what has reached its years. Runs once the new year has started.
   LifeState wearOut(LifeState state) =>
@@ -120,10 +132,6 @@ class StoreEngine {
 
   int extraFreeDays(LifeState state) =>
       _total(state, StoreEffectType.freeDays).round();
-
-  /// What the natural decline of health is multiplied by.
-  double naturalDeclineFactor(LifeState state) =>
-      1 - _total(state, StoreEffectType.slowerDecline) / 100;
 
   double _total(LifeState state, StoreEffectType type) =>
       _catalogue == null ? 0 : _effects.total(holdings(state), type, state.age);

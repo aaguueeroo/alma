@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:alma/app/constants/game_constants.dart';
 import 'package:alma/app/constants/log_narratives.dart';
 import 'package:alma/core/engine/money_formatter.dart';
@@ -5,6 +7,7 @@ import 'package:alma/core/engine/store/store_effects_calculator.dart';
 import 'package:alma/core/engine/store/store_home_mover.dart';
 import 'package:alma/core/engine/store/store_logger.dart';
 import 'package:alma/core/engine/store/store_valuation.dart';
+import 'package:alma/core/engine/store/store_year_end.dart';
 import 'package:alma/core/models/game_log.dart';
 import 'package:alma/core/models/health/health_state.dart';
 import 'package:alma/core/models/life.dart';
@@ -15,8 +18,9 @@ import 'package:alma/core/models/store/store_holding.dart';
 import 'package:alma/core/models/store/store_holdings.dart';
 import 'package:alma/core/models/store/store_item.dart';
 
-/// The end of a year for what a life owns: the yearly costs are paid and the
-/// effects count. Once the other engines have used them, things wear out.
+/// The end of a year for what a life owns, around the other engines' year end:
+/// the yearly costs are paid and the effects count, then part of the health
+/// lost is given back, and once the new year has started things wear out.
 class StoreYearEndProcessor {
   const StoreYearEndProcessor(
     this._catalogue,
@@ -32,7 +36,7 @@ class StoreYearEndProcessor {
   final StoreEffectsCalculator _effects;
   final MoneyFormatter _money;
 
-  LifeState process(LifeState state) => _applyEffects(_payYearlyCosts(state));
+  StoreYearEnd start(LifeState state) => _applyEffects(_payYearlyCosts(state));
 
   StoreHoldings _holdings(LifeState state) =>
       _catalogue.holdingsOf(state.storeState);
@@ -119,25 +123,18 @@ class StoreYearEndProcessor {
     );
   }
 
-  /// Applies the health effects and logs everything that counted this year. The
-  /// work, study, free days and slower decline totals are read by their engines.
-  LifeState _applyEffects(LifeState state) {
+  /// Applies the health effects and notes everything that counts this year. The
+  /// work, study and free days totals are read by their engines.
+  StoreYearEnd _applyEffects(LifeState state) {
     final StoreHoldings holdings = _holdings(state);
-    if (holdings.isEmpty) return state;
     final Map<StoreEffectType, double> totals = {
       for (final StoreEffectType type in StoreEffectType.values)
         type: _effects.total(holdings, type, state.age),
     };
-    final List<String> counted = totals.entries
-        .where(
-          (MapEntry<StoreEffectType, double> e) =>
-              e.value != 0 && _counts(state, e.key, e.value),
-        )
-        .map(
-          (MapEntry<StoreEffectType, double> e) =>
-              LogNarratives.storeEffect(e.key, e.value),
-        )
-        .toList();
+    final Map<StoreEffectType, double> counted = {
+      for (final MapEntry<StoreEffectType, double> e in totals.entries)
+        if (e.value != 0 && _counts(state, e.key, e.value)) e.key: e.value,
+    };
     final HealthState? health = state.healthState;
     if (health != null) {
       state = state.copyWith(
@@ -154,11 +151,50 @@ class StoreYearEndProcessor {
         ),
       );
     }
+    return StoreYearEnd(state: state, counted: counted);
+  }
+
+  LifeState finish(
+    LifeState state,
+    StoreYearEnd yearEnd,
+    HealthState? healthBefore,
+  ) {
+    final StoreHoldings holdings = _holdings(state);
+    if (holdings.isEmpty) return state;
+    final double slower = _effects.total(
+      holdings,
+      StoreEffectType.slowerDecline,
+      state.age,
+    );
+    final HealthState? health = state.healthState;
+    final HealthState? eased = _giveBack(healthBefore, health, slower);
+    final Map<StoreEffectType, double> counted = {
+      ...yearEnd.counted,
+      if (eased != health) StoreEffectType.slowerDecline: slower,
+    };
     return StoreLogger.log(
-      state,
+      state.copyWith(healthState: eased),
       counted.isEmpty
           ? LogNarratives.storeNoYearlyEffects
-          : LogNarratives.storeYearlyEffects(counted),
+          : LogNarratives.storeYearlyEffects([
+              for (final MapEntry<StoreEffectType, double> e in counted.entries)
+                LogNarratives.storeEffect(e.key, e.value),
+            ]),
+    );
+  }
+
+  /// [after] with [percent] of each loss since [before] given back.
+  HealthState? _giveBack(
+    HealthState? before,
+    HealthState? after,
+    double percent,
+  ) {
+    if (before == null || after == null) return after;
+    double eased(double from, double to) =>
+        to + max(0, from - to) * percent / 100;
+    return after.copyWith(
+      physicalHealth: eased(before.physicalHealth, after.physicalHealth),
+      mentalHealth: eased(before.mentalHealth, after.mentalHealth),
     );
   }
 
@@ -176,8 +212,8 @@ class StoreYearEndProcessor {
       StoreEffectType.physical => moves(health?.physicalHealth),
       StoreEffectType.mental => moves(health?.mentalHealth),
       StoreEffectType.stress => moves(health?.stress),
-      // Health has no natural decline in the first year of a life.
-      StoreEffectType.slowerDecline => health != null && state.age > 0,
+      // Only known once the health engine has ended its year.
+      StoreEffectType.slowerDecline => false,
     };
   }
 
