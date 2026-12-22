@@ -175,6 +175,7 @@
     "timeCost": 1,
     "skillEffects": {},
     "hiddenMetricEffects": {},
+    "moralImpactTemplates": [{"axis": "discipline", "weight": -0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -245,6 +246,7 @@
     "hiddenMetricEffects": {
       "compassion": 0.1
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": 0.5}, {"axis": "fun", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -283,6 +285,7 @@
     "timeCost": 0,
     "skillEffects": {},
     "hiddenMetricEffects": {},
+    "moralImpactTemplates": [{"axis": "compassion", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -324,6 +327,7 @@
     "hiddenMetricEffects": {
       "compassion": 0.1
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -365,6 +369,7 @@
       "compassion": 0.2,
       "humility": 0.1
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": 1.0}, {"axis": "humility", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -398,6 +403,7 @@
     "timeCost": 0,
     "skillEffects": {},
     "hiddenMetricEffects": {},
+    "moralImpactTemplates": [{"axis": "compassion", "weight": -0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -439,6 +445,7 @@
     "hiddenMetricEffects": {
       "compassion": 0.2
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -479,6 +486,7 @@
       "communication": 1
     },
     "hiddenMetricEffects": {},
+    "moralImpactTemplates": [{"axis": "fun", "weight": 0.5}],
     "healthEffect": 1,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -512,6 +520,7 @@
     "timeCost": 3,
     "skillEffects": {},
     "hiddenMetricEffects": {},
+    "moralImpactTemplates": [{"axis": "fun", "weight": 0.5}, {"axis": "wisdom", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -541,6 +550,7 @@
     "hiddenMetricEffects": {
       "compassion": 0.2
     },
+    "moralImpactTemplates": [{"axis": "fun", "weight": 0.5}, {"axis": "compassion", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": true,
@@ -573,6 +583,7 @@
       "communication": 2
     },
     "hiddenMetricEffects": {},
+    "moralImpactTemplates": [{"axis": "fun", "weight": 1.0}],
     "healthEffect": -2,
     "sectionPerformanceEffect": 0,
     "isGroupAction": true,
@@ -607,6 +618,7 @@
     "hiddenMetricEffects": {
       "loyalty": 0.2
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -660,6 +672,7 @@
       "compassion": 0.5,
       "humility": 0.3
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": 2.0}, {"axis": "humility", "weight": 1.0}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": true,
@@ -694,6 +707,7 @@
     "hiddenMetricEffects": {
       "compassion": 0.2
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -746,6 +760,7 @@
       "compassion": 0.4,
       "loyalty": 0.3
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": 2.0, "wasDifficult": true}, {"axis": "wisdom", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -797,6 +812,7 @@
     "hiddenMetricEffects": {
       "discipline": 0.3
     },
+    "moralImpactTemplates": [{"axis": "discipline", "weight": 1.0}, {"axis": "fun", "weight": 0.5}],
     "healthEffect": 5,
     "sectionPerformanceEffect": 0,
     "isGroupAction": true,
@@ -831,6 +847,7 @@
     "hiddenMetricEffects": {
       "curiosity": 0.3
     },
+    "moralImpactTemplates": [{"axis": "wisdom", "weight": 1.0}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 3,
     "isGroupAction": true,
@@ -863,6 +880,7 @@
     "hiddenMetricEffects": {
       "loyalty": -0.4
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": -1.0}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -894,6 +912,7 @@
       "compassion": 0.4,
       "humility": 0.2
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": 2.0}, {"axis": "humility", "weight": 1.0}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -921,6 +940,7 @@
       "communication": 2
     },
     "hiddenMetricEffects": {},
+    "moralImpactTemplates": [{"axis": "fun", "weight": 1.0}],
     "healthEffect": -1,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -950,6 +970,7 @@
     "hiddenMetricEffects": {
       "compassion": 0.2
     },
+    "moralImpactTemplates": [{"axis": "fun", "weight": 0.5}],
     "healthEffect": 2,
     "sectionPerformanceEffect": 0,
     "isGroupAction": true,
@@ -982,6 +1003,7 @@
     "hiddenMetricEffects": {
       "integrity": -0.5
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": -0.5}, {"axis": "humility", "weight": -0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -1031,6 +1053,7 @@
     "hiddenMetricEffects": {
       "loyalty": -0.2
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": -0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -1080,6 +1103,7 @@
     "hiddenMetricEffects": {
       "integrity": -0.2
     },
+    "moralImpactTemplates": [{"axis": "courage", "weight": -0.5}, {"axis": "compassion", "weight": -0.5}],
     "healthEffect": -1,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -1130,6 +1154,7 @@
       "integrity": -0.6,
       "ambition": 0.2
     },
+    "moralImpactTemplates": [{"axis": "humility", "weight": -2.0}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -1182,6 +1207,7 @@
       "integrity": -0.7,
       "ambition": 0.3
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": -1.0}, {"axis": "humility", "weight": -1.0}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -1233,6 +1259,7 @@
     "hiddenMetricEffects": {
       "courage": 0.2
     },
+    "moralImpactTemplates": [{"axis": "fun", "weight": 0.5}, {"axis": "courage", "weight": 0.5}],
     "healthEffect": 2,
     "sectionPerformanceEffect": 0,
     "isGroupAction": true,
@@ -1272,6 +1299,7 @@
     "hiddenMetricEffects": {
       "compassion": 0.3
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": 0.5}, {"axis": "wisdom", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -1303,6 +1331,7 @@
       "compassion": 0.3,
       "loyalty": 0.2
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": 1.0, "wasDifficult": true}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -1333,6 +1362,7 @@
     "hiddenMetricEffects": {
       "ambition": 0.3
     },
+    "moralImpactTemplates": [{"axis": "discipline", "weight": 1.0}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -1365,6 +1395,7 @@
       "integrity": -0.5,
       "loyalty": -0.5
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": -1.0}, {"axis": "courage", "weight": -0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -1397,6 +1428,7 @@
     "hiddenMetricEffects": {
       "courage": 0.1
     },
+    "moralImpactTemplates": [{"axis": "fun", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -1432,6 +1464,7 @@
       "courage": 0.3,
       "loyalty": 0.3
     },
+    "moralImpactTemplates": [{"axis": "courage", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -1464,6 +1497,7 @@
       "courage": 0.5,
       "loyalty": 0.5
     },
+    "moralImpactTemplates": [{"axis": "courage", "weight": 1.0, "wasDifficult": true}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -1499,6 +1533,7 @@
       "loyalty": 0.7,
       "courage": 0.3
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -1528,6 +1563,7 @@
     "hiddenMetricEffects": {
       "loyalty": -0.3
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": -0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -1561,6 +1597,7 @@
       "integrity": -0.8,
       "loyalty": -0.8
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": -2.0}, {"axis": "discipline", "weight": -1.0}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -1594,6 +1631,7 @@
     "hiddenMetricEffects": {
       "courage": 0.2
     },
+    "moralImpactTemplates": [{"axis": "fun", "weight": 0.5}],
     "healthEffect": 2,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -1626,6 +1664,7 @@
       "discipline": 0.2,
       "humility": 0.2
     },
+    "moralImpactTemplates": [{"axis": "discipline", "weight": 1.0}, {"axis": "humility", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -1660,6 +1699,7 @@
       "courage": 0.1,
       "curiosity": 0.2
     },
+    "moralImpactTemplates": [{"axis": "fun", "weight": 0.5}, {"axis": "wisdom", "weight": 0.5}],
     "healthEffect": 2,
     "sectionPerformanceEffect": 0,
     "isGroupAction": true,
@@ -1732,6 +1772,7 @@
     "hiddenMetricEffects": {
       "loyalty": 0.3
     },
+    "moralImpactTemplates": [{"axis": "fun", "weight": 0.5}, {"axis": "compassion", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": true,
@@ -1772,6 +1813,7 @@
     "hiddenMetricEffects": {
       "integrity": -0.1
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": -0.5}],
     "healthEffect": -2,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -1808,6 +1850,7 @@
     "hiddenMetricEffects": {
       "discipline": 0.2
     },
+    "moralImpactTemplates": [{"axis": "discipline", "weight": 1.0}, {"axis": "humility", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 5,
     "isGroupAction": false,
@@ -1840,6 +1883,7 @@
     "hiddenMetricEffects": {
       "integrity": -0.6
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": -1.0}, {"axis": "humility", "weight": -0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -1876,6 +1920,7 @@
       "compassion": 0.2,
       "humility": 0.1
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": 0.5}, {"axis": "humility", "weight": 0.5}, {"axis": "wisdom", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 3,
     "isGroupAction": false,
@@ -1907,6 +1952,7 @@
       "communication": 1
     },
     "hiddenMetricEffects": {},
+    "moralImpactTemplates": [{"axis": "fun", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": true,
@@ -1945,6 +1991,7 @@
       "integrity": -0.5,
       "ambition": 0.3
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": -1.0}, {"axis": "humility", "weight": -0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -1979,6 +2026,7 @@
       "humility": 0.4,
       "integrity": 0.3
     },
+    "moralImpactTemplates": [{"axis": "humility", "weight": 2.0, "wasDifficult": true}, {"axis": "wisdom", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -2030,6 +2078,7 @@
     "hiddenMetricEffects": {
       "compassion": 0.2
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -2079,6 +2128,7 @@
     "hiddenMetricEffects": {
       "compassion": -0.3
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": -1.0}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -2130,6 +2180,7 @@
     "hiddenMetricEffects": {
       "curiosity": 0.3
     },
+    "moralImpactTemplates": [{"axis": "fun", "weight": 0.5}, {"axis": "wisdom", "weight": 0.5}],
     "healthEffect": 1,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -2179,6 +2230,7 @@
     "hiddenMetricEffects": {
       "integrity": -0.5
     },
+    "moralImpactTemplates": [{"axis": "wisdom", "weight": -0.5}, {"axis": "courage", "weight": -0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -2231,6 +2283,7 @@
       "courage": 0.3,
       "loyalty": 0.4
     },
+    "moralImpactTemplates": [{"axis": "courage", "weight": 2.0, "wasDifficult": true}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -2280,6 +2333,7 @@
     "hiddenMetricEffects": {
       "integrity": -0.2
     },
+    "moralImpactTemplates": [{"axis": "humility", "weight": -0.5}, {"axis": "compassion", "weight": -0.5}],
     "healthEffect": -2,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -2329,6 +2383,7 @@
       "communication": 1
     },
     "hiddenMetricEffects": {},
+    "moralImpactTemplates": [{"axis": "fun", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -2379,6 +2434,7 @@
       "integrity": -0.4,
       "compassion": -0.3
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": -2.0}, {"axis": "humility", "weight": -1.0}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -2430,6 +2486,7 @@
     "hiddenMetricEffects": {
       "courage": 0.1
     },
+    "moralImpactTemplates": [{"axis": "courage", "weight": 0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -2462,6 +2519,7 @@
     "hiddenMetricEffects": {
       "integrity": -0.3
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": -0.5}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -2495,6 +2553,7 @@
     "hiddenMetricEffects": {
       "compassion": 0.2
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": 1.0}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -2528,6 +2587,7 @@
       "compassion": -0.3,
       "loyalty": -0.2
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": -2.0}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -2561,6 +2621,7 @@
       "courage": 0.3,
       "humility": 0.2
     },
+    "moralImpactTemplates": [{"axis": "courage", "weight": 1.0, "wasDifficult": true}, {"axis": "humility", "weight": 0.5}, {"axis": "wisdom", "weight": 0.5}],
     "healthEffect": 1,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
@@ -2610,6 +2671,7 @@
     "hiddenMetricEffects": {
       "compassion": -0.3
     },
+    "moralImpactTemplates": [{"axis": "compassion", "weight": -1.0}],
     "healthEffect": 0,
     "sectionPerformanceEffect": 0,
     "isGroupAction": false,
