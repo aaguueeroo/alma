@@ -1,0 +1,5004 @@
+[
+  {
+    "id": "love_school_play_horse",
+    "title": "Half a Horse",
+    "description": "In the end-of-year school play, {classmate} is the front half of the horse and you are the back half. Two minutes before the curtain goes up, in the dark of the costume, you hear a whisper from the front. {classmate} asked the teacher for you as the back half, and wants to know if you would go out on Saturday, without the horse.",
+    "cast": {
+      "classmate": {
+        "relationshipTypeIds": [
+          "classmate"
+        ],
+        "minAge": 15,
+        "maxAge": 17,
+        "createIfMissing": true
+      }
+    },
+    "triggerConditions": {
+      "minAge": 15,
+      "maxAge": 17,
+      "baseChance": 0.1393,
+      "triggerPhase": "yearEnd",
+      "requiresEnrollment": true,
+      "forbiddenRelationshipTypeIds": [
+        "situationship",
+        "boyfriend_girlfriend",
+        "fiance",
+        "spouse"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Say yes, right now, inside the horse.",
+        "outcomes": [
+          {
+            "weight": 5,
+            "resultDialogText": "You said it so loudly that the front row heard the horse say yes. On Saturday you shared one order of fries and a bench, and {classmate} walked in front out of habit.",
+            "logMessage": "You started going out with {classmate}, who had asked you inside the horse costume at the school play.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "curiosity": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 20
+              },
+              "relationshipTypeChanges": {
+                "classmate": "boyfriend_girlfriend"
+              },
+              "unlockEventId": "dating",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "On Saturday you found out that, without a horse, neither of you had anything to say. You talked about the weather, twice, and {classmate} remembered a dentist's appointment. It was Saturday evening.",
+            "logMessage": "You went on one date with {classmate}, the front half of your horse at the school play, and neither of you had anything to say.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Whisper \"after the show\", and save your yes for then.",
+        "outcomes": [
+          {
+            "weight": 4,
+            "resultDialogText": "You galloped, you bowed, and you came out of the costume with your hair stuck to your face. Then you said yes in front of {classmate}'s whole family, who had come backstage with flowers for the front half.",
+            "logMessage": "{classmate} asked you out at the school play, and you said yes afterward, in front of {classmate}'s whole family and their flowers.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "curiosity": 0.05,
+                "loyalty": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 20
+              },
+              "relationshipTypeChanges": {
+                "classmate": "boyfriend_girlfriend"
+              },
+              "unlockEventId": "dating",
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "It took you ten minutes to get out of the back legs. By then {classmate} had taken \"after the show\" for a no, and had gone home still wearing the front hooves.",
+            "logMessage": "{classmate} asked you out inside a horse costume, and went home before you had given an answer.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": -10
+              },
+              "unlockEventId": "love_horse_for_sale",
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Whisper that you only see {classmate} as a horse.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "There was a long silence at the front. Then the curtain went up and the horse crossed the stage in two different directions. The audience thought it was the best part of the play.",
+            "logMessage": "You turned {classmate} down inside a horse costume, a moment before you both had to gallop on stage.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "compassion": -0.1
+              },
+              "relationshipChanges": {
+                "classmate": -10
+              },
+              "unlockEventId": "love_horse_for_sale",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_horse_for_sale",
+    "title": "Horse for Sale",
+    "description": "Years ago, inside a horse costume, {classmate} asked you out and didn't get a yes. Today your old school is selling off its theater props, and {classmate} is at the table, with the horse's head on, asking the price in a muffled voice. The head comes off. {classmate} says that the horse is no use without a back half, and that there is a noodle place around the corner.",
+    "cast": {
+      "classmate": {
+        "relationshipTypeIds": [
+          "classmate",
+          "acquaintance",
+          "friend"
+        ],
+        "minAge": 18
+      }
+    },
+    "triggerConditions": {
+      "minAge": 22,
+      "maxAge": 36,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "love_horse_for_sale",
+      "minYearsAfterUnlock": 6,
+      "forbiddenRelationshipTypeIds": [
+        "situationship",
+        "boyfriend_girlfriend",
+        "fiance",
+        "spouse"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Pick up the back legs and go for noodles.",
+        "outcomes": [
+          {
+            "weight": 5,
+            "resultDialogText": "The horse got its own chair. You talked until the waiter turned the other chairs upside down on the tables, and this time you gave your answer before anybody had to ask.",
+            "logMessage": "You met {classmate} again at the sale of your old school's props, and fell in love over noodles, with a horse at the table.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "curiosity": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 20
+              },
+              "relationshipTypeChanges": {
+                "classmate": "boyfriend_girlfriend"
+              },
+              "unlockEventId": "dating",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "You laughed about the play for one bowl of noodles, and then the play was over. {classmate} was moving to the other side of the world on Thursday, and took the head as a carry-on.",
+            "logMessage": "You had noodles with {classmate}, the front half of your school horse, days before {classmate} moved to the other side of the world.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "curiosity": 0.05
+              },
+              "relationshipChanges": {
+                "classmate": 10
+              },
+              "relationshipEnds": [
+                "classmate"
+              ],
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Buy the whole horse, and give it to {classmate}.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{classmate} carried the head and you carried the rest, all the way to {classmate_possessive} door, and there you said goodbye. The horse still looks out of a second-floor window, and you wave at it from the bus.",
+            "logMessage": "You bought the horse costume from your old school play and gave it to {classmate}, who had once asked you out inside it, and the two of you became friends.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.1,
+                "humility": 0.1,
+                "loyalty": 0.1
+              },
+              "moneyChange": -400,
+              "relationshipChanges": {
+                "classmate": 20
+              },
+              "relationshipTypeChanges": {
+                "classmate": "friend"
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say you're sorry about that night, and go home.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{classmate} said it was only a school play, and turned the horse's head round and round by one ear. Then {classmate} thanked you, because it hadn't been only a school play.",
+            "logMessage": "You told {classmate} you were sorry about the night, years before, when {classmate} asked you out inside a horse costume and got no yes.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "curiosity": -0.05
+              },
+              "traitChance": {
+                "generous": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_friend_broken_biscuits",
+    "title": "Line Four",
+    "description": "{friend} is sitting at your kitchen table, typing a love message on a phone, to a person whose name is a secret. You have been helping for an hour, correcting the commas and eating cookies from the package. Line four says: \"I like that you always eat the broken ones first.\" You look at the half cookie in your hand, and {friend} is looking at it too.",
+    "cast": {
+      "friend": {
+        "relationshipTypeIds": [
+          "friend",
+          "best_friend"
+        ],
+        "minAge": 15,
+        "maxAge": 17
+      }
+    },
+    "triggerConditions": {
+      "minAge": 15,
+      "maxAge": 17,
+      "baseChance": 0.9,
+      "forbiddenRelationshipTypeIds": [
+        "situationship",
+        "boyfriend_girlfriend",
+        "fiance",
+        "spouse"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Take the phone and type \"yes\" under line four.",
+        "outcomes": [
+          {
+            "weight": 5,
+            "resultDialogText": "{friend} read it, read it again, and hid under the table for a while. When {friend} came out, you held hands for the first time, and there were crumbs.",
+            "logMessage": "{friend} wrote a love message with your help, it turned out to be for you, and you said yes.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.05,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "friend": 20
+              },
+              "relationshipTypeChanges": {
+                "friend": "boyfriend_girlfriend"
+              },
+              "unlockEventId": "dating",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "It turned out that a certain cellist also ate the broken ones first. {friend} said so very kindly, and you corrected the last comma with your ears on fire.",
+            "logMessage": "You thought {friend}'s love message was for you, but it was for a cellist.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Correct the commas, and say nothing about line four.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You moved a comma. {friend} looked at the message for a long time, and then deleted it one letter at a time. After that {friend} always brought potato chips.",
+            "logMessage": "You guessed that {friend}'s love message was for you, and only corrected the commas.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "relationshipChanges": {
+                "friend": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say you want {friend} as a friend, not like that.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{friend} said it was for another person anyway, went very red and ate four whole cookies in a row. On Monday {friend} saved you a seat on the bus as usual, and neither of you mentioned the message again.",
+            "logMessage": "{friend} wrote you a love message, you said you only wanted to be friends, and on Monday you still sat together on the bus.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "curiosity": 0.05,
+                "integrity": 0.05
+              },
+              "relationshipChanges": {
+                "friend": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_student_laundrette_night",
+    "title": "One Copy Left",
+    "description": "The library has one copy of the textbook, the exam is at nine tomorrow, and you and {classmate} each have a hand on it. So you share it, all night, in the only warm place that is open: a laundromat. At four in the morning you have read eleven pages and talked about everything else. {classmate} closes the book on one finger and asks if you two are going to study or kiss.",
+    "cast": {
+      "classmate": {
+        "relationshipTypeIds": [
+          "classmate"
+        ],
+        "minAge": 18,
+        "maxAge": 30,
+        "createIfMissing": true
+      }
+    },
+    "triggerConditions": {
+      "minAge": 18,
+      "maxAge": 26,
+      "baseChance": 0.4907,
+      "requiresEnrollment": true,
+      "forbiddenRelationshipTypeIds": [
+        "situationship",
+        "boyfriend_girlfriend",
+        "fiance",
+        "spouse"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Kiss {classmate}, and leave the book on the dryer.",
+        "outcomes": [
+          {
+            "weight": 5,
+            "resultDialogText": "You got the second-worst grade on the exam. {classmate} got the worst, and framed it. By then you were a couple.",
+            "logMessage": "You kissed {classmate} in a laundromat the night before an exam, and you both did terribly and became a couple.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": -0.1,
+                "curiosity": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 20
+              },
+              "relationshipTypeChanges": {
+                "classmate": "boyfriend_girlfriend"
+              },
+              "unlockEventId": "dating",
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "By nine o'clock it was daylight, and {classmate} said it had probably been the lack of sleep. You answered three questions out of ten and smelled of fabric softener.",
+            "logMessage": "You kissed {classmate} instead of studying for an exam, and by morning {classmate} had blamed the lack of sleep.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": -0.1,
+                "curiosity": 0.05
+              },
+              "healthChange": -5,
+              "relationshipChanges": {
+                "classmate": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Study until nine, and offer breakfast afterward.",
+        "outcomes": [
+          {
+            "weight": 4,
+            "resultDialogText": "You reached the last page as the sun came up. At breakfast {classmate} fell asleep sitting up, holding your hand across the table, and you let your eggs go cold.",
+            "logMessage": "You studied all night with {classmate} in a laundromat, passed the exam, and were a couple by the end of breakfast.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "loyalty": 0.1
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "ambitious": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 20
+              },
+              "relationshipTypeChanges": {
+                "classmate": "boyfriend_girlfriend"
+              },
+              "unlockEventId": "dating",
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "You knew every answer. {classmate} finished early and left, and you ate two breakfasts at a table by the window. Some questions are only asked at four in the morning.",
+            "logMessage": "You chose to study when {classmate} asked for a kiss, passed the exam, and had breakfast alone.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "curiosity": -0.05,
+                "integrity": 0.05
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "ambitious": 0.1,
+                "pessimistic": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Take the book home and study alone.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your grade was one of the best in the class. {classmate} had read eleven pages, and had to take the whole exam again.",
+            "logMessage": "You left {classmate} in a laundromat at four in the morning and took the only textbook home, so you passed the exam and {classmate} failed.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "compassion": -0.2,
+                "loyalty": -0.1
+              },
+              "traitChance": {
+                "selfish": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": -25
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_wrong_coat_list",
+    "title": "The Wrong Coat",
+    "description": "You come home from a party in a coat that isn't yours. In the pocket there is a list in tiny handwriting: \"Buy light bulbs. Call the dentist. Talk to one person at the party.\" The doorbell rings. It is {acquaintance}, in your coat, asking for the other one back and wanting to know if you have read the list.",
+    "cast": {
+      "acquaintance": {
+        "relationshipTypeIds": [
+          "acquaintance"
+        ],
+        "minAge": 18,
+        "maxAge": 38,
+        "createIfMissing": true
+      }
+    },
+    "triggerConditions": {
+      "minAge": 20,
+      "maxAge": 32,
+      "baseChance": 0.0556,
+      "triggerPhase": "yearEnd",
+      "forbiddenRelationshipTypeIds": [
+        "situationship",
+        "boyfriend_girlfriend",
+        "fiance",
+        "spouse"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Say yes, and offer to be the one person.",
+        "outcomes": [
+          {
+            "weight": 5,
+            "resultDialogText": "You talked on the stairs until the light had gone out nineteen times. {acquaintance} crossed out the third line with your pen, and came back the next day without any excuse at all.",
+            "logMessage": "You took the wrong coat home from a party, and fell in love with its owner, {acquaintance}, on the stairs.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "curiosity": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "acquaintance": 20
+              },
+              "relationshipTypeChanges": {
+                "acquaintance": "boyfriend_girlfriend"
+              },
+              "unlockEventId": "dating",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "{acquaintance} smiled and said that line was done. The one person had been a firefighter by the fridge, and they were having lunch on Sunday. You wished them luck and shut the door slowly.",
+            "logMessage": "You took {acquaintance}'s coat home from a party by mistake and hoped it would lead to more, but a firefighter had gotten there first.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1
+              },
+              "relationshipChanges": {
+                "acquaintance": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Give the coat back with a light bulb in the pocket.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "Two days later {acquaintance} sent you a photo of a lit lamp. You asked about the dentist. By the end of the month you knew the history of all {acquaintance_possessive} teeth, and you were a couple.",
+            "logMessage": "You slipped a light bulb into the pocket of {acquaintance}'s coat, and that was how the two of you became a couple.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.1,
+                "curiosity": 0.05,
+                "loyalty": 0.1
+              },
+              "relationshipChanges": {
+                "acquaintance": 20
+              },
+              "relationshipTypeChanges": {
+                "acquaintance": "boyfriend_girlfriend"
+              },
+              "unlockEventId": "dating",
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "{acquaintance} found it on the bus and laughed out loud, alone. You became the kind of friends who give each other light bulbs on birthdays. It was never more than that, and it was a lot.",
+            "logMessage": "You slipped a light bulb into the pocket of {acquaintance}'s coat, and made a friend.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.1,
+                "curiosity": 0.05,
+                "loyalty": 0.1
+              },
+              "relationshipChanges": {
+                "acquaintance": 20
+              },
+              "relationshipTypeChanges": {
+                "acquaintance": "friend"
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Swear you never looked in the pockets.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{acquaintance} thanked you, put a hand in the pocket and found the list folded the wrong way. You swapped coats without looking at each other. Yours smelled of oranges for a week.",
+            "logMessage": "You told {acquaintance} you hadn't read the list in the coat you took home by mistake, but you had folded it the wrong way.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.1,
+                "humility": -0.1
+              },
+              "relationshipChanges": {
+                "acquaintance": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_table_for_three",
+    "title": "The Third Plate",
+    "description": "It is your first date with {acquaintance}, a dinner at {acquaintance_possessive} place, and when you sit down there are three plates on the table. {acquaintance} goes pale. The third one is for the person {acquaintance_subject} had been married to, who died two winters ago, and {acquaintance_possessive} hands have set it out on their own. The soup is getting cold, and {acquaintance} doesn't know whether to take the plate away.",
+    "cast": {
+      "acquaintance": {
+        "relationshipTypeIds": [
+          "acquaintance"
+        ],
+        "minAge": 26,
+        "maxAge": 60,
+        "createIfMissing": true
+      }
+    },
+    "triggerConditions": {
+      "minAge": 33,
+      "maxAge": 55,
+      "baseChance": 0.1466,
+      "forbiddenRelationshipTypeIds": [
+        "situationship",
+        "boyfriend_girlfriend",
+        "fiance",
+        "spouse"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Leave the plate there, and ask who sat behind it.",
+        "outcomes": [
+          {
+            "weight": 4,
+            "resultDialogText": "You heard about a terrible singer who put lemon on everything. At midnight {acquaintance} was laughing and crying at once, and asked if you would come back on Friday. On Friday there were two plates, and a lemon.",
+            "logMessage": "You asked {acquaintance} about the husband or wife who had died, over a table set for three, and the two of you became a couple.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "humility": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "relationshipChanges": {
+                "acquaintance": 20
+              },
+              "relationshipTypeChanges": {
+                "acquaintance": "boyfriend_girlfriend"
+              },
+              "unlockEventId": "dating",
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "{acquaintance} talked until the candles burned out, and then said that it was too soon. You washed two plates and went home in the rain. The next day {acquaintance} sent you the soup recipe.",
+            "logMessage": "You had a first date with {acquaintance} at a table set for three, but {acquaintance} was still in mourning, and you became friends instead.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "humility": 0.1
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "relationshipChanges": {
+                "acquaintance": 10
+              },
+              "relationshipTypeChanges": {
+                "acquaintance": "friend"
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Pick up the third plate and put it away.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "You both heard it touch the others in the cupboard. {acquaintance} let out a breath that seemed two winters old and said: \"I couldn't have done it myself.\" You ate the soup cold, and stayed.",
+            "logMessage": "You cleared away the plate {acquaintance} had set for a husband or wife who had died, and the two of you became a couple.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "acquaintance": 20
+              },
+              "relationshipTypeChanges": {
+                "acquaintance": "boyfriend_girlfriend"
+              },
+              "unlockEventId": "dating",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "{acquaintance} got up, took the plate out of the cupboard and put it back on the table. The rest of the dinner was very polite. You were not offered coffee.",
+            "logMessage": "You cleared away the plate {acquaintance} had set for a dead husband or wife, and {acquaintance} put it back and never invited you again.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "loyalty": -0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "acquaintance": -25
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say you can't live with an empty chair, and leave.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{acquaintance} nodded, and wrapped two portions for you to take home. You ate them on Sunday, standing up. They were the best thing you had eaten all year.",
+            "logMessage": "You left {acquaintance}'s dinner because the third plate was for a husband or wife who had died.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "compassion": -0.1
+              },
+              "relationshipChanges": {
+                "acquaintance": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_work_couples_form",
+    "title": "Two Names, One Form",
+    "description": "Your workday ended an hour ago, and you and {colleague} are still here, tidying what is already tidy. {colleague} pushes a form across the table. Couples who work here have to declare it, and one of the two is moved to another site, an hour farther away and for less pay. {colleague} has written in one of the names, and holds out the pen.",
+    "cast": {
+      "colleague": {
+        "relationshipTypeIds": [
+          "colleague",
+          "work_spouse"
+        ],
+        "minAge": 18,
+        "maxAge": 55,
+        "createIfMissing": true
+      }
+    },
+    "triggerConditions": {
+      "minAge": 22,
+      "maxAge": 50,
+      "baseChance": 0.1952,
+      "requiresEmployment": true,
+      "forbiddenRelationshipTypeIds": [
+        "situationship",
+        "boyfriend_girlfriend",
+        "fiance",
+        "spouse"
+      ],
+      "requiredJobIds": [
+        "job_lawyer",
+        "job_legal_consultant",
+        "job_writer",
+        "job_editor",
+        "job_museum_curator",
+        "job_historian",
+        "job_software_dev",
+        "job_data_analyst",
+        "job_civil_engineer",
+        "job_project_engineer",
+        "job_doctor",
+        "job_clinical_researcher",
+        "job_office_assistant",
+        "job_sales_associate",
+        "job_technician",
+        "job_graphic_designer",
+        "job_bartender",
+        "job_cashier",
+        "job_delivery_driver",
+        "job_waiter"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Sign, and take the transfer yourself.",
+        "outcomes": [
+          {
+            "weight": 5,
+            "resultDialogText": "You got up at five from then on. {colleague} made you a sandwich for the train every day, and the sandwiches got stranger and stranger.",
+            "logMessage": "You declared at work that you and {colleague} were a couple, and took the transfer and the lower pay.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": 0.1,
+                "loyalty": 0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "colleague": 20
+              },
+              "relationshipTypeChanges": {
+                "colleague": "boyfriend_girlfriend"
+              },
+              "unlockEventId": "dating",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The transfer came through in ten days. The love story lasted seven weeks. {colleague} kept the old place, and you kept the early train.",
+            "logMessage": "You took a transfer and lower pay so that you could be with {colleague}, and it lasted seven weeks.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": 0.1,
+                "loyalty": -0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "colleague": -25
+              },
+              "relationshipTypeChanges": {
+                "colleague": "ex"
+              },
+              "cohabitingChanges": {
+                "colleague": false
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Hide the form, and leave by separate doors.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "For months you greeted {colleague} at work like a distant cousin. At the summer party the cleaner asked how long you two had been together, and which of you snored.",
+            "logMessage": "You started a secret love story with {colleague} at work, and everybody knew.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": -0.1,
+                "curiosity": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "colleague": 20
+              },
+              "relationshipTypeChanges": {
+                "colleague": "boyfriend_girlfriend"
+              },
+              "unlockEventId": "dating",
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "There was a camera by the dumpsters. You both got a written warning and lost the yearly bonus, and {colleague} decided that no kiss by the dumpsters was worth that.",
+            "logMessage": "You and {colleague} were caught kissing by the dumpsters at work, you lost your bonus, and {colleague} ended it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": -0.1,
+                "curiosity": 0.05,
+                "loyalty": -0.1
+              },
+              "moneyChange": -7500,
+              "relationshipChanges": {
+                "colleague": -25
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Give back the pen. You can't afford the pay cut.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{colleague} said that was sensible, and turned the form into a paper boat. It stood on the shelf above the kettle for a year. You both left on time from then on.",
+            "logMessage": "You turned {colleague} down because work would have moved one of you for less pay, and {colleague} folded the form for couples into a paper boat.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "courage": -0.1,
+                "curiosity": -0.05
+              },
+              "relationshipChanges": {
+                "colleague": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_friend_says_couple",
+    "title": "Six Stitches",
+    "description": "You have cut your hand badly on a can of peaches, and only close family may go into the treatment room with you. {friend} tells the nurse that the two of you are a couple, and holds your good hand through all six stitches. Now you are out in the hallway, and {friend} still hasn't let go. {friend} says it hadn't felt like a lie.",
+    "cast": {
+      "friend": {
+        "relationshipTypeIds": [
+          "friend",
+          "best_friend"
+        ],
+        "minAge": 18,
+        "maxAge": 60
+      }
+    },
+    "triggerConditions": {
+      "minAge": 24,
+      "maxAge": 45,
+      "baseChance": 0.2632,
+      "forbiddenRelationshipTypeIds": [
+        "situationship",
+        "boyfriend_girlfriend",
+        "fiance",
+        "spouse"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Hold on, and say you felt it too.",
+        "outcomes": [
+          {
+            "weight": 4,
+            "resultDialogText": "You told people the next week, and nobody was surprised. There had been a bet on it, and three people had to pay up.",
+            "logMessage": "{friend} told a nurse that you were a couple, and by the time you left the hospital it was true.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.05,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "friend": 20
+              },
+              "relationshipTypeChanges": {
+                "friend": "boyfriend_girlfriend"
+              },
+              "unlockEventId": "dating",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "You tried for six weeks. You knew all of each other's jokes and none of the rest, and one evening you both admitted it. {friend} needed a long while before calling you again.",
+            "logMessage": "You and {friend} tried to be a couple for six weeks, and it nearly cost you the friendship.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "loyalty": -0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "friend": -25
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Let go, and say you can't risk losing {friend}.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{friend} said \"of course\", twice, and went to look for the way out. The stitches were removed after ten days. {friend} came with you, and waited outside.",
+            "logMessage": "{friend} wanted to be more than a friend, and you said no because you were afraid of losing the friendship.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "courage": -0.1
+              },
+              "relationshipChanges": {
+                "friend": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Joke that you'd only marry for the peaches.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{friend} laughed one second too late, and let go to look for the exit sign. You ate the peaches that night, out of a bowl, on your own.",
+            "logMessage": "{friend} told you that pretending to be a couple at the hospital hadn't felt like a lie, and you answered with a joke about peaches.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "courage": -0.2
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "relationshipChanges": {
+                "friend": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_ex_brings_plant",
+    "title": "It Is Flowering",
+    "description": "{ex} is standing at your door with a clay pot. It is the plant you gave {ex_object} when you were together, the one that spent months dying on a windowsill. Now it has seven leaves and a white flower. {ex} says that learning to look after things took a while, and asks if there is any chance of starting again.",
+    "cast": {
+      "ex": {
+        "relationshipTypeIds": [
+          "ex"
+        ],
+        "minAge": 18,
+        "minValue": -30
+      }
+    },
+    "triggerConditions": {
+      "minAge": 24,
+      "maxAge": 57,
+      "baseChance": 0.1726,
+      "forbiddenRelationshipTypeIds": [
+        "situationship",
+        "boyfriend_girlfriend",
+        "fiance",
+        "spouse"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Let them both in, {ex} and the plant.",
+        "outcomes": [
+          {
+            "weight": 4,
+            "resultDialogText": "You were careful with each other, like people carrying a full tray. In the spring the plant needed a bigger pot, and {ex} carried it home on the bus as if it were a child.",
+            "logMessage": "{ex} came back with the plant you had once given away, in flower, and you got back together.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "compassion": 0.2,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "relationshipChanges": {
+                "ex": 20
+              },
+              "relationshipTypeChanges": {
+                "ex": "boyfriend_girlfriend"
+              },
+              "unlockEventId": "dating",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "By the fourth week you were having the old argument, in the old words, in the old order. {ex} heard it too. You both started laughing, and then {ex} went to get a coat.",
+            "logMessage": "You gave {ex} a second chance, and it was over after four weeks, when you were having the same argument as the first time.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "compassion": 0.2
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "kind": 0.1
+              },
+              "relationshipChanges": {
+                "ex": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say you have missed {ex}, and that the answer is no.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You said both things, in that order, and your voice held. {ex} nodded, wiped a leaf clean and carried the plant back down the street, one hand around the flower to keep the wind off.",
+            "logMessage": "You told {ex} that you had missed {ex_object}, and that you would not start again.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.05,
+                "integrity": 0.05
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Take the plant, and say good night at the door.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{ex} told you to water it on Sundays. You watered it on Sundays, and on Mondays to be safe, and in a month it was dead.",
+            "logMessage": "You kept the plant {ex} had nursed back to life, sent {ex} away, and drowned the plant within a month.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": -0.2,
+                "curiosity": -0.05,
+                "integrity": -0.05,
+                "loyalty": -0.1
+              },
+              "traitChance": {
+                "selfish": 0.1
+              },
+              "relationshipChanges": {
+                "ex": -25
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_power_cut_rules",
+    "title": "No Breakfasts",
+    "description": "The whole street has lost its electricity, and {acquaintance} is at your door with a candle and a tub of ice cream that won't last the night. You have been smiling at each other all week. {acquaintance} would like to come in, and has three rules for whatever happens next: no breakfasts, no birthdays, no mothers.",
+    "cast": {
+      "acquaintance": {
+        "relationshipTypeIds": [
+          "acquaintance"
+        ],
+        "minAge": 18,
+        "maxAge": 40,
+        "createIfMissing": true
+      }
+    },
+    "triggerConditions": {
+      "minAge": 19,
+      "maxAge": 35,
+      "baseChance": 0.2569,
+      "forbiddenRelationshipTypeIds": [
+        "situationship",
+        "boyfriend_girlfriend",
+        "fiance",
+        "spouse"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Get two spoons and accept the three rules.",
+        "outcomes": [
+          {
+            "weight": 5,
+            "resultDialogText": "The electricity came back at two, and neither of you got up to turn the lights off. {acquaintance} left before breakfast, as agreed, and came back that same evening with a lemon sorbet.",
+            "logMessage": "You began seeing {acquaintance} on the night of a blackout, with three rules: no breakfasts, no birthdays, no mothers.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "acquaintance": 20
+              },
+              "relationshipTypeChanges": {
+                "acquaintance": "situationship"
+              },
+              "unlockEventId": "seeing_someone",
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The lights came back after four minutes. In the full brightness of your kitchen, you both became very interested in the ingredients of the ice cream. {acquaintance} left at a quarter past nine.",
+            "logMessage": "{acquaintance} came to your door by candlelight during a blackout, but the lights came back, and you only ate ice cream.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Get two spoons, and say that you like breakfasts.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "You negotiated until the tub was empty. {acquaintance} agreed to one breakfast a month, on trial, with no eggs. It was the most fun you had ever had with a contract.",
+            "logMessage": "You began seeing {acquaintance} on the night of a blackout, and bargained for one breakfast a month.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "curiosity": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "acquaintance": 20
+              },
+              "relationshipTypeChanges": {
+                "acquaintance": "situationship"
+              },
+              "unlockEventId": "seeing_someone",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "{acquaintance} thought about it for the length of one spoonful, said that you deserved breakfasts, and meant it. Then {acquaintance} took the candle and the ice cream down the stairs.",
+            "logMessage": "You told {acquaintance} that you wanted more than one night by candlelight, and {acquaintance} said goodbye and took the ice cream.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1
+              },
+              "relationshipChanges": {
+                "acquaintance": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Eat the ice cream on the stairs, then say good night.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Half the building came to sit with you, with everything that was melting in their freezers. {acquaintance} taught an eighty-year-old to play poker for fish sticks. You went to bed alone and very full.",
+            "logMessage": "You turned {acquaintance} down during a blackout, but the evening became a party on the stairs with the whole building, and the two of you became friends.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "curiosity": 0.05
+              },
+              "relationshipChanges": {
+                "acquaintance": 10
+              },
+              "relationshipTypeChanges": {
+                "acquaintance": "friend"
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_late_night_train",
+    "title": "Two Things, One Envelope",
+    "description": "{acquaintance} puts an envelope on the café table. Inside are two tickets for tonight's sleeper train to the coast, to see the sun come up over the sea, and a letter from a heart specialist. It could be ten more years, the letter says, or it could be one. {acquaintance} wanted you to see both before you answered.",
+    "cast": {
+      "acquaintance": {
+        "relationshipTypeIds": [
+          "acquaintance"
+        ],
+        "minAge": 55,
+        "maxAge": 88,
+        "createIfMissing": true
+      }
+    },
+    "triggerConditions": {
+      "minAge": 58,
+      "maxAge": 82,
+      "baseChance": 0.0558,
+      "forbiddenRelationshipTypeIds": [
+        "situationship",
+        "boyfriend_girlfriend",
+        "fiance",
+        "spouse"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Take a ticket, and go home to fill a thermos.",
+        "outcomes": [
+          {
+            "weight": 3,
+            "resultDialogText": "Neither of you slept, because of the bunks, the backs and the talking. It was foggy, and the sun came up without anybody seeing it. {acquaintance} kissed you anyway, tasting of tea.",
+            "logMessage": "You took a night train to the sea with {acquaintance}, who had a bad heart, and you came back a couple.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": 0.1,
+                "curiosity": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "acquaintance": 20
+              },
+              "relationshipTypeChanges": {
+                "acquaintance": "boyfriend_girlfriend"
+              },
+              "unlockEventId": "late_love",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "At the third station you got off with an ambulance crew. {acquaintance} was home within a week, and wrote to you: it had been a beautiful evening, and you were not going to become a nurse.",
+            "logMessage": "You took a night train to the sea with {acquaintance}, who fell ill on the way and afterward said goodbye by letter.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": 0.1
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "acquaintance": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Read the letter again, and ask every question you have.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "It took three pots of tea, and the train left without you. {acquaintance} answered everything, even what the pills were called and what was frightening at night. You bought the tickets for the following week yourself, and went as a couple.",
+            "logMessage": "You asked {acquaintance} everything about a failing heart, missed the train to the sea, and chose to be together all the same.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "integrity": 0.1,
+                "compassion": 0.1,
+                "loyalty": 0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "calm": 0.1
+              },
+              "relationshipChanges": {
+                "acquaintance": 20
+              },
+              "relationshipTypeChanges": {
+                "acquaintance": "boyfriend_girlfriend"
+              },
+              "unlockEventId": "late_love",
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Push it back. You couldn't bear the goodbye.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{acquaintance} said that was honest, and paid for the coffee. In the morning a photo arrived: the sea, very pink, and an empty seat with a coat on it.",
+            "logMessage": "You said no to {acquaintance} because of a letter from a heart specialist, and {acquaintance} went to see the sea without you.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "humility": 0.1
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "relationshipChanges": {
+                "acquaintance": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_lover_saved_name",
+    "title": "Don't Get Used to It",
+    "description": "{lover}'s phone lights up on the kitchen table. It is you, calling by accident from your own back pocket. Instead of your name, the screen says: \"Don't get used to it.\" {lover} reaches for the phone and sees that you have already read it.",
+    "cast": {
+      "lover": {
+        "relationshipTypeIds": [
+          "situationship"
+        ],
+        "minAge": 18
+      }
+    },
+    "triggerConditions": {
+      "minAge": 19,
+      "maxAge": 75,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "seeing_someone",
+      "minYearsAfterUnlock": 1,
+      "forbiddenRelationshipTypeIds": [
+        "boyfriend_girlfriend",
+        "fiance",
+        "spouse"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Ask which of you two the warning is for.",
+        "outcomes": [
+          {
+            "weight": 4,
+            "resultDialogText": "\"Me,\" said {lover}, \"and it didn't work.\" {lover} changed it then and there, with one thumb. Now it says your name, with a small sun next to it.",
+            "logMessage": "You asked {lover} why your number was saved as \"Don't get used to it\", learned that the warning hadn't worked, and became a couple.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "lover": 20
+              },
+              "relationshipTypeChanges": {
+                "lover": "boyfriend_girlfriend"
+              },
+              "unlockEventId": "dating",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "\"For both of us,\" said {lover}, very gently, and you understood that it had been good advice. You looked for your shoes for a long time. They were on your feet.",
+            "logMessage": "You asked {lover} why your number was saved as \"Don't get used to it\", and that was the last night you spent together.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "lover": -10
+              },
+              "relationshipTypeChanges": {
+                "lover": "ex"
+              },
+              "cohabitingChanges": {
+                "lover": false
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Show {lover} your phone, where it says \"Plumber\".",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "{lover} laughed so much that the neighbors knocked on the wall. Then you both went quiet, typed for a moment, and showed each other the screens. You had both written the other's real name, with a heart you were slightly ashamed of.",
+            "logMessage": "You had {lover} saved as \"Plumber\" and {lover} had you saved as a warning, until you both corrected it and became a couple.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.1,
+                "curiosity": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "lover": 20
+              },
+              "relationshipTypeChanges": {
+                "lover": "boyfriend_girlfriend"
+              },
+              "unlockEventId": "dating",
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "You laughed about it together for a week. Then the calls got shorter, and in the spring they stopped. Neither of you could have said which day it ended.",
+            "logMessage": "You had {lover} saved as \"Plumber\" and laughed it off, and by the spring you had stopped seeing each other.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.1,
+                "curiosity": 0.05
+              },
+              "relationshipChanges": {
+                "lover": -10
+              },
+              "relationshipTypeChanges": {
+                "lover": "ex"
+              },
+              "cohabitingChanges": {
+                "lover": false
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Get your coat, before you do get used to it.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{lover} said your name, for once, when you were already on the stairs. You kept walking. It took you until the summer to stop turning into that street.",
+            "logMessage": "You left {lover} the night you saw that your number was saved as \"Don't get used to it\".",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "integrity": 0.05,
+                "loyalty": -0.1
+              },
+              "relationshipChanges": {
+                "lover": -25
+              },
+              "relationshipTypeChanges": {
+                "lover": "ex"
+              },
+              "cohabitingChanges": {
+                "lover": false
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_lover_calendar_stars",
+    "title": "Blue Stars, Green Stars",
+    "description": "On the calendar in {lover}'s kitchen, every night you have spent here is marked with a small blue star. There are green stars too, on the nights when {lover} told you about being tired and going to bed early. There are more green ones than blue. {lover} comes in with two glasses of wine, and the two of you have never promised each other a thing.",
+    "cast": {
+      "lover": {
+        "relationshipTypeIds": [
+          "situationship"
+        ],
+        "minAge": 18
+      }
+    },
+    "triggerConditions": {
+      "minAge": 20,
+      "maxAge": 75,
+      "baseChance": 0.35,
+      "requiredUnlockEventId": "seeing_someone",
+      "minYearsAfterUnlock": 2,
+      "forbiddenRelationshipTypeIds": [
+        "boyfriend_girlfriend",
+        "fiance",
+        "spouse"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Point at the calendar, and ask what green means.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "Green was a person with a dog and a sense of humor, who didn't know about blue either. {lover} had been trying to choose for weeks, and had chosen green. You finished your wine, because it was good wine.",
+            "logMessage": "You asked about the stars on a kitchen calendar, and {lover} told you there was another person, and that it was over between you.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "loyalty": -0.1
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "lover": -25
+              },
+              "relationshipTypeChanges": {
+                "lover": "ex"
+              },
+              "cohabitingChanges": {
+                "lover": false
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "On the green nights {lover} slept in a chair at the hospital, next to {lover_possessive} sister, and hadn't wanted to spoil the blue ones. On the next green night there were two chairs. After that nobody needed to ask what you were.",
+            "logMessage": "You asked about the nights {lover} spent without you, learned they were spent at {lover_possessive} sister's hospital bed, and went along too, as a couple.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "lover": 20
+              },
+              "relationshipTypeChanges": {
+                "lover": "boyfriend_girlfriend"
+              },
+              "unlockEventId": "dating",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Draw one red star on today, and leave.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{lover} asked what red meant. \"Last one,\" you said from the door, and it was such a good line that you almost forgot to be sad until the bus stop.",
+            "logMessage": "You drew a red star on {lover}'s calendar, next to all the green ones that weren't yours, and never went back.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "curiosity": 0.05,
+                "humility": -0.1,
+                "loyalty": -0.1
+              },
+              "relationshipChanges": {
+                "lover": -25
+              },
+              "relationshipTypeChanges": {
+                "lover": "ex"
+              },
+              "cohabitingChanges": {
+                "lover": false
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Take the wine, and invent green stars of your own.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You invented a pilot and a person who made cheese. {lover} said that was wonderful, how modern you both were, and you clinked glasses. By the end of the month there were no blue stars left to draw.",
+            "logMessage": "You suspected {lover} of seeing other people, pretended that you were seeing a pilot and a cheesemaker, and lost {lover_object} that way.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "humility": -0.1,
+                "curiosity": 0.05
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "shy": 0.1
+              },
+              "relationshipChanges": {
+                "lover": -10
+              },
+              "relationshipTypeChanges": {
+                "lover": "ex"
+              },
+              "cohabitingChanges": {
+                "lover": false
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_lover_extra_key",
+    "title": "A Key With No Name",
+    "description": "You are helping {lover} move, and the two of you have just carried a refrigerator up four floors. On the empty kitchen counter lie three keys. {lover} puts one in {lover_possessive} pocket and gives one to the neighbor for emergencies. Then {lover} looks at the third key, looks at you, and starts talking about curtains.",
+    "cast": {
+      "lover": {
+        "relationshipTypeIds": [
+          "situationship"
+        ],
+        "minAge": 18
+      }
+    },
+    "triggerConditions": {
+      "minAge": 19,
+      "maxAge": 80,
+      "baseChance": 0.35,
+      "requiredUnlockEventId": "seeing_someone",
+      "minYearsAfterUnlock": 1,
+      "forbiddenRelationshipTypeIds": [
+        "boyfriend_girlfriend",
+        "fiance",
+        "spouse"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Ask if the third key is for you.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "{lover} said yes so fast that the word came out before the curtains were finished. You tried it in the lock four times, from both sides. The refrigerator had been put in the wrong corner, and it stayed there for years.",
+            "logMessage": "You asked {lover} about the extra key to a new apartment, and it was yours, and so was the rest.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "lover": 20
+              },
+              "relationshipTypeChanges": {
+                "lover": "boyfriend_girlfriend"
+              },
+              "unlockEventId": "dating",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "{lover} said it was a spare, and then said it again, more kindly. You carried up the last three boxes, because they were already on the stairs. You didn't go back to see the curtains.",
+            "logMessage": "You asked {lover} if the extra key to a new apartment was for you, and it was only a spare.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "loyalty": -0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "lover": -25
+              },
+              "relationshipTypeChanges": {
+                "lover": "ex"
+              },
+              "cohabitingChanges": {
+                "lover": false
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say you like things without keys, and say goodbye.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{lover} thought about it and nodded, and seemed almost relieved. You shook hands, which made you both laugh, because your hands were black from the refrigerator. The print stayed on your shirt.",
+            "logMessage": "You told {lover} that you didn't want a key to anybody's apartment, and you parted laughing, with dirty hands.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "courage": 0.1
+              },
+              "relationshipChanges": {
+                "lover": -10
+              },
+              "relationshipTypeChanges": {
+                "lover": "ex"
+              },
+              "cohabitingChanges": {
+                "lover": false
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say you know a lot about curtains, and hang them.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You talked about curtains until it got dark, and you hung them crooked. Neither of you mentioned the key again, and after that evening neither of you called. The neighbor has two now.",
+            "logMessage": "{lover} left a key on the counter and waited for you to ask, and you talked about curtains until it was over.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "curiosity": 0.05
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "relationshipChanges": {
+                "lover": -10
+              },
+              "relationshipTypeChanges": {
+                "lover": "ex"
+              },
+              "cohabitingChanges": {
+                "lover": false
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_parents_accordion",
+    "title": "The Accordion",
+    "description": "You are having lunch with {partner}'s parents for the first time. To make you sound interesting, {partner} has told them that you play the accordion. After the coffee {partner}'s father leaves the room and comes back with his own father's accordion, polished this morning, and lays it on your knees. You have never held one in your life.",
+    "cast": {
+      "partner": {
+        "relationshipTypeIds": [
+          "boyfriend_girlfriend"
+        ],
+        "minAge": 18,
+        "maxAge": 45
+      }
+    },
+    "triggerConditions": {
+      "minAge": 18,
+      "maxAge": 40,
+      "baseChance": 0.1,
+      "requiredUnlockEventId": "dating",
+      "minYearsAfterUnlock": 1
+    },
+    "choices": [
+      {
+        "description": "Put it on and play as if you meant it.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "It sounded like a goose going down the stairs. After a terrible minute {partner}'s mother began to clap along, although there was no beat to clap to. You bowed, and they asked you to come back the next weekend.",
+            "logMessage": "You played the accordion for {partner}'s parents without knowing how, and they loved you for it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "humility": -0.1,
+                "curiosity": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "On the second note the old leather strap tore, and the accordion hit the floor. {partner}'s father picked up the pieces one by one and said that it was nothing. You looked for two of the buttons under the sofa until it got dark.",
+            "logMessage": "You pretended to play the accordion for {partner}'s parents, and broke the one that had belonged to {partner}'s grandfather.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "humility": -0.1
+              },
+              "relationshipChanges": {
+                "partner": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Admit that you can't play a single note.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{partner} went the color of the tablecloth, which was red. {partner}'s father sighed with relief: he couldn't bear the accordion, and neither could anybody else. He gave you a second slice of cake.",
+            "logMessage": "You told {partner}'s parents, at your first lunch, that you had never played the accordion, and they were relieved.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "courage": 0.1
+              },
+              "traitChance": {
+                "generous": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Rub your wrist, and promise to play next time.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "They were very worried about the wrist. {partner}'s mother tied a cold cloth around it, and {partner}'s father wrote \"accordion\" on the kitchen calendar, in ink, with an arrow pointing at the future.",
+            "logMessage": "You invented a bad wrist so as not to play the accordion for {partner}'s parents, and promised to play next time.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "curiosity": 0.05
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 10
+              },
+              "unlockEventId": "love_accordion_next_time",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_accordion_next_time",
+    "title": "Next Time",
+    "description": "You once invented a bad wrist so as not to play the accordion for {partner}'s parents. Now their big wedding anniversary is five weeks away, with sixty guests, and the printed program has arrived in the mail. Between the soup and the speeches it says: \"Accordion\", and then your name. {partner} says that you have to tell them, or learn to play.",
+    "cast": {
+      "partner": {
+        "relationshipTypeIds": [
+          "boyfriend_girlfriend",
+          "fiance",
+          "spouse"
+        ],
+        "minAge": 18
+      }
+    },
+    "triggerConditions": {
+      "minAge": 19,
+      "maxAge": 50,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "love_accordion_next_time",
+      "minYearsAfterUnlock": 1
+    },
+    "choices": [
+      {
+        "description": "Practice every night for five weeks, in secret.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "You rented an accordion and learned one waltz, and two neighbors stopped greeting you. At the party you played it four times, because it was the only one you had, and {partner}'s parents danced to every single one.",
+            "logMessage": "You learned one waltz on the accordion in five weeks, to keep a lie you had told {partner}'s parents, and they danced to it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "curiosity": 0.05,
+                "loyalty": 0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "ambitious": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "On the rented accordion, at home, you could do it perfectly. In front of sixty people your fingers remembered the first eight notes, and then the first eight notes again. A small child asked if it was broken.",
+            "logMessage": "You practiced the accordion for five weeks for the anniversary of {partner}'s parents, and got stuck on the first eight notes.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "ambitious": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Walk up to the microphone and confess.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You told sixty people about the wrist and the lie. {partner}'s father slapped the table and wanted to hear it again. {partner}'s mother didn't laugh, and asked you quietly what else you had made up.",
+            "logMessage": "You confessed at the anniversary of {partner}'s parents that you had never played the accordion.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "courage": 0.2
+              },
+              "traitChance": {
+                "generous": 0.1,
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Go with your arm in a fake cast.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "All sixty guests signed it. You got soup inside it and couldn't scratch. On the way home {partner} was silent, and then said that lying well was not a thing to be proud of.",
+            "logMessage": "You wore a fake cast to the anniversary of {partner}'s parents, to avoid playing the accordion.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "integrity": -0.05,
+                "loyalty": -0.1
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "relationshipChanges": {
+                "partner": -25
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_fight_tent_poles",
+    "title": "The Tent Poles",
+    "description": "It is pouring, the tent is lying flat on the grass, and the poles are at home behind the door. For an hour you and {partner} have been shouting about who was supposed to pack them and, for the last ten minutes, about {partner}'s birthday, which you forgot in the spring. {partner} sits down in the wet and asks you to say one thing you are sorry for. Just one.",
+    "cast": {
+      "partner": {
+        "relationshipTypeIds": [
+          "boyfriend_girlfriend"
+        ],
+        "minAge": 18
+      }
+    },
+    "triggerConditions": {
+      "minAge": 19,
+      "maxAge": 70,
+      "baseChance": 0.1,
+      "requiredUnlockEventId": "dating",
+      "minYearsAfterUnlock": 2
+    },
+    "choices": [
+      {
+        "description": "Say you're sorry about the birthday, not the poles.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{partner} thought about it with rain running down both cheeks, and accepted the birthday. You slept in the campground laundry room, against a warm dryer. The poles are still under discussion.",
+            "logMessage": "In a big fight with {partner} over some tent poles left at home, you said sorry for a forgotten birthday.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "generous": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Take out the packing list and prove you're right.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "Next to \"poles\" there was a check mark in {partner}'s handwriting. You had never been so right, or so wet. {partner} went home on the last bus, and you folded up the tent alone.",
+            "logMessage": "You proved to {partner}, with a list, that you hadn't forgotten the tent poles, and {partner} took the last bus home and left you in the rain.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": -0.2,
+                "curiosity": -0.05,
+                "integrity": -0.05,
+                "loyalty": -0.1
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "stubborn": 0.1
+              },
+              "relationshipChanges": {
+                "partner": -25
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "{partner} read the list, gave it back to you and said that it was a very good list. The next morning {partner} left you, and mentioned the birthday, not the poles.",
+            "logMessage": "{partner} left you after a fight over some tent poles left at home and a birthday you had forgotten.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": -0.2,
+                "curiosity": -0.05,
+                "integrity": -0.05,
+                "loyalty": -0.1
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "stubborn": 0.1
+              },
+              "relationshipChanges": {
+                "partner": -25
+              },
+              "relationshipTypeChanges": {
+                "partner": "ex"
+              },
+              "cohabitingChanges": {
+                "partner": false
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Go and ask the farmer if you can sleep in the barn.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You spent the night between two goats, and one of them ate {partner}'s left sock. By morning you were both laughing. Nobody had said sorry, and you both knew it.",
+            "logMessage": "You ended a big fight with {partner} over forgotten tent poles by finding a barn to sleep in, with goats, and never talked about what had started it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "courage": -0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_partner_island_season",
+    "title": "The House Has Two Chairs",
+    "description": "{partner} has been offered six months of counting seabirds on an island fourteen hours away. It is the only job {partner} has dreamed of out loud since you met, and the boat leaves in three weeks. {partner} slides the letter across the table, with a photo of a stone house, and says only one thing: \"It has two chairs.\"",
+    "cast": {
+      "partner": {
+        "relationshipTypeIds": [
+          "boyfriend_girlfriend"
+        ],
+        "minAge": 18,
+        "cohabiting": false,
+        "maxAge": 70
+      }
+    },
+    "triggerConditions": {
+      "minAge": 22,
+      "maxAge": 69,
+      "baseChance": 0.15,
+      "requiredUnlockEventId": "dating",
+      "minYearsAfterUnlock": 5
+    },
+    "choices": [
+      {
+        "description": "Put your life on hold, and take the second chair.",
+        "outcomes": [
+          {
+            "weight": 4,
+            "resultDialogText": "You learned to tell a puffin from a guillemot, and to sleep through a storm. When the boat brought you back after six months, neither of you wanted to go home to a different door, so you didn't.",
+            "logMessage": "You spent six months with {partner} on an island counting seabirds, and moved in together when you came back.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.05,
+                "loyalty": 0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 20
+              },
+              "cohabitingChanges": {
+                "partner": true
+              },
+              "unlockEventId": "living_together",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The house had two chairs, one window and no door between the rooms. In the fourth month {partner} asked you, very kindly, to go home. You left on the supply boat, sitting on a sack of potatoes.",
+            "logMessage": "You followed {partner} to an island to count seabirds, and in the fourth month {partner} ended it and you went home on the supply boat.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "loyalty": -0.1
+              },
+              "healthChange": -5,
+              "moneyChange": -400,
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "partner": -25
+              },
+              "relationshipTypeChanges": {
+                "partner": "ex"
+              },
+              "cohabitingChanges": {
+                "partner": false
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Stay, and promise a letter every week.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The mail went out on Tuesdays, if the sea allowed it. {partner}'s letters smelled of fish and came three at a time. You kept them in order on the windowsill.",
+            "logMessage": "You stayed at home while {partner} counted seabirds on an island for six months, and wrote every week.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2
+              },
+              "traitChance": {
+                "ambitious": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 10
+              },
+              "unlockEventId": "love_island_boat_returns",
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Tell {partner} to go, and to go free.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You carried one of the bags to the harbor. {partner} stood at the rail until the boat was the size of a bird, and then you couldn't tell it from the birds.",
+            "logMessage": "You ended it with {partner}, who left to count seabirds on an island, and you carried one of the bags to the boat.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.1,
+                "courage": 0.1,
+                "curiosity": -0.05
+              },
+              "healthChange": -5,
+              "relationshipChanges": {
+                "partner": -10
+              },
+              "relationshipTypeChanges": {
+                "partner": "ex"
+              },
+              "cohabitingChanges": {
+                "partner": false
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_island_boat_returns",
+    "title": "Twenty-Six Letters",
+    "description": "You waited six months and twenty-six letters for {partner} to come back from counting seabirds. Now {partner} is on your doorstep, sunburned and thin, with salt in every pocket. The island has offered {partner} the stone house for good, and wants an answer by the first boat of spring. It still has two chairs.",
+    "cast": {
+      "partner": {
+        "relationshipTypeIds": [
+          "boyfriend_girlfriend"
+        ],
+        "minAge": 18,
+        "cohabiting": false
+      }
+    },
+    "triggerConditions": {
+      "minAge": 23,
+      "maxAge": 78,
+      "baseChance": 0.8,
+      "triggerPhase": "yearEnd",
+      "requiredUnlockEventId": "love_island_boat_returns",
+      "minYearsAfterUnlock": 1
+    },
+    "choices": [
+      {
+        "description": "Ask {partner} to stay here, and live with you.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "{partner} wrote to the island that same night, and cried over the envelope. The salt came out of the clothes in the third wash. On stormy nights you still found {partner} at the open window, listening.",
+            "logMessage": "You asked {partner} to give up a house on an island and live with you, and {partner} moved in.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "humility": -0.1
+              },
+              "relationshipChanges": {
+                "partner": 10
+              },
+              "cohabitingChanges": {
+                "partner": true
+              },
+              "unlockEventId": "living_together",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "{partner} stayed until the end of the winter, and every day looked at the sky and not at you. On the first boat of spring there was one passenger. The twenty-seventh letter was the last one.",
+            "logMessage": "You asked {partner} to stay with you, but {partner} went back to the island and the seabirds for good.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "humility": -0.1
+              },
+              "healthChange": -5,
+              "relationshipChanges": {
+                "partner": -10
+              },
+              "relationshipTypeChanges": {
+                "partner": "ex"
+              },
+              "cohabitingChanges": {
+                "partner": false
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Offer summers on the island, and winters here.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{partner} went out every spring, and you followed for as many weeks as your life would let you. You bought a suitcase and never quite unpacked it. You liked the boat days best, when neither place was home.",
+            "logMessage": "You and {partner} agreed to spend the summers on an island with the seabirds, and the winters at home.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.15,
+                "integrity": 0.1,
+                "loyalty": 0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "calm": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say that {partner} belongs on the island, and let go.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{partner} started to say no, and couldn't. You drank tea in your two ordinary chairs, and in the morning you gave {partner_object} the good raincoat.",
+            "logMessage": "You waited six months for {partner}, and then said goodbye, because {partner} was happier on the island.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "curiosity": 0.05,
+                "integrity": 0.05
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "kind": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 10
+              },
+              "relationshipTypeChanges": {
+                "partner": "ex"
+              },
+              "cohabitingChanges": {
+                "partner": false
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_airport_ring",
+    "title": "Socks and a Ring",
+    "description": "At airport security an officer opens your bag in front of {partner}, moves your socks to one side and holds up a small box. It is the ring. You were going to propose on Saturday, on top of a mountain, with a speech. The officer asks you what is in the box, and {partner} stands there with no shoes on, looking at it.",
+    "cast": {
+      "partner": {
+        "relationshipTypeIds": [
+          "boyfriend_girlfriend"
+        ],
+        "minAge": 18
+      }
+    },
+    "triggerConditions": {
+      "minAge": 23,
+      "maxAge": 68,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "dating",
+      "minYearsAfterUnlock": 2
+    },
+    "choices": [
+      {
+        "description": "Kneel down right there, in your socks.",
+        "outcomes": [
+          {
+            "weight": 4,
+            "resultDialogText": "{partner} said yes before you had gotten to the question. The line applauded, the officer blew her nose, and then she confiscated your shampoo.",
+            "logMessage": "You proposed to {partner} at airport security, in your socks, and {partner} said yes.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.1,
+                "loyalty": 0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "brave": 0.1,
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 20
+              },
+              "relationshipTypeChanges": {
+                "partner": "fiance"
+              },
+              "unlockEventId": "engaged",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "{partner} knelt down too and whispered: \"Not yet. When I'm ready, I'll ask you for it, I promise.\" You got up together. The officer closed the box as if it could break.",
+            "logMessage": "You proposed to {partner} at airport security, and {partner} said \"not yet\" and promised to ask you for the ring one day.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "brave": 0.1
+              },
+              "unlockEventId": "love_ring_in_the_corridor",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say it's a pair of earrings, and wait for Saturday.",
+        "outcomes": [
+          {
+            "weight": 4,
+            "resultDialogText": "{partner} pretended to believe you until Saturday. At the top it was hailing, and you shouted the speech at a shape in a raincoat. The shape said yes, and that you were a terrible liar.",
+            "logMessage": "You proposed to {partner} on top of a mountain, in a hailstorm, and {partner} said yes.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "curiosity": 0.05,
+                "loyalty": 0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "ambitious": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 20
+              },
+              "relationshipTypeChanges": {
+                "partner": "fiance"
+              },
+              "unlockEventId": "engaged",
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "{partner} had until Saturday to think about the earrings. At the top, before you could open your mouth, {partner} said that the answer was no, and that it would be no next year as well. It is a long way down from a mountain in silence.",
+            "logMessage": "You carried a ring to the top of a mountain, {partner} said no before you had asked, and you broke up on the way down.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "loyalty": -0.1
+              },
+              "healthChange": -5,
+              "moneyChange": -400,
+              "traitChance": {
+                "ambitious": 0.1
+              },
+              "relationshipChanges": {
+                "partner": -25
+              },
+              "relationshipTypeChanges": {
+                "partner": "ex"
+              },
+              "cohabitingChanges": {
+                "partner": false
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Close the bag, and ask {partner} what a ring would mean.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You had the most important conversation of your life at a boarding gate, over a sandwich. {partner} was afraid of marriage, and had never told you. \"Not yet,\" said {partner}. \"When I'm ready, I'll ask you for it, I promise.\"",
+            "logMessage": "{partner} saw the ring in your bag at the airport, said \"not yet\" when you talked at the gate, and promised to ask you for it one day.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "integrity": 0.1,
+                "compassion": 0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "calm": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 10
+              },
+              "unlockEventId": "love_ring_in_the_corridor",
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_ring_in_the_corridor",
+    "title": "The Ring You Kept",
+    "description": "At the airport {partner} said \"not yet\", and promised to ask you for the ring one day. You have carried it in your coat ever since. Tonight you are both in a hospital hallway, an hour after the death of the aunt {partner} loved most. {partner} holds out a shaking hand and asks you for the ring, now, here.",
+    "cast": {
+      "partner": {
+        "relationshipTypeIds": [
+          "boyfriend_girlfriend"
+        ],
+        "minAge": 18
+      }
+    },
+    "triggerConditions": {
+      "minAge": 24,
+      "maxAge": 78,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "love_ring_in_the_corridor",
+      "minYearsAfterUnlock": 1
+    },
+    "choices": [
+      {
+        "description": "Put the ring on {partner_possessive} finger, then and there.",
+        "outcomes": [
+          {
+            "weight": 4,
+            "resultDialogText": "It was a little too big, and {partner} closed a fist around it so as not to lose it. At the funeral {partner} showed it to the coffin first, and to the family afterward.",
+            "logMessage": "You got engaged to {partner} in a hospital hallway, on the night {partner}'s favorite aunt died.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "courage": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 20
+              },
+              "relationshipTypeChanges": {
+                "partner": "fiance"
+              },
+              "unlockEventId": "engaged",
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "A month after the funeral {partner} gave you back the ring, wrapped in a handkerchief. It had been the grief asking, {partner} said, and that wasn't fair to you. This time neither of you promised a thing.",
+            "logMessage": "{partner} asked you for the ring on a night of mourning, and gave it back a month later.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "courage": 0.1
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "kind": 0.1
+              },
+              "relationshipChanges": {
+                "partner": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Hold that hand, and say: \"Ask me in the spring.\"",
+        "outcomes": [
+          {
+            "weight": 4,
+            "resultDialogText": "On the first warm day you were planting the aunt's beans together. {partner} held out the same hand, black with earth, and asked again. It wasn't shaking.",
+            "logMessage": "You asked {partner} to wait until the grief had passed, and in the spring {partner} asked you for the ring again and you got engaged.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "integrity": 0.1,
+                "discipline": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "calm": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 20
+              },
+              "relationshipTypeChanges": {
+                "partner": "fiance"
+              },
+              "unlockEventId": "engaged",
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The spring came, and the summer, and the ring stayed in your coat. {partner} told you once, drying a cup, how long it had taken to hold out that hand.",
+            "logMessage": "You told {partner} to ask you for the ring in the spring, and the spring went by without a word about it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "integrity": 0.1,
+                "discipline": 0.1,
+                "loyalty": -0.1
+              },
+              "traitChance": {
+                "calm": 0.1
+              },
+              "relationshipChanges": {
+                "partner": -25
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say you waited too long, and don't want to marry.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "It was true, and you had known it for months, and there was no worse place to say it. {partner} lowered the hand very slowly. You waited until the family had arrived, and then you went home alone.",
+            "logMessage": "You told {partner} that you no longer wanted to marry, an hour after a death in {partner_possessive} family, and it ended that night.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "compassion": -0.2,
+                "loyalty": -0.1
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "selfish": 0.1
+              },
+              "relationshipChanges": {
+                "partner": -25
+              },
+              "relationshipTypeChanges": {
+                "partner": "ex"
+              },
+              "cohabitingChanges": {
+                "partner": false
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_teen_orange_scarf",
+    "title": "The Endless Orange Scarf",
+    "description": "{partner} has knitted you a scarf. It took all winter, it is bright orange and longer than your bed, and there is a hole in the middle from the week {partner} got bored. Your friends are waiting for you across the street. {partner} is watching to see if you are going to put it on.",
+    "cast": {
+      "partner": {
+        "relationshipTypeIds": [
+          "boyfriend_girlfriend"
+        ],
+        "minAge": 15,
+        "maxAge": 17
+      }
+    },
+    "triggerConditions": {
+      "minAge": 15,
+      "maxAge": 17,
+      "baseChance": 0.1,
+      "requiredUnlockEventId": "dating",
+      "minYearsAfterUnlock": 1
+    },
+    "choices": [
+      {
+        "description": "Wind it around your neck five times and cross over.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "They called you \"Carrot\" until the summer. {partner} walked next to you holding the loose end, like the owner of a very proud dog, and by Friday two of your friends had asked for one.",
+            "logMessage": "You wore the endless orange scarf {partner} had knitted for you, in front of all your friends.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.05,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The loose end got caught in the door of a bus, and the bus left. You ran beside it for half a block until {partner} pulled the scarf over your head. The bus kept half of it.",
+            "logMessage": "The orange scarf {partner} had knitted for you got caught in a bus door, and {partner} pulled you free.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.1,
+                "loyalty": 0.1
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "brave": 0.1,
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Put it in your bag, and say it's too warm today.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You could both see your breath. {partner} looked at the bag, said nothing, and crossed the street next to you with both hands deep in {partner_possessive} pockets.",
+            "logMessage": "You hid the orange scarf {partner} had knitted for you in your bag, so that your friends wouldn't see it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "compassion": -0.1
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "relationshipChanges": {
+                "partner": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "A week later {partner} saw one of your friends cleaning a bicycle with it. {partner} took it home on the bus, wearing it, oil and all, and that was the end of the two of you.",
+            "logMessage": "You were ashamed of the scarf {partner} had knitted for you, it ended up as a bicycle rag, and {partner} left you.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "compassion": -0.1,
+                "loyalty": -0.1
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "relationshipChanges": {
+                "partner": -25
+              },
+              "relationshipTypeChanges": {
+                "partner": "ex"
+              },
+              "cohabitingChanges": {
+                "partner": false
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say you love it, but you can't stand orange.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{partner} gasped, and then confessed: orange had been the only yarn on sale. You spent the afternoon unraveling the whole scarf together, and it turned into a mouse, a tea cozy and a very small blanket.",
+            "logMessage": "You told {partner} that you couldn't stand the orange of the scarf {partner} had knitted for you, and you spent the afternoon unraveling it together.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "curiosity": 0.1,
+                "integrity": 0.05
+              },
+              "relationshipChanges": {
+                "partner": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_home_parrot",
+    "title": "What the Parrot Said",
+    "description": "{partner} has brought home a parrot from a neighbor who was moving away, and for three days it has said nothing but \"good morning\". Tonight, in the middle of dinner, it says \"Whatever you do, don't tell {partner}\", in your voice. It is what you said on the phone yesterday, about the blue teapot you broke and glued back together. {partner} puts down the fork.",
+    "cast": {
+      "partner": {
+        "relationshipTypeIds": [
+          "boyfriend_girlfriend",
+          "fiance",
+          "spouse"
+        ],
+        "cohabiting": true,
+        "minAge": 18
+      }
+    },
+    "triggerConditions": {
+      "minAge": 21,
+      "maxAge": 100,
+      "baseChance": 0.1,
+      "requiredUnlockEventId": "living_together",
+      "minYearsAfterUnlock": 1
+    },
+    "choices": [
+      {
+        "description": "Fetch the teapot and confess.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{partner} filled it with water, and it leaked from four places at once, like a fountain. It turned out that {partner} had broken it once too, and that half of the glue was {partner}'s.",
+            "logMessage": "A parrot gave you away, and you told {partner} about the blue teapot you had broken and glued.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "curiosity": 0.05,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "generous": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say the parrot must have gotten that from the neighbor.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The parrot cleared its throat and did the rest of the phone call, teapot, glue and swearing included. {partner} listened to the end with interest. You washed the dishes for a month.",
+            "logMessage": "You blamed a neighbor when a parrot gave away the blue teapot you had broken, and the parrot then told {partner} the rest.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "curiosity": 0.1
+              },
+              "traitChance": {
+                "shy": 0.1,
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "partner": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Ask for one night, and teach the parrot to apologize.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "You sat by the cage until four with a bag of peanuts. At breakfast the parrot looked {partner} in the eye and said: \"Sorry about the teapot.\" It said it every morning from then on.",
+            "logMessage": "You stayed up all night teaching a parrot to tell {partner} you were sorry about the teapot.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "humility": 0.1,
+                "curiosity": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "By breakfast the parrot had learned two things: the sound of a person begging, and a word you had only said once. {partner} asked what exactly had been going on in the living room.",
+            "logMessage": "You tried to teach a parrot to apologize to {partner}, and it learned to swear.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "humility": 0.1,
+                "curiosity": 0.05
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_home_empty_tin",
+    "title": "The Empty Tin",
+    "description": "{partner}'s sister has been sleeping on your sofa for three months, with two cats, since the night she left her husband. This morning you open the tin where you and {partner} keep the money for a new water heater. It is empty, except for a note in {partner}'s handwriting: \"Her lawyer. I was going to tell you.\" The shower has been cold since Monday.",
+    "cast": {
+      "partner": {
+        "relationshipTypeIds": [
+          "boyfriend_girlfriend",
+          "fiance",
+          "spouse"
+        ],
+        "cohabiting": true,
+        "minAge": 18
+      }
+    },
+    "triggerConditions": {
+      "minAge": 23,
+      "maxAge": 70,
+      "baseChance": 0.1,
+      "requiredUnlockEventId": "living_together",
+      "minYearsAfterUnlock": 3,
+      "requiresEmployment": true
+    },
+    "choices": [
+      {
+        "description": "Put the note back, and wash in cold water.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You sang in the shower that winter, so as not to scream. In the spring {partner}'s sister got the keys to her own apartment, and took the cats. {partner} never knew that you had opened the tin.",
+            "logMessage": "You had cold showers all winter, because {partner} had spent the money for a water heater on a lawyer for a sister in trouble.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "courage": -0.1
+              },
+              "healthChange": -5,
+              "moneyChange": -400,
+              "traitChance": {
+                "kind": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Tell {partner} you would have said yes, if you'd been asked.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "{partner} had been afraid you would say no, and you had been afraid of being a person who might. You painted \"BOTH OF US\" on the lid of the tin. The sister put the first coins in it.",
+            "logMessage": "{partner} had secretly spent the money for a water heater on a lawyer for a sister in trouble, and you said you would have agreed if you had been asked.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.05,
+                "integrity": 0.05
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "\"You would have made me choose,\" said {partner}. You said that wasn't fair, and thought about it for longer than you wanted to. {partner} slept on the living-room floor, next to the sofa.",
+            "logMessage": "You confronted {partner} about the money for the water heater, and {partner} said you would have forced a choice between you and a sister in trouble.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "loyalty": -0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "partner": -25
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Ask the sister to be gone by Sunday.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "She thanked you for the three months and folded the blanket into a perfect square. The sofa was yours again. {partner} sat at the other end of it and hardly spoke to you until the spring.",
+            "logMessage": "You asked {partner}'s sister, who had left her husband, to move out of your home, and she was gone by Sunday.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": -0.2,
+                "curiosity": -0.05,
+                "integrity": -0.05,
+                "loyalty": -0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "selfish": 0.1
+              },
+              "relationshipChanges": {
+                "partner": -25
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "On Sunday there were three suitcases in the hallway: the sister's, the cats' and {partner}'s. {partner} left the key in the empty tin.",
+            "logMessage": "You asked {partner}'s sister to move out of your home, and {partner} left with her.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": -0.2,
+                "curiosity": -0.05,
+                "integrity": -0.05,
+                "loyalty": -0.1
+              },
+              "healthChange": -5,
+              "moneyChange": -400,
+              "traitChance": {
+                "selfish": 0.1
+              },
+              "relationshipChanges": {
+                "partner": -25
+              },
+              "relationshipTypeChanges": {
+                "partner": "ex"
+              },
+              "cohabitingChanges": {
+                "partner": false
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_wedding_among_coats",
+    "title": "Among the Coats",
+    "description": "It is your wedding day, and the ceremony starts in ten minutes. You find {fiance} in the coatroom, sitting on the floor among the guests' coats, in full wedding clothes, breathing into a paper bag. \"I want to be married to you, I just can't walk in there,\" says {fiance}. On the other side of the door the music has already started.",
+    "cast": {
+      "fiance": {
+        "relationshipTypeIds": [
+          "fiance"
+        ],
+        "minAge": 18
+      }
+    },
+    "triggerConditions": {
+      "minAge": 23,
+      "maxAge": 88,
+      "baseChance": 0.7,
+      "triggerPhase": "yearEnd",
+      "requiredUnlockEventId": "engaged",
+      "minYearsAfterUnlock": 2
+    },
+    "choices": [
+      {
+        "description": "Sit down on the floor, and get married right there.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The officiant knelt between two raincoats and spoke very quietly. The guests heard the whole wedding through the door, and when {fiance} said yes, the door cheered. The only photo of the moment is of an umbrella.",
+            "logMessage": "You married {fiance} on a coatroom floor, with the guests listening through the door.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "curiosity": 0.1,
+                "loyalty": 0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "kind": 0.1,
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "fiance": 20
+              },
+              "relationshipTypeChanges": {
+                "fiance": "spouse"
+              },
+              "cohabitingChanges": {
+                "fiance": true
+              },
+              "unlockEventId": "married",
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Hold out your hand, and walk in side by side.",
+        "outcomes": [
+          {
+            "weight": 5,
+            "resultDialogText": "You counted the steps out loud, and there were thirty-one. At the twentieth {fiance} breathed out, and at the last one laughed. You were married holding hands so tightly that you had to eat the cake with the wrong one.",
+            "logMessage": "You walked {fiance} through a panic, thirty-one steps, hand in hand, and got married at the end of them.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": 0.1,
+                "loyalty": 0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "fiance": 20
+              },
+              "relationshipTypeChanges": {
+                "fiance": "spouse"
+              },
+              "cohabitingChanges": {
+                "fiance": true
+              },
+              "unlockEventId": "married",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "Halfway there, {fiance} said your name, let go and ran. You stood in the middle of the room with your hand still out. After a while a waiter put a glass in it.",
+            "logMessage": "{fiance} ran away from your wedding, halfway to the front, and you were left there with your hand out.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": 0.1,
+                "loyalty": -0.1
+              },
+              "healthChange": -15,
+              "moneyChange": -400,
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "fiance": -25
+              },
+              "relationshipTypeChanges": {
+                "fiance": "ex"
+              },
+              "cohabitingChanges": {
+                "fiance": false
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Ask: \"Is it the guests, or is it me?\"",
+        "outcomes": [
+          {
+            "weight": 3,
+            "resultDialogText": "It was the guests. You sent them all in to eat and dance, and got married at midnight with the cook and the drummer as witnesses. Half the family still thinks they missed it by going to the bathroom.",
+            "logMessage": "You sent the wedding guests off to eat, and married {fiance} at midnight in front of the cook and the drummer.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.15,
+                "integrity": 0.1,
+                "courage": 0.2,
+                "loyalty": 0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "calm": 0.1,
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "fiance": 20
+              },
+              "relationshipTypeChanges": {
+                "fiance": "spouse"
+              },
+              "cohabitingChanges": {
+                "fiance": true
+              },
+              "unlockEventId": "married",
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "{fiance} looked at you for a long time over the paper bag, and didn't say it was the guests. You sat down among the coats too. An hour later you went in together, and told everybody to please eat the cake.",
+            "logMessage": "You asked {fiance} for the truth ten minutes before your wedding, and the two of you called it off.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "integrity": 0.1,
+                "courage": 0.2
+              },
+              "healthChange": -5,
+              "moneyChange": -400,
+              "traitChance": {
+                "calm": 0.1,
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "fiance": -10
+              },
+              "relationshipTypeChanges": {
+                "fiance": "ex"
+              },
+              "cohabitingChanges": {
+                "fiance": false
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_wedding_closed_bridge",
+    "title": "On the Other Bank",
+    "description": "It has rained for four days, and this morning the police closed the bridge. You are on one bank in your wedding clothes. {fiance} is on the other, with the officiant, the guests and the cake. Through a borrowed megaphone, {fiance} asks you what you want to do.",
+    "cast": {
+      "fiance": {
+        "relationshipTypeIds": [
+          "fiance"
+        ],
+        "minAge": 18
+      }
+    },
+    "triggerConditions": {
+      "minAge": 23,
+      "maxAge": 88,
+      "baseChance": 0.7,
+      "triggerPhase": "yearEnd",
+      "requiredUnlockEventId": "engaged",
+      "minYearsAfterUnlock": 2
+    },
+    "choices": [
+      {
+        "description": "Get married right now, by megaphone.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You shouted your vows across the water, and the wind took every third word. The guests filled in the gaps. A truck driver who was stuck on your side held your umbrella and cried more than anyone.",
+            "logMessage": "You married {fiance} by megaphone, from opposite banks of a flooded river.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "courage": 0.1,
+                "loyalty": 0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "fiance": 20
+              },
+              "relationshipTypeChanges": {
+                "fiance": "spouse"
+              },
+              "cohabitingChanges": {
+                "fiance": true
+              },
+              "unlockEventId": "married",
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Walk the long way around, over the railroad bridge.",
+        "outcomes": [
+          {
+            "weight": 4,
+            "resultDialogText": "It was fourteen miles, and you did the last one in borrowed rubber boots. The candles had burned out, and half the guests were asleep on their coats. {fiance} had not let anybody touch the cake.",
+            "logMessage": "You walked fourteen miles around a flooded river to marry {fiance}, and arrived in borrowed rubber boots.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "courage": 0.1,
+                "loyalty": 0.1
+              },
+              "healthChange": -5,
+              "moneyChange": -400,
+              "traitChance": {
+                "ambitious": 0.1
+              },
+              "relationshipChanges": {
+                "fiance": 20
+              },
+              "relationshipTypeChanges": {
+                "fiance": "spouse"
+              },
+              "cohabitingChanges": {
+                "fiance": true
+              },
+              "unlockEventId": "married",
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "You arrived after dark. {fiance} had spent the day with a silent megaphone, and had found out how good the quiet felt. You ate a slice of cake together on the steps, and each of you went home alone.",
+            "logMessage": "You walked fourteen miles to your own wedding, and {fiance} had changed {fiance_possessive} mind by the time you got there.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "courage": 0.1,
+                "loyalty": -0.1
+              },
+              "healthChange": -5,
+              "moneyChange": -400,
+              "traitChance": {
+                "ambitious": 0.1
+              },
+              "relationshipChanges": {
+                "fiance": -25
+              },
+              "relationshipTypeChanges": {
+                "fiance": "ex"
+              },
+              "cohabitingChanges": {
+                "fiance": false
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Send the guests home, and wait for the river to go down.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "It took nine days. By then the flowers were dead and the guests were back at work, so you were married on a Tuesday, in the middle of the open bridge, with the two police officers as witnesses.",
+            "logMessage": "You waited for a flooded river to go down, and married {fiance} on a Tuesday in the middle of the bridge.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "discipline": 0.1
+              },
+              "moneyChange": -400,
+              "relationshipChanges": {
+                "fiance": 10
+              },
+              "relationshipTypeChanges": {
+                "fiance": "spouse"
+              },
+              "cohabitingChanges": {
+                "fiance": true
+              },
+              "unlockEventId": "married",
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_late_six_oclock",
+    "title": "Slippers on the Stairs",
+    "description": "{partner} has slept at your place every night since the fall. Every morning at six {partner} creeps home and opens the curtains there, so that the neighbors won't talk. Today the woman from the first floor said \"Good morning, lovebirds\", and pointed at {partner}'s slippers. You have two homes, forty years of furniture in each, and one very tired {partner}.",
+    "cast": {
+      "partner": {
+        "relationshipTypeIds": [
+          "boyfriend_girlfriend"
+        ],
+        "minAge": 55,
+        "cohabiting": false
+      }
+    },
+    "triggerConditions": {
+      "minAge": 59,
+      "maxAge": 91,
+      "baseChance": 0.35,
+      "requiredUnlockEventId": "late_love",
+      "minYearsAfterUnlock": 1
+    },
+    "choices": [
+      {
+        "description": "Empty half your closet for {partner}.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "It took two days and brought to light six coats, a tennis racket and pants from another century. {partner} moved in with one suitcase, a cuckoo clock and opinions about your curtains.",
+            "logMessage": "You emptied half your closet, and {partner} moved in with you, along with a cuckoo clock.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.1,
+                "curiosity": 0.05,
+                "loyalty": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 20
+              },
+              "cohabitingChanges": {
+                "partner": true
+              },
+              "unlockEventId": "living_together",
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Give up your place, and move into {partner}'s.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You gave away most of a lifetime in one weekend, and kept an armchair. For a month you reached for light switches that weren't there. Then one night your hand found the right one on its own.",
+            "logMessage": "You gave up your home late in life and moved in with {partner}, taking one armchair.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 20
+              },
+              "cohabitingChanges": {
+                "partner": true
+              },
+              "unlockEventId": "living_together",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Keep both homes, and tell {partner} to sleep until nine.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The next day {partner} went down the stairs at a quarter past nine in a bathrobe, wishing everybody a good morning, one floor at a time. The woman from the first floor asked if there were any more like that at home.",
+            "logMessage": "You and {partner} kept your two homes, and stopped hiding from the neighbors.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.15,
+                "integrity": 0.05
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_late_children_paper",
+    "title": "Soup and a Signature",
+    "description": "{partner}'s two grown-up children have asked you to lunch, and have asked you not to mention it. After the soup the elder puts a sheet of paper next to your plate. You would give up any claim to {partner}'s house and savings and, if {partner} falls ill, your place at the bedside. They are polite, they are frightened, and they have brought a pen.",
+    "cast": {
+      "partner": {
+        "relationshipTypeIds": [
+          "boyfriend_girlfriend"
+        ],
+        "minAge": 55
+      }
+    },
+    "triggerConditions": {
+      "minAge": 60,
+      "maxAge": 92,
+      "baseChance": 0.15,
+      "requiredUnlockEventId": "late_love",
+      "minYearsAfterUnlock": 2
+    },
+    "choices": [
+      {
+        "description": "Cross out the bedside, and sign the rest.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You said they could have every spoon, but not that. The elder looked at the crossed-out line for a while and put the pen away. The younger walked you to the bus, and asked what {partner} was like when they weren't there.",
+            "logMessage": "You signed away any claim to {partner}'s house and savings, but not your place at the bedside.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "integrity": 0.1,
+                "courage": 0.1
+              },
+              "traitChance": {
+                "calm": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Fold up the paper and show it to {partner}.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{partner} read it standing up, and then made two phone calls that the whole street could hear. On {partner}'s birthday nobody came. {partner} said it was fine, and had set four places anyway.",
+            "logMessage": "You showed {partner} the paper {partner_possessive} children had secretly asked you to sign, giving up the house and your place at the bedside, and the children stopped visiting.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": -0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Sign all of it, and say nothing to {partner}.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "They were so relieved that they ordered dessert. That night {partner} asked where you had been. \"At lunch,\" you said, and {partner} moved over on the sofa to make room for you.",
+            "logMessage": "You signed a paper for {partner}'s children, giving up the house, the savings and your place at the bedside, and never told {partner}.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.1,
+                "courage": -0.2
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "unlockEventId": "love_late_bedside",
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love_late_bedside",
+    "title": "Family Only",
+    "description": "{partner} has had a stroke. When you get to the hospital, {partner}'s two grown-up children are standing in front of the door, and the elder is holding the paper you signed over a bowl of soup, giving up your place at the bedside. \"Please, you agreed,\" says the elder. Through the glass you can see one of {partner}'s feet, without a sock.",
+    "cast": {
+      "partner": {
+        "relationshipTypeIds": [
+          "boyfriend_girlfriend"
+        ],
+        "minAge": 55
+      }
+    },
+    "triggerConditions": {
+      "minAge": 61,
+      "maxAge": 100,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "love_late_bedside",
+      "minYearsAfterUnlock": 1
+    },
+    "choices": [
+      {
+        "description": "Sit down in the hallway, and stay there.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "On the third night the younger came out with two coffees and held the door open with one foot. {partner} was awake, and said your name with half a mouth, and it was enough. You had brought socks.",
+            "logMessage": "{partner}'s children kept you out of the hospital room because of a paper you had signed, and you sat in the hallway for three nights until they let you in.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "humility": 0.2,
+                "loyalty": 0.1
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "ambitious": 0.1,
+                "generous": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "{partner} died on the second night, on the other side of the glass. The elder came out, tried to speak, and sat down next to you on the plastic chairs. You stayed there, side by side, until it was light.",
+            "logMessage": "{partner} died in the hospital while you sat outside in the hallway, because of a paper you had signed.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "humility": 0.2
+              },
+              "healthChange": -15,
+              "traitChance": {
+                "ambitious": 0.1,
+                "generous": 0.1
+              },
+              "castDeaths": [
+                "partner"
+              ],
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Walk past the paper and go in.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Nobody touched you. You put your own sock on {partner}'s foot and sat down, and a hand closed around your thumb. The children didn't call the nurse, and they didn't speak to you either, for the whole of that year.",
+            "logMessage": "When {partner} had a stroke, you broke the promise you had made to {partner}'s children to stay away from the bedside, and walked in.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "discipline": -0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Hand them a pair of socks, and go home as promised.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "They called you every evening at seven with the news, to the minute. {partner} came out after five weeks with a cane and one question: where had you been? You showed {partner} the paper, and it was a very long evening.",
+            "logMessage": "You kept your word to {partner}'s children, and stayed away from the hospital when {partner} had a stroke.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "courage": -0.2,
+                "loyalty": -0.1
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "shy": 0.1
+              },
+              "relationshipChanges": {
+                "partner": -25
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

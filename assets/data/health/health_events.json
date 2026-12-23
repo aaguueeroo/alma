@@ -1,193 +1,738 @@
 [
   {
     "id": "heart_attack",
-    "title": "Heart Attack",
-    "description": "You experience chest pain, shortness of breath, and overwhelming fatigue. Emergency services are called.",
+    "title": "In Line at the Pharmacy",
+    "description": "You are third in line at the pharmacy when a weight settles on your chest. The pain runs down your left arm, and your shirt is suddenly soaked. The woman behind you asks if you are all right.",
     "triggerConditions": {
       "minAge": 50,
       "maxAge": 95,
       "requiredTraits": [],
       "forbiddenTraits": [],
       "minHealth": 0,
-      "baseChance": 0.02,
+      "baseChance": 0.0038,
       "triggerPhase": "yearEnd"
     },
     "choices": [
       {
-        "description": "Survive with lasting effects.",
-        "logMessage": "You survived. Life would be different from now on.",
-        "resultDialogText": "The hospital released you weeks later. Your body had been through too much. You would have to slow down.",
-        "consequences": {
-          "skillChanges": {},
-          "hiddenMetricChanges": {},
-          "healthChange": -25,
-          "moneyChange": -5000,
-          "traitChance": {},
-          "relationshipTargetId": null,
-          "relationshipChange": 0,
-          "unlockEventId": null,
-          "causesDeath": false
-        }
+        "description": "Ask her to call an ambulance.",
+        "outcomes": [
+          {
+            "weight": 6,
+            "resultDialogText": "It was a heart attack. The pharmacist gave you an aspirin, and the ambulance was there in seven minutes. The surgeon said that ten more would have been too many.",
+            "logMessage": "You had a heart attack in line at the pharmacy and lived, because you asked for an ambulance at once.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "humility": 0.1
+              },
+              "healthChange": -15,
+              "moneyChange": -400,
+              "unlockEventId": "heart_class_friday_fries",
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The ambulance came quickly, and they worked on you all the way to the hospital. The woman from the pharmacy line rode with you and held your hand. Your heart stopped before you arrived.",
+            "logMessage": "You died of a heart attack in an ambulance, with a woman from the pharmacy line holding your hand.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "humility": 0.1
+              },
+              "causesDeath": true,
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
       },
       {
-        "description": "The damage was too severe.",
-        "logMessage": "The end came suddenly.",
-        "resultDialogText": "Despite everything they tried, it was not enough.",
-        "consequences": {
-          "skillChanges": {},
-          "hiddenMetricChanges": {},
-          "healthChange": 0,
-          "moneyChange": 0,
-          "traitChance": {},
-          "relationshipTargetId": null,
-          "relationshipChange": 0,
-          "unlockEventId": null,
-          "causesDeath": true
-        }
+        "description": "Go outside and take a taxi to the hospital.",
+        "outcomes": [
+          {
+            "weight": 3,
+            "resultDialogText": "The driver looked at you in the mirror and stopped obeying the traffic lights. It was a heart attack, and part of the muscle was already dead.",
+            "logMessage": "You took a taxi to the hospital during a heart attack and lived, but your heart never fully recovered.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "curiosity": -0.05,
+                "integrity": -0.05
+              },
+              "healthChange": -15,
+              "moneyChange": -400,
+              "unlockEventId": "heart_class_friday_fries",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 2,
+            "resultDialogText": "The taxi got stuck behind a truck that was unloading. You asked the driver to open the window. When he turned around, you had died.",
+            "logMessage": "You died of a heart attack in the back of a taxi, on the way to the hospital.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "curiosity": -0.05,
+                "integrity": -0.05
+              },
+              "causesDeath": true,
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say it's indigestion and walk home to lie down.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "You got as far as the bench on the corner and sat down to catch your breath. It was a heart attack. You died there, with your prescription still in your hand.",
+            "logMessage": "You died of a heart attack on a bench, after telling a woman in the pharmacy that it was indigestion.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": -0.1,
+                "integrity": -0.1,
+                "humility": -0.1
+              },
+              "traitChance": {
+                "impulsive": 0.1
+              },
+              "causesDeath": true,
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The pain passed by the evening. Two days later a doctor read the tracing of your heart and asked how you had walked in. It had been a heart attack, and a large one.",
+            "logMessage": "You walked home during a heart attack, sure that it was indigestion, and found out two days later.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": -0.1,
+                "integrity": -0.1,
+                "humility": -0.1
+              },
+              "healthChange": -15,
+              "moneyChange": -400,
+              "traitChance": {
+                "impulsive": 0.1
+              },
+              "unlockEventId": "heart_class_friday_fries",
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
       }
     ]
   },
   {
     "id": "severe_depressive_episode",
-    "title": "Severe Depressive Episode",
-    "description": "Your mental state has deteriorated significantly. You struggle to function in daily life.",
+    "title": "The Sixth Week",
+    "description": "For six weeks you have hardly gotten out of bed. You can't taste your food, and there are forty messages you haven't opened. This morning you thought, quite calmly, that it would be easier not to be alive. The thought frightened you less than it should have.",
     "triggerConditions": {
       "minAge": 15,
       "maxAge": 80,
       "requiredTraits": [],
       "forbiddenTraits": [],
       "minHealth": 0,
-      "baseChance": 0.03,
+      "baseChance": 0.0024,
       "triggerPhase": "yearEnd"
     },
     "choices": [
       {
-        "description": "Seek intensive treatment.",
-        "logMessage": "You reached for help. The road ahead would be long.",
-        "resultDialogText": "Treatment began. It was hard. But slowly, the weight began to lift.",
-        "consequences": {
-          "skillChanges": {},
-          "hiddenMetricChanges": {},
-          "healthChange": 5,
-          "moneyChange": -2000,
-          "traitChance": {},
-          "relationshipTargetId": null,
-          "relationshipChange": 0,
-          "unlockEventId": null,
-          "causesDeath": false
-        }
+        "description": "See a doctor and say that thought out loud.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "The doctor didn't look shocked; she called it depression, and saw you again two days later. The first medicine did nothing. The second one, and a year of Tuesdays with a therapist, slowly did.",
+            "logMessage": "You told a doctor that you had thought about not being alive, and began a year of treatment for depression.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.2
+              },
+              "healthChange": 3,
+              "moneyChange": -400,
+              "traitChance": {
+                "brave": 0.1,
+                "generous": 0.1
+              },
+              "unlockEventId": "wedding_toast_pills",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "You were in the hospital for a month, and home for many more. It didn't go away. It became an illness that you had, with bad weeks and better ones, and people who knew about it.",
+            "logMessage": "You asked for help with a severe depression, spent a month in the hospital, and learned to live with the illness.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.2
+              },
+              "healthChange": -5,
+              "moneyChange": -400,
+              "traitChance": {
+                "brave": 0.1,
+                "generous": 0.1
+              },
+              "unlockEventId": "wedding_toast_pills",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
       },
       {
-        "description": "Withdraw and isolate.",
-        "logMessage": "You retreated. The darkness stayed.",
-        "resultDialogText": "You closed the door. The world felt too heavy. Time passed in a haze.",
-        "consequences": {
-          "skillChanges": {},
-          "hiddenMetricChanges": {},
-          "healthChange": -15,
-          "moneyChange": 0,
-          "traitChance": {},
-          "relationshipTargetId": null,
-          "relationshipChange": 0,
-          "unlockEventId": null,
-          "causesDeath": false
-        }
+        "description": "Call a crisis line tonight.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You didn't speak for the first few minutes, and the man on the line said that was all right. You talked until it got light. He helped you find a doctor for that same day.",
+            "logMessage": "In the sixth week of a depression, you called a crisis line and talked until morning.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.1
+              },
+              "healthChange": 3,
+              "traitChance": {
+                "brave": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Tell everybody you're just tired, and wait.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "They believed you. It went on for most of a year, and then it began to lift, for no reason you could find. You remember almost nothing of those months.",
+            "logMessage": "You hid a severe depression for most of a year and told everybody you were just tired.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.1,
+                "humility": -0.1
+              },
+              "healthChange": -15,
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "It got worse. One night you were afraid of being alone with yourself, and you walked to the emergency room in your slippers. They let you stay.",
+            "logMessage": "You hid a severe depression until the night you walked to the emergency room in your slippers.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "curiosity": 0.05,
+                "integrity": 0.05
+              },
+              "healthChange": -5,
+              "moneyChange": -400,
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
       }
     ]
   },
   {
     "id": "surgery_required",
-    "title": "Surgery Required",
-    "description": "A condition has progressed to the point where surgery is necessary. The recovery will take time.",
+    "title": "Low on the Right Side",
+    "description": "A pain wakes you at three in the morning, low on the right side of your belly. You can't stand up straight, and you have thrown up twice. The hospital is twenty minutes away.",
     "triggerConditions": {
       "minAge": 10,
       "maxAge": 90,
       "requiredTraits": [],
       "forbiddenTraits": [],
       "minHealth": 0,
-      "baseChance": 0.01,
+      "baseChance": 0.002,
       "triggerPhase": "yearEnd"
     },
     "choices": [
       {
-        "description": "Undergo the procedure.",
-        "logMessage": "You went through with it. The cost was real—in time and in savings.",
-        "resultDialogText": "The surgery was successful. The recovery took months. The bills piled up. But you made it.",
-        "consequences": {
-          "skillChanges": {},
-          "hiddenMetricChanges": {},
-          "healthChange": -10,
-          "moneyChange": -3000,
-          "traitChance": {},
-          "relationshipTargetId": null,
-          "relationshipChange": 0,
-          "unlockEventId": null,
-          "causesDeath": false
-        }
+        "description": "Get help and go to the hospital now.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "It was your appendix, and it was out by breakfast. The surgeon asked if you wanted to see it in a jar. You did, and regretted it.",
+            "logMessage": "You went to the hospital in the middle of the night and had your appendix out before it burst.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "humility": 0.1
+              },
+              "healthChange": -5,
+              "moneyChange": -400,
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Lie down with a hot water bottle until morning.",
+        "outcomes": [
+          {
+            "weight": 4,
+            "resultDialogText": "At six the pain stopped, and you thought it was over. Your appendix had burst. You had two operations and spent three weeks with a tube in your side.",
+            "logMessage": "You waited until morning with a burst appendix, and needed two operations.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": -0.1,
+                "integrity": -0.1
+              },
+              "healthChange": -15,
+              "moneyChange": -400,
+              "traitChance": {
+                "impulsive": 0.1
+              },
+              "unlockEventId": "appendix_scar_shark",
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": -2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "At six the pain stopped. Your appendix had burst, and by the time you reached the hospital the infection was in your blood. You died two days later.",
+            "logMessage": "You died of a burst appendix, after waiting for the pain to pass.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": -0.1,
+                "integrity": -0.1
+              },
+              "traitChance": {
+                "impulsive": 0.1
+              },
+              "causesDeath": true,
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
       }
     ]
   },
   {
     "id": "hospitalization",
-    "title": "Extended Hospitalization",
-    "description": "Your condition requires an extended stay in the hospital. Work and daily life will be disrupted.",
+    "title": "Both Lungs",
+    "description": "You have been coughing for two weeks, and this morning you had to stop twice on the way to the clinic to breathe. The doctor holds your X-ray up to the light. It is pneumonia, in both lungs. She wants you in a hospital bed tonight, for at least three weeks.",
     "triggerConditions": {
       "minAge": 20,
       "maxAge": 85,
       "requiredTraits": [],
       "forbiddenTraits": [],
       "minHealth": 0,
-      "baseChance": 0.015,
+      "baseChance": 0.0026,
       "triggerPhase": "yearEnd"
     },
     "choices": [
       {
-        "description": "Focus on recovery.",
-        "logMessage": "Weeks passed in white rooms. Life was put on hold.",
-        "resultDialogText": "You left the hospital eventually. Work had moved on. So had your savings. But you were alive.",
-        "consequences": {
-          "skillChanges": {},
-          "hiddenMetricChanges": {},
-          "healthChange": 0,
-          "moneyChange": -8000,
-          "traitChance": {},
-          "relationshipTargetId": null,
-          "relationshipChange": 0,
-          "unlockEventId": null,
-          "causesDeath": false
-        }
+        "description": "Go straight to the hospital and stay the three weeks.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You shared a room with a retired bus driver who cheated at cards. On the twentieth day you climbed one flight of stairs, and he applauded from the bottom.",
+            "logMessage": "You spent three weeks in the hospital with pneumonia, losing at cards to a retired bus driver.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "humility": 0.1
+              },
+              "healthChange": -5,
+              "moneyChange": -400,
+              "unlockEventId": "bus_driver_names_you_family",
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Go in, but check yourself out after five days.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You felt fine for two days. Then the fever came back, and you went in again through the emergency entrance, for five weeks this time.",
+            "logMessage": "You left the hospital too early with pneumonia, and had to go back for five weeks.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": -0.1,
+                "curiosity": -0.05,
+                "integrity": -0.05
+              },
+              "healthChange": -15,
+              "moneyChange": -7500,
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "You slept sitting up in your own bed for a month and took every pill on the hour. You got better, slowly, but from then on every hill left you out of breath.",
+            "logMessage": "You left the hospital early with pneumonia and recovered at home, though you never fully got your breath back.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": -0.1,
+                "curiosity": -0.05,
+                "integrity": -0.05
+              },
+              "healthChange": -5,
+              "moneyChange": -400,
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Refuse, and go home with a box of antibiotics.",
+        "outcomes": [
+          {
+            "weight": 3,
+            "resultDialogText": "On the third night your lips turned blue. You managed to call an ambulance, and woke up ten days later with a machine breathing for you.",
+            "logMessage": "You refused to go to the hospital with pneumonia, and spent ten days on a breathing machine.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": -0.1,
+                "integrity": -0.1,
+                "humility": -0.1
+              },
+              "healthChange": -15,
+              "moneyChange": -7500,
+              "traitChance": {
+                "impulsive": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "On the third night you were too tired to reach for the phone. You died in your sleep, with the box of antibiotics half empty on the table.",
+            "logMessage": "You died of pneumonia at home, three days after refusing a hospital bed.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": -0.1,
+                "integrity": -0.1,
+                "humility": -0.1
+              },
+              "traitChance": {
+                "impulsive": 0.1
+              },
+              "causesDeath": true,
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
       }
     ]
   },
   {
     "id": "disability_onset",
-    "title": "Disability Onset",
-    "description": "A chronic condition has progressed, significantly affecting your ability to work and live as before.",
+    "title": "The Edges of Things",
+    "description": "You stepped off the curb and a bicycle you never saw knocked you down. Now an eye doctor is showing you a drawing of your own sight: a small clear circle, and gray all around it. It is glaucoma. What you have lost won't come back, and without daily drops the circle will close.",
     "triggerConditions": {
       "minAge": 40,
       "maxAge": 85,
       "requiredTraits": [],
       "forbiddenTraits": [],
       "minHealth": 0,
-      "baseChance": 0.01,
+      "baseChance": 0.0039,
       "triggerPhase": "yearEnd"
     },
     "choices": [
       {
-        "description": "Adapt to the new reality.",
-        "logMessage": "Life changed. You learned to adapt, though it was not easy.",
-        "resultDialogText": "You learned new ways to do old things. Some doors closed. Others opened, slowly.",
-        "consequences": {
-          "skillChanges": {},
-          "hiddenMetricChanges": {},
-          "healthChange": -20,
-          "moneyChange": -2000,
-          "traitChance": {},
-          "relationshipTargetId": null,
-          "relationshipChange": 0,
-          "unlockEventId": null,
-          "causesDeath": false
-        }
+        "description": "Use the drops and learn to walk with a cane.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The first day with the white cane, you cried in a doorway. By the end of the year you could cross the city alone, and the circle was the same size.",
+            "logMessage": "You lost part of your sight to glaucoma, and learned to cross the city with a white cane.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "humility": 0.2,
+                "courage": 0.1
+              },
+              "healthChange": -5,
+              "moneyChange": -400,
+              "traitChance": {
+                "ambitious": 0.1,
+                "generous": 0.1
+              },
+              "unlockEventId": "white_cane_in_river",
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Tell nobody, and find your way by memory.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "It worked until a waiter at your usual café left a chair in the wrong place. You broke your wrist, and in the emergency room you finally had to say how little you could see.",
+            "logMessage": "You hid the fact that you were losing your sight, until you fell over a chair and broke your wrist.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": -0.2,
+                "courage": -0.1
+              },
+              "healthChange": -15,
+              "moneyChange": -400,
+              "traitChance": {
+                "stubborn": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "You counted steps, held on to banisters and laughed off the bruises. Nobody noticed, so nobody reminded you on the mornings you forgot the drops. At the next eye exam the clear circle was half the size.",
+            "logMessage": "You hid your glaucoma from everybody, kept forgetting the drops, and lost more of your sight.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": -0.2,
+                "courage": -0.1
+              },
+              "healthChange": -15,
+              "traitChance": {
+                "stubborn": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Pay a clinic that promises to bring your sight back.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "They gave you twelve injections and a certificate. The circle was smaller than before, and when you went back to complain, the clinic was a shoe store.",
+            "logMessage": "You paid a fake clinic to cure your glaucoma, and lost your money and more of your sight.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": -0.1,
+                "integrity": -0.1
+              },
+              "healthChange": -15,
+              "moneyChange": -7500,
+              "traitChance": {
+                "impulsive": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
       }
     ]
   }

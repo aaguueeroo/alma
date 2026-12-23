@@ -1,0 +1,3657 @@
+[
+  {
+    "id": "hallway_dinosaur_drawing",
+    "title": "The Dinosaur in the Hallway",
+    "description": "You have drawn a dinosaur on the hallway wall. It starts at the front door and its tail ends at the bathroom. Your mother is standing in front of its teeth, and she asks who did this. You are holding the orange crayon.",
+    "cast": {
+      "mother": {
+        "relationshipTypeIds": [
+          "mother"
+        ],
+        "maxAge": 90
+      }
+    },
+    "triggerConditions": {
+      "minAge": 4,
+      "maxAge": 7,
+      "baseChance": 0.9
+    },
+    "choices": [
+      {
+        "description": "Say it was you, and go get a sponge.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You scrubbed until bedtime and got as far as the knees. Your mother did the tail. One orange foot never came off, and she hung the coats over it.",
+            "logMessage": "You drew a dinosaur along the whole hallway wall, owned up to your mother and scrubbed off all of it but one foot.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "humility": 0.1,
+                "discipline": 0.1
+              },
+              "relationshipChanges": {
+                "mother": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Blame the neighbor's cat.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your mother asked how the cat had reached so high. By dinner the cat had a ladder, a box of crayons and a helper, and you were too tired to finish your rice.",
+            "logMessage": "You drew a dinosaur on the hallway wall and told your mother the neighbor's cat had done it, with a ladder.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.1,
+                "humility": -0.1,
+                "curiosity": 0.05
+              },
+              "relationshipChanges": {
+                "mother": -10
+              },
+              "unlockEventId": "hallway_cat_breaks_bowl",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Explain that it isn't finished, and ask for the green.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your mother looked at the dinosaur for a long time. Then she came back with the green crayon, and the two of you gave it a forest. Visitors had to be introduced to it.",
+            "logMessage": "You drew a dinosaur on the hallway wall, and your mother helped you add the forest.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "courage": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "mother": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "Your mother said it was finished now. She gave you a sponge, and you found out how big a dinosaur really is.",
+            "logMessage": "You asked your mother for a green crayon to finish the dinosaur on the wall, and she gave you a sponge.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "courage": 0.1
+              },
+              "relationshipChanges": {
+                "mother": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hallway_cat_breaks_bowl",
+    "title": "The Cat Did It",
+    "description": "Ever since you told your mother that the neighbor's cat had drawn a dinosaur on the wall, she has been asking how the cat's drawing is going. Today that cat climbs in through the kitchen window, pushes her blue salad bowl off the counter, looks at you and leaves. Your mother runs in and finds you alone, with blue pieces all around your feet.",
+    "cast": {
+      "mother": {
+        "relationshipTypeIds": [
+          "mother"
+        ],
+        "maxAge": 90
+      }
+    },
+    "triggerConditions": {
+      "minAge": 5,
+      "maxAge": 11,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "hallway_cat_breaks_bowl",
+      "minYearsAfterUnlock": 1
+    },
+    "choices": [
+      {
+        "description": "Swear that this time it really was the cat.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "Your mother asked if the cat had brought its ladder. You swore on your crayons and then on your dessert, and you lost the dessert. The cat watched all of it from the other side of the window.",
+            "logMessage": "The neighbor's cat broke your mother's salad bowl, and she didn't believe you, because you had blamed that cat for a drawing before.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1
+              },
+              "relationshipChanges": {
+                "mother": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "Your mother was reaching for the broom when the cat came back for the butter. She said sorry, and she said it to you and not to the cat. You were allowed to choose dinner.",
+            "logMessage": "The neighbor's cat broke your mother's salad bowl, and came back just in time to prove that you were telling the truth.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1
+              },
+              "relationshipChanges": {
+                "mother": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say you broke it, because she will believe that.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your mother hugged you for being so honest, and gave you a cookie for it. It was a very strange cookie to eat. The cat came by later for the crumbs.",
+            "logMessage": "You told your mother that you had broken her salad bowl, because she would never have believed that it was the neighbor's cat.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.1,
+                "curiosity": -0.05,
+                "integrity": -0.05,
+                "humility": 0.1
+              },
+              "relationshipChanges": {
+                "mother": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Confess to the dinosaur first, and then explain the bowl.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your mother said she had known about the dinosaur since the orange crayon. Then she found a paw print in the butter, and closed the window. You still went to bed without dessert, for the dinosaur.",
+            "logMessage": "You owned up to your mother about the dinosaur on the wall, and after that she believed you that the neighbor's cat had broken her salad bowl.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.2,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "generous": 0.1
+              },
+              "relationshipChanges": {
+                "mother": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wedding_puddle",
+    "title": "A Puddle Before the Wedding",
+    "description": "You are in your best clothes, on the way to a wedding. Between you and the door there is a puddle the size of a bus, with a duck on it. Your father is holding your hand, looking at his watch and wearing the only suit he owns.",
+    "cast": {
+      "father": {
+        "relationshipTypeIds": [
+          "father"
+        ],
+        "maxAge": 90
+      }
+    },
+    "triggerConditions": {
+      "minAge": 4,
+      "maxAge": 9,
+      "baseChance": 0.9
+    },
+    "choices": [
+      {
+        "description": "Jump in with both feet.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The duck left. The water reached your father's tie. You spent the wedding wrapped in a tablecloth, and in every photograph you are the small ghost in the front row.",
+            "logMessage": "You jumped into a huge puddle on the way to a wedding, and went to the party in a tablecloth.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "discipline": -0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "father": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Walk around it, all the way around.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "It took you forty-one small steps. Your shoes stayed dry through the whole ceremony, and you thought about the puddle during all of it. Your father told three people how well you had behaved.",
+            "logMessage": "You walked all the way around an enormous puddle to keep your shoes dry for a wedding.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "curiosity": -0.05
+              },
+              "traitChance": {
+                "ambitious": 0.1
+              },
+              "relationshipChanges": {
+                "father": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Ask your father to jump in with you.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your father looked at the puddle, at his watch and at the door. Then he said, \"On three.\" You both watched the wedding wet to the knees, trying very hard not to look at each other.",
+            "logMessage": "You and your father jumped into a puddle in your best clothes, just before a wedding.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "courage": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "father": 20
+              },
+              "unlockEventId": "puddle_job_interview_suit",
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "Your father said no, not in this suit. He swung you out over the puddle instead, as far as he could, and your shoes touched the water once.",
+            "logMessage": "You asked your father to jump into a puddle in his only suit, and he swung you out over it instead.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "courage": 0.1
+              },
+              "relationshipChanges": {
+                "father": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "puddle_job_interview_suit",
+    "title": "The Suit and the Puddle",
+    "description": "Ever since you and your father jumped into a puddle in your best clothes, neither of you can pass one without counting to three. Today you are walking him to the corner, because he has a job interview in twenty minutes. He is wearing the only suit he owns. It has rained all night, there is a duck on the water, and your father looks at you and says, \"One.\"",
+    "cast": {
+      "father": {
+        "relationshipTypeIds": [
+          "father"
+        ],
+        "maxAge": 90
+      }
+    },
+    "triggerConditions": {
+      "minAge": 5,
+      "maxAge": 13,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "puddle_job_interview_suit",
+      "minYearsAfterUnlock": 1
+    },
+    "choices": [
+      {
+        "description": "Say \"Two\", and hold his hand tighter.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your father said \"Three.\" He went to the interview wet to the knees and told them exactly why. The woman in charge asked how deep it was, and he started on Monday.",
+            "logMessage": "You and your father jumped into a puddle on his way to a job interview, and he got the job with wet pants.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "discipline": -0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "father": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "Your father said \"Three.\" He was home again by noon, with his shoes in his hand and no job. He hung the suit over the bathtub and said that it had been an excellent puddle.",
+            "logMessage": "You and your father jumped into a puddle on his way to a job interview, and he didn't get the job.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "discipline": -0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "father": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say \"Not in that suit\", and lead him around it.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You walked your father around the edge in very small steps, and the duck turned to watch you go by. He got the job. That evening he put on his old boots and asked if the puddle was still there.",
+            "logMessage": "You kept your father from jumping into a puddle in his only suit just before a job interview, and he got the job.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "integrity": 0.05
+              },
+              "traitChance": {
+                "ambitious": 0.1
+              },
+              "relationshipChanges": {
+                "father": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Make him stand back, and jump twice, once for him.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The duck left after the first jump. The second one was for your father, so you made it bigger. One drop landed on his tie, and he wore it to the interview like a medal.",
+            "logMessage": "You jumped into a puddle twice, once for yourself and once for your father, who had to stay dry for a job interview.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "compassion": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "father": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "neighbor_ninetieth_cake",
+    "title": "Alone with the Cake",
+    "description": "The neighbor next door turns ninety today, and her cake is waiting on your kitchen table for the party at four. It has three tiers and twelve sugar roses. It is ten past two, everyone else is getting dressed, and you are alone with it.",
+    "triggerConditions": {
+      "minAge": 5,
+      "maxAge": 10,
+      "baseChance": 0.9
+    },
+    "choices": [
+      {
+        "description": "Sit on your hands until four o'clock.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Both your hands went to sleep, and you learned that a minute is much longer than people say. The neighbor heard about it at the party. She gave you the biggest rose, and then the second biggest.",
+            "logMessage": "You sat on your hands for almost two hours so that you wouldn't touch your neighbor's ninetieth birthday cake.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2
+              },
+              "traitChance": {
+                "ambitious": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Eat one rose, from the back.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "The rose had been holding up the icing. By four the cake was bald on one side, and you stood in front of the bald side for the whole party.",
+            "logMessage": "You ate one sugar rose off your neighbor's ninetieth birthday cake, and spent the party hiding the side where the icing had slid off.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": -0.1,
+                "curiosity": 0.05
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "Only the neighbor noticed. She turned the cake around, took the rose next to the gap, ate it whole and winked at you.",
+            "logMessage": "You ate a sugar rose from your neighbor's ninetieth birthday cake, and she ate the one next to it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": -0.1,
+                "curiosity": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Lick it all the way around, very evenly.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "It came out smoother than before. The neighbor said it was the shiniest cake she had seen in ninety years. You were the only person at the party who didn't want a slice.",
+            "logMessage": "You licked your neighbor's ninetieth birthday cake all the way around, and watched everyone eat it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": -0.2,
+                "compassion": -0.1,
+                "curiosity": 0.05
+              },
+              "traitChance": {
+                "lazy": 0.1
+              },
+              "unlockEventId": "neighbor_shiny_cake_secret",
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "neighbor_shiny_cake_secret",
+    "title": "How It Was Done",
+    "description": "Nobody ever found out that you licked your neighbor's ninetieth birthday cake all the way around, and she still talks about how it shone. Another birthday is coming. She is at your door with a bare cake, a bowl of icing and a clean apron in your size, because she remembers that you were alone with the last one. She wants you to show her how it was done.",
+    "triggerConditions": {
+      "minAge": 6,
+      "maxAge": 14,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "neighbor_shiny_cake_secret",
+      "minYearsAfterUnlock": 1
+    },
+    "choices": [
+      {
+        "description": "Tell her that you licked it.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The neighbor put the bowl down and counted the guests from that party on her fingers. She decided not to tell any of them. Then she handed you a knife for the icing, and stood very close until you had finished.",
+            "logMessage": "You told your neighbor that her ninetieth birthday cake had been so shiny because you had licked it, and she kept your secret.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.2
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "generous": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Invent a trick with a warm, wet spoon.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "The trick worked. The cake shone like a new car, and by the end of the month every kitchen on the street had a warm spoon in it. They named it after you.",
+            "logMessage": "You invented a trick with a warm spoon to hide that you had once licked your neighbor's cake, and the trick really worked.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.15,
+                "integrity": 0.05,
+                "humility": -0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The icing ran down the cake, over the plate and onto the neighbor's slippers. She looked at the spoon, then at your mouth, and said that she would do the rest herself.",
+            "logMessage": "You invented a trick with a warm spoon to hide that you had once licked your neighbor's cake, and the icing ran onto her slippers.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "integrity": 0.05,
+                "humility": -0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Ask to be left alone with it, and lick it again.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "It came out even shinier. At the party the neighbor cut the first slice, the biggest one, and carried it over to you herself. She waited there until you had eaten all of it.",
+            "logMessage": "You licked your neighbor's birthday cake for the second time, and she made you eat the biggest slice.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": -0.2,
+                "compassion": -0.1,
+                "curiosity": 0.05
+              },
+              "traitChance": {
+                "lazy": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "one_eared_rabbit_theft",
+    "title": "The One-Eared Rabbit",
+    "description": "The girl across the street has lost her toy rabbit, the one with one ear, and has taped a drawing of it to every lamppost. It is under your bed, because you took it. Now she is at your door with a flashlight, asking you to help her look.",
+    "triggerConditions": {
+      "minAge": 6,
+      "maxAge": 9,
+      "baseChance": 0.9
+    },
+    "choices": [
+      {
+        "description": "Bring her the rabbit, and say you took it.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "She checked its ear, then its feet, then you. She said she was never going to play with you again, and she kept it up for six whole days. Then she rang your doorbell, without the rabbit.",
+            "logMessage": "You gave the girl across the street her toy rabbit back, and told her you were the one who took it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.2
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "generous": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Hide it in a bush, then \"find\" it with her.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You found it in under two minutes. She hugged the rabbit, then you, and told the whole street you were a hero. You had to hold it for the photograph.",
+            "logMessage": "You stole a girl's toy rabbit, pretended to find it in a bush, and were called a hero.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.1,
+                "humility": -0.2
+              },
+              "traitChance": {
+                "stubborn": 0.1
+              },
+              "unlockEventId": "rabbit_hero_wedding_speech",
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Take a flashlight, and look in the wrong places.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You looked behind trash cans until it got dark, and she thanked you for trying. That night you moved the rabbit from under the bed to the back of the closet. It didn't help.",
+            "logMessage": "You helped a girl look until dark for her toy rabbit, which was under your bed the whole time.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": -0.2,
+                "courage": -0.1
+              },
+              "traitChance": {
+                "selfish": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rabbit_hero_wedding_speech",
+    "title": "A Speech About a Rabbit",
+    "description": "Years after you stole a toy rabbit and pretended to find it in a bush, the girl from across the street is getting married. She stands up with the microphone in one hand and the one-eared rabbit in the other, and tells two hundred guests about the hero who found it. Then she walks over to your table and hands you the microphone.",
+    "triggerConditions": {
+      "minAge": 24,
+      "maxAge": 40,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "rabbit_hero_wedding_speech",
+      "minYearsAfterUnlock": 18
+    },
+    "choices": [
+      {
+        "description": "Tell all two hundred guests that you stole it.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "For a moment the only sound was the ice in the buckets. Then the bride laughed until she had to sit down, and said that at last she knew why the rabbit had smelled of socks.",
+            "logMessage": "You confessed to two hundred wedding guests that you had stolen the bride's toy rabbit when you were children.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.2,
+                "curiosity": 0.05
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "generous": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The bride took the microphone back and asked the band to play. She danced with every guest except you, and the rabbit was moved to another table.",
+            "logMessage": "You confessed at a wedding that you had stolen the bride's toy rabbit as a child, and she didn't speak to you for the rest of the night.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.2
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "generous": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Raise your glass, and be the hero again.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You got a standing ovation and a second dessert. Then three children asked you to find a shoe, a tooth and a grandfather. You found the grandfather.",
+            "logMessage": "You were applauded at a wedding for finding the bride's toy rabbit as a child, and didn't mention that you had stolen it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": -0.2,
+                "courage": -0.1,
+                "curiosity": 0.05
+              },
+              "traitChance": {
+                "stubborn": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Toast the rabbit, then tell her the truth outside.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "She listened with the rabbit under her arm. She said that she had liked having a hero across the street, and asked you to leave the story as it was. You went back in, and the guests applauded you again.",
+            "logMessage": "You told a bride, outside her own wedding, that you had stolen her toy rabbit as a child, and she asked you to keep it quiet.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "humility": 0.1,
+                "curiosity": 0.05,
+                "integrity": 0.05
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mother_vinegar_bottle",
+    "title": "The Vinegar Bottle",
+    "description": "You open the vinegar for the salad, and it smells like the stuff that cleans paintbrushes. Twice this month you have found your mother asleep on the kitchen floor and put a blanket over her. She takes the bottle out of your hand, closes it and asks you to keep this between the two of you.",
+    "cast": {
+      "mother": {
+        "relationshipTypeIds": [
+          "mother"
+        ],
+        "maxAge": 90
+      }
+    },
+    "triggerConditions": {
+      "minAge": 9,
+      "maxAge": 14,
+      "baseChance": 0.5801
+    },
+    "choices": [
+      {
+        "description": "Promise, and look after her yourself.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You marked the bottles with a pencil and learned to cook three dinners. From the sound of her key in the lock, you knew what kind of evening it would be. You stopped inviting friends home.",
+            "logMessage": "You found out that your mother was drinking in secret, promised not to tell, and looked after her on your own.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.1,
+                "discipline": 0.1,
+                "courage": -0.1
+              },
+              "healthChange": -15,
+              "relationshipChanges": {
+                "mother": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Tell the neighbor who has known you since birth.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The neighbor turned off her stove and walked home with you. Your mother didn't speak to you for three days. On the fourth she asked you to hold her coat while she went in to her first meeting.",
+            "logMessage": "You told a neighbor that your mother was drinking, and after three angry days your mother got help.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.1,
+                "integrity": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "calm": 0.1
+              },
+              "relationshipChanges": {
+                "mother": -10
+              },
+              "unlockEventId": "mother_ten_year_medal",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say you are scared, and that you can't promise.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your mother sat down on the floor, awake this time. Then she poured the bottle into the sink, and the one behind the flour, and the one in the laundry basket. In the morning there was a pencil cross on the calendar, and the next morning there were two.",
+            "logMessage": "You told your mother that her drinking scared you, and she poured three bottles into the sink.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "mother": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "Your mother hugged you and said that you worried too much for your age. The next time you opened the vinegar, it was vinegar. The other bottle had moved to the laundry basket.",
+            "logMessage": "You told your mother that her drinking scared you, and she found a better place to hide the bottle.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": 0.1
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "mother": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mother_ten_year_medal",
+    "title": "The Ten-Year Medal",
+    "description": "Years after you told the neighbor that your mother was drinking, she is getting a medal for ten years without a drink. She has asked you to be the one who hands it to her, in front of the whole group. You are holding her coat outside the door, as you did at her first meeting, and in the pocket there is a small bottle of vodka, half empty.",
+    "cast": {
+      "mother": {
+        "relationshipTypeIds": [
+          "mother"
+        ],
+        "maxAge": 90
+      }
+    },
+    "triggerConditions": {
+      "minAge": 19,
+      "maxAge": 32,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "mother_ten_year_medal",
+      "minYearsAfterUnlock": 10
+    },
+    "choices": [
+      {
+        "description": "Hand her the medal, and say nothing about the bottle.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your mother held the medal in both hands while they clapped, and she didn't look at you. Then she put it in her coat pocket. All the way home you could hear it knocking against the glass.",
+            "logMessage": "You found a half-empty bottle in your mother's coat, and still handed her the medal for ten years without a drink.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "curiosity": -0.05,
+                "integrity": -0.05,
+                "compassion": 0.1
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "relationshipChanges": {
+                "mother": 10
+              },
+              "unlockEventId": "wine_in_your_vinegar",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Show her the bottle before she goes in.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your mother said it was from that afternoon, and that it was the first in ten years. She went in, told the group, and asked for the medal they give on the first day. You handed her that one.",
+            "logMessage": "You showed your mother the bottle you had found in her coat, and she gave up her ten-year medal and started again from day one.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "compassion": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "mother": 10
+              },
+              "unlockEventId": "wine_in_your_vinegar",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "Your mother took the coat out of your hands and walked away without the medal. The group waited for half an hour. She didn't speak to you until the spring.",
+            "logMessage": "You showed your mother the bottle you had found in her coat on the night of her ten-year medal, and she didn't speak to you for months.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "compassion": 0.1,
+                "loyalty": -0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "mother": -25
+              },
+              "unlockEventId": "wine_in_your_vinegar",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Empty it in the bathroom, and put it back.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You handed her the medal with your hands still smelling of vodka. On the way home your mother found the bottle, shook it once and looked out of the window. In the morning she asked if you would take the bus with her to a meeting.",
+            "logMessage": "You secretly emptied the bottle in your mother's coat before you handed her the medal for ten years without a drink.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "courage": -0.1
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "relationshipChanges": {
+                "mother": 10
+              },
+              "unlockEventId": "wine_in_your_vinegar",
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wine_in_your_vinegar",
+    "title": "Your Own Vinegar",
+    "description": "Years after you found the bottle in your mother's coat, she is in your kitchen, making a salad. She opens your vinegar, and it is wine. You have been keeping it there since the winter, so that nobody can count your glasses. Your mother closes the bottle, puts it down between you and waits.",
+    "cast": {
+      "mother": {
+        "relationshipTypeIds": [
+          "mother"
+        ],
+        "maxAge": 90
+      }
+    },
+    "triggerConditions": {
+      "minAge": 34,
+      "maxAge": 55,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "wine_in_your_vinegar",
+      "minYearsAfterUnlock": 15
+    },
+    "choices": [
+      {
+        "description": "Ask her to keep this between the two of you.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your mother said that she had once asked a child for the same thing. Then she promised, and she kept her word. On every visit she smelled the vinegar, and on every visit you watched her do it.",
+            "logMessage": "Your mother found the wine you were hiding in a vinegar bottle, and you asked her to keep it a secret.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "humility": -0.1,
+                "discipline": -0.1
+              },
+              "healthChange": -15,
+              "traitChance": {
+                "shy": 0.1
+              },
+              "relationshipChanges": {
+                "mother": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Pour it into the sink in front of her.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your mother asked about the flour, and then about the laundry basket. She knew all the places. When the third bottle was empty, she drew a pencil cross on your calendar and gave you the pencil.",
+            "logMessage": "You poured all the wine you had been hiding into the sink in front of your mother, and stopped drinking.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "humility": 0.1,
+                "courage": 0.1,
+                "loyalty": 0.1
+              },
+              "healthChange": 3,
+              "relationshipChanges": {
+                "mother": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The sink turned red, and your mother held your arm until it ran clear. She didn't ask if there was more. On Thursday you bought another bottle, and a new brand of vinegar.",
+            "logMessage": "You poured your hidden wine into the sink in front of your mother, and bought another bottle that same week.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "humility": 0.1,
+                "discipline": 0.1
+              },
+              "healthChange": -5,
+              "relationshipChanges": {
+                "mother": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Ask her to take you to a meeting.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your mother had her shoes on before you finished the sentence. The salad stayed on the table. At the door of the meeting she held out her arms for your coat, and you went in.",
+            "logMessage": "You told your mother that you needed help with your drinking, and she held your coat while you went in to your first meeting.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.2,
+                "loyalty": 0.1
+              },
+              "healthChange": 8,
+              "traitChance": {
+                "brave": 0.1,
+                "generous": 0.1
+              },
+              "relationshipChanges": {
+                "mother": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "claw_machine_savings",
+    "title": "The Claw Machine",
+    "description": "In your sock you have five months of allowance, exactly the price of a pair of roller skates. Outside the store there is a claw machine with a purple octopus inside. Your {cousin_role} {cousin} has been studying it for twenty minutes and says there is a system.",
+    "cast": {
+      "cousin": {
+        "relationshipTypeIds": [
+          "cousin"
+        ],
+        "minAge": 7,
+        "maxAge": 17,
+        "createIfMissing": true
+      }
+    },
+    "triggerConditions": {
+      "minAge": 8,
+      "maxAge": 13,
+      "baseChance": 0.9
+    },
+    "choices": [
+      {
+        "description": "Walk past the octopus and buy the skates.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{cousin} stayed outside with {cousin_possessive} nose against the glass. You put the skates on in the street, fell eleven times before the corner, and on the twelfth you didn't.",
+            "logMessage": "You saved your allowance for five months and bought roller skates, in spite of a purple octopus.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "curiosity": 0.05
+              },
+              "traitChance": {
+                "ambitious": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Give {cousin} the whole sock, for the system.",
+        "outcomes": [
+          {
+            "weight": 3,
+            "resultDialogText": "The system took fourteen minutes and every coin you had. The octopus never moved. {cousin} said the next one would definitely have been the one.",
+            "logMessage": "You spent five months of allowance on a claw machine with your {cousin_role} {cousin}, and won nothing.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": -0.2,
+                "integrity": -0.05
+              },
+              "traitChance": {
+                "lazy": 0.1
+              },
+              "relationshipChanges": {
+                "cousin": 10
+              },
+              "unlockEventId": "cousin_racetrack_system",
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "On the very last coin, the claw closed around one purple leg. Three strangers applauded. You and {cousin} shared the octopus, one week each, and there was a written contract.",
+            "logMessage": "You and your {cousin_role} {cousin} won a purple octopus with the last coin of five months of allowance.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "discipline": -0.2,
+                "integrity": -0.05,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1,
+                "lazy": 0.1
+              },
+              "relationshipChanges": {
+                "cousin": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Play one coin each with {cousin}, then stop.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You both lost, and you stopped, which surprised you more than {cousin}. Two coins short, you asked the store owner if you could sweep the floor for the rest. You skated home with dust in your hair.",
+            "logMessage": "You lost two coins to a claw machine, and swept a store floor to pay for the rest of your roller skates.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "humility": 0.1,
+                "curiosity": 0.05
+              },
+              "relationshipChanges": {
+                "cousin": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cousin_racetrack_system",
+    "title": "There Is a System",
+    "description": "Years after a claw machine ate your allowance, your {cousin_role} {cousin} calls from the racetrack, shouting over the hooves. There is a horse, and there is a system. The race starts in half an hour, and {cousin} needs the money you have spent five months saving for a washing machine.",
+    "cast": {
+      "cousin": {}
+    },
+    "triggerConditions": {
+      "minAge": 21,
+      "maxAge": 38,
+      "baseChance": 0.7,
+      "requiresEmployment": true,
+      "requiredUnlockEventId": "cousin_racetrack_system",
+      "minYearsAfterUnlock": 12
+    },
+    "choices": [
+      {
+        "description": "Send {cousin} all five months of it.",
+        "outcomes": [
+          {
+            "weight": 3,
+            "resultDialogText": "The horse was overtaken by all the other horses and then, on the last turn, by the ambulance. {cousin} said the next one would definitely have been the one. You washed your clothes in the bathtub all winter.",
+            "logMessage": "You gave your {cousin_role} {cousin} the money for your washing machine to bet on a horse, and the horse came in last.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": -0.2,
+                "curiosity": -0.05,
+                "integrity": -0.1
+              },
+              "moneyChange": -7500,
+              "traitChance": {
+                "lazy": 0.1,
+                "impulsive": 0.1
+              },
+              "relationshipChanges": {
+                "cousin": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The horse won by one ear. That evening {cousin} arrived with your washing machine, your half of the winnings and a purple octopus the size of a couch.",
+            "logMessage": "You gave your {cousin_role} {cousin} the money for your washing machine to bet on a horse, and the horse won.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": -0.2,
+                "integrity": -0.1,
+                "loyalty": 0.1
+              },
+              "moneyChange": 7500,
+              "traitChance": {
+                "optimistic": 0.1,
+                "lazy": 0.1,
+                "impulsive": 0.1
+              },
+              "relationshipChanges": {
+                "cousin": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Go there, with one coin for each of you.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Both coins went on a horse that stopped to eat the flowers. {cousin} folded the system into a paper hat. You spent the rest of the afternoon betting fries on the other people's hats, and you won.",
+            "logMessage": "You talked your {cousin_role} {cousin} out of a big bet at the racetrack, and the two of you spent the afternoon betting fries.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.15,
+                "discipline": 0.1,
+                "integrity": 0.05,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "cousin": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say no, and go bring {cousin} home with you.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "On the bus back, {cousin} told you how much was already gone, and it was the price of a car. {cousin} slept on your couch for a month with the phone turned off.",
+            "logMessage": "You found out that your {cousin_role} {cousin} was losing a fortune on horses, and took {cousin_object} home with you for a month.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "discipline": 0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "kind": 0.1
+              },
+              "relationshipChanges": {
+                "cousin": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ball_in_the_soup",
+    "title": "The Ball in the Soup",
+    "description": "You kick the ball over the fence, through your old neighbor's open kitchen window and into his soup. He comes out with noodles on his glasses and takes the boy next to you by the sleeve. It is always that boy, so nobody is surprised, not even the boy.",
+    "triggerConditions": {
+      "minAge": 8,
+      "maxAge": 14,
+      "baseChance": 0.9
+    },
+    "choices": [
+      {
+        "description": "Put your hand up and say it was you.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The neighbor let go of the sleeve and handed you a knife and a bag of onions. You cried your way through a whole new soup. When you came out, the boy was sitting on the curb, waiting to walk home with you.",
+            "logMessage": "You admitted that you had kicked a ball into your neighbor's soup when another boy was getting the blame.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Look at your shoes and say nothing.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The boy didn't say your name. He wasn't allowed out for the rest of the month, and the neighbor kept the ball. Your shoes had fourteen eyelets each.",
+            "logMessage": "You let another boy be punished for the ball you kicked into your neighbor's soup.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "compassion": -0.1
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "unlockEventId": "soup_boy_bank_desk",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say everyone was playing, so it was everyone.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The neighbor considered this, and found it fair. All six of you peeled carrots in his kitchen until seven. The boy got the smallest pile, and the other four didn't pass you the ball for a week.",
+            "logMessage": "You kicked a ball into your neighbor's soup, said it was everyone, and six children peeled carrots until seven.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.1,
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "humility": -0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "soup_boy_bank_desk",
+    "title": "The Man at the Bank",
+    "description": "Years after you let another boy be punished for the ball you kicked into the soup, you are at the bank, asking for a loan to buy a used van. The man behind the desk reads your name twice, and it is him. He says, pleasantly, that he spent the rest of that month indoors over the soup, and that he has always wondered who kicked the ball.",
+    "triggerConditions": {
+      "minAge": 26,
+      "maxAge": 45,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "soup_boy_bank_desk",
+      "minYearsAfterUnlock": 18
+    },
+    "choices": [
+      {
+        "description": "Tell him that it was you.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "He said that he knew, because he had been standing right next to you. He had only wanted to see if you would say it. Then he stamped the form, and asked if your aim was any better now.",
+            "logMessage": "You told the man at the bank that he had once been punished for a ball you kicked, and he gave you the loan for a van.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.2
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "generous": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "He thanked you, and he seemed to mean it. Then he closed the folder and said that the answer was no. It had been no since he read your name.",
+            "logMessage": "You told the man at the bank that he had once been punished for a ball you kicked, and he turned down your loan.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.2
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "generous": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say that you have always wondered too.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "He nodded and wrote for a long time. You got the van, at the highest interest the bank had. On the way home you remembered that he had been standing right next to you when you kicked it.",
+            "logMessage": "You lied to the man at the bank about a ball he had once been punished for, and paid the highest interest there was on your van.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "humility": -0.2
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "shy": 0.1,
+                "stubborn": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Take back your form and leave.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "He held the door for you. You never got the van, and for years you crossed the street before you reached the bank.",
+            "logMessage": "You walked out of a bank without your loan, because the man at the desk had once been punished for a ball you kicked.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.1,
+                "curiosity": -0.05,
+                "integrity": -0.05
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sibling_checkers_champion",
+    "title": "The Colander Crown",
+    "description": "Nobody at home has ever beaten you at checkers. Your {sibling_role} {sibling} has just done it, with one jump over your last four pieces, and is running laps around the kitchen with a colander for a crown. {sibling} wants you to say \"You are the champion\", loudly and twice.",
+    "cast": {
+      "sibling": {
+        "relationshipTypeIds": [
+          "sibling"
+        ],
+        "minAge": 6,
+        "maxAge": 14
+      }
+    },
+    "triggerConditions": {
+      "minAge": 10,
+      "maxAge": 15,
+      "baseChance": 0.9
+    },
+    "choices": [
+      {
+        "description": "Say it, loudly and twice, on one knee.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{sibling} made you say it a third time for the people next door. The colander was worn at dinner and in bed, and you had to cook the pasta without it.",
+            "logMessage": "Your {sibling_role} {sibling} beat you at checkers, and you declared {sibling_object} champion on one knee.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "curiosity": 0.05,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "generous": 0.1
+              },
+              "relationshipChanges": {
+                "sibling": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say that you let {sibling_object} win.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The victory lap stopped next to the fridge. {sibling} asked if that was true, and you said yes. The colander went back in the cupboard, and the checkers stayed in their box all year.",
+            "logMessage": "Your {sibling_role} {sibling} beat you at checkers fairly, and you said you had let {sibling_object} win.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": -0.2,
+                "compassion": -0.1,
+                "loyalty": -0.1
+              },
+              "traitChance": {
+                "stubborn": 0.1
+              },
+              "relationshipChanges": {
+                "sibling": -25
+              },
+              "unlockEventId": "sibling_checkers_missed_jump",
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Set up the board again and demand a rematch.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You lost the rematch in nine moves, and the next one in seven. By midnight you were both under the table with the board and a flashlight, and you had won exactly once.",
+            "logMessage": "Your {sibling_role} {sibling} beat you at checkers, and you played rematches under the table until midnight.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "discipline": -0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "sibling": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "You won the rematch without smiling. {sibling} asked for another, and then another, and lost them both. Then {sibling} took off the colander and put the pieces away very carefully, one by one.",
+            "logMessage": "Your {sibling_role} {sibling} beat you at checkers for the first time, and then lost three rematches to you in a row.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "discipline": -0.1
+              },
+              "relationshipChanges": {
+                "sibling": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sibling_checkers_missed_jump",
+    "title": "One Jump to Win",
+    "description": "Ever since you said that you had let your {sibling_role} {sibling} win at checkers, the box has stayed closed. Tonight {sibling} puts it on the kitchen table and says, \"Play for real, or don't play.\" Halfway through the game you see it: one jump, and you win. {sibling} hasn't noticed.",
+    "cast": {
+      "sibling": {}
+    },
+    "triggerConditions": {
+      "minAge": 11,
+      "maxAge": 19,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "sibling_checkers_missed_jump",
+      "minYearsAfterUnlock": 1
+    },
+    "choices": [
+      {
+        "description": "Take the jump, and win.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "{sibling} studied the board, nodded, and shook your hand very hard. Then {sibling} set up the pieces again. You played every night that week, and by Sunday you were the one losing.",
+            "logMessage": "You beat your {sibling_role} {sibling} at checkers for real, and after that you played every night.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "loyalty": 0.1
+              },
+              "relationshipChanges": {
+                "sibling": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "{sibling} fetched the colander, put it on your head and went to bed without another word. It was too small for you. You put the pieces away by yourself.",
+            "logMessage": "You beat your {sibling_role} {sibling} at checkers for real, and {sibling} put the champion's colander on your head and went to bed.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "curiosity": 0.05,
+                "integrity": 0.05
+              },
+              "relationshipChanges": {
+                "sibling": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Miss it on purpose, and lose.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{sibling} won, and made you swear that you had played for real. You swore. The colander went twice around the kitchen, on the first game you had ever truly let {sibling} win.",
+            "logMessage": "You let your {sibling_role} {sibling} win at checkers, and swore that you had played for real.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.1,
+                "courage": -0.1
+              },
+              "relationshipChanges": {
+                "sibling": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "{sibling} saw the jump one move later. {sibling} turned the board toward you, put a finger on the piece and waited until you had taken it. The box went to the top of the closet.",
+            "logMessage": "You tried to let your {sibling_role} {sibling} win at checkers, and got caught.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.1,
+                "courage": -0.1
+              },
+              "relationshipChanges": {
+                "sibling": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Stop, and admit that you never let {sibling_object} win.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{sibling} said, \"I know. I counted the moves.\" Then {sibling} went to get the colander and wore it for the rest of the game. You lost that one too.",
+            "logMessage": "You admitted to your {sibling_role} {sibling} that you had lost at checkers fairly, and had lied about letting {sibling_object} win.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "courage": 0.2,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "generous": 0.1,
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "sibling": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bakery_crush_tenth_loaf",
+    "title": "The Tenth Loaf",
+    "description": "For nine Saturdays you have bought a loaf of bread you don't need, because of the new helper behind the bakery counter, who is about your age. The freezer at home no longer closes. Today the helper wraps loaf number ten, leans over the counter and asks how many ducks you are feeding.",
+    "triggerConditions": {
+      "minAge": 14,
+      "maxAge": 17,
+      "baseChance": 0.9,
+      "forbiddenRelationshipTypeIds": [
+        "situationship",
+        "boyfriend_girlfriend",
+        "fiance",
+        "spouse"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Admit that you never came for the bread.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The helper turned as red as you were and took a break ten minutes early. You ate the tenth loaf together on the back step, with no butter. It was the best of the ten.",
+            "logMessage": "You told your crush, the helper at the bakery, that you had never come for the bread, and you shared a loaf on the back step.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.1,
+                "curiosity": 0.05
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The helper thanked you, very kindly, and said that the baker's kid had asked first. You got a free cinnamon bun and walked home the long way. It was a good bun.",
+            "logMessage": "You told your crush, the helper at the bakery, how you felt, and got a kind no and a cinnamon bun.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say forty, and start naming the ducks.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You had reached the Duchess and the Sergeant when the helper asked to meet them. On Sunday you stood at the pond in the park and introduced forty ducks you had never seen before. The helper corrected you twice.",
+            "logMessage": "You had a crush on the helper at the bakery, so you invented forty ducks, and then had to introduce them.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "courage": -0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "unlockEventId": "bakery_helper_duck_pond",
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say \"Just the bread\", and run.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The bread was already in your hands, and you left your change on the counter. By the time you dared to go back, there was a different helper. There was bread soup at home until the end of the month.",
+            "logMessage": "You bought ten loaves of bread because of a crush on the bakery helper, and never said a word about it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bakery_helper_duck_pond",
+    "title": "The Duchess and the Sergeant",
+    "description": "Decades after you invented forty ducks for the helper at the bakery, you are back at the pond in the park. On the bench, a person with white hair is telling a small child which duck is the Duchess and which one is the Sergeant. It is the helper, and the helper has the two of them mixed up.",
+    "triggerConditions": {
+      "minAge": 65,
+      "maxAge": 71,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "bakery_helper_duck_pond",
+      "minYearsAfterUnlock": 30
+    },
+    "choices": [
+      {
+        "description": "Walk over and say that the Sergeant is the loud one.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The helper looked at you for as long as it takes to wrap a loaf of bread, and then moved over on the bench. The helper's name was {helper}, which you had been too shy to ask the first time. The child counted the ducks and informed you both that there were nineteen.",
+            "logMessage": "You met {helper}, your old crush from the bakery, at the pond, and corrected the name of a duck you had invented as a teenager.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "optimistic": 0.1
+              },
+              "newPeople": {
+                "helper": {
+                  "relationshipTypeId": "acquaintance",
+                  "age": 68
+                }
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Sit on the next bench and listen to all forty.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The helper still had thirty-eight of them. The two missing ones were your best, and you said their names to yourself on the way home.",
+            "logMessage": "You heard your old crush from the bakery teach a child the names of the ducks you had once invented, and you didn't say hello.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.1,
+                "humility": 0.1,
+                "curiosity": 0.05
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Go buy a loaf of bread first, and come back.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The helper watched you fight with the wrapping, leaned over and asked how many ducks you were feeding. You said forty. The helper's name was {helper}, and you ate most of the loaf yourselves, with no butter.",
+            "logMessage": "You took a loaf of bread to the pond for {helper}, your old crush from the bakery, and the two of you ate most of it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "curiosity": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "newPeople": {
+                "helper": {
+                  "relationshipTypeId": "acquaintance",
+                  "age": 68
+                }
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "There was a line at the bakery. When you got back, the bench was empty, and the Duchess was asleep on it. She ate the crust and left you the rest.",
+            "logMessage": "You saw your old crush from the bakery at the pond, went to buy a loaf of bread first, and came back to an empty bench.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "curiosity": 0.05
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "father_trash_bag_raincoat",
+    "title": "The Man in the Bag",
+    "description": "It is pouring, and your father has walked across town to bring you the jacket you forgot. He is wearing a trash bag with holes cut out for his arms. You are outside the movie theater with the four people you most want to impress, and one of them asks who that is.",
+    "cast": {
+      "father": {
+        "relationshipTypeIds": [
+          "father"
+        ],
+        "maxAge": 90
+      }
+    },
+    "triggerConditions": {
+      "minAge": 13,
+      "maxAge": 17,
+      "baseChance": 0.9
+    },
+    "choices": [
+      {
+        "description": "Say \"That's my father\", and go hug him.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The bag crackled, and you got soaked down one side. Two of the four laughed. Your father asked if they had jackets too, because he could go back.",
+            "logMessage": "Your father crossed town in a trash bag to bring you your jacket, and you hugged him in front of everyone.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "compassion": 0.1,
+                "courage": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "generous": 0.1
+              },
+              "relationshipChanges": {
+                "father": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say you have never seen him before.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your father was close enough to hear. He hung the jacket on the railing, said that somebody had lost it, and walked back into the rain. You don't remember what the movie was about.",
+            "logMessage": "Your father walked across town in the rain to bring you your jacket, and you said you didn't know him.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": -0.2,
+                "compassion": -0.2,
+                "loyalty": -0.1
+              },
+              "traitChance": {
+                "stubborn": 0.1,
+                "selfish": 0.1
+              },
+              "relationshipChanges": {
+                "father": -25
+              },
+              "unlockEventId": "father_hospital_stranger",
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Ask him if he has another bag.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your father had five, folded in his pocket, and a pair of scissors. You all walked into the movie theater rustling louder than the popcorn. The man at the door asked what the costume was.",
+            "logMessage": "Your father showed up in a trash bag in the rain, and you and four others put one on as well.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "humility": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "father": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "father_hospital_stranger",
+    "title": "The Nurse's Question",
+    "description": "Decades after you said you had never seen your father before, outside a movie theater, you walk into his hospital room with his jacket over your arm. It is raining, he is old now, and since his fall there are days when he mixes up the years. A nurse asks him who you are. Your father looks at you politely and says that he has never seen you before.",
+    "cast": {
+      "father": {
+        "relationshipTypeIds": [
+          "father"
+        ],
+        "minAge": 68,
+        "maxAge": 90
+      }
+    },
+    "triggerConditions": {
+      "minAge": 45,
+      "maxAge": 58,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "father_hospital_stranger",
+      "minYearsAfterUnlock": 30
+    },
+    "choices": [
+      {
+        "description": "Say \"That's my father\", and sit down beside him.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The nurse wrote it down. Your father looked over his shoulder to see who you meant. Then he moved his feet, so that you would have more room on the bed.",
+            "logMessage": "Your father was in the hospital and didn't recognize you, and you told the nurse he was your father and stayed with him.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "courage": 0.1
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "relationshipChanges": {
+                "father": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Tell him what you did outside the movie theater.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your father listened as if it were a story about other people. He said that children that age are embarrassed by everything, and that the man in the bag had surely understood. Then he asked how the movie was.",
+            "logMessage": "You told your father, who didn't know who you were, about the day you pretended not to know him, and he said the man had surely understood.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "courage": 0.2
+              },
+              "traitChance": {
+                "generous": 0.1,
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "father": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "Your father's face changed at the word \"jacket\". He asked if the kid had put it on, or had stayed cold. He asked it four more times before dinner, and each time you told him that it had been very warm.",
+            "logMessage": "You told your father, who didn't know who you were, about the day you pretended not to know him, and all he asked was whether you had been cold.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "courage": 0.2,
+                "compassion": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "generous": 0.1,
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "father": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say you have only come to bring him a jacket.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You put it around your father's shoulders, and it fit him perfectly. He told the nurse how kind strangers were in this place. Then he worried, all afternoon, about the person who had lost it.",
+            "logMessage": "Your father was in the hospital and didn't recognize you, so you let him think you were a stranger who had brought him a jacket.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.1,
+                "compassion": 0.1,
+                "courage": -0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pizzeria_flyers_rain",
+    "title": "Three Hundred Flyers",
+    "description": "The pizzeria on your street is paying you to put three hundred flyers in three hundred mailboxes. You have done seventy-one. It is raining sideways, your shoes are making noises, and you have stopped beside a recycling bin with its lid open.",
+    "triggerConditions": {
+      "minAge": 13,
+      "maxAge": 17,
+      "baseChance": 0.9
+    },
+    "choices": [
+      {
+        "description": "Deliver the other two hundred and twenty-nine.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You did the last street in the dark, with ink up to your elbows. The owner paid you, looked at your shoes and put a large pizza in your arms. You ate all of it standing next to the oven.",
+            "logMessage": "You delivered all three hundred flyers for the pizzeria on your street, in the pouring rain.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2
+              },
+              "moneyChange": 400,
+              "traitChance": {
+                "ambitious": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Feed the rest to the recycling bin.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "You had warm feet by four o'clock and the full pay in your pocket. All that month, whenever the owner wondered aloud why nobody was coming, you read the menu very closely.",
+            "logMessage": "You threw two hundred and twenty-nine of the pizzeria's flyers in a bin, and took the pay for all three hundred.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": -0.2,
+                "humility": -0.1
+              },
+              "moneyChange": 400,
+              "traitChance": {
+                "lazy": 0.1
+              },
+              "unlockEventId": "pizzeria_three_hundred_more",
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The wind emptied the bin before the truck did. By evening the flyers were stuck all over the front of the pizzeria, and the owner was peeling them off the glass, counting out loud.",
+            "logMessage": "You threw the pizzeria's flyers in a bin, and the wind blew them back onto the pizzeria.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": -0.2,
+                "humility": -0.1
+              },
+              "traitChance": {
+                "lazy": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Take them back, and say you did seventy-one.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The wet pile made a sad sound on the counter. The owner paid you for seventy-one, to the coin, and hung the rest over the oven to dry. On Saturday the sun was out, and they were waiting for you.",
+            "logMessage": "You gave up on the pizzeria's flyers in the rain, and told the owner exactly how many you had delivered.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "discipline": -0.1
+              },
+              "moneyChange": 400,
+              "traitChance": {
+                "generous": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pizzeria_three_hundred_more",
+    "title": "Three Hundred More",
+    "description": "The owner of the pizzeria on your street never found out that you threw two hundred and twenty-nine flyers into a recycling bin. The place has been half empty ever since. Tonight the owner puts a new box on the counter, three hundred flyers paid for with the last money in the register, and says, \"You're the only one I trust with these.\"",
+    "triggerConditions": {
+      "minAge": 14,
+      "maxAge": 21,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "pizzeria_three_hundred_more",
+      "minYearsAfterUnlock": 1
+    },
+    "choices": [
+      {
+        "description": "Confess about the bin, and offer to deliver these for free.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "The owner didn't speak for as long as a pizza takes, and burned one. Then the box came across the counter anyway. You did all three hundred mailboxes, and on Friday there was a line out to the street.",
+            "logMessage": "You told the owner of the pizzeria that you had once thrown the flyers away, and you delivered three hundred new ones for free.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.2,
+                "discipline": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "generous": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The owner pulled the box back and asked for the money from the first time. You paid it off in coins, all winter. From your window you could see the owner going from mailbox to mailbox.",
+            "logMessage": "You told the owner of the pizzeria that you had once thrown the flyers away, and had to pay back the money.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.2,
+                "discipline": 0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "brave": 0.1,
+                "generous": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Take the box, deliver every one, and never mention the bin.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You did all three hundred mailboxes, and checked each one twice. The tables filled up. The owner told every one of them about the kid who had never let the place down, and you read the menu very closely.",
+            "logMessage": "You delivered every one of the pizzeria's new flyers, and never told the owner that you had thrown the first ones away.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "courage": -0.1,
+                "humility": -0.1
+              },
+              "moneyChange": 400,
+              "traitChance": {
+                "ambitious": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say flyers never work, and offer to dress as a pizza.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "You stood on the corner as a large pizza for three Saturdays, and a dog ate one of your olives. By the fourth there were no free tables. The owner hung the costume on the wall, next to the oven.",
+            "logMessage": "You dressed as a pizza for three Saturdays to save the pizzeria on your street, and it worked.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "humility": -0.1
+              },
+              "moneyChange": 400,
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "A great many people took your picture, and then they crossed the street and ate noodles. The pizzeria closed at the end of the month. You were allowed to keep the costume.",
+            "logMessage": "You dressed as a pizza to save the pizzeria on your street, but it closed at the end of the month.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "humility": -0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "online_friend_parking_lot",
+    "title": "Come Alone",
+    "description": "For four months you have talked every night to a player from your online game who claims to be your age and understands everything. Yesterday you saw that player's photo in an ad for toothpaste. Tonight a message gives you an address, the parking lot behind the shopping mall, and asks you to come alone and delete the chat.",
+    "cast": {
+      "mother": {
+        "relationshipTypeIds": [
+          "mother"
+        ],
+        "maxAge": 90
+      }
+    },
+    "triggerConditions": {
+      "minAge": 13,
+      "maxAge": 16,
+      "baseChance": 0.9
+    },
+    "choices": [
+      {
+        "description": "Delete the chat and go. It could be a coincidence.",
+        "outcomes": [
+          {
+            "weight": 3,
+            "resultDialogText": "A man of about fifty leaned out of a gray car and called you by the name you use in the game. You ran through the mall and out the other side, and didn't stop until you were home. You still know the sound of that car door.",
+            "logMessage": "You went to meet a friend from an online game, found a man of about fifty in a gray car, and ran.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": -0.05,
+                "integrity": -0.05
+              },
+              "healthChange": -5,
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The man was about fifty, and he was faster than you. A security guard heard you scream and pulled you out of the car. Your mother held your hand all night at the hospital, and didn't ask why until you were ready.",
+            "logMessage": "You went to meet a friend from an online game, a man dragged you into his car, and a security guard pulled you out.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": -0.05,
+                "integrity": -0.05
+              },
+              "healthChange": -15,
+              "relationshipChanges": {
+                "mother": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Show your mother the chat, all four months.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your mother read every message, including the ones about her. Then she called the police, and it was they who went to the parking lot that night. She slept in the chair beside your bed and never mentioned the ones about her.",
+            "logMessage": "You showed your mother your chat with a stranger from an online game, and the police went to meet him instead of you.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "integrity": 0.1,
+                "humility": 0.1,
+                "courage": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "calm": 0.1
+              },
+              "relationshipChanges": {
+                "mother": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Block the player, and tell nobody.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The messages stopped, and the evenings got very long. Two weeks later, in the game, the same toothpaste smile was saying hello to a player who had just turned eleven.",
+            "logMessage": "You blocked a stranger from an online game who wanted to meet you alone, and you told nobody.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "courage": -0.1
+              },
+              "unlockEventId": "online_friend_next_player",
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "online_friend_next_player",
+    "title": "The Next Player",
+    "description": "You blocked a stranger with a toothpaste smile and told nobody, not even when you saw him say hello to a player who had just turned eleven. Tonight that player writes to you in the game. The kid has a best friend here now, and tomorrow they are finally going to meet, in the parking lot behind the shopping mall. The friend has said to come alone.",
+    "cast": {
+      "mother": {
+        "relationshipTypeIds": [
+          "mother"
+        ],
+        "maxAge": 90
+      }
+    },
+    "triggerConditions": {
+      "minAge": 14,
+      "maxAge": 20,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "online_friend_next_player",
+      "minYearsAfterUnlock": 1
+    },
+    "choices": [
+      {
+        "description": "Tell your mother everything, starting with your own four months.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "It took you an hour, and your mother didn't interrupt you once. The police found a man of about fifty in a gray car. One of the officers asked how long you had known about the other child, and you told her.",
+            "logMessage": "You told your mother about the stranger from your online game, and the police caught him before he could meet a younger child.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.2,
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "generous": 0.1
+              },
+              "relationshipChanges": {
+                "mother": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Warn the kid, and keep it between the two of you.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "You sent the toothpaste ad, and there was no answer until midnight. Then the kid asked if the friend was going to be angry. You kept writing to each other until it got light, and nobody went to the parking lot.",
+            "logMessage": "You warned a younger child in your online game about a stranger who wanted to meet, and told no adult.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.1,
+                "courage": 0.1,
+                "curiosity": -0.05,
+                "integrity": -0.05
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The kid thought that you were jealous, and showed the friend your messages. Nobody went to the parking lot. The next morning the stranger wrote to you from a new account, and he used your real name.",
+            "logMessage": "You warned a younger child in your online game about a stranger, and the stranger found out your real name.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.1,
+                "courage": 0.1,
+                "curiosity": -0.05,
+                "integrity": -0.05
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Go to the parking lot yourself, and get there first.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "The kid came on a bicycle with a present in the basket. You were both behind the trash cans when a gray car drove past, twice, very slowly. You held on to the bicycle so that it wouldn't make a sound.",
+            "logMessage": "You went to a parking lot to stop a younger child from meeting a stranger from your online game, and the two of you hid until his car was gone.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": 0.1,
+                "curiosity": -0.05,
+                "integrity": -0.05
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The man in the gray car was about fifty, and he knew who you were. He had you by the arm when the kid arrived and screamed, and a security guard came running. The marks stayed for two weeks.",
+            "logMessage": "You went to a parking lot to protect a younger child from a stranger, and a security guard had to pull him off you.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": 0.1,
+                "curiosity": -0.05,
+                "integrity": -0.05
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "brave": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

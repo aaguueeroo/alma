@@ -23,11 +23,10 @@ const int kRelationshipDecayPerYear = 5;
 const int kHabitFormationThreshold = 5;
 const int kHabitMaxStrength = 10;
 
-
 /// Chance that the game looks for an event after an action. It decides how many
 /// events a life gets: retune it with the pacing test when the amount of event
 /// content changes a lot.
-const double kBaseEventChance = 0.03;
+const double kBaseEventChance = 0.036;
 const int kMaxEventsPerYear = 3;
 
 const int kMinHealthValue = 0;

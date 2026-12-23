@@ -6,13 +6,6 @@ import 'package:flutter_test/flutter_test.dart';
 import '../helpers/asset_files.dart';
 import '../helpers/event_content_validator.dart';
 
-/// Written before the rules of [EventContentValidator.findShippedProblems].
-/// They go away when the rewritten events land.
-const Set<String> _oldEventFiles = {
-  'assets/data/events/general.json',
-  'assets/data/health/health_events.json',
-};
-
 Set<String> _idsIn(List<String> paths) => paths
     .expand(readJsonList)
     .map((Map<String, dynamic> e) => e['id'] as String)
@@ -72,11 +65,8 @@ void main() {
 
   test('the events that ship follow the rules of the game', () {
     final List<String> problems = _buildValidator().findShippedProblems([
-      for (final String path in [
-        ...lifeEventFiles(contentUnderTest),
-        healthEventsFile(contentUnderTest),
-      ])
-        if (!_oldEventFiles.contains(path)) ...readJsonList(path),
+      ...lifeEventFiles(contentUnderTest).expand(readJsonList),
+      ...readJsonList(healthEventsFile(contentUnderTest)),
     ]);
     expect(problems, isEmpty, reason: problems.join('\n'));
   });

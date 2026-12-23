@@ -19,19 +19,25 @@ During a life, events interrupt the player with a concrete scene and two or thre
 - **At most 3 events a year,** and each event happens **once per life**.
 - **Which one:** among the events that are true for this life (see below), follow-ups that are due go first; then all the others. At the turn of the year the health events are rolled before everything else, so their yearly chance is exactly what their file says (the limit of 3 events a year still applies). Inside each group the order is shuffled with the life's seeded random, and each event is rolled with its own `baseChance` (times the trait and health modifiers). The first that succeeds is the event. Same seed and same choices give the same life.
 - **Pacing targets** with the shipped content, measured over 200 seeded lives played with random choices:
-  - a life that reaches 80 gets 30 to 55 events;
+  - at least 9 of 10 lives that reach 80 get 30 to 55 events;
   - every decade from the 0s to the 70s gets at least 2 on average, counting only the lives that lived through it;
   - two lives share at most 70% of their events;
   - follow-ups are between a quarter and a half of a life's events, and between the ages of 30 and 55 at least a third of the events are not follow-ups: the scenes of a marriage and of children must not crowd out work, friends and conscience;
   - a story follow-up that was unlocked happens within 10 years in at least 8 of 10 lives that are still alive and still fit it;
-  - of the lives that reach 60, at least 8 of 10 had a partner at some point, at least half married and at least 4 of 10 had a child; of those that reach 75, at least 2 of 10 had a grandchild.
+  - of the lives that reach 60, at least 8 of 10 had a partner at some point, at least half married and at least 4 of 10 had a child; of those that reach 75, at least 2 of 10 had a grandchild;
+  - no base event (one that no other event unlocks) is in more than about a third of the lives;
+  - at most 3 lives in 100 keep the same casual partner, or the same engagement, for more than 10 years.
+- **Events help the soul, they don't pass it alone.** For an ordinary player, over the same lives:
+  - answering at random, at most 1 life in 50 passes all six subjects, a life passes at most 0.7 subjects more than without events, and events give less than a third of each threshold;
+  - always choosing for one subject, events give at least a quarter of its threshold in the lives that reach 80;
+  - choosing for all of them, at most 1 life in 4 passes all six.
 
 ### True for this life
 
 An event is only eligible when everything it says is true:
 
 - age between `minAge` and `maxAge`, the required and forbidden traits, `minHealth`;
-- `requiresEmployment`: the player has a job; `requiredJobIds`: one of these jobs;
+- `requiresEmployment`: the player has a job; `requiredJobIds`: one of these jobs (a casual one, like dog walking, counts in the year it is done);
 - `requiresEnrollment`: the player is enrolled in a program; `requiredProgramIds`: one of these programs;
 - `requiredSection` with `minSectionPerformance`: that section's performance is at least that value;
 - `triggerAfterActionIds`: only right after one of these actions;
@@ -121,12 +127,12 @@ A birth is written `"newPeople": { "baby": { "relationshipTypeId": "child", "age
 
 Every outcome follows one scale, so that events weigh the same everywhere:
 
-- **Subjects** (`moralImpactTemplates`): a clear step toward a subject weighs 1.0 and a great one 2.0; a step against it, -1.0 and -2.0 (an everyday action gives 0.5 to 1.0). `wasDifficult` is true only when the choice cost the player something real, and only on a positive impact. Every outcome moves at least one subject. What the player chose earns the subject, never how it turned out.
+- **Subjects** (`moralImpactTemplates`): a clear step toward a subject weighs 1.0 and a great one 2.0; a step against it, -1.0 and -2.0 (an everyday action is written 0.5 to 1.0). The game multiplies what is written by `MoralImpactTuning.eventImpactScale`, so that a life of events helps a subject but doesn't pass it alone. `wasDifficult` is true only when the choice cost the player something real, and only on a positive impact. Every outcome moves at least one subject. What the player chose earns the subject, never how it turned out.
 - **Hidden metrics** follow the subjects: compassion, discipline, courage and humility move the metric of the same name by 0.1 (0.2 for a great step); wisdom moves curiosity and integrity by half of that, fun moves curiosity by half. Standing by someone (their closeness rises by 20) adds 0.1 of loyalty; turning on them (it falls by 25) takes 0.1.
 - **Closeness** (`relationshipChanges`): +10, +20, -10, -25.
 - **Health** (`healthChange`): -5 for a bad stretch, -15 for a serious blow; +3, +8.
 - **Money** (`moneyChange`): small is 400, about a tenth of a month's ordinary pay; large is 7,500, about two months' pay. The amounts are the same in every country and at every age, like the salaries (a full-time job starts at about 45,000 a year).
-- **Chances** (`baseChance`): an ordinary event 0.12 to 0.3; a story follow-up 0.7; a milestone of a state (moving in, the proposal, the wedding, the first child) 0.35; any other scene of a state 0.15. A year-end event's `baseChance` is its chance per year.
+- **Chances** (`baseChance`): a base event's is not chosen by hand: `dart run tool/calibrate_events.dart` finds the one that puts it in the share of lives of `tool/event_shares.json` (the usual events a third of all lives, never over half of the ones where they are possible; of the lives where they are possible, health events 14%, the hardest scenes 15%, and each of the three scenes of a parent's or grandparent's death 30%). A new one starts at 0.1, then the command is run. Follow-ups are written by hand: a story follow-up 0.7; a milestone of a state (the proposal, the wedding, the first child) 0.7, or 0.35 when a life can do without it; any other scene of a state about 0.1. A year-end event's `baseChance` is its chance per year.
 
 A **story follow-up** is the next scene of one story: its key is its own id. A **state key** (`seeing_someone`, `dating`, `living_together`, `engaged`, `married`, `parent`, `grandparent`, `late_love`) says the life is now in that state and opens a pool of scenes; each life gets some of them.
 
@@ -176,5 +182,6 @@ The texts are the event files themselves. Rules for every event:
 - **The role word is fixed when the text is written:** an event's texts are filled in when it is chosen, so after a proposal the result and the log still say what the person was in the scene; later events say what they are now.
 - **A deadly choice** is the one death that doesn't open the summary by itself: the life screen waits until the result is closed. A life left at that moment opens its summary when it is loaded again.
 - **The simulated player** (`test/helpers/life_simulator.dart`) is one for the pacing test, the balance test and the commands below. How much it does in a year decides how many events a life gets, because the game looks for an event after each action: pacing numbers are only comparable with the same way of playing (`kOrdinaryStyle`).
-- **The numbers behind the targets:** `dart run tool/life_report.dart` prints them all; the pacing test asserts on the main ones. Retune `kBaseEventChance` with them. Year-end events skip the gate, so their own `baseChance` is all that keeps them from happening in every life.
+- **The numbers behind the targets:** `dart run tool/life_report.dart` prints them all, with the lives each event is in; the pacing test asserts the targets over 200 lives, with a 10% margin. After adding, removing or changing events, run `dart run tool/calibrate_events.dart --write yes`: it changes only the `baseChance` of base events. `kBaseEventChance` decides how regular lives are: lower, and every life gets a similar number of events; higher, and it depends more on what fits each life.
+- **Why events only help a quarter of a threshold:** an ordinary life ends just under several thresholds with its actions alone, so a small push passes them. With `eventImpactScale` high enough to give half a threshold to who leans to one subject, random answers pass about one subject more per life. Year-end events skip the gate, so their own `baseChance` is all that keeps them from happening in every life.
 - **To read a whole life:** `dart run tool/life_log.dart --seed 7 --country Brazil --answers courage`. Both commands, with `--content <folder>`, and the content test, with `ALMA_CONTENT=<folder>`, also take events that are not in the game yet.
