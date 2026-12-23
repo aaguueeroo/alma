@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:collection/collection.dart';
 import 'package:alma/core/models/health/health_log_templates.dart';
 import 'package:alma/core/models/health/health_state.dart';
@@ -28,6 +30,7 @@ import 'package:alma/app/constants/log_narratives.dart';
 const int _kSelectionSalt = 1;
 const int _kResolutionSalt = 2;
 const int _kYearEndSalt = 3;
+const int _kMissedActionsSalt = 4;
 
 class EventEngine {
   EventEngine({
@@ -75,11 +78,7 @@ class EventEngine {
     String? lastActionId,
     EventTriggerPhase? triggerPhaseFilter,
   }) {
-    if (state.isDead ||
-        state.pendingEvent != null ||
-        state.eventsTriggeredThisYear >= kMaxEventsPerYear) {
-      return state;
-    }
+    if (!_hasRoom(state)) return state;
     final bool isYearEnd = triggerPhaseFilter == EventTriggerPhase.yearEnd;
     final SeededRandom momentRng = _momentRng(
       state,
@@ -90,13 +89,51 @@ class EventEngine {
         !momentRng.chance(eventChance)) {
       return state;
     }
+    return _pickEvent(
+      state,
+      momentRng,
+      lastActionId: lastActionId,
+      phase: triggerPhaseFilter,
+    );
+  }
+
+  /// Makes up, in a year that has just started, for the actions the player
+  /// didn't do in the one that ended: one look for an event, with their chances
+  /// added up. So a life gets a similar number of events however much the player
+  /// does. The events are the ones that follow an action, except those that
+  /// follow one in particular.
+  LifeState checkMissedActions(
+    LifeState state,
+    SeededRandom rng, {
+    required int actionsDone,
+  }) {
+    if (!_hasRoom(state)) return state;
+    final int missed = max(0, kReferenceActionsPerYear - actionsDone);
+    final SeededRandom momentRng = _momentRng(state, rng, _kMissedActionsSalt);
+    if (!momentRng.chance(eventChance * missed)) return state;
+    return _pickEvent(state, momentRng, phase: EventTriggerPhase.afterAction);
+  }
+
+  bool _hasRoom(LifeState state) =>
+      !state.isDead &&
+      state.pendingEvent == null &&
+      state.eventsTriggeredThisYear < kMaxEventsPerYear;
+
+  /// The life with the first event that succeeds waiting in it, if any does.
+  LifeState _pickEvent(
+    LifeState state,
+    SeededRandom momentRng, {
+    String? lastActionId,
+    EventTriggerPhase? phase,
+  }) {
+    final bool isYearEnd = phase == EventTriggerPhase.yearEnd;
     final List<GameEvent> eligible = _events
         .where(
           (GameEvent event) => _eligibility.isEligible(
             event,
             state,
             lastActionId: lastActionId,
-            phase: triggerPhaseFilter,
+            phase: phase,
           ),
         )
         .toList();

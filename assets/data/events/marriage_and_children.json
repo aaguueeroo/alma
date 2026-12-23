@@ -548,7 +548,7 @@
     "triggerConditions": {
       "minAge": 28,
       "maxAge": 78,
-      "baseChance": 0.08,
+      "baseChance": 0.05,
       "requiredUnlockEventId": "married",
       "minYearsAfterUnlock": 8
     },
@@ -1101,7 +1101,7 @@
     "triggerConditions": {
       "minAge": 32,
       "maxAge": 62,
-      "baseChance": 0.08,
+      "baseChance": 0.05,
       "requiredUnlockEventId": "married",
       "minYearsAfterUnlock": 4
     },
@@ -1250,7 +1250,7 @@
     "triggerConditions": {
       "minAge": 35,
       "maxAge": 57,
-      "baseChance": 0.08,
+      "baseChance": 0.12,
       "requiredUnlockEventId": "married",
       "minYearsAfterUnlock": 2
     },
@@ -1402,7 +1402,7 @@
     "triggerConditions": {
       "minAge": 36,
       "maxAge": 66,
-      "baseChance": 0.08,
+      "baseChance": 0.12,
       "requiredUnlockEventId": "married",
       "minYearsAfterUnlock": 12
     },
@@ -1561,7 +1561,7 @@
     "triggerConditions": {
       "minAge": 45,
       "maxAge": 86,
-      "baseChance": 0.08,
+      "baseChance": 0.05,
       "requiredUnlockEventId": "married",
       "minYearsAfterUnlock": 20
     },
@@ -1702,7 +1702,7 @@
     "triggerConditions": {
       "minAge": 68,
       "maxAge": 88,
-      "baseChance": 0.08,
+      "baseChance": 0.16,
       "requiredUnlockEventId": "married",
       "minYearsAfterUnlock": 5
     },
@@ -1871,7 +1871,7 @@
     "triggerConditions": {
       "minAge": 20,
       "maxAge": 36,
-      "baseChance": 0.8962,
+      "baseChance": 0.652,
       "forbiddenRelationshipTypeIds": [
         "child"
       ]
@@ -2060,7 +2060,7 @@
     "triggerConditions": {
       "minAge": 32,
       "maxAge": 48,
-      "baseChance": 0.2607,
+      "baseChance": 0.1554,
       "forbiddenRelationshipTypeIds": [
         "situationship",
         "boyfriend_girlfriend",
@@ -2224,7 +2224,7 @@
     "triggerConditions": {
       "minAge": 21,
       "maxAge": 60,
-      "baseChance": 0.08,
+      "baseChance": 0.05,
       "requiredUnlockEventId": "parent",
       "minYearsAfterUnlock": 1
     },
@@ -2368,7 +2368,7 @@
     "triggerConditions": {
       "minAge": 24,
       "maxAge": 58,
-      "baseChance": 0.08,
+      "baseChance": 0.12,
       "requiredUnlockEventId": "parent",
       "minYearsAfterUnlock": 1
     },
@@ -2690,7 +2690,7 @@
     "triggerConditions": {
       "minAge": 27,
       "maxAge": 62,
-      "baseChance": 0.08,
+      "baseChance": 0.12,
       "requiredUnlockEventId": "parent",
       "minYearsAfterUnlock": 1
     },
@@ -2832,7 +2832,7 @@
     "triggerConditions": {
       "minAge": 31,
       "maxAge": 65,
-      "baseChance": 0.08,
+      "baseChance": 0.16,
       "requiredUnlockEventId": "parent",
       "minYearsAfterUnlock": 1
     },
@@ -2986,7 +2986,7 @@
     "triggerConditions": {
       "minAge": 35,
       "maxAge": 69,
-      "baseChance": 0.08,
+      "baseChance": 0.16,
       "requiredUnlockEventId": "parent",
       "minYearsAfterUnlock": 1
     },
@@ -3175,7 +3175,7 @@
     "triggerConditions": {
       "minAge": 40,
       "maxAge": 82,
-      "baseChance": 0.08,
+      "baseChance": 0.16,
       "requiredUnlockEventId": "parent",
       "minYearsAfterUnlock": 1
     },

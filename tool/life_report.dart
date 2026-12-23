@@ -9,7 +9,6 @@ import '../test/helpers/event_targets.dart';
 import '../test/helpers/life_record.dart';
 import '../test/helpers/life_simulator.dart';
 import '../test/helpers/life_statistics.dart';
-import '../test/helpers/parallel_lives.dart';
 import '../test/helpers/play_style.dart';
 import 'command_options.dart';
 
@@ -31,26 +30,28 @@ Future<void> main(List<String> arguments) async {
   );
   final String content = options['content'] ?? kGameContent;
   final String? compared = options['compare'];
-  final List<WatchedLife> watched = await playInParallel(
+  final Map<String, WatchedStyle> players = await watchEveryPlayer(
     count,
-    watchLife,
     readEvents: () => readEventContent(content),
     eventChance: chance,
   );
+  final WatchedStyle watched = players[kOrdinary]!;
   final List<LifeRecord> lives = [for (final w in watched) w.life];
 
   print(
-    '$count lives, ordinary player, events answered at random, '
-    'event chance $chance',
+    '$count lives, events answered at random, event chance $chance. Ordinary '
+    'player unless it says another',
   );
-  _printPacing(lives);
-  _printStoryline(watched);
+  players.forEach((String style, WatchedStyle seen) {
+    _printPacing(style, [for (final w in seen) w.life]);
+    _printStoryline(seen);
+  });
   final EventContent played = readEventContent(content);
   final List<GameEvent> events = [...played.life, ...played.health];
   _printEvents(watched, events);
   _printFollowUps(watched, events);
   final Map<String, Map<String, SubjectResults>> runs = {
-    for (final String style in [kOrdinary, 'virtuous'])
+    for (final String style in [kOrdinary, kModerate, 'virtuous'])
       style: await playEveryAnswer(
         count,
         style: style,
@@ -61,7 +62,12 @@ Future<void> main(List<String> arguments) async {
   _printSubjects(count, runs);
   _printSkills('this content', lives);
   _title('Targets');
-  checkTargets(watched, runs[kOrdinary]!, events).forEach(print);
+  checkTargets(
+    players,
+    events,
+    ordinary: runs[kOrdinary]!,
+    moderate: runs[kModerate]!,
+  ).forEach(print);
   if (compared != null) {
     final LifeSimulator other = LifeSimulator(
       eventChance: chance,
@@ -78,8 +84,8 @@ String _percent(double value) => '${(value * 100).round()}%';
 
 void _title(String text) => print('\n== $text');
 
-void _printPacing(List<LifeRecord> lives) {
-  _title('Pacing');
+void _printPacing(String style, List<LifeRecord> lives) {
+  _title('Pacing, $style player');
   final List<LifeRecord> old = [
     for (final LifeRecord l in lives)
       if (l.livedTo(80)) l,

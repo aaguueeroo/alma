@@ -14,7 +14,7 @@
     "triggerConditions": {
       "minAge": 4,
       "maxAge": 7,
-      "baseChance": 0.9
+      "baseChance": 0.3118
     },
     "choices": [
       {
@@ -301,7 +301,7 @@
     "triggerConditions": {
       "minAge": 4,
       "maxAge": 9,
-      "baseChance": 0.9
+      "baseChance": 0.494
     },
     "choices": [
       {
@@ -589,7 +589,7 @@
     "triggerConditions": {
       "minAge": 5,
       "maxAge": 10,
-      "baseChance": 0.9
+      "baseChance": 0.3652
     },
     "choices": [
       {
@@ -851,7 +851,7 @@
     "triggerConditions": {
       "minAge": 6,
       "maxAge": 9,
-      "baseChance": 0.9
+      "baseChance": 0.5635
     },
     "choices": [
       {
@@ -1110,7 +1110,7 @@
     "triggerConditions": {
       "minAge": 9,
       "maxAge": 14,
-      "baseChance": 0.5801
+      "baseChance": 0.1246
     },
     "choices": [
       {
@@ -1613,7 +1613,7 @@
     "triggerConditions": {
       "minAge": 8,
       "maxAge": 13,
-      "baseChance": 0.9
+      "baseChance": 0.1209
     },
     "choices": [
       {
@@ -1931,7 +1931,7 @@
     "triggerConditions": {
       "minAge": 8,
       "maxAge": 14,
-      "baseChance": 0.9
+      "baseChance": 0.2818
     },
     "choices": [
       {
@@ -2176,7 +2176,7 @@
     "triggerConditions": {
       "minAge": 10,
       "maxAge": 15,
-      "baseChance": 0.9
+      "baseChance": 0.7083
     },
     "choices": [
       {
@@ -2474,7 +2474,7 @@
     "triggerConditions": {
       "minAge": 14,
       "maxAge": 17,
-      "baseChance": 0.9,
+      "baseChance": 0.5601,
       "forbiddenRelationshipTypeIds": [
         "situationship",
         "boyfriend_girlfriend",
@@ -2754,7 +2754,7 @@
     "triggerConditions": {
       "minAge": 13,
       "maxAge": 17,
-      "baseChance": 0.9
+      "baseChance": 0.6511
     },
     "choices": [
       {
@@ -3031,7 +3031,7 @@
     "triggerConditions": {
       "minAge": 13,
       "maxAge": 17,
-      "baseChance": 0.9
+      "baseChance": 0.427
     },
     "choices": [
       {
@@ -3335,7 +3335,7 @@
     "triggerConditions": {
       "minAge": 13,
       "maxAge": 16,
-      "baseChance": 0.9
+      "baseChance": 0.2363
     },
     "choices": [
       {

@@ -26,7 +26,12 @@ const int kHabitMaxStrength = 10;
 /// Chance that the game looks for an event after an action. It decides how many
 /// events a life gets: retune it with the pacing test when the amount of event
 /// content changes a lot.
-const double kBaseEventChance = 0.036;
+const double kBaseEventChance = 0.035;
+
+/// The actions of a busy year, the ones that can bring an event. When the player
+/// does fewer, the turn of the year makes up for the chances of the missing ones,
+/// so a life gets a similar number of events however much the player does.
+const int kReferenceActionsPerYear = 18;
 const int kMaxEventsPerYear = 3;
 
 const int kMinHealthValue = 0;

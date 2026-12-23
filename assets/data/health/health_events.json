@@ -353,7 +353,7 @@
       "requiredTraits": [],
       "forbiddenTraits": [],
       "minHealth": 0,
-      "baseChance": 0.002,
+      "baseChance": 0.0019,
       "triggerPhase": "yearEnd"
     },
     "choices": [
@@ -447,7 +447,7 @@
       "requiredTraits": [],
       "forbiddenTraits": [],
       "minHealth": 0,
-      "baseChance": 0.0026,
+      "baseChance": 0.0024,
       "triggerPhase": "yearEnd"
     },
     "choices": [

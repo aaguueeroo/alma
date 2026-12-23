@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/action.dart';
 import 'package:alma/core/models/health/health_state.dart';
@@ -87,6 +88,7 @@ class ActionProcessor {
     }
     state = _checkDeathConditions(state, rng);
     if (state.isDead) return state;
+    if (_countActionsThisYear(state) > kReferenceActionsPerYear) return state;
     return eventEngine.checkTriggers(
       state,
       rng,
@@ -97,6 +99,7 @@ class ActionProcessor {
 
   LifeState processNextYear(LifeState state, SeededRandom rng) {
     if (state.isDead) return state;
+    final int actionsDone = _countActionsThisYear(state);
     final String? programId = _programId(state);
     state = educationEngine.processYearEnd(state, rng);
     state = workEngine.processYearEnd(state, rng);
@@ -124,11 +127,23 @@ class ActionProcessor {
       state = _checkAgeBasedDeath(state, rng);
     }
     if (state.isDead) return state;
-    return eventEngine.checkTriggers(
+    state = eventEngine.checkTriggers(
       state,
       rng,
       triggerPhaseFilter: EventTriggerPhase.yearEnd,
     );
+    return eventEngine.checkMissedActions(state, rng, actionsDone: actionsDone);
+  }
+
+  /// The actions of the year that look for an event: all but the health ones.
+  int _countActionsThisYear(LifeState state) {
+    final Iterable<String> study =
+        state.educationState?.performedActionIdsThisYear ?? const [];
+    final Iterable<List<GameAction>> work =
+        state.workState?.performedActionsByJobIdThisYear.values ?? const [];
+    return study.length +
+        work.flattened.length +
+        socialEngine.countActionsThisYear(state);
   }
 
   String? _programId(LifeState state) =>

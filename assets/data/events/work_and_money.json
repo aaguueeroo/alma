@@ -15,7 +15,7 @@
     "triggerConditions": {
       "minAge": 18,
       "maxAge": 65,
-      "baseChance": 0.041,
+      "baseChance": 0.0172,
       "requiresEmployment": true,
       "requiredJobIds": [
         "job_lawyer",
@@ -203,7 +203,7 @@
     "triggerConditions": {
       "minAge": 20,
       "maxAge": 55,
-      "baseChance": 0.1245,
+      "baseChance": 0.0867,
       "requiresEmployment": true,
       "requiredJobIds": [
         "job_lawyer",
@@ -651,7 +651,7 @@
     "triggerConditions": {
       "minAge": 22,
       "maxAge": 62,
-      "baseChance": 0.0221,
+      "baseChance": 0.0245,
       "triggerPhase": "yearEnd",
       "requiresEmployment": true,
       "requiredJobIds": [
@@ -898,7 +898,7 @@
     "triggerConditions": {
       "minAge": 20,
       "maxAge": 65,
-      "baseChance": 0.0134,
+      "baseChance": 0.0122,
       "triggerPhase": "yearEnd",
       "requiresEmployment": true,
       "requiredJobIds": [
@@ -1066,7 +1066,7 @@
     "triggerConditions": {
       "minAge": 25,
       "maxAge": 50,
-      "baseChance": 0.0744
+      "baseChance": 0.0576
     },
     "choices": [
       {
@@ -1431,7 +1431,7 @@
     "triggerConditions": {
       "minAge": 22,
       "maxAge": 50,
-      "baseChance": 0.2276,
+      "baseChance": 0.1115,
       "requiresEmployment": true,
       "requiredJobIds": [
         "job_software_dev",
@@ -1579,7 +1579,7 @@
     "triggerConditions": {
       "minAge": 25,
       "maxAge": 60,
-      "baseChance": 0.1582,
+      "baseChance": 0.0789,
       "requiresEmployment": true,
       "requiredJobIds": [
         "job_lawyer"
@@ -1740,7 +1740,7 @@
     "triggerConditions": {
       "minAge": 26,
       "maxAge": 62,
-      "baseChance": 0.16,
+      "baseChance": 0.0696,
       "requiresEmployment": true,
       "requiredJobIds": [
         "job_doctor"
@@ -1870,7 +1870,7 @@
     "triggerConditions": {
       "minAge": 24,
       "maxAge": 60,
-      "baseChance": 0.0672,
+      "baseChance": 0.0957,
       "requiresEmployment": true,
       "requiredJobIds": [
         "job_writer",
@@ -1971,7 +1971,7 @@
     "triggerConditions": {
       "minAge": 24,
       "maxAge": 60,
-      "baseChance": 0.1203,
+      "baseChance": 0.0839,
       "requiresEmployment": true,
       "requiredJobIds": [
         "job_civil_engineer",
@@ -2103,7 +2103,7 @@
     "triggerConditions": {
       "minAge": 20,
       "maxAge": 55,
-      "baseChance": 0.0584
+      "baseChance": 0.0362
     },
     "choices": [
       {
@@ -2205,7 +2205,7 @@
     "triggerConditions": {
       "minAge": 28,
       "maxAge": 65,
-      "baseChance": 0.0423
+      "baseChance": 0.0351
     },
     "choices": [
       {
@@ -2442,7 +2442,7 @@
     "triggerConditions": {
       "minAge": 20,
       "maxAge": 65,
-      "baseChance": 0.0377
+      "baseChance": 0.0313
     },
     "choices": [
       {
@@ -2705,7 +2705,7 @@
     "triggerConditions": {
       "minAge": 20,
       "maxAge": 64,
-      "baseChance": 0.0786,
+      "baseChance": 0.0292,
       "requiresEmployment": true,
       "requiredJobIds": [
         "job_lawyer",
@@ -2879,7 +2879,7 @@
     "triggerConditions": {
       "minAge": 18,
       "maxAge": 65,
-      "baseChance": 0.0772,
+      "baseChance": 0.0222,
       "requiresEmployment": true,
       "requiredJobIds": [
         "job_office_assistant",
@@ -3175,7 +3175,7 @@
     "triggerConditions": {
       "minAge": 24,
       "maxAge": 60,
-      "baseChance": 0.0457
+      "baseChance": 0.0366
     },
     "choices": [
       {
@@ -3436,7 +3436,7 @@
     "triggerConditions": {
       "minAge": 18,
       "maxAge": 65,
-      "baseChance": 0.0664,
+      "baseChance": 0.0676,
       "requiresEmployment": true,
       "requiredJobIds": [
         "job_bartender"
@@ -3574,7 +3574,7 @@
     "triggerConditions": {
       "minAge": 16,
       "maxAge": 65,
-      "baseChance": 0.0783,
+      "baseChance": 0.0772,
       "requiresEmployment": true,
       "requiredJobIds": [
         "job_cashier"
@@ -3828,7 +3828,7 @@
     "triggerConditions": {
       "minAge": 18,
       "maxAge": 65,
-      "baseChance": 0.0688,
+      "baseChance": 0.0551,
       "requiresEmployment": true,
       "requiredJobIds": [
         "job_delivery_driver"
@@ -4096,7 +4096,7 @@
     "triggerConditions": {
       "minAge": 18,
       "maxAge": 65,
-      "baseChance": 0.069,
+      "baseChance": 0.0593,
       "requiresEmployment": true,
       "requiredJobIds": [
         "job_waiter"
@@ -4241,7 +4241,7 @@
     "triggerConditions": {
       "minAge": 18,
       "maxAge": 65,
-      "baseChance": 0.0843,
+      "baseChance": 0.0667,
       "requiresEmployment": true,
       "requiredJobIds": [
         "job_sales_associate"
@@ -4344,7 +4344,7 @@
     "triggerConditions": {
       "minAge": 18,
       "maxAge": 65,
-      "baseChance": 0.0741,
+      "baseChance": 0.0753,
       "requiresEmployment": true,
       "requiredJobIds": [
         "job_office_assistant"
@@ -4475,7 +4475,7 @@
     "triggerConditions": {
       "minAge": 18,
       "maxAge": 65,
-      "baseChance": 0.0726,
+      "baseChance": 0.0744,
       "requiresEmployment": true,
       "requiredJobIds": [
         "job_technician"
@@ -4613,7 +4613,7 @@
     "triggerConditions": {
       "minAge": 18,
       "maxAge": 65,
-      "baseChance": 0.9,
+      "baseChance": 0.8827,
       "requiresEmployment": true,
       "requiredJobIds": [
         "job_freelance"
@@ -4749,7 +4749,7 @@
     "triggerConditions": {
       "minAge": 14,
       "maxAge": 70,
-      "baseChance": 0.9,
+      "baseChance": 0.8562,
       "requiresEmployment": true,
       "requiredJobIds": [
         "job_dog_walking"

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:collection/collection.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/asset_files.dart';
@@ -7,7 +8,7 @@ import '../helpers/event_targets.dart';
 import '../helpers/life_record.dart';
 import '../helpers/life_simulator.dart';
 import '../helpers/life_statistics.dart';
-import '../helpers/parallel_lives.dart';
+import '../helpers/play_style.dart';
 
 /// The targets of docs/features/events/life-events.md, over whole simulated
 /// lives. If one fails after changing events or how the player acts, look at
@@ -19,19 +20,23 @@ void main() {
   EventContent readEvents() => readEventContent(contentUnderTest);
 
   test('the lives of the shipped events meet the targets', () async {
-    final List<WatchedLife> watched = await playInParallel(
+    final Map<String, WatchedStyle> watched = await watchEveryPlayer(
       count,
-      watchLife,
       readEvents: readEvents,
     );
-    for (final WatchedLife w in watched) {
+    for (final WatchedLife w in watched.values.flattened) {
       expect(w.happened, hasLength(w.life.events.length), reason: 'once each');
     }
     final EventContent content = readEvents();
     final List<EventTarget> targets = checkTargets(
       watched,
-      await playEveryAnswer(count, readEvents: readEvents),
       [...content.life, ...content.health],
+      ordinary: await playEveryAnswer(count, readEvents: readEvents),
+      moderate: await playEveryAnswer(
+        count,
+        style: kModerate,
+        readEvents: readEvents,
+      ),
     );
     // ignore: avoid_print
     print(targets.join('\n'));

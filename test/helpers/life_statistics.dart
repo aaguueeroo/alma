@@ -18,6 +18,7 @@ import 'package:alma/core/rules/subject_definitions.dart';
 
 import 'life_record.dart';
 import 'life_simulator.dart';
+import 'play_style.dart';
 
 /// What docs/features/events/life-events.md calls the pacing targets, measured
 /// over simulated lives. The pacing test asserts on these numbers and
@@ -224,10 +225,17 @@ extension WatchedEvents on WatchedLife {
   Set<String> get possible => {...witness.possibleAt.keys, ...happened};
 }
 
-/// The ordinary style and random answers.
-WatchedLife watchLife(LifeSimulator game, int seed) {
+/// One of [kPlayStyles] and random answers.
+WatchedLife watchLife(
+  LifeSimulator game,
+  int seed, {
+  String style = kOrdinary,
+}) {
   final LifeWitness witness = LifeWitness(game);
-  return (life: game.play(seed, onMoment: witness.see), witness: witness);
+  return (
+    life: game.play(seed, style: kPlayStyles[style], onMoment: witness.see),
+    witness: witness,
+  );
 }
 
 /// The steps of love and family that events bring.

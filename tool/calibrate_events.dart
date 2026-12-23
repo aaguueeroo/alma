@@ -11,12 +11,14 @@ import '../test/helpers/asset_files.dart';
 import '../test/helpers/life_simulator.dart';
 import '../test/helpers/life_statistics.dart';
 import '../test/helpers/parallel_lives.dart';
+import '../test/helpers/play_style.dart';
 import 'command_options.dart';
 
 /// Proposes the `baseChance` of every base event (the ones no other event
 /// unlocks), from simulated lives, so that each happens in the share of the
-/// lives it wants. It prints the changes;
-/// with `--write yes` it also makes them in the files, touching nothing else.
+/// lives it wants, whether the player does a lot or half as much ([_styles]).
+/// It prints the changes; with `--write yes` it also makes them in the files,
+/// touching nothing else.
 ///
 ///     dart run tool/calibrate_events.dart [--content assets/data]
 ///         [--write yes] [--source <folder>] [--rounds 8] [--lives 600]
@@ -79,6 +81,10 @@ Future<void> main(List<String> arguments) async {
   }
 }
 
+/// An event may be more common with one way of playing: what counts is the one
+/// where it is the most.
+const List<String> _styles = [kOrdinary, kModerate];
+
 /// With fewer lives where it is possible, luck decides the share.
 const int _enoughLives = 20;
 const double _leastChance = 0.0005;
@@ -124,7 +130,10 @@ Map<String, _Wanted> _wantedShares(EventContent content) {
         ),
         _ when health.contains(e.id) => grave(kind('health')),
         _ when _canKill(e) => grave(kind('hard')),
-        _ => (ofAll: kind('usual'), mostOfPossible: 0.5),
+        _ => (
+          ofAll: kind(_bringsPeople(e) ? 'newPerson' : 'usual'),
+          mostOfPossible: 0.5,
+        ),
       },
   };
   final Iterable<String> unknown = own.keys.where(
@@ -136,6 +145,23 @@ Map<String, _Wanted> _wantedShares(EventContent content) {
 
 Iterable<EventOutcome> _outcomesOf(GameEvent event) =>
     event.choices.expand((EventOption c) => c.outcomes);
+
+/// Whether it can bring someone new who doesn't become a partner. Everyone who
+/// enters a life stays for decades and gives the player more to do, which passes
+/// subjects more than the events themselves, so these are less common. Partners
+/// are what a life can't do without.
+bool _bringsPeople(GameEvent event) {
+  final Set<String> loves = {
+    ...Milestone.situationship.typeIds,
+    ...Milestone.partner.typeIds,
+  };
+  return event.cast.values.any((slot) => slot.createIfMissing) &&
+      !_outcomesOf(event).any(
+        (o) => o.consequences.relationshipTypeChanges.values.any(
+          loves.contains,
+        ),
+      );
+}
 
 bool _canKill(GameEvent event) => _outcomesOf(event).any(
   (o) => o.consequences.causesDeath || o.consequences.castDeaths.isNotEmpty,
@@ -158,10 +184,29 @@ Future<Map<String, _Counts>> _play(
   int lives,
   double eventChance,
 ) async {
+  final List<Map<String, _Counts>> byStyle = [
+    for (final String style in _styles)
+      await _playStyle(folder, chances, lives, eventChance, style),
+  ];
+  return {
+    for (final String id in chances.keys)
+      id: byStyle
+          .map((counts) => counts[id]!)
+          .reduce((a, b) => a.happened >= b.happened ? a : b),
+  };
+}
+
+Future<Map<String, _Counts>> _playStyle(
+  String folder,
+  Map<String, double> chances,
+  int lives,
+  double eventChance,
+  String style,
+) async {
   final List<(Set<String>, Set<String>)> played = await playInParallel(
     lives,
     (LifeSimulator game, int seed) {
-      final WatchedLife watched = watchLife(game, seed);
+      final WatchedLife watched = watchLife(game, seed, style: style);
       return (watched.happened, watched.possible);
     },
     readEvents: () {

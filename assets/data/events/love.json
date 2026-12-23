@@ -16,7 +16,7 @@
     "triggerConditions": {
       "minAge": 15,
       "maxAge": 17,
-      "baseChance": 0.1393,
+      "baseChance": 0.1405,
       "triggerPhase": "yearEnd",
       "requiresEnrollment": true,
       "forbiddenRelationshipTypeIds": [
@@ -491,7 +491,7 @@
     "triggerConditions": {
       "minAge": 18,
       "maxAge": 26,
-      "baseChance": 0.4907,
+      "baseChance": 0.223,
       "requiresEnrollment": true,
       "forbiddenRelationshipTypeIds": [
         "situationship",
@@ -690,7 +690,7 @@
     "triggerConditions": {
       "minAge": 20,
       "maxAge": 32,
-      "baseChance": 0.0556,
+      "baseChance": 0.049,
       "triggerPhase": "yearEnd",
       "forbiddenRelationshipTypeIds": [
         "situationship",
@@ -867,7 +867,7 @@
     "triggerConditions": {
       "minAge": 33,
       "maxAge": 55,
-      "baseChance": 0.1466,
+      "baseChance": 0.0905,
       "forbiddenRelationshipTypeIds": [
         "situationship",
         "boyfriend_girlfriend",
@@ -1050,7 +1050,7 @@
     "triggerConditions": {
       "minAge": 22,
       "maxAge": 50,
-      "baseChance": 0.1952,
+      "baseChance": 0.1261,
       "requiresEmployment": true,
       "forbiddenRelationshipTypeIds": [
         "situationship",
@@ -1276,7 +1276,7 @@
     "triggerConditions": {
       "minAge": 24,
       "maxAge": 45,
-      "baseChance": 0.2632,
+      "baseChance": 0.1386,
       "forbiddenRelationshipTypeIds": [
         "situationship",
         "boyfriend_girlfriend",
@@ -1427,7 +1427,7 @@
     "triggerConditions": {
       "minAge": 24,
       "maxAge": 57,
-      "baseChance": 0.1726,
+      "baseChance": 0.1375,
       "forbiddenRelationshipTypeIds": [
         "situationship",
         "boyfriend_girlfriend",
@@ -1588,7 +1588,7 @@
     "triggerConditions": {
       "minAge": 19,
       "maxAge": 35,
-      "baseChance": 0.2569,
+      "baseChance": 0.1202,
       "forbiddenRelationshipTypeIds": [
         "situationship",
         "boyfriend_girlfriend",
@@ -1753,7 +1753,7 @@
     "triggerConditions": {
       "minAge": 58,
       "maxAge": 82,
-      "baseChance": 0.0558,
+      "baseChance": 0.0705,
       "forbiddenRelationshipTypeIds": [
         "situationship",
         "boyfriend_girlfriend",
@@ -3844,7 +3844,7 @@
     "triggerConditions": {
       "minAge": 21,
       "maxAge": 100,
-      "baseChance": 0.1,
+      "baseChance": 0.05,
       "requiredUnlockEventId": "living_together",
       "minYearsAfterUnlock": 1
     },
@@ -3999,7 +3999,7 @@
     "triggerConditions": {
       "minAge": 23,
       "maxAge": 70,
-      "baseChance": 0.1,
+      "baseChance": 0.15,
       "requiredUnlockEventId": "living_together",
       "minYearsAfterUnlock": 3,
       "requiresEmployment": true
@@ -4739,7 +4739,7 @@
     "triggerConditions": {
       "minAge": 60,
       "maxAge": 92,
-      "baseChance": 0.15,
+      "baseChance": 0.3,
       "requiredUnlockEventId": "late_love",
       "minYearsAfterUnlock": 2
     },

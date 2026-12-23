@@ -6,7 +6,7 @@
     "triggerConditions": {
       "minAge": 3,
       "maxAge": 5,
-      "baseChance": 0.9,
+      "baseChance": 0.2753,
       "requiresEnrollment": true,
       "requiredProgramIds": [
         "preschool_general"
@@ -269,7 +269,7 @@
     "triggerConditions": {
       "minAge": 4,
       "maxAge": 8,
-      "baseChance": 0.9,
+      "baseChance": 0.3019,
       "requiresEnrollment": true
     },
     "choices": [
@@ -528,7 +528,7 @@
     "triggerConditions": {
       "minAge": 5,
       "maxAge": 10,
-      "baseChance": 0.9
+      "baseChance": 0.3506
     },
     "choices": [
       {
@@ -803,7 +803,7 @@
     "triggerConditions": {
       "minAge": 6,
       "maxAge": 10,
-      "baseChance": 0.9,
+      "baseChance": 0.4369,
       "requiresEnrollment": true
     },
     "choices": [
@@ -1068,7 +1068,7 @@
     "triggerConditions": {
       "minAge": 6,
       "maxAge": 11,
-      "baseChance": 0.9,
+      "baseChance": 0.1542,
       "requiresEnrollment": true
     },
     "choices": [
@@ -1542,7 +1542,7 @@
     "triggerConditions": {
       "minAge": 7,
       "maxAge": 12,
-      "baseChance": 0.9
+      "baseChance": 0.4136
     },
     "choices": [
       {
@@ -2016,7 +2016,7 @@
     "triggerConditions": {
       "minAge": 7,
       "maxAge": 12,
-      "baseChance": 0.9
+      "baseChance": 0.3116
     },
     "choices": [
       {
@@ -2262,7 +2262,7 @@
     "triggerConditions": {
       "minAge": 8,
       "maxAge": 16,
-      "baseChance": 0.9,
+      "baseChance": 0.1124,
       "requiresEnrollment": true
     },
     "choices": [
@@ -2587,7 +2587,7 @@
     "triggerConditions": {
       "minAge": 12,
       "maxAge": 17,
-      "baseChance": 0.9,
+      "baseChance": 0.3473,
       "requiresEnrollment": true
     },
     "choices": [
@@ -2884,7 +2884,7 @@
     "triggerConditions": {
       "minAge": 13,
       "maxAge": 19,
-      "baseChance": 0.8159
+      "baseChance": 0.2292
     },
     "choices": [
       {
@@ -3196,7 +3196,7 @@
     "triggerConditions": {
       "minAge": 14,
       "maxAge": 18,
-      "baseChance": 0.9,
+      "baseChance": 0.2422,
       "requiresEnrollment": true,
       "requiredProgramIds": [
         "hs_humanities",
@@ -3505,7 +3505,7 @@
     "triggerConditions": {
       "minAge": 15,
       "maxAge": 22,
-      "baseChance": 0.9,
+      "baseChance": 0.7187,
       "requiresEnrollment": true,
       "requiredProgramIds": [
         "hs_humanities",
@@ -3807,7 +3807,7 @@
     "triggerConditions": {
       "minAge": 18,
       "maxAge": 24,
-      "baseChance": 0.9,
+      "baseChance": 0.1905,
       "requiresEnrollment": true,
       "requiredProgramIds": [
         "uni_law",
@@ -3990,7 +3990,7 @@
     "triggerConditions": {
       "minAge": 16,
       "maxAge": 24,
-      "baseChance": 0.3995
+      "baseChance": 0.1487
     },
     "choices": [
       {
@@ -4289,7 +4289,7 @@
     "triggerConditions": {
       "minAge": 18,
       "maxAge": 26,
-      "baseChance": 0.9,
+      "baseChance": 0.5044,
       "requiresEnrollment": true,
       "requiredProgramIds": [
         "uni_cs"
@@ -4468,7 +4468,7 @@
     "triggerConditions": {
       "minAge": 20,
       "maxAge": 28,
-      "baseChance": 0.9,
+      "baseChance": 0.6391,
       "requiresEnrollment": true,
       "requiredProgramIds": [
         "uni_medicine"
@@ -4768,7 +4768,7 @@
     "triggerConditions": {
       "minAge": 19,
       "maxAge": 26,
-      "baseChance": 0.9,
+      "baseChance": 0.7843,
       "requiresEnrollment": true,
       "requiredProgramIds": [
         "uni_law"
@@ -4944,7 +4944,7 @@
     "triggerConditions": {
       "minAge": 18,
       "maxAge": 26,
-      "baseChance": 0.9,
+      "baseChance": 0.5678,
       "requiresEnrollment": true,
       "requiredProgramIds": [
         "uni_literature"
@@ -5096,7 +5096,7 @@
     "triggerConditions": {
       "minAge": 19,
       "maxAge": 26,
-      "baseChance": 0.9,
+      "baseChance": 0.7736,
       "requiresEnrollment": true,
       "requiredProgramIds": [
         "uni_history"
@@ -5255,7 +5255,7 @@
     "triggerConditions": {
       "minAge": 18,
       "maxAge": 26,
-      "baseChance": 0.9,
+      "baseChance": 0.5846,
       "requiresEnrollment": true,
       "requiredProgramIds": [
         "uni_engineering"

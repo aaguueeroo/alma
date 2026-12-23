@@ -10,15 +10,24 @@ typedef PlayStyle =
 /// pacing of the events is measured with.
 final Map<String, PlayStyle> kPlayStyles = <String, PlayStyle>{
   'virtuous': (impacts, rng) => _isGood(impacts),
-  'ordinary': (impacts, rng) =>
-      _isBad(impacts) ? rng.chance(0.15) : rng.chance(0.5),
+  kOrdinary: _ordinary(1),
+  kModerate: _ordinary(0.45),
+  kQuiet: _ordinary(0.17),
   'careless': (impacts, rng) => rng.chance(0.3),
   'vicious': (impacts, rng) => _isBad(impacts),
   'idle': (impacts, rng) => false,
 };
 
+/// Three players who choose alike and do more or less: about 18, 8 and 3
+/// actions a year.
 const String kOrdinary = 'ordinary';
+const String kModerate = 'moderate';
+const String kQuiet = 'quiet';
+
 final PlayStyle kOrdinaryStyle = kPlayStyles[kOrdinary]!;
+
+PlayStyle _ordinary(double activity) =>
+    (impacts, rng) => rng.chance((_isBad(impacts) ? 0.15 : 0.5) * activity);
 
 bool _isGood(List<MoralImpactTemplate> impacts) =>
     impacts.isNotEmpty && impacts.every((t) => t.weight > 0);

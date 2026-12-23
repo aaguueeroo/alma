@@ -65,34 +65,79 @@ class EventTarget {
       '${isMet ? 'ok  ' : 'MISS'} $name: ${value.toStringAsFixed(2)}';
 }
 
-/// [watched] answered at random; [subjects] comes from [playEveryAnswer] with
-/// the ordinary style.
-List<EventTarget> checkTargets(
-  List<WatchedLife> watched,
-  Map<String, SubjectResults> subjects,
-  List<GameEvent> events,
-) => [
-  ..._pacingTargets([for (final WatchedLife w in watched) w.life]),
-  ..._storyTargets(watched, events),
-  ..._subjectTargets(subjects, watched.length),
-];
+/// The lives [watchLife] saw of one way of playing.
+typedef WatchedStyle = List<WatchedLife>;
 
-Iterable<EventTarget> _pacingTargets(List<LifeRecord> lives) sync* {
-  final Iterable<LifeRecord> old = lives.where((LifeRecord l) => l.livedTo(80));
-  yield EventTarget.atLeast(
-    'lives reaching 80 with 30 to 55 events, 9 in 10',
-    share(old, (l) => l.events.length >= 30 && l.events.length <= 55),
-    0.9,
-  );
+/// The first [count] lives of each of the players who do more or less.
+Future<Map<String, WatchedStyle>> watchEveryPlayer(
+  int count, {
+  EventContent Function() readEvents = readEventContent,
+  double eventChance = kBaseEventChance,
+}) async => {
+  for (final String style in [kOrdinary, kModerate, kQuiet])
+    style: await playInParallel(
+      count,
+      (LifeSimulator game, int seed) => watchLife(game, seed, style: style),
+      readEvents: readEvents,
+      eventChance: eventChance,
+    ),
+};
+
+/// [watched] comes from [watchEveryPlayer]; [ordinary] and [moderate] from
+/// [playEveryAnswer] with those styles.
+List<EventTarget> checkTargets(
+  Map<String, WatchedStyle> watched,
+  List<GameEvent> events, {
+  required Map<String, SubjectResults> ordinary,
+  required Map<String, SubjectResults> moderate,
+}) {
+  final int count = watched[kOrdinary]!.length;
+  return [
+    for (final MapEntry(key: style, value: lives) in watched.entries)
+      ..._amountTargets(style, [for (final WatchedLife w in lives) w.life]),
+    ..._pacingTargets([for (final w in watched[kOrdinary]!) w.life]),
+    ..._storyTargets(watched[kOrdinary]!, events),
+    for (final String style in [kOrdinary, kModerate])
+      _mostCommonTarget(style, watched[style]!, events),
+    ..._subjectTargets(kOrdinary, ordinary, count),
+    ..._subjectTargets(kModerate, moderate, count),
+  ];
+}
+
+/// However much the player does, a life gets a similar number of events. One who
+/// hardly does anything meets fewer people, so fewer events fit.
+Iterable<EventTarget> _amountTargets(
+  String style,
+  List<LifeRecord> lives,
+) sync* {
+  final Iterable<int> counts = lives
+      .where((LifeRecord l) => l.livedTo(80))
+      .map((LifeRecord l) => l.events.length);
+  if (style == kQuiet) {
+    yield EventTarget.atLeast(
+      '$style: events in the lives reaching 80, at least 25',
+      average(counts),
+      25,
+    );
+  } else {
+    yield EventTarget.atLeast(
+      '$style: lives reaching 80 with 30 to 55 events, 9 in 10',
+      share(counts, (int n) => n >= 30 && n <= 55),
+      0.9,
+    );
+  }
   for (final (int decade, double? events) in eventsPerDecade(
     lives,
   ).take(8).indexed) {
     yield EventTarget.atLeast(
-      'events in the ${decade}0s, at least 2',
+      '$style: events in the ${decade}0s, at least 2',
       events ?? 0,
       2,
     );
   }
+}
+
+Iterable<EventTarget> _pacingTargets(List<LifeRecord> lives) sync* {
   yield EventTarget.atMost(
     'events two lives share, at most 70%',
     sharedEvents(lives),
@@ -109,7 +154,7 @@ Iterable<EventTarget> _pacingTargets(List<LifeRecord> lives) sync* {
 }
 
 Iterable<EventTarget> _storyTargets(
-  List<WatchedLife> watched,
+  WatchedStyle watched,
   List<GameEvent> events,
 ) sync* {
   final FollowUpResult followUps = FollowUpResult();
@@ -138,11 +183,18 @@ Iterable<EventTarget> _storyTargets(
       0.03,
     );
   }
+}
+
+EventTarget _mostCommonTarget(
+  String style,
+  WatchedStyle watched,
+  List<GameEvent> events,
+) {
   final Iterable<EventShare> common = events
       .where((GameEvent e) => !isFollowUp(e))
       .map((GameEvent e) => EventShare(e, watched));
-  yield EventTarget.atMost(
-    'lives with the most common base event, a third',
+  return EventTarget.atMost(
+    '$style: lives with the most common base event, a third',
     common.map((EventShare e) => e.ofAll).fold(0, (a, b) => a > b ? a : b),
     // The most common of many: with this many lives, luck alone lifts it, so
     // the limit has its own margin, of three standard deviations.
@@ -152,35 +204,36 @@ Iterable<EventTarget> _storyTargets(
 }
 
 Iterable<EventTarget> _subjectTargets(
+  String style,
   Map<String, SubjectResults> subjects,
   int lives,
 ) sync* {
   final SubjectResults without = subjects[kWithoutEvents]!;
   final SubjectResults random = subjects['random']!;
   yield EventTarget.atMost(
-    'all six subjects, answering at random, 1 life in 50',
+    '$style: all six subjects, answering at random, 1 life in 50',
     random.passedAll / lives,
     1 / 50,
   );
   yield EventTarget.atMost(
-    'subjects a life passes more than without events, 0.7',
+    '$style: subjects a life passes more than without events, 0.7',
     (random.subjectsPassed - without.subjectsPassed) / lives,
     0.7,
   );
   for (final SoulSubjectType s in SoulSubjectType.values) {
     yield EventTarget.atMost(
-      '${s.name} from events at random, a third of its threshold',
+      '$style: ${s.name} from events at random, a third of its threshold',
       random.fromEvents[s]! / subjectThreshold(s),
       1 / 3,
     );
     yield EventTarget.atLeast(
-      '${s.name} from events leaning to it, a quarter of its threshold',
+      '$style: ${s.name} from events leaning to it, a quarter of its threshold',
       subjects[s.name]!.fromEventsAt80[s]! / subjectThreshold(s),
       0.25,
     );
   }
   yield EventTarget.atMost(
-    'all six subjects, choosing for all of them, 1 life in 4',
+    '$style: all six subjects, choosing for all of them, 1 life in 4',
     subjects['balanced']!.passedAll / lives,
     1 / 4,
   );

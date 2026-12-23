@@ -1,5 +1,6 @@
 {
   "usual": 0.33,
+  "newPerson": 0.15,
   "hard": 0.15,
   "health": 0.14,
   "death": 0.9,

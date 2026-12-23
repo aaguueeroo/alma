@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:alma/core/simulation/action_processor.dart';
 import 'package:alma/core/simulation/relationship_processor.dart';
@@ -25,7 +27,13 @@ import 'package:alma/core/models/enums/hidden_metric_type.dart';
 import 'package:alma/core/models/enums/moral_impact_source.dart';
 import 'package:alma/core/models/enums/soul_subject_type.dart';
 import 'package:alma/core/models/moral_impact.dart';
+import 'package:alma/app/constants/game_constants.dart';
 import 'package:alma/app/constants/time_constants.dart';
+import 'package:alma/core/engine/npc_factory.dart';
+import 'package:alma/core/models/education/education_state.dart';
+import 'package:alma/core/models/social/social_country_config.dart';
+import 'package:alma/core/models/social/social_state.dart';
+import 'package:alma/core/models/work/work_state.dart';
 
 import '../../helpers/event_fixtures.dart';
 
@@ -34,6 +42,19 @@ void main() {
   late EventEngine eventEngine;
   late SeededRandom rng;
 
+  ActionProcessor processorWith(EventEngine events, SocialEngine social) =>
+      ActionProcessor(
+        timeEngine: TimeEngine(),
+        healthEngine: HealthEngine(),
+        eventEngine: events,
+        educationEngine: EducationEngine(),
+        workEngine: WorkEngine(),
+        socialEngine: social,
+        traitRules: TraitRules(),
+        relationshipProcessor: RelationshipProcessor(),
+        habitProcessor: HabitProcessor(habitRules: HabitRules()),
+      );
+
   setUp(() {
     final probabilityEngine = ProbabilityEngine();
     eventEngine = EventEngine(
@@ -41,17 +62,7 @@ void main() {
       socialEngine: SocialEngine(),
       eventChance: 1,
     );
-    processor = ActionProcessor(
-      timeEngine: TimeEngine(),
-      healthEngine: HealthEngine(),
-      eventEngine: eventEngine,
-      educationEngine: EducationEngine(),
-      workEngine: WorkEngine(),
-      socialEngine: SocialEngine(),
-      traitRules: TraitRules(),
-      relationshipProcessor: RelationshipProcessor(),
-      habitProcessor: HabitProcessor(habitRules: HabitRules()),
-    );
+    processor = processorWith(eventEngine, SocialEngine());
     rng = SeededRandom(42);
   });
 
@@ -96,6 +107,126 @@ void main() {
           ?.id;
       expect(eventAfter('study'), 'exam_leak');
       expect(eventAfter('sleep'), isNull);
+    });
+
+    group('the year makes up for the actions not done', () {
+      GameAction socialAction(String id, {bool isGroupAction = false}) =>
+          actionCalled(id).copyWith(
+            category: ActionCategory.social,
+            relationshipTypeIds: ['friend'],
+            isGroupAction: isGroupAction,
+          );
+
+      /// How many of 400 years that end like [state] bring an event.
+      int eventsAfter(LifeState state, {double eventChance = 0.01}) {
+        final SocialEngine social = SocialEngine()
+          ..loadData(
+            countryConfig: const SocialCountryConfig(
+              country: 'nobody new',
+              meetChanceSchool: 0,
+              meetChanceWork: 0,
+              meetChanceNeighborhood: 0,
+              meetChanceRandom: 0,
+            ),
+            relationshipTypes: const [],
+            socialActions: [
+              socialAction('coffee'),
+              socialAction('trip', isGroupAction: true),
+              actionCalled('party').copyWith(category: ActionCategory.social),
+            ],
+            npcFactory: NpcFactory(),
+          );
+        final EventEngine events = EventEngine(
+          probabilityEngine: ProbabilityEngine(),
+          socialEngine: social,
+          eventChance: eventChance,
+        )..loadEvents([buildEvent()]);
+        final ActionProcessor game = processorWith(events, social);
+        return [
+          for (int seed = 0; seed < 400; seed++)
+            ?game.processNextYear(state, SeededRandom(seed)).pendingEvent,
+        ].length;
+      }
+
+      LifeState busyYear(int actions) => createTestState().copyWith(
+        educationState: EducationState(
+          performedActionIdsThisYear: List.filled(actions, 'study'),
+        ),
+      );
+
+      test('the more there were, the less it looks for an event', () {
+        final int idle = eventsAfter(busyYear(0), eventChance: 0.03);
+        final int half = eventsAfter(
+          busyYear(kReferenceActionsPerYear ~/ 2),
+          eventChance: 0.03,
+        );
+        expect(idle / 400, closeTo(0.03 * kReferenceActionsPerYear, 0.08));
+        expect(half / 400, closeTo(0.03 * kReferenceActionsPerYear / 2, 0.08));
+        expect(eventsAfter(busyYear(kReferenceActionsPerYear)), 0);
+        expect(eventsAfter(busyYear(kReferenceActionsPerYear * 2)), 0);
+      });
+
+      test('past a busy year, more actions bring no more events', () {
+        eventEngine.loadEvents([buildEvent()]);
+        String? eventAfterAnother(int done) => processor
+            .performAction(busyYear(done), actionCalled('study'), rng)
+            .pendingEvent
+            ?.id;
+        expect(eventAfterAnother(kReferenceActionsPerYear - 1), 'event');
+        expect(eventAfterAnother(kReferenceActionsPerYear), isNull);
+      });
+
+      test('it counts each thing done once, also after opening the game', () {
+        // 2 at work, a coffee with each friend, a trip and a party with both.
+        const List<String> done = ['coffee', 'trip', 'party'];
+        final LifeState state = createTestState().copyWith(
+          workState: WorkState(
+            performedActionsByJobIdThisYear: {
+              'cafe': [actionCalled('serve'), actionCalled('clean')],
+            },
+          ),
+          socialState: SocialState(
+            relationships: [
+              for (final String name in ['Ana', 'Leo'])
+                buildPerson(name).copyWith(usedActionIdsThisYear: done),
+            ],
+            performedGenericActionIdsThisYear: ['party'],
+          ),
+        );
+        final LifeState reopened = LifeState.fromJson(
+          jsonDecode(jsonEncode(state)) as Map<String, dynamic>,
+        );
+        // At this chance, a single action missing always brings an event.
+        int eventsWithStudies(int studies) => eventsAfter(
+          reopened.copyWith(
+            educationState: busyYear(studies).educationState,
+          ),
+          eventChance: 1,
+        );
+        expect(eventsWithStudies(kReferenceActionsPerYear - 6), 0);
+        expect(eventsWithStudies(kReferenceActionsPerYear - 7), 400);
+      });
+
+      test('the event fits the year that starts', () {
+        eventEngine.loadEvents([
+          buildEvent(
+            id: 'at_21',
+            conditions: const EventTriggerConditions(minAge: 21, maxAge: 21),
+          ),
+          buildEvent(
+            id: 'after_party',
+            conditions: const EventTriggerConditions(
+              triggerAfterActionIds: ['party'],
+            ),
+          ),
+        ]);
+        LifeState turnOf(int age) => processor.processNextYear(
+          createTestState().copyWith(age: age),
+          rng,
+        );
+        expect(turnOf(20).pendingEvent?.id, 'at_21');
+        expect(turnOf(21).pendingEvent, isNull);
+      });
     });
 
     test('a life that ends gets no more events', () {

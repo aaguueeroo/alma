@@ -32,6 +32,7 @@ class SocialEngine {
   SocialCountryConfig? _countryConfig;
   List<RelationshipCategory> _relationshipTypes = [];
   List<GameAction> _socialActions = [];
+  Map<String, GameAction> _socialActionsById = {};
   NpcFactory? _npcFactory;
 
   static const int _actionsPerYear = kSocialActionsPerYear;
@@ -45,6 +46,9 @@ class SocialEngine {
     _countryConfig = countryConfig;
     _relationshipTypes = relationshipTypes;
     _socialActions = socialActions;
+    _socialActionsById = {
+      for (final GameAction action in socialActions) action.id: action,
+    };
     _npcFactory = npcFactory;
   }
 
@@ -97,12 +101,9 @@ class SocialEngine {
         ? relationship.actionIdsThisYear
         : pickYearlyActionIdsForNpc(relationship, state, rng);
     final Set<String> usedIds = {...relationship.usedActionIdsThisYear};
-    final Map<String, GameAction> byId = {
-      for (final GameAction a in _socialActions) a.id: a,
-    };
     return idsForYear
         .where((String id) => !usedIds.contains(id))
-        .map((String id) => byId[id])
+        .map((String id) => _socialActionsById[id])
         .whereType<GameAction>()
         .toList();
   }
@@ -150,12 +151,9 @@ class SocialEngine {
       ...socialState.performedGenericActionIdsThisYear,
     };
     if (idsForYear.isNotEmpty) {
-      final Map<String, GameAction> byId = {
-        for (final GameAction a in _socialActions) a.id: a,
-      };
       return idsForYear
           .where((String id) => !performedIds.contains(id))
-          .map((String id) => byId[id])
+          .map((String id) => _socialActionsById[id])
           .whereType<GameAction>()
           .toList();
     }
@@ -167,6 +165,28 @@ class SocialEngine {
       return true;
     }).toList();
     return rng.shuffled(eligible).take(_actionsPerYear).toList();
+  }
+
+  /// How many times the player did something with people this year. Doing it
+  /// with several people at once counts once.
+  int countActionsThisYear(LifeState state) {
+    final Set<String> together = {};
+    int alone = 0;
+    for (final Relationship person in state.knownRelationships) {
+      for (final String id in person.usedActionIdsThisYear) {
+        final GameAction? action = _socialActionsById[id];
+        // Already in the list of the generic ones below.
+        if (action != null && action.relationshipTypeIds.isEmpty) continue;
+        if (action?.isGroupAction ?? false) {
+          together.add(id);
+        } else {
+          alone++;
+        }
+      }
+    }
+    final int generic =
+        state.socialState?.performedGenericActionIdsThisYear.length ?? 0;
+    return alone + together.length + generic;
   }
 
   /// Returns [LifeState] and optionally [SocialActionResult] when [targetNpcIds] is non-empty.

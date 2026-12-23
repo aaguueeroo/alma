@@ -6,7 +6,7 @@
     "triggerConditions": {
       "minAge": 16,
       "maxAge": 80,
-      "baseChance": 0.0211
+      "baseChance": 0.0214
     },
     "choices": [
       {
@@ -250,7 +250,7 @@
     "triggerConditions": {
       "minAge": 15,
       "maxAge": 60,
-      "baseChance": 0.0467
+      "baseChance": 0.0302
     },
     "choices": [
       {
@@ -468,7 +468,7 @@
     "triggerConditions": {
       "minAge": 16,
       "maxAge": 60,
-      "baseChance": 0.04
+      "baseChance": 0.0307
     },
     "choices": [
       {
@@ -854,7 +854,7 @@
     "triggerConditions": {
       "minAge": 14,
       "maxAge": 70,
-      "baseChance": 0.0306
+      "baseChance": 0.0235
     },
     "choices": [
       {
@@ -1118,7 +1118,7 @@
     "triggerConditions": {
       "minAge": 25,
       "maxAge": 60,
-      "baseChance": 0.0493
+      "baseChance": 0.0416
     },
     "choices": [
       {
@@ -1222,7 +1222,7 @@
     "triggerConditions": {
       "minAge": 30,
       "maxAge": 80,
-      "baseChance": 0.0234
+      "baseChance": 0.0261
     },
     "choices": [
       {
@@ -1458,7 +1458,7 @@
     "triggerConditions": {
       "minAge": 30,
       "maxAge": 75,
-      "baseChance": 0.0109
+      "baseChance": 0.0121
     },
     "choices": [
       {
@@ -1569,7 +1569,7 @@
     "triggerConditions": {
       "minAge": 30,
       "maxAge": 70,
-      "baseChance": 0.032
+      "baseChance": 0.0325
     },
     "choices": [
       {
@@ -1699,7 +1699,7 @@
     "triggerConditions": {
       "minAge": 20,
       "maxAge": 58,
-      "baseChance": 0.0647,
+      "baseChance": 0.0485,
       "minHealth": 50
     },
     "choices": [
@@ -1976,7 +1976,7 @@
     "triggerConditions": {
       "minAge": 45,
       "maxAge": 75,
-      "baseChance": 0.0563,
+      "baseChance": 0.0634,
       "requiresEmployment": true,
       "requiredJobIds": [
         "job_office_assistant",
@@ -2112,7 +2112,7 @@
     "triggerConditions": {
       "minAge": 60,
       "maxAge": 84,
-      "baseChance": 0.0343
+      "baseChance": 0.048
     },
     "choices": [
       {
@@ -2366,7 +2366,7 @@
     "triggerConditions": {
       "minAge": 65,
       "maxAge": 90,
-      "baseChance": 0.0473
+      "baseChance": 0.0715
     },
     "choices": [
       {
@@ -2666,7 +2666,7 @@
     "triggerConditions": {
       "minAge": 55,
       "maxAge": 88,
-      "baseChance": 0.0286
+      "baseChance": 0.0341
     },
     "choices": [
       {
@@ -2765,7 +2765,7 @@
     "triggerConditions": {
       "minAge": 72,
       "maxAge": 90,
-      "baseChance": 0.0439
+      "baseChance": 0.0628
     },
     "choices": [
       {
@@ -2894,7 +2894,7 @@
     "triggerConditions": {
       "minAge": 55,
       "maxAge": 90,
-      "baseChance": 0.0249
+      "baseChance": 0.0321
     },
     "choices": [
       {
@@ -3005,7 +3005,7 @@
     "triggerConditions": {
       "minAge": 60,
       "maxAge": 90,
-      "baseChance": 0.0517
+      "baseChance": 0.0731
     },
     "choices": [
       {
@@ -3161,7 +3161,7 @@
     "triggerConditions": {
       "minAge": 66,
       "maxAge": 90,
-      "baseChance": 0.0209
+      "baseChance": 0.0471
     },
     "choices": [
       {
@@ -3299,7 +3299,7 @@
     "triggerConditions": {
       "minAge": 62,
       "maxAge": 88,
-      "baseChance": 0.0108
+      "baseChance": 0.0179
     },
     "choices": [
       {

@@ -6,7 +6,7 @@
     "triggerConditions": {
       "minAge": 5,
       "maxAge": 9,
-      "baseChance": 0.9
+      "baseChance": 0.4372
     },
     "choices": [
       {
@@ -256,7 +256,7 @@
     "triggerConditions": {
       "minAge": 6,
       "maxAge": 11,
-      "baseChance": 0.9
+      "baseChance": 0.5667
     },
     "choices": [
       {
@@ -588,7 +588,7 @@
     "triggerConditions": {
       "minAge": 7,
       "maxAge": 12,
-      "baseChance": 0.9
+      "baseChance": 0.3028
     },
     "choices": [
       {
@@ -848,7 +848,7 @@
     "triggerConditions": {
       "minAge": 12,
       "maxAge": 17,
-      "baseChance": 0.9
+      "baseChance": 0.3042
     },
     "choices": [
       {
@@ -1131,7 +1131,7 @@
     "triggerConditions": {
       "minAge": 20,
       "maxAge": 60,
-      "baseChance": 0.0506,
+      "baseChance": 0.0468,
       "requiresEmployment": true
     },
     "choices": [
@@ -1420,7 +1420,7 @@
     "triggerConditions": {
       "minAge": 22,
       "maxAge": 61,
-      "baseChance": 0.0425
+      "baseChance": 0.0339
     },
     "choices": [
       {
@@ -1691,7 +1691,7 @@
     "triggerConditions": {
       "minAge": 24,
       "maxAge": 61,
-      "baseChance": 0.1262
+      "baseChance": 0.1211
     },
     "choices": [
       {
@@ -1997,7 +1997,7 @@
     "triggerConditions": {
       "minAge": 25,
       "maxAge": 61,
-      "baseChance": 0.043
+      "baseChance": 0.0375
     },
     "choices": [
       {
@@ -2117,7 +2117,7 @@
     "triggerConditions": {
       "minAge": 62,
       "maxAge": 88,
-      "baseChance": 0.1108
+      "baseChance": 0.163
     },
     "choices": [
       {
@@ -2249,7 +2249,7 @@
     "triggerConditions": {
       "minAge": 65,
       "maxAge": 90,
-      "baseChance": 0.034
+      "baseChance": 0.0468
     },
     "choices": [
       {
@@ -2386,7 +2386,7 @@
     "triggerConditions": {
       "minAge": 62,
       "maxAge": 82,
-      "baseChance": 0.0408
+      "baseChance": 0.0586
     },
     "choices": [
       {
@@ -2515,7 +2515,7 @@
     "triggerConditions": {
       "minAge": 63,
       "maxAge": 82,
-      "baseChance": 0.0445
+      "baseChance": 0.0577
     },
     "choices": [
       {
