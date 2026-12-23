@@ -6,7 +6,6 @@ import 'package:alma/core/models/work/employment.dart';
 import 'package:alma/core/models/work/work_state.dart';
 import 'package:alma/core/models/skill.dart';
 import 'package:alma/core/models/hidden_metrics.dart';
-import 'package:alma/core/models/moral_impact.dart';
 import 'package:alma/core/models/enums/action_category.dart';
 import 'package:alma/core/models/enums/log_category.dart';
 import 'package:alma/core/models/enums/section_type.dart';
@@ -23,6 +22,7 @@ import 'package:alma/core/engine/seeded_random.dart';
 import 'package:alma/core/rules/trait_rules.dart';
 import 'package:alma/core/simulation/relationship_processor.dart';
 import 'package:alma/core/simulation/habit_processor.dart';
+import 'package:alma/core/simulation/moral_impact_recorder.dart';
 import 'package:alma/app/constants/game_constants.dart';
 import 'package:alma/app/constants/log_narratives.dart';
 
@@ -38,6 +38,7 @@ class ActionProcessor {
     required this.relationshipProcessor,
     required this.habitProcessor,
     this.storeEngine,
+    this.moralImpactRecorder = const MoralImpactRecorder(),
   });
 
   final TimeEngine timeEngine;
@@ -50,6 +51,7 @@ class ActionProcessor {
   final RelationshipProcessor relationshipProcessor;
   final HabitProcessor habitProcessor;
   final StoreEngine? storeEngine;
+  final MoralImpactRecorder moralImpactRecorder;
 
   LifeState performAction(
     LifeState state,
@@ -261,11 +263,10 @@ class ActionProcessor {
   }
 
   LifeState _recordMoralImpacts(LifeState state, GameAction action) {
-    if (action.moralImpactTemplates.isEmpty) return state;
-    final List<MoralImpact> newImpacts = action.moralImpactTemplates
-        .map((t) => t.toImpact(state.currentYear))
-        .toList();
-    return state.copyWith(moralImpacts: [...state.moralImpacts, ...newImpacts]);
+    return moralImpactRecorder.recordActionImpacts(
+      state,
+      action.moralImpactTemplates,
+    );
   }
 
   LifeState _logAction(

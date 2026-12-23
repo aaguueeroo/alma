@@ -12,6 +12,9 @@ _MoralImpact _$MoralImpactFromJson(Map<String, dynamic> json) => _MoralImpact(
   contextMultiplier: (json['contextMultiplier'] as num?)?.toDouble() ?? 1.0,
   year: (json['year'] as num).toInt(),
   wasDifficult: json['wasDifficult'] as bool? ?? false,
+  source:
+      $enumDecodeNullable(_$MoralImpactSourceEnumMap, json['source']) ??
+      MoralImpactSource.event,
 );
 
 Map<String, dynamic> _$MoralImpactToJson(_MoralImpact instance) =>
@@ -21,6 +24,7 @@ Map<String, dynamic> _$MoralImpactToJson(_MoralImpact instance) =>
       'contextMultiplier': instance.contextMultiplier,
       'year': instance.year,
       'wasDifficult': instance.wasDifficult,
+      'source': _$MoralImpactSourceEnumMap[instance.source]!,
     };
 
 const _$SoulSubjectTypeEnumMap = {
@@ -30,6 +34,11 @@ const _$SoulSubjectTypeEnumMap = {
   SoulSubjectType.wisdom: 'wisdom',
   SoulSubjectType.fun: 'fun',
   SoulSubjectType.humility: 'humility',
+};
+
+const _$MoralImpactSourceEnumMap = {
+  MoralImpactSource.event: 'event',
+  MoralImpactSource.action: 'action',
 };
 
 _MoralImpactTemplate _$MoralImpactTemplateFromJson(Map<String, dynamic> json) =>

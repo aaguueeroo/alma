@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$MoralImpact {
 
- SoulSubjectType get axis; double get weight; double get contextMultiplier; int get year; bool get wasDifficult;
+ SoulSubjectType get axis; double get weight; double get contextMultiplier; int get year; bool get wasDifficult; MoralImpactSource get source;
 /// Create a copy of MoralImpact
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $MoralImpactCopyWith<MoralImpact> get copyWith => _$MoralImpactCopyWithImpl<Mora
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MoralImpact&&(identical(other.axis, axis) || other.axis == axis)&&(identical(other.weight, weight) || other.weight == weight)&&(identical(other.contextMultiplier, contextMultiplier) || other.contextMultiplier == contextMultiplier)&&(identical(other.year, year) || other.year == year)&&(identical(other.wasDifficult, wasDifficult) || other.wasDifficult == wasDifficult));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MoralImpact&&(identical(other.axis, axis) || other.axis == axis)&&(identical(other.weight, weight) || other.weight == weight)&&(identical(other.contextMultiplier, contextMultiplier) || other.contextMultiplier == contextMultiplier)&&(identical(other.year, year) || other.year == year)&&(identical(other.wasDifficult, wasDifficult) || other.wasDifficult == wasDifficult)&&(identical(other.source, source) || other.source == source));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,axis,weight,contextMultiplier,year,wasDifficult);
+int get hashCode => Object.hash(runtimeType,axis,weight,contextMultiplier,year,wasDifficult,source);
 
 @override
 String toString() {
-  return 'MoralImpact(axis: $axis, weight: $weight, contextMultiplier: $contextMultiplier, year: $year, wasDifficult: $wasDifficult)';
+  return 'MoralImpact(axis: $axis, weight: $weight, contextMultiplier: $contextMultiplier, year: $year, wasDifficult: $wasDifficult, source: $source)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $MoralImpactCopyWith<$Res>  {
   factory $MoralImpactCopyWith(MoralImpact value, $Res Function(MoralImpact) _then) = _$MoralImpactCopyWithImpl;
 @useResult
 $Res call({
- SoulSubjectType axis, double weight, double contextMultiplier, int year, bool wasDifficult
+ SoulSubjectType axis, double weight, double contextMultiplier, int year, bool wasDifficult, MoralImpactSource source
 });
 
 
@@ -65,14 +65,15 @@ class _$MoralImpactCopyWithImpl<$Res>
 
 /// Create a copy of MoralImpact
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? axis = null,Object? weight = null,Object? contextMultiplier = null,Object? year = null,Object? wasDifficult = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? axis = null,Object? weight = null,Object? contextMultiplier = null,Object? year = null,Object? wasDifficult = null,Object? source = null,}) {
   return _then(_self.copyWith(
 axis: null == axis ? _self.axis : axis // ignore: cast_nullable_to_non_nullable
 as SoulSubjectType,weight: null == weight ? _self.weight : weight // ignore: cast_nullable_to_non_nullable
 as double,contextMultiplier: null == contextMultiplier ? _self.contextMultiplier : contextMultiplier // ignore: cast_nullable_to_non_nullable
 as double,year: null == year ? _self.year : year // ignore: cast_nullable_to_non_nullable
 as int,wasDifficult: null == wasDifficult ? _self.wasDifficult : wasDifficult // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
+as MoralImpactSource,
   ));
 }
 
@@ -154,10 +155,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( SoulSubjectType axis,  double weight,  double contextMultiplier,  int year,  bool wasDifficult)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( SoulSubjectType axis,  double weight,  double contextMultiplier,  int year,  bool wasDifficult,  MoralImpactSource source)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MoralImpact() when $default != null:
-return $default(_that.axis,_that.weight,_that.contextMultiplier,_that.year,_that.wasDifficult);case _:
+return $default(_that.axis,_that.weight,_that.contextMultiplier,_that.year,_that.wasDifficult,_that.source);case _:
   return orElse();
 
 }
@@ -175,10 +176,10 @@ return $default(_that.axis,_that.weight,_that.contextMultiplier,_that.year,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( SoulSubjectType axis,  double weight,  double contextMultiplier,  int year,  bool wasDifficult)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( SoulSubjectType axis,  double weight,  double contextMultiplier,  int year,  bool wasDifficult,  MoralImpactSource source)  $default,) {final _that = this;
 switch (_that) {
 case _MoralImpact():
-return $default(_that.axis,_that.weight,_that.contextMultiplier,_that.year,_that.wasDifficult);}
+return $default(_that.axis,_that.weight,_that.contextMultiplier,_that.year,_that.wasDifficult,_that.source);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -192,10 +193,10 @@ return $default(_that.axis,_that.weight,_that.contextMultiplier,_that.year,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( SoulSubjectType axis,  double weight,  double contextMultiplier,  int year,  bool wasDifficult)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( SoulSubjectType axis,  double weight,  double contextMultiplier,  int year,  bool wasDifficult,  MoralImpactSource source)?  $default,) {final _that = this;
 switch (_that) {
 case _MoralImpact() when $default != null:
-return $default(_that.axis,_that.weight,_that.contextMultiplier,_that.year,_that.wasDifficult);case _:
+return $default(_that.axis,_that.weight,_that.contextMultiplier,_that.year,_that.wasDifficult,_that.source);case _:
   return null;
 
 }
@@ -207,7 +208,7 @@ return $default(_that.axis,_that.weight,_that.contextMultiplier,_that.year,_that
 @JsonSerializable()
 
 class _MoralImpact extends MoralImpact {
-  const _MoralImpact({required this.axis, required this.weight, this.contextMultiplier = 1.0, required this.year, this.wasDifficult = false}): super._();
+  const _MoralImpact({required this.axis, required this.weight, this.contextMultiplier = 1.0, required this.year, this.wasDifficult = false, this.source = MoralImpactSource.event}): super._();
   factory _MoralImpact.fromJson(Map<String, dynamic> json) => _$MoralImpactFromJson(json);
 
 @override final  SoulSubjectType axis;
@@ -215,6 +216,7 @@ class _MoralImpact extends MoralImpact {
 @override@JsonKey() final  double contextMultiplier;
 @override final  int year;
 @override@JsonKey() final  bool wasDifficult;
+@override@JsonKey() final  MoralImpactSource source;
 
 /// Create a copy of MoralImpact
 /// with the given fields replaced by the non-null parameter values.
@@ -229,16 +231,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MoralImpact&&(identical(other.axis, axis) || other.axis == axis)&&(identical(other.weight, weight) || other.weight == weight)&&(identical(other.contextMultiplier, contextMultiplier) || other.contextMultiplier == contextMultiplier)&&(identical(other.year, year) || other.year == year)&&(identical(other.wasDifficult, wasDifficult) || other.wasDifficult == wasDifficult));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MoralImpact&&(identical(other.axis, axis) || other.axis == axis)&&(identical(other.weight, weight) || other.weight == weight)&&(identical(other.contextMultiplier, contextMultiplier) || other.contextMultiplier == contextMultiplier)&&(identical(other.year, year) || other.year == year)&&(identical(other.wasDifficult, wasDifficult) || other.wasDifficult == wasDifficult)&&(identical(other.source, source) || other.source == source));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,axis,weight,contextMultiplier,year,wasDifficult);
+int get hashCode => Object.hash(runtimeType,axis,weight,contextMultiplier,year,wasDifficult,source);
 
 @override
 String toString() {
-  return 'MoralImpact(axis: $axis, weight: $weight, contextMultiplier: $contextMultiplier, year: $year, wasDifficult: $wasDifficult)';
+  return 'MoralImpact(axis: $axis, weight: $weight, contextMultiplier: $contextMultiplier, year: $year, wasDifficult: $wasDifficult, source: $source)';
 }
 
 
@@ -249,7 +251,7 @@ abstract mixin class _$MoralImpactCopyWith<$Res> implements $MoralImpactCopyWith
   factory _$MoralImpactCopyWith(_MoralImpact value, $Res Function(_MoralImpact) _then) = __$MoralImpactCopyWithImpl;
 @override @useResult
 $Res call({
- SoulSubjectType axis, double weight, double contextMultiplier, int year, bool wasDifficult
+ SoulSubjectType axis, double weight, double contextMultiplier, int year, bool wasDifficult, MoralImpactSource source
 });
 
 
@@ -266,14 +268,15 @@ class __$MoralImpactCopyWithImpl<$Res>
 
 /// Create a copy of MoralImpact
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? axis = null,Object? weight = null,Object? contextMultiplier = null,Object? year = null,Object? wasDifficult = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? axis = null,Object? weight = null,Object? contextMultiplier = null,Object? year = null,Object? wasDifficult = null,Object? source = null,}) {
   return _then(_MoralImpact(
 axis: null == axis ? _self.axis : axis // ignore: cast_nullable_to_non_nullable
 as SoulSubjectType,weight: null == weight ? _self.weight : weight // ignore: cast_nullable_to_non_nullable
 as double,contextMultiplier: null == contextMultiplier ? _self.contextMultiplier : contextMultiplier // ignore: cast_nullable_to_non_nullable
 as double,year: null == year ? _self.year : year // ignore: cast_nullable_to_non_nullable
 as int,wasDifficult: null == wasDifficult ? _self.wasDifficult : wasDifficult // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
+as MoralImpactSource,
   ));
 }
 
