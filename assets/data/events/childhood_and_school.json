@@ -540,8 +540,7 @@
             "logMessage": "You kept a sparrow with a hurt wing in a shoebox under your bed until it could fly again.",
             "consequences": {
               "hiddenMetricChanges": {
-                "compassion": 0.2,
-                "discipline": 0.1
+                "compassion": 0.2
               },
               "traitChance": {
                 "kind": 0.1
@@ -550,10 +549,6 @@
                 {
                   "axis": "compassion",
                   "weight": 2.0
-                },
-                {
-                  "axis": "discipline",
-                  "weight": 1.0
                 }
               ]
             }
@@ -3323,6 +3318,9 @@
               "relationshipChanges": {
                 "classmate": -25
               },
+              "relationshipTypeChanges": {
+                "classmate": "acquaintance"
+              },
               "moralImpactTemplates": [
                 {
                   "axis": "courage",
@@ -3559,7 +3557,7 @@
             "consequences": {
               "hiddenMetricChanges": {
                 "curiosity": 0.1,
-                "discipline": 0.1
+                "discipline": -0.1
               },
               "traitChance": {
                 "optimistic": 0.1
@@ -3569,12 +3567,12 @@
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "fun",
-                  "weight": 2.0
+                  "axis": "discipline",
+                  "weight": -1.0
                 },
                 {
-                  "axis": "discipline",
-                  "weight": 1.0
+                  "axis": "fun",
+                  "weight": 2.0
                 }
               ]
             }
@@ -3586,8 +3584,7 @@
             "consequences": {
               "hiddenMetricChanges": {
                 "curiosity": 0.05,
-                "discipline": -0.1,
-                "humility": 0.1
+                "discipline": -0.1
               },
               "healthChange": -5,
               "relationshipChanges": {
@@ -3595,15 +3592,11 @@
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "fun",
-                  "weight": 1.0
-                },
-                {
                   "axis": "discipline",
                   "weight": -1.0
                 },
                 {
-                  "axis": "humility",
+                  "axis": "fun",
                   "weight": 1.0
                 }
               ]
@@ -3901,6 +3894,9 @@
               },
               "relationshipChanges": {
                 "classmate": -10
+              },
+              "relationshipTypeChanges": {
+                "classmate": "acquaintance"
               },
               "moralImpactTemplates": [
                 {
@@ -4797,12 +4793,12 @@
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "humility",
+                  "axis": "courage",
                   "weight": 2.0,
                   "wasDifficult": true
                 },
                 {
-                  "axis": "courage",
+                  "axis": "humility",
                   "weight": 2.0,
                   "wasDifficult": true
                 }
@@ -4816,8 +4812,7 @@
             "consequences": {
               "hiddenMetricChanges": {
                 "humility": 0.2,
-                "courage": 0.2,
-                "compassion": 0.1
+                "courage": 0.2
               },
               "traitChance": {
                 "generous": 0.1,
@@ -4825,18 +4820,13 @@
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "humility",
-                  "weight": 2.0,
-                  "wasDifficult": true
-                },
-                {
                   "axis": "courage",
                   "weight": 2.0,
                   "wasDifficult": true
                 },
                 {
-                  "axis": "compassion",
-                  "weight": 1.0,
+                  "axis": "humility",
+                  "weight": 2.0,
                   "wasDifficult": true
                 }
               ]
@@ -5045,6 +5035,9 @@
               },
               "relationshipChanges": {
                 "classmate": -25
+              },
+              "relationshipTypeChanges": {
+                "classmate": "acquaintance"
               },
               "moralImpactTemplates": [
                 {

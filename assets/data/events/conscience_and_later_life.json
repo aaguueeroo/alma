@@ -46,20 +46,18 @@
             "logMessage": "You waited an hour in the rain for the shelter van, with a homeless man in the doorway of the bakery where he had once baked the bread.",
             "consequences": {
               "hiddenMetricChanges": {
-                "compassion": 0.2,
-                "discipline": 0.1
-              },
-              "traitChance": {
-                "kind": 0.1
+                "compassion": 0.1,
+                "curiosity": 0.05,
+                "integrity": 0.05
               },
               "moralImpactTemplates": [
                 {
                   "axis": "compassion",
-                  "weight": 2.0,
+                  "weight": 1.0,
                   "wasDifficult": true
                 },
                 {
-                  "axis": "discipline",
+                  "axis": "wisdom",
                   "weight": 1.0,
                   "wasDifficult": true
                 }
@@ -616,9 +614,7 @@
             "consequences": {
               "hiddenMetricChanges": {
                 "compassion": 0.1,
-                "courage": 0.1,
-                "curiosity": 0.05,
-                "integrity": 0.05
+                "courage": 0.1
               },
               "unlockEventId": "three_chairs_with_rider",
               "moralImpactTemplates": [
@@ -629,11 +625,6 @@
                 },
                 {
                   "axis": "courage",
-                  "weight": 1.0,
-                  "wasDifficult": true
-                },
-                {
-                  "axis": "wisdom",
                   "weight": 1.0,
                   "wasDifficult": true
                 }
@@ -651,12 +642,12 @@
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "courage",
+                  "axis": "compassion",
                   "weight": 1.0,
                   "wasDifficult": true
                 },
                 {
-                  "axis": "compassion",
+                  "axis": "courage",
                   "weight": 1.0,
                   "wasDifficult": true
                 }
@@ -902,8 +893,7 @@
             "consequences": {
               "hiddenMetricChanges": {
                 "courage": 0.2,
-                "curiosity": 0.05,
-                "integrity": 0.05
+                "discipline": 0.1
               },
               "traitChance": {
                 "brave": 0.1
@@ -915,7 +905,7 @@
                   "wasDifficult": true
                 },
                 {
-                  "axis": "wisdom",
+                  "axis": "discipline",
                   "weight": 1.0,
                   "wasDifficult": true
                 }
@@ -1599,13 +1589,13 @@
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "humility",
-                  "weight": 2.0,
+                  "axis": "courage",
+                  "weight": 1.0,
                   "wasDifficult": true
                 },
                 {
-                  "axis": "courage",
-                  "weight": 1.0,
+                  "axis": "humility",
+                  "weight": 2.0,
                   "wasDifficult": true
                 }
               ]
@@ -1618,21 +1608,20 @@
             "consequences": {
               "hiddenMetricChanges": {
                 "humility": 0.2,
-                "curiosity": 0.05,
-                "integrity": 0.05
+                "courage": 0.1
               },
               "traitChance": {
                 "generous": 0.1
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "humility",
-                  "weight": 2.0,
+                  "axis": "courage",
+                  "weight": 1.0,
                   "wasDifficult": true
                 },
                 {
-                  "axis": "wisdom",
-                  "weight": 1.0,
+                  "axis": "humility",
+                  "weight": 2.0,
                   "wasDifficult": true
                 }
               ]
@@ -1872,12 +1861,12 @@
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "fun",
+                  "axis": "discipline",
                   "weight": 2.0,
                   "wasDifficult": true
                 },
                 {
-                  "axis": "discipline",
+                  "axis": "fun",
                   "weight": 2.0,
                   "wasDifficult": true
                 }
@@ -1891,8 +1880,7 @@
             "consequences": {
               "hiddenMetricChanges": {
                 "curiosity": 0.1,
-                "discipline": 0.2,
-                "compassion": 0.1
+                "discipline": 0.2
               },
               "healthChange": 3,
               "traitChance": {
@@ -1901,18 +1889,13 @@
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "fun",
-                  "weight": 2.0,
-                  "wasDifficult": true
-                },
-                {
                   "axis": "discipline",
                   "weight": 2.0,
                   "wasDifficult": true
                 },
                 {
-                  "axis": "compassion",
-                  "weight": 1.0,
+                  "axis": "fun",
+                  "weight": 2.0,
                   "wasDifficult": true
                 }
               ]
@@ -2151,12 +2134,12 @@
               "unlockEventId": "salsa_couple_number_nine",
               "moralImpactTemplates": [
                 {
-                  "axis": "fun",
-                  "weight": 2.0
-                },
-                {
                   "axis": "courage",
                   "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
                 }
               ]
             }
@@ -2168,7 +2151,7 @@
             "consequences": {
               "hiddenMetricChanges": {
                 "curiosity": 0.1,
-                "humility": 0.1
+                "courage": 0.1
               },
               "healthChange": -5,
               "traitChance": {
@@ -2176,12 +2159,12 @@
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "fun",
-                  "weight": 2.0
+                  "axis": "courage",
+                  "weight": 1.0
                 },
                 {
-                  "axis": "humility",
-                  "weight": 1.0
+                  "axis": "fun",
+                  "weight": 2.0
                 }
               ]
             }
@@ -2266,24 +2249,19 @@
             "consequences": {
               "hiddenMetricChanges": {
                 "curiosity": 0.1,
-                "courage": 0.1,
-                "humility": 0.1
+                "courage": 0.1
               },
               "traitChance": {
                 "optimistic": 0.1
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "fun",
-                  "weight": 2.0
-                },
-                {
                   "axis": "courage",
                   "weight": 1.0
                 },
                 {
-                  "axis": "humility",
-                  "weight": 1.0
+                  "axis": "fun",
+                  "weight": 2.0
                 }
               ]
             }
@@ -2295,24 +2273,19 @@
             "consequences": {
               "hiddenMetricChanges": {
                 "curiosity": 0.1,
-                "courage": 0.1,
-                "discipline": 0.1
+                "courage": 0.1
               },
               "traitChance": {
                 "optimistic": 0.1
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "fun",
-                  "weight": 2.0
-                },
-                {
                   "axis": "courage",
                   "weight": 1.0
                 },
                 {
-                  "axis": "discipline",
-                  "weight": 1.0
+                  "axis": "fun",
+                  "weight": 2.0
                 }
               ]
             }
@@ -3076,9 +3049,8 @@
             "consequences": {
               "hiddenMetricChanges": {
                 "compassion": 0.2,
-                "curiosity": 0.05,
-                "integrity": 0.05,
-                "loyalty": 0.1
+                "loyalty": 0.1,
+                "courage": 0.1
               },
               "moneyChange": -7500,
               "traitChance": {
@@ -3094,7 +3066,7 @@
                   "wasDifficult": true
                 },
                 {
-                  "axis": "wisdom",
+                  "axis": "courage",
                   "weight": 1.0,
                   "wasDifficult": true
                 }
@@ -3235,13 +3207,11 @@
             "consequences": {
               "hiddenMetricChanges": {
                 "compassion": 0.2,
-                "discipline": 0.2,
                 "loyalty": 0.1
               },
               "healthChange": -5,
               "traitChance": {
-                "kind": 0.1,
-                "ambitious": 0.1
+                "kind": 0.1
               },
               "relationshipChanges": {
                 "spouse": 20
@@ -3249,11 +3219,6 @@
               "moralImpactTemplates": [
                 {
                   "axis": "compassion",
-                  "weight": 2.0,
-                  "wasDifficult": true
-                },
-                {
-                  "axis": "discipline",
                   "weight": 2.0,
                   "wasDifficult": true
                 }
@@ -3266,8 +3231,7 @@
             "logMessage": "You walked to the station with {spouse}, who had dementia, and on the way home {spouse} took you for a stranger and shouted for help.",
             "consequences": {
               "hiddenMetricChanges": {
-                "compassion": 0.2,
-                "humility": 0.1
+                "compassion": 0.2
               },
               "traitChance": {
                 "kind": 0.1
@@ -3276,11 +3240,6 @@
                 {
                   "axis": "compassion",
                   "weight": 2.0,
-                  "wasDifficult": true
-                },
-                {
-                  "axis": "humility",
-                  "weight": 1.0,
                   "wasDifficult": true
                 }
               ]
@@ -3662,9 +3621,8 @@
             "consequences": {
               "hiddenMetricChanges": {
                 "courage": 0.2,
-                "curiosity": 0.05,
-                "integrity": 0.05,
-                "loyalty": 0.1
+                "loyalty": 0.1,
+                "humility": 0.1
               },
               "traitChance": {
                 "brave": 0.1
@@ -3679,7 +3637,7 @@
                   "wasDifficult": true
                 },
                 {
-                  "axis": "wisdom",
+                  "axis": "humility",
                   "weight": 1.0,
                   "wasDifficult": true
                 }
@@ -3899,8 +3857,7 @@
             "logMessage": "You took in a retired bus driver with a broken leg for a month, and he stayed for five.",
             "consequences": {
               "hiddenMetricChanges": {
-                "compassion": 0.2,
-                "discipline": 0.1
+                "compassion": 0.2
               },
               "healthChange": -5,
               "moneyChange": -400,
@@ -3911,11 +3868,6 @@
                 {
                   "axis": "compassion",
                   "weight": 2.0,
-                  "wasDifficult": true
-                },
-                {
-                  "axis": "discipline",
-                  "weight": 1.0,
                   "wasDifficult": true
                 }
               ]
@@ -4039,7 +3991,8 @@
             "consequences": {
               "hiddenMetricChanges": {
                 "courage": 0.2,
-                "curiosity": 0.05
+                "curiosity": 0.05,
+                "compassion": 0.1
               },
               "traitChance": {
                 "brave": 0.1
@@ -4048,6 +4001,11 @@
                 {
                   "axis": "courage",
                   "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
                   "wasDifficult": true
                 },
                 {

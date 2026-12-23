@@ -2944,12 +2944,12 @@
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "humility",
+                  "axis": "courage",
                   "weight": 2.0,
                   "wasDifficult": true
                 },
                 {
-                  "axis": "courage",
+                  "axis": "humility",
                   "weight": 2.0,
                   "wasDifficult": true
                 }
@@ -2964,7 +2964,6 @@
               "hiddenMetricChanges": {
                 "humility": 0.2,
                 "courage": 0.2,
-                "compassion": 0.1,
                 "loyalty": 0.1
               },
               "traitChance": {
@@ -2976,18 +2975,13 @@
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "humility",
-                  "weight": 2.0,
-                  "wasDifficult": true
-                },
-                {
                   "axis": "courage",
                   "weight": 2.0,
                   "wasDifficult": true
                 },
                 {
-                  "axis": "compassion",
-                  "weight": 1.0,
+                  "axis": "humility",
+                  "weight": 2.0,
                   "wasDifficult": true
                 }
               ]

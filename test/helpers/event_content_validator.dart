@@ -5,12 +5,14 @@ import 'package:alma/app/constants/game_constants.dart';
 import 'package:alma/core/engine/event_text_resolver.dart';
 import 'package:alma/core/engine/npc_factory.dart';
 import 'package:alma/core/engine/social_engine.dart';
+import 'package:alma/core/models/enums/soul_subject_type.dart';
 import 'package:alma/core/models/event.dart';
 import 'package:alma/core/models/event_cast_slot.dart';
 import 'package:alma/core/models/event_consequences.dart';
 import 'package:alma/core/models/event_new_person.dart';
 import 'package:alma/core/models/event_option.dart';
 import 'package:alma/core/models/event_outcome.dart';
+import 'package:alma/core/models/moral_impact.dart';
 import 'package:alma/core/models/social/relationship_type.dart';
 
 import 'event_grammar.dart';
@@ -131,6 +133,9 @@ class EventContentValidator {
             event,
           ).any((EventConsequences c) => c.moralImpactTemplates.isEmpty))
             'has an outcome that moves no subject',
+          for (final EventOption choice in event.choices)
+            if (choice.outcomes.map(_earned).toSet().length > 1)
+              'choice "${choice.description}": luck changes the subjects it earns',
           for (final String slot in event.cast.keys)
             if (_outlivesThePerson(event, slot, unlockers))
               'slot $slot: nobody dies of old age, so it needs a maxAge of '
@@ -139,6 +144,17 @@ class EventContentValidator {
           '${event.id}: $problem',
     ];
   }
+
+  /// What an outcome gives to the subjects that the choice alone decides. Fun is
+  /// the fun actually had, so luck may change it.
+  String _earned(EventOutcome outcome) =>
+      ([
+            for (final MoralImpactTemplate t
+                in outcome.consequences.moralImpactTemplates)
+              if (t.axis != SoulSubjectType.fun)
+                '${t.axis.name} ${t.weight * t.contextMultiplier}',
+          ]..sort())
+          .join(', ');
 
   /// Whether the event can come when the person, one of the player's elders, is
   /// too old to be alive. An event about their death can.

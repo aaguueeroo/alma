@@ -3663,7 +3663,6 @@
                 "courage": 0.1,
                 "loyalty": 0.1
               },
-              "moneyChange": -400,
               "traitChance": {
                 "kind": 0.1
               },

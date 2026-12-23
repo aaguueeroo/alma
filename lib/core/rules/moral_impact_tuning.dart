@@ -1,6 +1,7 @@
 /// Balance knobs for how much the player's actions and the events of a life
-/// count towards the soul's subjects. Retune here; the weights live in the JSON files of actions and events,
-/// and the pass thresholds in `SubjectDefinitions`.
+/// count towards the soul's subjects. Retune here; the weights live in the JSON
+/// files of actions and events, and the pass thresholds in
+/// `SubjectDefinitions`.
 class MoralImpactTuning {
   MoralImpactTuning._();
 

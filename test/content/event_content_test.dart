@@ -114,7 +114,37 @@ void main() {
     ((deathbed['choices'] as List).first as Map)['outcomes'] = [
       {'consequences': dying},
     ];
+    Map<String, dynamic> withLuck(String id, List<Map<String, double>> luck) {
+      final Map<String, dynamic> result = event(id);
+      ((result['choices'] as List).last as Map)['outcomes'] = [
+        for (final Map<String, double> impacts in luck)
+          {
+            'consequences': {
+              'moralImpactTemplates': [
+                for (final MapEntry(key: axis, value: weight)
+                    in impacts.entries)
+                  {'axis': axis, 'weight': weight},
+              ],
+            },
+          },
+      ];
+      return result;
+    }
+
     final List<String> problems = _buildValidator().findShippedProblems([
+      withLuck('fun_by_luck', [
+        {'courage': 1, 'wisdom': 1, 'fun': 2},
+        {'wisdom': 1, 'courage': 1, 'fun': -1},
+        {'courage': 1, 'wisdom': 1},
+      ]),
+      withLuck('subject_by_luck', [
+        {'courage': 1, 'wisdom': 1},
+        {'courage': 1, 'humility': 1},
+      ]),
+      withLuck('size_by_luck', [
+        {'courage': 1},
+        {'courage': 2},
+      ]),
       event('fine', choices: 3, cast: elder('mother', 90)),
       event('friend', cast: elder('friend')),
       deathbed,
@@ -141,6 +171,8 @@ void main() {
       'one_choice',
       'four_choices',
       'no_subject',
+      'subject_by_luck',
+      'size_by_luck',
       'old_mother',
       'old_father',
       'old_grandparent',

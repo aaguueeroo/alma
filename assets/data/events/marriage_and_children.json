@@ -60,8 +60,7 @@
             "logMessage": "You and {spouse} tried for two years to have a child, and no child came.",
             "consequences": {
               "hiddenMetricChanges": {
-                "courage": 0.1,
-                "discipline": 0.1
+                "courage": 0.1
               },
               "healthChange": -5,
               "moneyChange": -400,
@@ -72,11 +71,6 @@
               "moralImpactTemplates": [
                 {
                   "axis": "courage",
-                  "weight": 1.0,
-                  "wasDifficult": true
-                },
-                {
-                  "axis": "discipline",
                   "weight": 1.0,
                   "wasDifficult": true
                 }
@@ -186,7 +180,8 @@
             "consequences": {
               "hiddenMetricChanges": {
                 "discipline": 0.1,
-                "courage": -0.1
+                "curiosity": 0.05,
+                "integrity": 0.05
               },
               "relationshipChanges": {
                 "spouse": -10
@@ -197,8 +192,8 @@
                   "weight": 1.0
                 },
                 {
-                  "axis": "courage",
-                  "weight": -1.0
+                  "axis": "wisdom",
+                  "weight": 1.0
                 }
               ]
             }
@@ -435,11 +430,11 @@
               "unlockEventId": "parent",
               "moralImpactTemplates": [
                 {
-                  "axis": "fun",
+                  "axis": "courage",
                   "weight": 1.0
                 },
                 {
-                  "axis": "courage",
+                  "axis": "fun",
                   "weight": 1.0
                 }
               ]
@@ -451,8 +446,7 @@
             "logMessage": "You and {spouse} were expecting another child, and lost the baby in the tenth week.",
             "consequences": {
               "hiddenMetricChanges": {
-                "courage": 0.1,
-                "compassion": 0.1
+                "courage": 0.1
               },
               "healthChange": -5,
               "relationshipChanges": {
@@ -462,11 +456,6 @@
               "moralImpactTemplates": [
                 {
                   "axis": "courage",
-                  "weight": 1.0,
-                  "wasDifficult": true
-                },
-                {
-                  "axis": "compassion",
                   "weight": 1.0,
                   "wasDifficult": true
                 }
@@ -819,13 +808,13 @@
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "courage",
-                  "weight": 1.0,
+                  "axis": "discipline",
+                  "weight": 2.0,
                   "wasDifficult": true
                 },
                 {
-                  "axis": "discipline",
-                  "weight": 2.0,
+                  "axis": "courage",
+                  "weight": 1.0,
                   "wasDifficult": true
                 }
               ]
@@ -839,7 +828,6 @@
               "hiddenMetricChanges": {
                 "courage": 0.1,
                 "discipline": 0.2,
-                "humility": 0.1,
                 "loyalty": -0.1
               },
               "traitChance": {
@@ -850,17 +838,12 @@
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "courage",
-                  "weight": 1.0,
-                  "wasDifficult": true
-                },
-                {
                   "axis": "discipline",
                   "weight": 2.0,
                   "wasDifficult": true
                 },
                 {
-                  "axis": "humility",
+                  "axis": "courage",
                   "weight": 1.0,
                   "wasDifficult": true
                 }
@@ -1133,24 +1116,21 @@
             "consequences": {
               "hiddenMetricChanges": {
                 "courage": 0.1,
-                "compassion": 0.2,
+                "compassion": 0.1,
                 "loyalty": 0.1
-              },
-              "traitChance": {
-                "kind": 0.1
               },
               "relationshipChanges": {
                 "spouse": 20
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "courage",
+                  "axis": "compassion",
                   "weight": 1.0,
                   "wasDifficult": true
                 },
                 {
-                  "axis": "compassion",
-                  "weight": 2.0,
+                  "axis": "courage",
+                  "weight": 1.0,
                   "wasDifficult": true
                 }
               ]
@@ -1171,12 +1151,12 @@
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "courage",
+                  "axis": "compassion",
                   "weight": 1.0,
                   "wasDifficult": true
                 },
                 {
-                  "axis": "compassion",
+                  "axis": "courage",
                   "weight": 1.0,
                   "wasDifficult": true
                 }
@@ -1321,25 +1301,22 @@
             "logMessage": "You took in {spouse}'s mother for three months, and found her a room in a house with a nurse on your street.",
             "consequences": {
               "hiddenMetricChanges": {
-                "curiosity": 0.1,
-                "integrity": 0.1,
-                "discipline": 0.1
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "compassion": 0.1
               },
               "moneyChange": -400,
-              "traitChance": {
-                "calm": 0.1
-              },
               "relationshipChanges": {
                 "spouse": 10
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "wisdom",
-                  "weight": 2.0,
+                  "axis": "compassion",
+                  "weight": 1.0,
                   "wasDifficult": true
                 },
                 {
-                  "axis": "discipline",
+                  "axis": "wisdom",
                   "weight": 1.0,
                   "wasDifficult": true
                 }
@@ -1352,7 +1329,9 @@
             "logMessage": "You gave {spouse}'s mother three months in your home, and on the last day she had nowhere to go.",
             "consequences": {
               "hiddenMetricChanges": {
-                "compassion": 0.1
+                "compassion": 0.1,
+                "curiosity": 0.05,
+                "integrity": 0.05
               },
               "healthChange": -5,
               "relationshipChanges": {
@@ -1361,6 +1340,11 @@
               "moralImpactTemplates": [
                 {
                   "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
                   "weight": 1.0,
                   "wasDifficult": true
                 }
@@ -1502,8 +1486,7 @@
             "logMessage": "You and {spouse} spent a winter trying to save your marriage on the same sofa, and separated in the spring.",
             "consequences": {
               "hiddenMetricChanges": {
-                "discipline": 0.2,
-                "humility": 0.1
+                "discipline": 0.2
               },
               "healthChange": -5,
               "moneyChange": -400,
@@ -1520,11 +1503,6 @@
                 {
                   "axis": "discipline",
                   "weight": 2.0,
-                  "wasDifficult": true
-                },
-                {
-                  "axis": "humility",
-                  "weight": 1.0,
                   "wasDifficult": true
                 }
               ]
@@ -1609,12 +1587,12 @@
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "fun",
-                  "weight": 2.0
-                },
-                {
                   "axis": "courage",
                   "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
                 }
               ]
             }
@@ -1626,7 +1604,7 @@
             "consequences": {
               "hiddenMetricChanges": {
                 "curiosity": 0.1,
-                "humility": 0.1
+                "courage": 0.1
               },
               "traitChance": {
                 "optimistic": 0.1
@@ -1636,12 +1614,12 @@
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "fun",
-                  "weight": 2.0
+                  "axis": "courage",
+                  "weight": 1.0
                 },
                 {
-                  "axis": "humility",
-                  "weight": 1.0
+                  "axis": "fun",
+                  "weight": 2.0
                 }
               ]
             }
@@ -1950,8 +1928,7 @@
             "consequences": {
               "hiddenMetricChanges": {
                 "courage": 0.1,
-                "curiosity": 0.05,
-                "integrity": 0.05
+                "humility": 0.1
               },
               "healthChange": -5,
               "moralImpactTemplates": [
@@ -1961,7 +1938,7 @@
                   "wasDifficult": true
                 },
                 {
-                  "axis": "wisdom",
+                  "axis": "humility",
                   "weight": 1.0,
                   "wasDifficult": true
                 }
@@ -2773,12 +2750,12 @@
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "fun",
-                  "weight": 2.0
-                },
-                {
                   "axis": "discipline",
                   "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
                 }
               ]
             }
@@ -2790,7 +2767,6 @@
             "consequences": {
               "hiddenMetricChanges": {
                 "curiosity": 0.05,
-                "humility": 0.1,
                 "discipline": -0.1
               },
               "relationshipChanges": {
@@ -2798,16 +2774,12 @@
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "fun",
-                  "weight": 1.0
-                },
-                {
-                  "axis": "humility",
-                  "weight": 1.0
-                },
-                {
                   "axis": "discipline",
                   "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
                 }
               ]
             }
@@ -2904,8 +2876,8 @@
             "consequences": {
               "hiddenMetricChanges": {
                 "courage": 0.2,
-                "discipline": 0.1,
-                "loyalty": -0.1
+                "loyalty": -0.1,
+                "humility": 0.1
               },
               "traitChance": {
                 "brave": 0.1
@@ -2920,7 +2892,7 @@
                   "wasDifficult": true
                 },
                 {
-                  "axis": "discipline",
+                  "axis": "humility",
                   "weight": 1.0,
                   "wasDifficult": true
                 }
@@ -3552,12 +3524,12 @@
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "fun",
-                  "weight": 2.0
-                },
-                {
                   "axis": "courage",
                   "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
                 }
               ]
             }
@@ -3569,8 +3541,7 @@
             "consequences": {
               "hiddenMetricChanges": {
                 "curiosity": 0.05,
-                "courage": 0.1,
-                "humility": 0.1
+                "courage": 0.1
               },
               "healthChange": -5,
               "relationshipChanges": {
@@ -3578,15 +3549,11 @@
               },
               "moralImpactTemplates": [
                 {
-                  "axis": "fun",
-                  "weight": 1.0
-                },
-                {
                   "axis": "courage",
                   "weight": 1.0
                 },
                 {
-                  "axis": "humility",
+                  "axis": "fun",
                   "weight": 1.0
                 }
               ]

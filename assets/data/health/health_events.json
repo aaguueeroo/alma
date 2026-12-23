@@ -322,22 +322,19 @@
             "logMessage": "You hid a severe depression until the night you walked to the emergency room in your slippers.",
             "consequences": {
               "hiddenMetricChanges": {
-                "courage": 0.1,
-                "curiosity": 0.05,
-                "integrity": 0.05
+                "courage": -0.1,
+                "humility": -0.1
               },
               "healthChange": -5,
               "moneyChange": -400,
               "moralImpactTemplates": [
                 {
                   "axis": "courage",
-                  "weight": 1.0,
-                  "wasDifficult": true
+                  "weight": -1.0
                 },
                 {
-                  "axis": "wisdom",
-                  "weight": 1.0,
-                  "wasDifficult": true
+                  "axis": "humility",
+                  "weight": -1.0
                 }
               ]
             }
