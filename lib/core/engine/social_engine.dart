@@ -1,3 +1,4 @@
+import 'package:alma/core/models/education/enrollment.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/work/employment.dart';
 import 'package:alma/core/models/social/life_relationships.dart';
@@ -167,26 +168,22 @@ class SocialEngine {
     return rng.shuffled(eligible).take(_actionsPerYear).toList();
   }
 
-  /// How many times the player did something with people this year. Doing it
-  /// with several people at once counts once.
+  /// How many times the player did something with people this year. A generic
+  /// action, done with several people at once, counts once; any other is done
+  /// with one person at a time and counts for each.
   int countActionsThisYear(LifeState state) {
-    final Set<String> together = {};
-    int alone = 0;
+    int withOnePerson = 0;
     for (final Relationship person in state.knownRelationships) {
       for (final String id in person.usedActionIdsThisYear) {
         final GameAction? action = _socialActionsById[id];
         // Already in the list of the generic ones below.
         if (action != null && action.relationshipTypeIds.isEmpty) continue;
-        if (action?.isGroupAction ?? false) {
-          together.add(id);
-        } else {
-          alone++;
-        }
+        withOnePerson++;
       }
     }
     final int generic =
         state.socialState?.performedGenericActionIdsThisYear.length ?? 0;
-    return alone + together.length + generic;
+    return withOnePerson + generic;
   }
 
   /// Returns [LifeState] and optionally [SocialActionResult] when [targetNpcIds] is non-empty.
@@ -466,13 +463,15 @@ class SocialEngine {
 
   /// Someone new of type [typeId] enters the life. Without [age], one that fits
   /// the type. The player reads that they met, except for family, who were
-  /// always there, and when [announce] is false.
+  /// always there, and when [announce] is false. Someone from work comes from
+  /// the latest job, or from the latest one in [jobIds] if the player has any.
   (LifeState, Relationship) meetPerson(
     LifeState state,
     String typeId,
     SeededRandom rng, {
     int? age,
     bool announce = true,
+    Iterable<String> jobIds = const [],
   }) {
     final String country =
         state.lifeData[kLifeDataCountry] as String? ?? 'default';
@@ -486,7 +485,7 @@ class SocialEngine {
     final Relationship newRel = Relationship(
       npc: _isWorkPeer(typeId)
           ? npc.copyWith(
-              jobId: state.workState?.currentEmployments.lastOrNull?.jobId,
+              jobId: _workplaceAmong(jobIds, state),
             )
           : npc,
       relationshipTypeId: typeId,
@@ -542,7 +541,7 @@ class SocialEngine {
       final bool isFormer =
           getCategoryForTypeId(typeId) == kPeerCategory &&
           (typeId == kClassmateTypeId
-              ? leftSchool || !_isEnrolled(state)
+              ? leftSchool || !_mayShareProgram(person, state)
               : !_sharesWorkplace(person, state));
       if (!isFormer) continue;
       final List<String> actionIds = pickActionIdsForNewType(
@@ -863,6 +862,24 @@ class SocialEngine {
           ? (rel.metAt ?? e.startAge) >= e.startAge
           : e.jobId == jobId,
     );
+  }
+
+  String? _workplaceAmong(Iterable<String> jobIds, LifeState state) {
+    final Iterable<String> current =
+        (state.workState?.currentEmployments ?? const []).map(
+          (Employment e) => e.jobId,
+        );
+    return current.where(jobIds.contains).lastOrNull ?? current.lastOrNull;
+  }
+
+  /// Whether they may be from the player's current program. Only the age at
+  /// which they met tells: the year before the program started can be the turn
+  /// of the year in which the player enrolled, so it is not taken as earlier.
+  bool _mayShareProgram(Relationship rel, LifeState state) {
+    final Enrollment? program = state.educationState?.currentEnrollment;
+    if (program == null || !program.isActive) return false;
+    final int? metAt = rel.metAt;
+    return metAt == null || metAt >= program.startAgeAt(state.age) - 1;
   }
 
   bool _isEnrolled(LifeState state) =>

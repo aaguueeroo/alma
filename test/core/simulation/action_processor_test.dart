@@ -177,7 +177,7 @@ void main() {
       });
 
       test('it counts each thing done once, also after opening the game', () {
-        // 2 at work, a coffee with each friend, a trip and a party with both.
+        // 2 at work, a coffee and a trip with each friend, a party with both.
         const List<String> done = ['coffee', 'trip', 'party'];
         final LifeState state = createTestState().copyWith(
           workState: WorkState(
@@ -203,8 +203,44 @@ void main() {
           ),
           eventChance: 1,
         );
-        expect(eventsWithStudies(kReferenceActionsPerYear - 6), 0);
-        expect(eventsWithStudies(kReferenceActionsPerYear - 7), 400);
+        expect(eventsWithStudies(kReferenceActionsPerYear - 7), 0);
+        expect(eventsWithStudies(kReferenceActionsPerYear - 8), 400);
+      });
+
+      test('it leaves alone the event the turn of the year brought', () {
+        final GameEvent ordinary = buildEvent(id: 'ordinary');
+        String? eventAtTheTurn() => processor
+            .processNextYear(createTestState(), rng)
+            .pendingEvent
+            ?.id;
+        eventEngine.loadEvents([ordinary]);
+        expect(eventAtTheTurn(), 'ordinary');
+        eventEngine.loadEvents([
+          ordinary,
+          buildEvent(
+            id: 'new_year',
+            conditions: const EventTriggerConditions(
+              triggerPhase: EventTriggerPhase.yearEnd,
+            ),
+          ),
+        ]);
+        expect(eventAtTheTurn(), 'new_year');
+      });
+
+      // The turn of the year starts a new count and stops at a death, so only
+      // the engine can be asked about these.
+      test('it brings none past the year\'s limit or after death', () {
+        eventEngine.loadEvents([buildEvent()]);
+        bool bringsOne(LifeState state) =>
+            eventEngine
+                .checkMissedActions(state, rng, actionsDone: 0)
+                .pendingEvent !=
+            null;
+        LifeState after(int events) =>
+            createTestState().copyWith(eventsTriggeredThisYear: events);
+        expect(bringsOne(after(kMaxEventsPerYear - 1)), isTrue);
+        expect(bringsOne(after(kMaxEventsPerYear)), isFalse);
+        expect(bringsOne(after(0).copyWith(isDead: true)), isFalse);
       });
 
       test('the event fits the year that starts', () {

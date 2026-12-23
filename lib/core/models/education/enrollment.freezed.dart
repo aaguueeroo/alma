@@ -209,8 +209,8 @@ return $default(_that.programId,_that.level,_that.programName,_that.yearInProgra
 /// @nodoc
 @JsonSerializable()
 
-class _Enrollment implements Enrollment {
-  const _Enrollment({required this.programId, required this.level, required this.programName, this.yearInProgram = 1, required this.totalYears, this.repeatsInLevel = 0, this.isActive = true, this.branch});
+class _Enrollment extends Enrollment {
+  const _Enrollment({required this.programId, required this.level, required this.programName, this.yearInProgram = 1, required this.totalYears, this.repeatsInLevel = 0, this.isActive = true, this.branch}): super._();
   factory _Enrollment.fromJson(Map<String, dynamic> json) => _$EnrollmentFromJson(json);
 
 @override final  String programId;

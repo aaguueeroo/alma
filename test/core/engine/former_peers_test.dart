@@ -26,16 +26,19 @@ Employment _job(String id, {int startAge = 25}) => Employment(
 LifeState _working(LifeState state, List<Employment> jobs) =>
     state.copyWith(workState: WorkState(currentEmployments: jobs));
 
-LifeState _studying(LifeState state) => state.copyWith(
-  educationState: const EducationState(
-    currentEnrollment: Enrollment(
-      programId: 'uni_law',
-      level: EducationLevel.university,
-      programName: 'Law',
-      totalYears: 4,
-    ),
-  ),
-);
+LifeState _studying(LifeState state, {int year = 1, int repeats = 0}) =>
+    state.copyWith(
+      educationState: EducationState(
+        currentEnrollment: Enrollment(
+          programId: 'uni_law',
+          level: EducationLevel.university,
+          programName: 'Law',
+          totalYears: 4,
+          yearInProgram: year,
+          repeatsInLevel: repeats,
+        ),
+      ),
+    );
 
 void main() {
   final SocialEngine engine = buildSocialEngine();
@@ -90,6 +93,29 @@ void main() {
     expect(typesAfter(_working(state, [_job('cafe', startAge: 30)])), [
       'acquaintance',
       'boss',
+    ]);
+  });
+
+  test('a classmate met before the current school is from an earlier one', () {
+    // In the third year, after repeating one: they started at 20.
+    final LifeState state = _studying(
+      buildLifeState(
+        age: 23,
+        people: [
+          for (final int? metAt in [7, 18, 19, 20, null])
+            buildPerson('Met at $metAt', type: 'classmate', metAt: metAt),
+        ],
+      ),
+      year: 3,
+      repeats: 1,
+    );
+    // At 19 they may have met as the year turned, already in the new school.
+    expect(typesAfter(state), [
+      'acquaintance',
+      'acquaintance',
+      'classmate',
+      'classmate',
+      'classmate',
     ]);
   });
 

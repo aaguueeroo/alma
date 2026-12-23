@@ -34,7 +34,12 @@ class EventCaster {
     for (final MapEntry(key: name, value: slot) in event.cast.entries) {
       Relationship? person = assignment[name];
       if (person == null) {
-        (newState, person) = people.bringForSlot(slot, newState, rng);
+        (newState, person) = people.bringForSlot(
+          slot,
+          newState,
+          rng,
+          jobIds: event.triggerConditions.requiredJobIds ?? const [],
+        );
       }
       cast[name] = person;
     }

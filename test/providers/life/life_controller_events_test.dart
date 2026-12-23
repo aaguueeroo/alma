@@ -5,6 +5,9 @@ import 'package:alma/core/engine/life_engine.dart';
 import 'package:alma/core/engine/seeded_random.dart';
 import 'package:alma/core/engine/time_commitment.dart';
 import 'package:alma/core/models/action.dart';
+import 'package:alma/core/models/education/education_level.dart';
+import 'package:alma/core/models/education/education_state.dart';
+import 'package:alma/core/models/education/enrollment.dart';
 import 'package:alma/core/models/event.dart';
 import 'package:alma/core/models/event_cast_slot.dart';
 import 'package:alma/core/models/event_consequences.dart';
@@ -38,6 +41,25 @@ Future<LifeController> _open(ProviderContainer container, Life life) async {
   await controller.loadLife(life);
   return controller;
 }
+
+String _typeOf(String name, LifeState state) => state.knownRelationships
+    .firstWhere((Relationship r) => r.npc.name == name)
+    .displayTypeId;
+
+EducationState _enrolledIn(
+  String programId,
+  EducationLevel level, {
+  int totalYears = 4,
+  int year = 1,
+}) => EducationState(
+  currentEnrollment: Enrollment(
+    programId: programId,
+    level: level,
+    programName: programId,
+    totalYears: totalYears,
+    yearInProgram: year,
+  ),
+);
 
 Life _lifeWithAna() => buildLife(
   buildLifeState(age: 30, people: [buildPerson('Ana', type: 'fiance')]),
@@ -158,19 +180,89 @@ void main() {
         ),
       ),
     );
-    String typeOfAna(LifeState state) =>
-        state.knownRelationships.single.displayTypeId;
-
     final LifeController controller = await _open(container, employed);
-    expect(typeOfAna(_stateOf(container)), 'boss');
+    expect(_typeOf('Ana', _stateOf(container)), 'boss');
     await controller.quitJob('cafe');
-    expect(typeOfAna(_stateOf(container)), 'acquaintance');
-    expect(typeOfAna(repository.lives[kLifeId]!.state), 'acquaintance');
+    expect(_typeOf('Ana', _stateOf(container)), 'acquaintance');
+    expect(_typeOf('Ana', repository.lives[kLifeId]!.state), 'acquaintance');
 
     // A life saved after leaving the job, before this rule.
     final ProviderContainer other = buildLifeContainer();
     await _open(other, buildLife(jobless));
-    expect(typeOfAna(_stateOf(other)), 'acquaintance');
+    expect(_typeOf('Ana', _stateOf(other)), 'acquaintance');
+  });
+
+  test('a classmate is one only until the player drops out', () async {
+    final FakeLifeRepository repository = FakeLifeRepository();
+    final ProviderContainer container = buildLifeContainer(lives: repository);
+    final LifeState studying = buildLifeState(
+      people: [buildPerson('Ana', type: 'classmate', metAt: 25)],
+    ).copyWith(educationState: _enrolledIn('uni_law', EducationLevel.university));
+    final LifeController controller = await _open(
+      container,
+      buildLife(studying),
+    );
+    expect(_typeOf('Ana', _stateOf(container)), 'classmate');
+    await controller.dropOut();
+    expect(_typeOf('Ana', _stateOf(container)), 'acquaintance');
+    expect(_typeOf('Ana', repository.lives[kLifeId]!.state), 'acquaintance');
+  });
+
+  test('at the turn of the year, the job and the school left take their people', () async {
+    /// The people after a year that ends in the [year]th of three at preschool
+    /// and with [performance] at the only job.
+    Future<(String, String)> bossAndClassmateAfter({
+      required int year,
+      required int performance,
+    }) async {
+      final ProviderContainer container = buildLifeContainer(eventChance: 0);
+      final LifeState state =
+          buildLifeState(
+            age: 5,
+            people: [
+              buildPerson('Boss', type: 'boss', metAt: 5),
+              buildPerson('Classmate', type: 'classmate', metAt: 5),
+            ],
+          ).copyWith(
+            educationState: _enrolledIn(
+              'preschool_general',
+              EducationLevel.preschool,
+              totalYears: 3,
+              year: year,
+            ),
+            workState: WorkState(
+              currentEmployments: [
+                Employment(
+                  jobId: 'job_cashier',
+                  jobName: 'Cashier',
+                  type: JobType.partTime,
+                  startAge: 5,
+                  salary: 1,
+                  performance: performance,
+                ),
+              ],
+            ),
+          );
+      final LifeController controller = await _open(
+        container,
+        buildLife(state),
+      );
+      await controller.progressYear();
+      final LifeState after = _stateOf(container);
+      expect(after.age, 6);
+      // Still at school, in the same one or already in the next.
+      expect(after.educationState?.currentEnrollment, isNotNull);
+      return (_typeOf('Boss', after), _typeOf('Classmate', after));
+    }
+
+    expect(
+      await bossAndClassmateAfter(year: 3, performance: 0),
+      ('acquaintance', 'acquaintance'),
+    );
+    expect(
+      await bossAndClassmateAfter(year: 2, performance: 100),
+      ('boss', 'classmate'),
+    );
   });
 
   test('nothing else happens while an event waits', () async {

@@ -19,6 +19,7 @@ import 'package:alma/core/models/work/job_type.dart';
 import 'package:alma/core/models/work/work_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/asset_files.dart';
 import '../../helpers/event_fixtures.dart';
 import '../../helpers/social_engine_fixture.dart';
 
@@ -264,6 +265,46 @@ void main() {
       expect(nextYear.pendingEvent!.description, '$name walks.');
     },
   );
+
+  test('someone from work comes from the job the event is about', () {
+    final GameEvent shipped = readEventContent().life.firstWhere(
+      (GameEvent e) => e.id == 'credit_sharing',
+    );
+    final GameEvent creditSharing = shipped.copyWith(
+      triggerConditions: shipped.triggerConditions.copyWith(baseChance: 1),
+    );
+    final GameEvent hiring = buildEvent(
+      conditions: creditSharing.triggerConditions,
+      consequences: const EventConsequences(
+        newPeople: {'x': EventNewPerson(relationshipTypeId: 'boss')},
+      ),
+    );
+    LifeState working(List<String> jobIds) => buildLifeState(age: 30).copyWith(
+      workState: WorkState(
+        currentEmployments: [
+          for (final String id in jobIds)
+            Employment(
+              jobId: id,
+              jobName: id,
+              type: JobType.partTime,
+              startAge: 25,
+              salary: 1,
+            ),
+        ],
+      ),
+    );
+    const String office = 'job_office_assistant';
+    const String bar = 'job_bartender';
+    String? jobOfWhoComes(GameEvent event, LifeState state) =>
+        _trigger(event, state).knownRelationships.single.npc.jobId;
+
+    expect(jobOfWhoComes(creditSharing, working([office, bar])), office);
+    expect(jobOfWhoComes(_eventBringing('boss'), working([office, bar])), bar);
+    final LifeState hired = _engine
+        .resolveEvent(working([office, bar]), hiring, 0, SeededRandom(1))
+        .$1;
+    expect(hired.knownRelationships.single.npc.jobId, office);
+  });
 
   test('people are called by first name and by what they are now', () {
     Relationship person(String type, Gender gender) {

@@ -58,17 +58,20 @@ class EventPeople {
   }
 
   /// Someone new for a slot nobody fits. Only for a slot that [canAppear].
+  /// [jobIds] are the jobs the event is about, if any.
   (LifeState, Relationship) bringForSlot(
     EventCastSlot slot,
     LifeState state,
-    SeededRandom rng,
-  ) {
+    SeededRandom rng, {
+    Iterable<String> jobIds = const [],
+  }) {
     final AgeRange ages = _agesFor(slot, state)!;
     return socialEngine.meetPerson(
       state,
       slot.relationshipTypeIds.first,
       rng,
       age: ages.min + rng.nextInt(ages.max - ages.min + 1),
+      jobIds: jobIds,
     );
   }
 
@@ -82,17 +85,20 @@ class EventPeople {
   }
 
   /// Someone new who comes with an outcome. The outcome's own log line tells
-  /// how they came, so there is no other.
+  /// how they came, so there is no other. [jobIds] are the jobs the event is
+  /// about, if any.
   (LifeState, Relationship) bringForOutcome(
     EventNewPerson person,
     LifeState state,
-    SeededRandom rng,
-  ) => socialEngine.meetPerson(
+    SeededRandom rng, {
+    Iterable<String> jobIds = const [],
+  }) => socialEngine.meetPerson(
     state,
     person.relationshipTypeId,
     rng,
     age: person.age,
     announce: false,
+    jobIds: jobIds,
   );
 
   EventCastMember describe(Relationship person) {

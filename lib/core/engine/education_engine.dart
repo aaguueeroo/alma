@@ -126,8 +126,7 @@ class EducationEngine {
       finalGrade: performance,
       graduated: true,
       yearsSpent: enrollment.yearInProgram + enrollment.repeatsInLevel,
-      startAge:
-          state.age - enrollment.yearInProgram - enrollment.repeatsInLevel + 1,
+      startAge: enrollment.startAgeAt(state.age),
       endAge: state.age,
       branch: enrollment.branch,
     );
@@ -208,8 +207,7 @@ class EducationEngine {
       finalGrade: performance,
       graduated: false,
       yearsSpent: enrollment.yearInProgram + enrollment.repeatsInLevel,
-      startAge:
-          state.age - enrollment.yearInProgram - enrollment.repeatsInLevel + 1,
+      startAge: enrollment.startAgeAt(state.age),
       endAge: state.age,
       branch: enrollment.branch,
       isDropOut: false,
@@ -518,8 +516,7 @@ class EducationEngine {
       finalGrade: performance,
       graduated: false,
       yearsSpent: enrollment.yearInProgram + enrollment.repeatsInLevel,
-      startAge:
-          state.age - enrollment.yearInProgram - enrollment.repeatsInLevel + 1,
+      startAge: enrollment.startAgeAt(state.age),
       endAge: state.age,
       branch: enrollment.branch,
       isDropOut: true,

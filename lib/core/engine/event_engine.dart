@@ -183,6 +183,7 @@ class EventEngine {
         person,
         newState,
         momentRng,
+        jobIds: event.triggerConditions.requiredJobIds ?? const [],
       );
       newPeople[slot] = relationship;
     }

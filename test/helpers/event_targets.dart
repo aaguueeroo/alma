@@ -104,8 +104,10 @@ List<EventTarget> checkTargets(
   ];
 }
 
-/// However much the player does, a life gets a similar number of events. One who
-/// hardly does anything meets fewer people, so fewer events fit.
+/// However much the player does, a life gets a similar number of events. Few
+/// lives of the quiet player reach 80, too few to measure the share of them
+/// inside a range, so their average has a floor instead. The real one is about
+/// 39: a lower one means that the year stopped making up for the missing actions.
 Iterable<EventTarget> _amountTargets(
   String style,
   List<LifeRecord> lives,
@@ -115,9 +117,9 @@ Iterable<EventTarget> _amountTargets(
       .map((LifeRecord l) => l.events.length);
   if (style == kQuiet) {
     yield EventTarget.atLeast(
-      '$style: events in the lives reaching 80, at least 25',
+      '$style: events in the lives reaching 80, at least 33',
       average(counts),
-      25,
+      33,
     );
   } else {
     yield EventTarget.atLeast(
