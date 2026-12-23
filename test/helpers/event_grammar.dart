@@ -4,9 +4,13 @@ class EventGrammar {
 
   /// Words between a pronoun and its verb that change nothing.
   static const Set<String> _adverbs = {
-    'also', 'already', 'always', 'even', 'ever', 'just', 'never', 'now', //
-    'often', 'once', 'only', 'perhaps', 'sometimes', 'still', 'then', 'usually',
+    'again', 'all', 'almost', 'already', 'also', 'always', 'both', 'each', //
+    'even', 'ever', 'just', 'never', 'not', 'now', 'often', 'once', 'perhaps',
+    'sometimes', 'soon', 'still', 'then', 'too',
   };
+
+  static bool _isAdverb(String word) =>
+      _adverbs.contains(word) || word.endsWith('ly');
 
   /// Words in -s that are not verbs.
   static const Set<String> _notVerbs = {
@@ -16,6 +20,12 @@ class EventGrammar {
 
   static final RegExp _afterSubject = RegExp(
     r"\{\w+?_subject\}(['’]s\b|(?:\s+[\w'’]+)*)",
+  );
+
+  /// "Is they right?"
+  static final RegExp _beforeSubject = RegExp(
+    r"\b(?:is|was|has|does)(?:n['’]t)?\s+\{\w+?_subject\}",
+    caseSensitive: false,
   );
 
   static final RegExp _afterQuestion = RegExp(
@@ -30,13 +40,16 @@ class EventGrammar {
 
   /// "They needs": the pronoun can be "they", which takes another verb form.
   static Iterable<String> _changesWithThey(String text) sync* {
+    for (final RegExpMatch match in _beforeSubject.allMatches(text)) {
+      yield '"${match.group(0)}" breaks when it is "they"';
+    }
     for (final RegExpMatch match in _afterSubject.allMatches(text)) {
       final String rest = match.group(1)!.trim().replaceAll('’', "'");
       final String verb = rest.startsWith("'")
           ? rest
           : rest
                     .split(RegExp(r'\s+'))
-                    .where((String word) => !_adverbs.contains(word))
+                    .where((String word) => !_isAdverb(word))
                     .firstOrNull ??
                 '';
       final bool isSingular =

@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:alma/app/constants/game_constants.dart';
 import 'package:alma/core/models/npc.dart';
 import 'package:alma/core/models/name_repository.dart';
 import 'package:alma/core/models/enums/npc_role.dart';
@@ -113,18 +114,28 @@ class NpcFactory {
     return rng.pickRandom(names);
   }
 
+  /// People the player knows from work, who are old enough to work.
+  static const Set<String> workTypeIds = {'colleague', 'boss', 'work_spouse'};
+
   /// An age that fits what a person is to a player of [playerAge].
   static int generateAge(SeededRandom rng, String typeId, int playerAge) {
     final (int youngest, int years) = _ageOffsets(typeId);
-    return max(0, playerAge + youngest + rng.nextInt(years));
+    return max(_minAge(typeId), playerAge + youngest + rng.nextInt(years));
   }
 
   /// The ages [generateAge] picks from.
   static AgeRange ageRange(String typeId, int playerAge) {
     final (int youngest, int years) = _ageOffsets(typeId);
-    final int min = playerAge + youngest;
-    return (min: max(0, min), max: max(0, min + years - 1));
+    final int minAge = _minAge(typeId);
+    final int youngestAge = playerAge + youngest;
+    return (
+      min: max(minAge, youngestAge),
+      max: max(minAge, youngestAge + years - 1),
+    );
   }
+
+  static int _minAge(String typeId) =>
+      workTypeIds.contains(typeId) ? kMinWorkingAge : 0;
 
   /// The youngest a person can be compared with the player, and how many years
   /// there are to choose from.
@@ -137,7 +148,7 @@ class NpcFactory {
     'uncle_aunt' => (15, 20),
     'cousin' => (-5, 10),
     'classmate' => (-2, 4),
-    'colleague' || 'boss' || 'work_spouse' => (-5, 20),
+    _ when workTypeIds.contains(typeId) => (-5, 20),
     _ => (-8, 16),
   };
 

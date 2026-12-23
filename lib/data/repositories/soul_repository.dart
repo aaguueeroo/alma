@@ -42,6 +42,11 @@ class SoulRepository {
     await database.updateSoul(_soulToCompanion(soul));
   }
 
+  /// Runs [writes], of any repository of the same database, so that either all
+  /// of them are saved or none is.
+  Future<void> saveTogether(Future<void> Function() writes) =>
+      database.transaction(writes);
+
   Future<void> deleteSoul(String id) async {
     await database.deleteLifesBySoulId(id);
     await database.deleteSoul(id);

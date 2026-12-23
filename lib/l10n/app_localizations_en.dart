@@ -341,6 +341,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Select a program you wish to enroll in.';
 
   @override
+  String studyNotEnoughTime(int days) {
+    return 'Not enough time left this year: studying takes $days days.';
+  }
+
+  @override
+  String get decideNextYear => 'Decide next year';
+
+  @override
   String get noProgramsAvailable => 'No programs available to enroll in.';
 
   @override

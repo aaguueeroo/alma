@@ -17,8 +17,8 @@ During a life, events interrupt the player with a concrete scene and two or thre
 - **After an action** (education, work, social and everyday actions; health actions don't look for events): there is a fixed chance (`kBaseEventChance`) that the game looks for an event. **At the turn of the year:** the game always looks, among the year-end events only.
 - **One at a time:** while an event waits for the player's choice, no other event is looked for and the year can't turn. An event that was waiting when the game closed is shown again when the life is opened.
 - **At most 3 events a year,** and each event happens **once per life**.
-- **Which one:** among the events that are true for this life (see below), follow-ups that are due go first; then all the others. At the turn of the year the health events are rolled before everything else, so their yearly chance is exactly what their file says. Inside each group the order is shuffled with the life's seeded random, and each event is rolled with its own `baseChance` (times the trait and health modifiers). The first that succeeds is the event. Same seed and same choices give the same life.
-- **Pacing targets** with the shipped content, measured over 200 seeded lives of 80 years: a life gets 30 to 55 events; every decade from the 0s to the 70s gets at least 2 on average; two lives share at most 70% of their events.
+- **Which one:** among the events that are true for this life (see below), follow-ups that are due go first; then all the others. At the turn of the year the health events are rolled before everything else, so their yearly chance is exactly what their file says (the limit of 3 events a year still applies). Inside each group the order is shuffled with the life's seeded random, and each event is rolled with its own `baseChance` (times the trait and health modifiers). The first that succeeds is the event. Same seed and same choices give the same life.
+- **Pacing targets** with the shipped content, measured over 200 seeded lives: a life that reaches 80 gets 30 to 55 events; every decade from the 0s to the 70s gets at least 2 on average, counting only the lives that lived through it; two lives share at most 70% of their events.
 
 ### True for this life
 
@@ -29,13 +29,14 @@ An event is only eligible when everything it says is true:
 - `requiresEnrollment`: the player is enrolled in a program; `requiredProgramIds`: one of these programs;
 - `requiredSection` with `minSectionPerformance`: that section's performance is at least that value;
 - `triggerAfterActionIds`: only right after one of these actions;
-- `forbiddenRelationshipTypeIds`: the player has nobody alive of these types ("you are single", "you have no children yet");
+- `forbiddenRelationshipTypeIds`: the player has nobody of these types who is alive and still in their life ("you are single", "you have no children yet");
 - its **cast** can be filled (next section);
-- `requiredUnlockEventId`: an earlier choice unlocked it, and at least `minYearsAfterUnlock` years have passed (default 1: never in the same year). Unlocking an event that is already waiting changes nothing: the first unlock, with its people, stands.
+- `requiredUnlockEventId`: an earlier choice unlocked it, and at least `minYearsAfterUnlock` years have passed (default 1: never in the same year). Unlocking the same key again starts it again: the follow-ups that haven't happened yet count their years from the new unlock and remember its people.
 
 ### The cast: real people of this life
 
-- An event can declare a **cast**: named slots, each filled with a living person the player still has a relationship with, chosen by relationship type (`relationshipTypeIds`, any of them) and, optionally, by how close they are (`minValue`, `maxValue` of the relationship), by whether they live with the player (`cohabiting`: true or false) and by the person's own age (`minAge`, `maxAge`; a person whose age is unknown doesn't fill a slot with an age limit). With several candidates, the pick is seeded.
+- An event can declare a **cast**: named slots, each filled with a living person the player still has a relationship with, chosen by relationship type (`relationshipTypeIds`, any of them) and, optionally, by how close they are (`minValue`, `maxValue` of the relationship), by whether they live with the player (`cohabiting`: true or false, for partners only) and by the person's own age (`minAge`, `maxAge`; a person whose age is unknown doesn't fill a slot with an age limit). With several candidates, the pick is seeded.
+- **Living together** is only what an event has set (`cohabitingChanges`): when a life starts nobody counts as living with the player, not even the parents. So the `cohabiting` condition is only for partner slots (situationship, boyfriend_girlfriend, fiance, spouse, ex), and the content test rejects it anywhere else.
 - **Everyone has an age.** The people a life starts with get one at birth, by what they are to the player; people met later get one when they are met. Ages advance with the years.
 - If a slot can't be filled, the event doesn't appear, unless the slot can bring someone new (`createIfMissing`, below).
 - Texts use the slot's name as a placeholder: `{friend}` is the person's first name (never the alias "Mother" or "Older Brother"), `{friend_role}` what they are to the player, by relationship type and gender ("sister", "grandfather", "husband", "girlfriend", "best friend", "boss"; the words live in `relationship_types.json`), `{friend_subject}` he / she / they, `{friend_object}` him / her / them, `{friend_possessive}` his / her / their. A pronoun that starts a sentence is capitalized. The player sees the final text in the event, in the result and in the log.
@@ -63,7 +64,7 @@ An event is only eligible when everything it says is true:
 ### Content files
 
 - Events live in `assets/data/events/`, one JSON file per theme; every `.json` file in that folder is loaded. Health events stay in `assets/data/health/health_events.json` and are logged under Health.
-- Two events with the same id, a follow-up nobody unlocks, an unlock that leads nowhere, a placeholder without a cast slot, or an unknown job, program or relationship type make the content test fail.
+- Two events with the same id, a follow-up nobody unlocks, an unlock that leads nowhere, a circle of follow-ups that nothing outside it opens, a placeholder without a cast slot, or an unknown job, program or relationship type make the content test fail.
 - Lives saved before this format keep loading.
 
 ### Format
@@ -76,7 +77,7 @@ An event is only eligible when everything it says is true:
   "cast": {
     "friend": { "relationshipTypeIds": ["friend", "best_friend"], "minValue": 20, "minAge": 18 },
     "cousin": { "relationshipTypeIds": ["cousin"], "createIfMissing": true },
-    "flatmate": { "relationshipTypeIds": ["friend"], "cohabiting": true }
+    "partner": { "relationshipTypeIds": ["boyfriend_girlfriend"], "cohabiting": true }
   },
   "triggerConditions": {
     "minAge": 20, "maxAge": 45, "baseChance": 0.2,
@@ -121,7 +122,7 @@ The texts are the event files themselves. Rules for every event:
 - **Log line:** one sentence, past tense, that can be read years later without the event and still says what happened ("You gave your coat to a man sleeping in a doorway."). Never "something in you shifted".
 - **Tone:** quiet and serious for moral moments, light humour for everyday and childhood moments.
 - **People:** your mother and father are "your mother", "your father". Other family goes by the role word and the name: "your {sibling_role} {sibling}", "your {grandparent_role}". Friends, partners, colleagues and bosses go by name. No invented proper names, place names or currencies.
-- **"They":** a person's pronoun can be "they", so no present-tense verb right after `{slot_subject}` ("{friend_subject} needs" becomes "They needs"). Use the name, or the past tense.
+- **"They":** a person's pronoun can be "they", so no present-tense verb after `{slot_subject}`, with or without an adverb in between ("{friend_subject} needs" becomes "They needs", "{friend_subject} really needs" too), and no "is", "was", "has" or "does" right before it ("Is {friend_subject} right?"). Use the name, or the past tense.
 - **After a quotation:** no pronoun or role word right after a quotation that ends in ?, ! or … (`"Are you coming?" {friend_subject} asked.` is shown as "She asked."). Use the name: `"Are you coming?" {friend} asked.` And no role word right after an opening quote in the middle of a sentence.
 - **Age:** the scene fits every age between `minAge` and `maxAge`, the player's and each cast member's. Nobody dies of old age yet, so a slot for a parent, a grandparent, an uncle or an aunt has a `maxAge` of 90 at most: the scene needs them alive.
 

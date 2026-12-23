@@ -213,8 +213,10 @@ class SoulController extends StateNotifier<SoulState> {
     final Soul updatedSoul = soulEvaluator.applySoulProgress(soul, summary);
     // Before any wait, so that a second call finds the life already evaluated.
     state = state.copyWith(currentSoul: updatedSoul);
-    await lifeRepository.saveLife(completedLife);
-    await soulRepository.updateSoul(updatedSoul);
+    await soulRepository.saveTogether(() async {
+      await lifeRepository.saveLife(completedLife);
+      await soulRepository.updateSoul(updatedSoul);
+    });
     return (completedLife, updatedSoul);
   }
 
@@ -236,13 +238,20 @@ class SoulController extends StateNotifier<SoulState> {
     }
   }
 
-  /// Clears currentLifeId from the current soul if the life is complete or missing.
+  /// Frees the current soul from a life that is complete or missing. A complete
+  /// life that is still the soul's current one was never counted, because older
+  /// versions saved the two apart: it counts now.
   Future<void> clearCurrentLifeIfStale(String lifeId) async {
     final Soul? soul = state.currentSoul;
     if (soul == null || soul.currentLifeId != lifeId) return;
     final Life? life = await lifeRepository.getLifeById(lifeId);
     if (life != null && !life.isComplete) return;
-    final Soul updated = soul.copyWith(currentLifeId: null);
+    final Soul updated = life == null
+        ? soul.copyWith(currentLifeId: null)
+        : soulEvaluator.applySoulProgress(
+            soul,
+            life.summary ?? soulEvaluator.generateLifeSummary(life.state),
+          );
     await soulRepository.updateSoul(updated);
     state = state.copyWith(currentSoul: updated);
   }

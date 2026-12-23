@@ -153,6 +153,13 @@
   "dropOut": "Drop out",
   "enrollDialogTitle": "Enroll in a program",
   "enrollDialogDescription": "Select a program you wish to enroll in.",
+  "studyNotEnoughTime": "Not enough time left this year: studying takes {days} days.",
+  "@studyNotEnoughTime": {
+    "placeholders": {
+      "days": {"type": "int"}
+    }
+  },
+  "decideNextYear": "Decide next year",
   "noProgramsAvailable": "No programs available to enroll in.",
   "educationLevelPreschool": "Preschool",
   "educationLevelMiddleSchool": "Middle School",

@@ -335,7 +335,8 @@ $EventTriggerConditionsCopyWith<$Res> get triggerConditions {
 /// @nodoc
 mixin _$EventTriggerConditions {
 
- int get minAge; int get maxAge; List<TraitType> get requiredTraits; List<TraitType> get forbiddenTraits; int get minHealth; double get baseChance; SectionType? get requiredSection; int? get minSectionPerformance; EventTriggerPhase? get triggerPhase; List<String>? get triggerAfterActionIds; bool get requiresEmployment; List<String>? get requiredJobIds; bool get requiresEnrollment; List<String>? get requiredProgramIds; String? get requiredUnlockEventId; int get minYearsAfterUnlock;/// The player has nobody alive who is one of these to them now.
+ int get minAge; int get maxAge; List<TraitType> get requiredTraits; List<TraitType> get forbiddenTraits; int get minHealth; double get baseChance; SectionType? get requiredSection; int? get minSectionPerformance; EventTriggerPhase? get triggerPhase; List<String>? get triggerAfterActionIds; bool get requiresEmployment; List<String>? get requiredJobIds; bool get requiresEnrollment; List<String>? get requiredProgramIds; String? get requiredUnlockEventId; int get minYearsAfterUnlock;/// The player has nobody of these types who is alive and still in their
+/// life.
  List<String> get forbiddenRelationshipTypeIds;
 /// Create a copy of EventTriggerConditions
 /// with the given fields replaced by the non-null parameter values.
@@ -595,9 +596,11 @@ class _EventTriggerConditions implements EventTriggerConditions {
 
 @override final  String? requiredUnlockEventId;
 @override@JsonKey() final  int minYearsAfterUnlock;
-/// The player has nobody alive who is one of these to them now.
+/// The player has nobody of these types who is alive and still in their
+/// life.
  final  List<String> _forbiddenRelationshipTypeIds;
-/// The player has nobody alive who is one of these to them now.
+/// The player has nobody of these types who is alive and still in their
+/// life.
 @override@JsonKey() List<String> get forbiddenRelationshipTypeIds {
   if (_forbiddenRelationshipTypeIds is EqualUnmodifiableListView) return _forbiddenRelationshipTypeIds;
   // ignore: implicit_dynamic_type

@@ -1,7 +1,12 @@
 import 'dart:convert';
 
+import 'package:alma/core/engine/event_engine.dart';
+import 'package:alma/core/engine/life_engine.dart';
 import 'package:alma/core/engine/seeded_random.dart';
+import 'package:alma/core/engine/time_commitment.dart';
 import 'package:alma/core/models/action.dart';
+import 'package:alma/core/models/event.dart';
+import 'package:alma/core/models/event_cast_slot.dart';
 import 'package:alma/core/models/event_consequences.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/name_repository.dart';
@@ -16,6 +21,7 @@ import '../../helpers/asset_files.dart';
 import '../../helpers/event_fixtures.dart';
 import '../../helpers/fake_repositories.dart';
 import '../../helpers/life_container.dart';
+import '../../helpers/life_simulator.dart';
 
 const String _ana = 'npc_Ana';
 
@@ -61,6 +67,13 @@ void main() {
     expect(asFiancee, hasLength(4));
     await controller.performSocialAction(asFiancee.first, [_ana]);
     if (controller.hasPendingEvent) await controller.resolveEvent(0);
+    // What the player does with several people takes none of her places.
+    final List<GameAction> together = controller.getSocialGenericActions();
+    for (final GameAction action in together.take(2)) {
+      await controller.performSocialAction(action, [_ana]);
+      if (controller.hasPendingEvent) await controller.resolveEvent(0);
+    }
+    expect(controller.getNpcActions(_ana), hasLength(3));
 
     await _live(
       container,
@@ -194,5 +207,84 @@ void main() {
         expect(mother - ageAtBirth[child]!, greaterThanOrEqualTo(16));
       }
     }
+  });
+
+  test('the game knows which events are about health', () async {
+    final ProviderContainer container = buildLifeContainer();
+    final LifeController controller = await _open(container, _lifeWithAna());
+    for (final EventEngine engine in [
+      controller.eventEngine,
+      LifeSimulator().events,
+    ]) {
+      expect(
+        engine
+            .getAllEvents()
+            .map((GameEvent e) => e.id)
+            .where(engine.isHealthEvent),
+        unorderedEquals(readHealthEvents().map((GameEvent e) => e.id)),
+      );
+    }
+  });
+
+  test('the turn of the year does not repeat the luck of an action', () async {
+    final ProviderContainer container = buildLifeContainer(eventChance: 1);
+    final LifeController controller = await _open(container, _lifeWithAna());
+    GameEvent bringing(String type, EventTriggerPhase phase) => buildEvent(
+      id: type,
+      conditions: EventTriggerConditions(triggerPhase: phase),
+      cast: {
+        'x': EventCastSlot(relationshipTypeIds: [type], createIfMissing: true),
+      },
+    );
+    controller.eventEngine.loadEvents([
+      bringing('cousin', EventTriggerPhase.afterAction),
+      bringing('acquaintance', EventTriggerPhase.yearEnd),
+    ]);
+    final LifeEngine engine = controller.lifeEngine;
+    final GameAction action = controller.getNpcActions(_ana).first;
+    final Life start = container.read(lifeControllerProvider).currentLife!;
+    final int nextYearDays = engine
+        .progressYear(start)
+        .state
+        .timeRemaining;
+    final int cost = controller.timeEngine.calculateAdjustedTimeCost(
+      start.state,
+      action,
+    );
+    for (int seed = 0; seed < 300; seed++) {
+      final Life acted = engine.performAction(
+        start.copyWith(
+          seed: seed,
+          state: start.state.copyWith(timeRemaining: nextYearDays + cost),
+        ),
+        action,
+      );
+      expect(acted.state.timeRemaining, nextYearDays);
+      final Life turned = engine.progressYear(engine.resolveEvent(acted, 0).$1);
+      final List<String> ids = [
+        for (final Relationship r in turned.state.knownRelationships)
+          if (r.npc.id != _ana) r.npc.id,
+      ];
+      expect(ids.length, greaterThanOrEqualTo(2));
+      expect(ids.toSet(), hasLength(ids.length), reason: 'seed $seed');
+    }
+  });
+
+  test('a program that takes more days than are left is refused', () async {
+    final FakeLifeRepository repository = FakeLifeRepository();
+    final ProviderContainer container = buildLifeContainer(lives: repository);
+    final LifeController controller = await _open(container, _lifeWithAna());
+    Future<bool> enrollWith(int days) async {
+      final Life life = container.read(lifeControllerProvider).currentLife!;
+      await controller.debugReplaceLife(
+        life.copyWith(state: life.state.copyWith(timeRemaining: days)),
+      );
+      return controller.enrollInProgram(kProgram);
+    }
+
+    expect(await enrollWith(getEducationCommitmentDays() - 1), isFalse);
+    expect(controller.currentEnrollment, isNull);
+    expect(await enrollWith(getEducationCommitmentDays()), isTrue);
+    expect(controller.currentEnrollment, isNotNull);
   });
 }

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:alma/core/models/event.dart';
 import 'package:alma/core/models/event_consequences.dart';
 import 'package:alma/core/models/event_option.dart';
 import 'package:alma/core/models/event_outcome.dart';
 import 'package:alma/providers/debug/debug_controller.dart';
+import 'package:alma/providers/debug/debug_trigger_result.dart';
 import 'package:alma/ui/debug/widgets/debug_action_event_tile.dart';
 
 /// An event with what each choice can lead to, and a button that makes it
@@ -25,19 +27,31 @@ class DebugEventTile extends ConsumerWidget {
   }
 
   Future<void> _trigger(BuildContext context, WidgetRef ref) async {
-    final bool happened = await ref
+    final DebugTriggerResult result = await ref
         .read(debugControllerProvider)
         .debugTriggerEvent(event);
-    if (happened || !context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          'The life has ended, or nobody can fill the cast: '
-          '${event.cast.keys.join(', ')}',
-        ),
-      ),
-    );
+    if (!context.mounted) return;
+    final String? message = switch (result) {
+      // The life screen shows the event by itself.
+      DebugTriggerResult.triggered when _isLifeOpen(context) => null,
+      DebugTriggerResult.triggered => 'The event is waiting in the life',
+      DebugTriggerResult.anotherIsWaiting =>
+        'An event is already waiting: open the life to answer it',
+      DebugTriggerResult.impossible =>
+        'The life has ended, or nobody can fill the cast: '
+            '${event.cast.keys.join(', ')}',
+    };
+    if (message == null) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
+
+  bool _isLifeOpen(BuildContext context) => GoRouter.of(context)
+      .routerDelegate
+      .currentConfiguration
+      .matches
+      .any((RouteMatchBase match) => match.matchedLocation == '/life');
 
   String _choiceSummary(EventOption choice) {
     final String outcomes = choice.outcomes

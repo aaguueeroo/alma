@@ -50,7 +50,8 @@ sealed class EventTriggerConditions with _$EventTriggerConditions {
     String? requiredUnlockEventId,
     @Default(1) int minYearsAfterUnlock,
 
-    /// The player has nobody alive who is one of these to them now.
+    /// The player has nobody of these types who is alive and still in their
+    /// life.
     @Default([]) List<String> forbiddenRelationshipTypeIds,
   }) = _EventTriggerConditions;
 

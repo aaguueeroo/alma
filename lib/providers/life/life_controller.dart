@@ -319,16 +319,17 @@ class LifeController extends StateNotifier<LifeControllerState> {
     }
   }
 
-  Future<void> performAction(
+  /// False when the action was not possible.
+  Future<bool> performAction(
     GameAction action, {
     String? workJobContext,
   }) async {
-    if (!_canAct) return;
+    if (!_canAct) return false;
     if (action.category == ActionCategory.work && isWorkBlockedByHealth) {
-      return;
+      return false;
     }
     if (action.category == ActionCategory.education && isStudyBlockedByHealth) {
-      return;
+      return false;
     }
     try {
       final Life updatedLife = lifeEngine.performAction(
@@ -338,9 +339,11 @@ class LifeController extends StateNotifier<LifeControllerState> {
       );
       await lifeRepository.saveLife(updatedLife);
       state = state.copyWith(currentLife: updatedLife);
+      return true;
     } catch (e, stackTrace) {
       ErrorLogger.logError(e, stackTrace, 'performAction');
       state = state.copyWith(error: e.toString());
+      return false;
     }
   }
 
@@ -374,23 +377,27 @@ class LifeController extends StateNotifier<LifeControllerState> {
     }
   }
 
-  Future<void> enrollInProgram(
+  /// False when it could not be done: this year hasn't enough days left.
+  Future<bool> enrollInProgram(
     EducationProgram program, {
     int? initialPerformance,
   }) async {
-    if (state.currentLife == null) return;
+    if (state.currentLife == null) return false;
     try {
       final LifeState newState = educationEngine.enrollInProgram(
         state.currentLife!.state,
         program,
         initialPerformance: initialPerformance,
       );
+      if (newState == state.currentLife!.state) return false;
       final Life updatedLife = state.currentLife!.copyWith(state: newState);
       await lifeRepository.saveLife(updatedLife);
       state = state.copyWith(currentLife: updatedLife);
+      return true;
     } catch (e) {
       print('Error enrolling in program: $e');
       state = state.copyWith(error: e.toString());
+      return false;
     }
   }
 

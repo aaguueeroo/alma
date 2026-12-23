@@ -1,4 +1,6 @@
 import 'package:alma/app/constants/time_constants.dart';
+import 'package:alma/core/models/education/education_level.dart';
+import 'package:alma/core/models/education/education_program.dart';
 import 'package:alma/core/models/enums/gender.dart';
 import 'package:alma/core/models/enums/npc_role.dart';
 import 'package:alma/core/models/event.dart';
@@ -55,6 +57,13 @@ Relationship buildPerson(
     metAt: metAt,
   );
 }
+
+const EducationProgram kProgram = EducationProgram(
+  id: 'program',
+  level: EducationLevel.university,
+  name: 'Law',
+  description: 'Four years of law.',
+);
 
 const EventCastSlot kFriendSlot = EventCastSlot(
   relationshipTypeIds: ['friend', 'best_friend'],

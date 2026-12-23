@@ -11,7 +11,7 @@ import 'package:alma/providers/game/game_state_provider.dart';
 import 'package:alma/ui/shared/back_button_leading.dart';
 import 'package:alma/ui/debug/widgets/debug_section_header.dart';
 import 'package:alma/ui/debug/widgets/debug_multiplier_tile.dart';
-import 'package:alma/ui/debug/widgets/debug_action_event_tile.dart';
+import 'package:alma/ui/debug/widgets/debug_action_tile.dart';
 import 'package:alma/ui/debug/widgets/debug_event_tile.dart';
 import 'package:alma/ui/debug/widgets/debug_editable_value_tile.dart';
 
@@ -148,15 +148,14 @@ class _WorkDebugScreenState extends ConsumerState<WorkDebugScreen> {
           const DebugSectionHeader(title: 'Work Actions'),
           ...workActions.map((action) {
             final effects = _actionEffectsSummary(action);
-            return DebugActionEventTile(
-              title: action.name,
-              description: action.description,
+            return DebugActionTile(
+              action: action,
               effectsSummary: effects,
-              onTrigger: () {
+              onPerform: () {
                 final jobId = employments.isNotEmpty
                     ? employments.first.jobId
                     : null;
-                debugController.debugPerformAction(
+                return debugController.debugPerformAction(
                   action,
                   workJobContext: jobId,
                 );

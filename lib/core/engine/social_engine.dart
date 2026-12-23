@@ -99,14 +99,17 @@ class SocialEngine {
   }
 
   /// The year's actions of someone who has just become a [typeId]: the ones
-  /// already used, and new ones up to the year's limit.
+  /// already used, and new ones up to the year's limit. Group actions are the
+  /// player's, so they take no place among them.
   List<String> pickActionIdsForNewType(
     Relationship relationship,
     String typeId,
     LifeState state,
     SeededRandom rng,
   ) {
-    final List<String> used = relationship.usedActionIdsThisYear;
+    final List<String> used = relationship.usedActionIdsThisYear
+        .where(relationship.actionIdsThisYear.contains)
+        .toList();
     final Iterable<String> unused = pickYearlyActionIdsForNpc(
       relationship.changedToType(typeId),
       state,

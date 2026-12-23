@@ -2,7 +2,12 @@ import 'dart:async';
 
 import 'package:alma/app/constants/game_constants.dart';
 import 'package:alma/app/router.dart';
+import 'package:alma/core/models/action.dart';
 import 'package:alma/core/models/event.dart';
+import 'package:alma/core/models/soul.dart';
+import 'package:alma/ui/menu/main_menu_screen.dart';
+import 'package:alma/ui/soul/game_over_screen.dart';
+import 'package:alma/ui/soul/nirvana_screen.dart';
 import 'package:alma/providers/game/game_state_provider.dart';
 import 'package:alma/providers/soul/soul_controller.dart';
 import 'package:alma/ui/life/life_summary_screen.dart';
@@ -22,6 +27,7 @@ import 'package:alma/core/models/event_outcome.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/l10n/app_localizations.dart';
 import 'package:alma/providers/debug/debug_controller.dart';
+import 'package:alma/providers/debug/debug_trigger_result.dart';
 import 'package:alma/providers/life/life_controller.dart';
 import 'package:alma/ui/life/life_shell_screen.dart';
 import 'package:flutter/material.dart';
@@ -39,6 +45,7 @@ Future<ProviderContainer> _openLife(
   LifeState Function(LifeState state)? change,
   FakeLifeRepository? lives,
   FakeSoulRepository? souls,
+  Soul? soul,
 }) async {
   await tester.binding.setSurfaceSize(const Size(430, 932));
   addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -46,7 +53,7 @@ Future<ProviderContainer> _openLife(
     lives: lives,
     souls: souls,
   );
-  await container.read(soulRepositoryProvider).updateSoul(buildSoul());
+  await container.read(soulRepositoryProvider).updateSoul(soul ?? buildSoul());
   await container.read(soulControllerProvider.notifier).selectSoul(kSoulId);
   final LifeState state = buildLifeState(
     people: [buildPerson('Leo', gender: Gender.male)],
@@ -57,7 +64,6 @@ Future<ProviderContainer> _openLife(
         .loadLife(buildLife(change?.call(state) ?? state)),
   );
   final GoRouter router = GoRouter(
-    initialLocation: '/soul',
     routes: appRouter.configuration.routes,
   );
   addTearDown(router.dispose);
@@ -71,6 +77,8 @@ Future<ProviderContainer> _openLife(
       ),
     ),
   );
+  await tester.pumpAndSettle();
+  unawaited(router.push('/soul'));
   await tester.pumpAndSettle();
   unawaited(router.push('/life'));
   await tester.pumpAndSettle();
@@ -108,7 +116,7 @@ Future<void> _leaveSummaryOnce(
     await container
         .read(debugControllerProvider)
         .debugTriggerEvent(buildEvent()),
-    isFalse,
+    DebugTriggerResult.impossible,
   );
   await life.progressYear();
   await life.performAction(life.getNpcActions('npc_Leo').first);
@@ -119,9 +127,143 @@ Future<void> _leaveSummaryOnce(
     isNull,
   );
   expectOneLifeSpent();
+
+  await _systemBack(tester);
+  expect(find.byType(MainMenuScreen), findsOneWidget);
+}
+
+/// The Android back button.
+Future<void> _systemBack(WidgetTester tester) async {
+  await tester.binding.handlePopRoute();
+  await tester.pumpAndSettle();
 }
 
 void main() {
+  for (final (String how, Soul soul, Type end) in [
+    ('more lives', buildSoul(), SoulHomeScreen),
+    ('no life left', buildSoul(remainingLives: 1), GameOverScreen),
+    ('every subject passed', buildSoul(isPassed: true), NirvanaScreen),
+  ]) {
+    testWidgets('after a life, with $how, the menu is one step away', (
+      WidgetTester tester,
+    ) async {
+      await _openLife(
+        tester,
+        soul: soul,
+        change: (LifeState s) => s.copyWith(age: kMaxAge - 1),
+      );
+      await tester.tap(find.text('Next Year'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Continue'));
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      expect(find.byType(end), findsOneWidget);
+      expect(
+        find.byType(SoulHomeScreen, skipOffstage: false),
+        findsOneWidget,
+      );
+      if (end == SoulHomeScreen) {
+        await _systemBack(tester);
+      } else {
+        await tester.tap(find.text('Return to Menu'));
+        await tester.pumpAndSettle();
+      }
+      expect(find.byType(MainMenuScreen), findsOneWidget);
+      expect(find.byType(SoulHomeScreen, skipOffstage: false), findsNothing);
+    });
+  }
+
+  testWidgets('an enrollment that does not fit in the year can wait for the '
+      'next one', (WidgetTester tester) async {
+    final ProviderContainer container = await _openLife(
+      tester,
+      change: (LifeState s) => s.copyWith(
+        timeRemaining: 68,
+        educationState: const EducationState(
+          pendingPrompt: EducationPrompt(
+            title: 'Pick a school',
+            description: 'It is time.',
+            availablePrograms: [kProgram],
+          ),
+        ),
+        workState: const WorkState(
+          pendingPrompt: WorkPrompt(
+            type: WorkPromptType.fired,
+            title: 'You were fired',
+            description: 'Clear your desk.',
+          ),
+        ),
+      ),
+    );
+    final LifeController life = container.read(lifeControllerProvider.notifier);
+    container.read(eventEngineProvider).loadEvents([]);
+    expect(
+      find.text('Not enough time left this year: studying takes 87 days.'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Law'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pick a school'), findsOneWidget);
+
+    await tester.tap(find.text('Decide next year'));
+    await tester.pumpAndSettle();
+    expect(find.text('You were fired'), findsOneWidget);
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    await life.performAction(life.getNpcActions('npc_Leo').first);
+    await tester.pumpAndSettle();
+    expect(find.byType(Dialog), findsNothing);
+
+    await life.progressYear();
+    await tester.pumpAndSettle();
+    expect(find.text('Decide next year'), findsNothing);
+    await tester.tap(find.text('Law'));
+    await tester.pumpAndSettle();
+    expect(life.currentEnrollment!.programName, 'Law');
+    expect(find.byType(Dialog), findsNothing);
+  });
+
+  testWidgets('the debug screen says what came of its button', (
+    WidgetTester tester,
+  ) async {
+    final ProviderContainer container = await _openLife(tester);
+    final GoRouter router = GoRouter.of(
+      tester.element(find.byType(LifeShellScreen)),
+    );
+    container.read(eventEngineProvider).loadEvents([buildEvent()]);
+    Future<void> trigger() async {
+      await tester.tap(find.text('Trigger'));
+      await tester.pumpAndSettle();
+    }
+
+    unawaited(router.push('/debug/events'));
+    await tester.pumpAndSettle();
+    await trigger();
+    expect(find.byType(EventDialog), findsOneWidget);
+    expect(find.byType(SnackBar), findsNothing);
+    await tester.tap(find.text('Choose.'));
+    await tester.pumpAndSettle();
+
+    router.go('/debug/events');
+    await tester.pumpAndSettle();
+    await trigger();
+    expect(find.text('The event is waiting in the life'), findsOneWidget);
+    ScaffoldMessenger.of(
+      tester.element(find.text('Trigger')),
+    ).clearSnackBars();
+    await trigger();
+    expect(
+      find.text('An event is already waiting: open the life to answer it'),
+      findsOneWidget,
+    );
+    final DebugController debug = container.read(debugControllerProvider);
+    final LifeController life = container.read(lifeControllerProvider.notifier);
+    final GameAction action = life.getNpcActions('npc_Leo').first;
+    expect(await debug.debugPerformAction(action), isFalse);
+    await life.resolveEvent(0);
+    expect(await debug.debugPerformAction(action), isTrue);
+  });
+
   testWidgets('a debug-triggered event shows its person in the scene, the '
       'result and the log', (WidgetTester tester) async {
     final ProviderContainer container = await _openLife(tester);
@@ -138,7 +280,10 @@ void main() {
         ),
       ],
     );
-    expect(await debug.debugTriggerEvent(event), isTrue);
+    expect(
+      await debug.debugTriggerEvent(event),
+      DebugTriggerResult.triggered,
+    );
     await tester.pumpAndSettle();
     expect(find.text('Leo calls at midnight.'), findsOneWidget);
 
@@ -163,10 +308,10 @@ void main() {
     );
     expect(inHistory, findsOneWidget);
 
-    final bool happenedWithNobody = await debug.debugTriggerEvent(
+    final DebugTriggerResult withNobody = await debug.debugTriggerEvent(
       event.copyWith(cast: {'friend': kFriendSlot.copyWith(minAge: 200)}),
     );
-    expect(happenedWithNobody, isFalse);
+    expect(withNobody, DebugTriggerResult.impossible);
   });
 
   for (final (String how, EventConsequences deadly) in [

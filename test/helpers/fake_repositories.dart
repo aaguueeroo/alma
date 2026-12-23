@@ -9,10 +9,16 @@ import 'package:flutter_test/flutter_test.dart';
 /// Repositories that keep everything in memory.
 
 class FakeLifeRepository extends Fake implements LifeRepository {
+  FakeLifeRepository({this.saveTime = Duration.zero});
+
+  final Duration saveTime;
   final Map<String, Life> lives = {};
 
   @override
-  Future<void> saveLife(Life life) async => lives[life.id] = life;
+  Future<void> saveLife(Life life) async {
+    if (saveTime > Duration.zero) await Future<void>.delayed(saveTime);
+    lives[life.id] = life;
+  }
 
   @override
   Future<Life?> getLifeById(String id) async => lives[id];
@@ -26,6 +32,12 @@ class FakeSoulRepository extends Fake implements SoulRepository {
 
   @override
   Future<Soul?> getSoulById(String id) async => souls[id];
+
+  @override
+  Future<List<Soul>> getAllSouls() async => souls.values.toList();
+
+  @override
+  Future<void> saveTogether(Future<void> Function() writes) => writes();
 }
 
 class FakeAchievementRepository extends Fake implements AchievementRepository {

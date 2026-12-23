@@ -1,6 +1,7 @@
 import 'package:alma/core/engine/event_engine.dart';
 import 'package:alma/core/engine/probability_engine.dart';
 import 'package:alma/core/engine/seeded_random.dart';
+import 'package:alma/core/engine/social_engine.dart';
 import 'package:alma/core/models/education/education_level.dart';
 import 'package:alma/core/models/education/education_state.dart';
 import 'package:alma/core/models/education/enrollment.dart';
@@ -315,5 +316,31 @@ void main() {
         .$1;
     final String name = after.knownRelationships.single.npc.firstName;
     expect(after.logs.single.message, 'You met $name at the station.');
+  });
+
+  test('nobody from work is under 16, however they come', () {
+    final SocialEngine social = buildSocialEngine();
+    final LifeState teen = buildLifeState(age: 16);
+    for (final String type in ['colleague', 'boss', 'work_spouse']) {
+      final GameEvent hired = buildEvent(
+        consequences: EventConsequences(
+          newPeople: {'x': EventNewPerson(relationshipTypeId: type)},
+        ),
+      );
+      for (int seed = 0; seed < 50; seed++) {
+        final LifeState after = _engine
+            .resolveEvent(teen, hired, 0, SeededRandom(seed))
+            .$1;
+        expect(after.knownRelationships.single.npc.age, greaterThan(15));
+      }
+    }
+    for (int seed = 0; seed < 50; seed++) {
+      final LifeState after = social.meetNewNpc(
+        teen,
+        'work',
+        SeededRandom(seed),
+      );
+      expect(after.knownRelationships.single.npc.age, greaterThan(15));
+    }
   });
 }

@@ -75,15 +75,8 @@ class EventPeople {
   /// The ages that suit both what the person is to the player and the slot.
   AgeRange? _agesFor(EventCastSlot slot, LifeState state) {
     final String typeId = slot.relationshipTypeIds.first;
-    final bool works =
-        socialEngine.getSubtype(typeId)?.eventAppearance?.requires ==
-        EventAppearanceRequirement.employment;
     final AgeRange typical = NpcFactory.ageRange(typeId, state.age);
-    final int youngest = [
-      typical.min,
-      slot.minAge ?? 0,
-      if (works) kMinWorkingAge,
-    ].reduce(max);
+    final int youngest = max(typical.min, slot.minAge ?? 0);
     final int oldest = min(typical.max, slot.maxAge ?? typical.max);
     return youngest > oldest ? null : (min: youngest, max: oldest);
   }

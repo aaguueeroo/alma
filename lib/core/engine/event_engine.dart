@@ -27,6 +27,7 @@ import 'package:alma/app/constants/log_narratives.dart';
 /// Keep apart the numbers that pick an event and the ones that resolve it.
 const int _kSelectionSalt = 1;
 const int _kResolutionSalt = 2;
+const int _kYearEndSalt = 3;
 
 class EventEngine {
   EventEngine({
@@ -77,7 +78,12 @@ class EventEngine {
         state.eventsTriggeredThisYear >= kMaxEventsPerYear) {
       return state;
     }
-    final SeededRandom momentRng = _momentRng(state, rng, _kSelectionSalt);
+    final bool isYearEnd = triggerPhaseFilter == EventTriggerPhase.yearEnd;
+    final SeededRandom momentRng = _momentRng(
+      state,
+      rng,
+      isYearEnd ? _kYearEndSalt : _kSelectionSalt,
+    );
     if (triggerPhaseFilter == EventTriggerPhase.afterAction &&
         !momentRng.chance(eventChance)) {
       return state;
@@ -92,7 +98,6 @@ class EventEngine {
           ),
         )
         .toList();
-    final bool isYearEnd = triggerPhaseFilter == EventTriggerPhase.yearEnd;
     // Health leads at the year end, so the stories don't lower its chances.
     bool isUrgent(GameEvent event) => isYearEnd && isHealthEvent(event.id);
     bool isFollowUp(GameEvent event) =>
@@ -169,19 +174,20 @@ class EventEngine {
       momentRng,
     );
     newState = _applyMoralImpacts(newState, consequences);
-    newState = _closeUnlock(newState, event);
-    newState = _applyUnlock(newState, event, consequences);
     newState = _logOutcome(newState, event, choice, outcome);
     newState = _applyCastDeaths(newState, event, consequences);
+    newState = _applyUnlock(newState, event, consequences);
     newState = _applyPlayerDeath(newState, event, consequences);
     return (newState, outcome);
   }
 
   /// Actions of the same year share the life's seed for that year, so each
-  /// moment gets its own numbers from the time left and the events so far.
+  /// moment gets its own numbers from the age, the time left and the events so
+  /// far. The turn of the year still has the seed of the year that ends.
   SeededRandom _momentRng(LifeState state, SeededRandom rng, int salt) {
     return rng.derive([
       salt,
+      state.age,
       state.timeRemaining,
       state.eventsTriggeredThisYear,
     ]);
@@ -359,21 +365,8 @@ class EventEngine {
     return newState;
   }
 
-  /// The story [event] follows has gone on, so its id can be unlocked again.
-  LifeState _closeUnlock(LifeState state, GameEvent event) {
-    final String? unlockId = event.triggerConditions.requiredUnlockEventId;
-    final EventUnlock? unlock = state.eventUnlocks[unlockId];
-    if (unlockId == null || unlock == null) return state;
-    return state.copyWith(
-      eventUnlocks: {
-        ...state.eventUnlocks,
-        unlockId: unlock.copyWith(hasHappened: true),
-      },
-    );
-  }
-
-  /// While a follow-up waits, a second unlock changes nothing: the first
-  /// stands, with its people.
+  /// Unlocking a key again starts it again, with the people of now. Someone who
+  /// has just died or left is not remembered.
   LifeState _applyUnlock(
     LifeState state,
     GameEvent event,
@@ -381,8 +374,10 @@ class EventEngine {
   ) {
     final String? unlockId = consequences.unlockEventId;
     if (unlockId == null) return state;
-    final EventUnlock? earlier = state.eventUnlocks[unlockId];
-    if (earlier != null && !earlier.hasHappened) return state;
+    final Set<String> currentIds = {
+      for (final Relationship r in state.knownRelationships)
+        if (r.isCurrent) r.npc.id,
+    };
     return state.copyWith(
       unlockedEventIds: [
         ...state.unlockedEventIds.where((String id) => id != unlockId),
@@ -392,7 +387,11 @@ class EventEngine {
         ...state.eventUnlocks,
         unlockId: EventUnlock(
           year: state.currentYear,
-          castNpcIds: event.castNpcIds,
+          castNpcIds: {
+            for (final MapEntry(key: slot, value: npcId)
+                in event.castNpcIds.entries)
+              if (currentIds.contains(npcId)) slot: npcId,
+          },
         ),
       },
     );

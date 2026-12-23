@@ -9,7 +9,7 @@ import 'package:alma/providers/life/life_controller.dart';
 import 'package:alma/ui/shared/back_button_leading.dart';
 import 'package:alma/ui/debug/widgets/debug_section_header.dart';
 import 'package:alma/ui/debug/widgets/debug_multiplier_tile.dart';
-import 'package:alma/ui/debug/widgets/debug_action_event_tile.dart';
+import 'package:alma/ui/debug/widgets/debug_action_tile.dart';
 import 'package:alma/ui/debug/widgets/debug_event_tile.dart';
 import 'package:alma/ui/debug/widgets/debug_editable_value_tile.dart';
 
@@ -128,26 +128,21 @@ class _SocialDebugScreenState extends ConsumerState<SocialDebugScreen> {
           const DebugSectionHeader(title: 'Social Actions'),
           ...socialActions.map((action) {
             final effects = _actionEffectsSummary(action);
-            return DebugActionEventTile(
-              title: action.name,
-              description: action.description,
+            return DebugActionTile(
+              action: action,
               effectsSummary: effects,
-              onTrigger: () {
+              onPerform: () async {
                 final npcIds = relationships.map((r) => r.npc.id).toList();
-                if (action.targetNpcId != null &&
-                    npcIds.contains(action.targetNpcId)) {
-                  ref.read(lifeControllerProvider.notifier).performSocialAction(
-                    action,
-                    [action.targetNpcId!],
-                  );
-                } else if (npcIds.isNotEmpty) {
-                  ref.read(lifeControllerProvider.notifier).performSocialAction(
-                    action,
-                    [npcIds.first],
-                  );
-                } else {
-                  debugController.debugPerformAction(action);
+                if (npcIds.isEmpty) {
+                  return debugController.debugPerformAction(action);
                 }
+                final String targetId = npcIds.contains(action.targetNpcId)
+                    ? action.targetNpcId!
+                    : npcIds.first;
+                final result = await ref
+                    .read(lifeControllerProvider.notifier)
+                    .performSocialAction(action, [targetId]);
+                return result != null;
               },
             );
           }),

@@ -8,6 +8,7 @@ import 'package:alma/core/models/event.dart';
 import 'package:alma/core/models/event_cast_slot.dart';
 import 'package:alma/core/models/event_consequences.dart';
 import 'package:alma/core/models/event_new_person.dart';
+import 'package:alma/core/models/event_unlock.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/social/life_relationships.dart';
 import 'package:alma/core/models/social/relationship.dart';
@@ -280,6 +281,14 @@ void main() {
         isNotNull,
       );
       expect(follow(const EventCastSlot(cohabiting: true)), isNull);
+      expect(follow(const EventCastSlot(cohabiting: false)), isNotNull);
+      expect(
+        follow(
+          const EventCastSlot(cohabiting: false),
+          (r) => r.copyWith(cohabiting: true),
+        ),
+        isNull,
+      );
       expect(
         follow(
           const EventCastSlot(cohabiting: true),
@@ -337,25 +346,90 @@ void main() {
       expect(_trigger(second(), later), isNull);
     });
 
-    test('stay with the first person while they wait to come', () {
-      LifeState unlockWith(String name, LifeState state) => _resolve(
-        first.copyWith(castNpcIds: {'friend': 'npc_$name'}),
+    group('of a key unlocked twice', () {
+      LifeState unlockWith(
+        String name,
+        LifeState state, {
+        EventConsequences more = const EventConsequences(),
+      }) => _resolve(
+        buildEvent(
+          id: 'met_$name',
+          cast: {'friend': kFriendSlot},
+          consequences: more.copyWith(unlockEventId: 'dating'),
+        ).copyWith(castNpcIds: {'friend': 'npc_$name'}),
         state,
+      );
+      GameEvent scene(String id, {int years = 1}) => buildEvent(
+        id: id,
+        cast: const {'friend': EventCastSlot()},
+        conditions: EventTriggerConditions(
+          requiredUnlockEventId: 'dating',
+          minYearsAfterUnlock: years,
+        ),
       );
       final LifeState start = buildLifeState(
         year: 10,
-        people: [for (final n in ['Ana', 'Leo', 'Kim']) buildPerson(n)],
+        people: [buildPerson('Ana'), buildPerson('Leo')],
       );
-      final LifeState twice = unlockWith(
-        'Leo',
-        unlockWith('Ana', start).copyWith(currentYear: 11),
-      );
-      final GameEvent followUp = _trigger(second(), twice)!;
-      expect(followUp.castNpcIds['friend'], 'npc_Ana');
 
-      final LifeState afterFollowUp = _resolve(followUp, twice);
-      final LifeState again = unlockWith('Leo', afterFollowUp);
-      expect(again.eventUnlocks['second']!.castNpcIds['friend'], 'npc_Leo');
+      test('start again for the ones still waiting', () {
+        final LifeState withAna = unlockWith(
+          'Ana',
+          start,
+        ).copyWith(currentYear: 11);
+        final GameEvent first = _trigger(scene('first'), withAna)!;
+        expect(first.castNpcIds['friend'], 'npc_Ana');
+        for (final LifeState before in [withAna, _resolve(first, withAna)]) {
+          final LifeState withLeo = unlockWith('Leo', before);
+          GameEvent? later(int year) => _trigger(
+            scene('later', years: 3),
+            withLeo.copyWith(currentYear: year, eventsTriggeredThisYear: 0),
+          );
+          expect(later(13), isNull);
+          expect(later(14)!.castNpcIds['friend'], 'npc_Leo');
+        }
+        final LifeState again = unlockWith('Leo', _resolve(first, withAna));
+        expect(
+          _trigger(scene('first'), again.copyWith(currentYear: 20, eventsTriggeredThisYear: 0)),
+          isNull,
+        );
+      });
+
+      test('come back with someone new when the first one is gone', () {
+        for (final EventConsequences gone in const [
+          EventConsequences(castDeaths: ['friend']),
+          EventConsequences(relationshipEnds: ['friend']),
+        ]) {
+          final LifeState alone = unlockWith('Ana', start, more: gone);
+          expect(alone.eventUnlocks['dating']!.castNpcIds, isEmpty);
+          expect(
+            _trigger(scene('first'), alone.copyWith(currentYear: 12)),
+            isNull,
+          );
+          final LifeState withLeo = unlockWith(
+            'Leo',
+            alone.copyWith(currentYear: 12),
+          );
+          expect(
+            _trigger(
+              scene('first'),
+              withLeo.copyWith(currentYear: 13),
+            )!.castNpcIds['friend'],
+            'npc_Leo',
+          );
+        }
+      });
+
+      test('load from a life saved with the old mark', () {
+        expect(
+          EventUnlock.fromJson({
+            'year': 3,
+            'castNpcIds': {'friend': 'npc_Ana'},
+            'hasHappened': true,
+          }),
+          const EventUnlock(year: 3, castNpcIds: {'friend': 'npc_Ana'}),
+        );
+      });
     });
   });
 }

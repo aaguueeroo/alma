@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:alma/core/engine/time_commitment.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/action.dart';
 import 'package:alma/core/models/event.dart';
@@ -60,6 +61,9 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
 
   /// The enrollment the player was told their health doesn't allow yet.
   EducationPrompt? _blockedPrompt;
+
+  /// The enrollment the player left for the year after this one.
+  ({EducationPrompt prompt, int year})? _postponed;
 
   @override
   void initState() {
@@ -355,9 +359,14 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
     final GameEvent? event = state.pendingEvent;
     if (event != null) return _showEvent(event);
     final EducationPrompt? enrollment = state.educationState?.pendingPrompt;
-    if (enrollment != null && _canStudyNow(enrollment)) {
-      await _showEnrollment(enrollment, isWaiting: true);
-      return !ref.read(lifeControllerProvider.notifier).hasEducationPrompt;
+    if (enrollment != null) {
+      bool isPostponed() =>
+          _postponed == (prompt: enrollment, year: state.currentYear);
+      if (!isPostponed() && _canStudyNow(enrollment)) {
+        await _showEnrollment(enrollment, isWaiting: true);
+        return isPostponed() ||
+            !ref.read(lifeControllerProvider.notifier).hasEducationPrompt;
+      }
     }
     final WorkPrompt? workPrompt = state.workState?.pendingPrompt;
     if (workPrompt == null) return false;
@@ -439,6 +448,7 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
     required bool isWaiting,
   }) async {
     final LifeController controller = ref.read(lifeControllerProvider.notifier);
+    final LifeState state = ref.read(lifeControllerProvider).currentLife!.state;
     final Future<void> Function()? answer = await showDialog(
       context: context,
       barrierDismissible: false,
@@ -448,18 +458,40 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
           prompt: prompt,
           onProgramSelected: (EducationProgram program) =>
               Navigator.of(dialogContext).pop(
-                () => controller.enrollInProgram(
-                  program,
-                  initialPerformance: prompt.carryOverPerformance,
-                ),
+                () => _enroll(program, prompt.carryOverPerformance),
               ),
+          timeRemaining: state.timeRemaining,
           onDecline: () => Navigator.of(
             dialogContext,
           ).pop(isWaiting ? controller.declineEnrollment : null),
+          onPostpone: isWaiting
+              ? () {
+                  _postponed = (prompt: prompt, year: state.currentYear);
+                  Navigator.of(dialogContext).pop();
+                }
+              : null,
         ),
       ),
     );
     await answer?.call();
+  }
+
+  Future<void> _enroll(EducationProgram program, int? performance) async {
+    final bool isEnrolled = await ref
+        .read(lifeControllerProvider.notifier)
+        .enrollInProgram(program, initialPerformance: performance);
+    if (isEnrolled || !mounted) return;
+    // Anything that broke is told on its own.
+    if (ref.read(lifeControllerProvider).error != null) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          AppLocalizations.of(
+            context,
+          )!.studyNotEnoughTime(getEducationCommitmentDays()),
+        ),
+      ),
+    );
   }
 
   void _showJobApplyDialog(BuildContext context) {

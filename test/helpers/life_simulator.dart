@@ -103,6 +103,8 @@ class LifeSimulator {
     LifeTemplate.fromJson,
   );
 
+  EventEngine get events => _events;
+
   final HealthEngine _health = HealthEngine();
   final SocialEngine _social = buildSocialEngine();
   late final EventEngine _events = EventEngine(
