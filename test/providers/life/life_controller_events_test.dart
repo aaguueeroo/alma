@@ -12,6 +12,9 @@ import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/name_repository.dart';
 import 'package:alma/core/models/social/life_relationships.dart';
 import 'package:alma/core/models/social/relationship.dart';
+import 'package:alma/core/models/work/employment.dart';
+import 'package:alma/core/models/work/job_type.dart';
+import 'package:alma/core/models/work/work_state.dart';
 import 'package:alma/providers/debug/debug_controller.dart';
 import 'package:alma/providers/life/life_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -133,6 +136,42 @@ void main() {
       expect(ana.actionIdsThisYear, isEmpty);
     });
   }
+
+  test('a boss is a boss only while the player keeps the job', () async {
+    final FakeLifeRepository repository = FakeLifeRepository();
+    final ProviderContainer container = buildLifeContainer(lives: repository);
+    final LifeState jobless = buildLifeState(
+      people: [buildPerson('Ana', type: 'boss', metAt: 25)],
+    );
+    final Life employed = buildLife(
+      jobless.copyWith(
+        workState: const WorkState(
+          currentEmployments: [
+            Employment(
+              jobId: 'cafe',
+              jobName: 'Cafe',
+              type: JobType.partTime,
+              startAge: 25,
+              salary: 1,
+            ),
+          ],
+        ),
+      ),
+    );
+    String typeOfAna(LifeState state) =>
+        state.knownRelationships.single.displayTypeId;
+
+    final LifeController controller = await _open(container, employed);
+    expect(typeOfAna(_stateOf(container)), 'boss');
+    await controller.quitJob('cafe');
+    expect(typeOfAna(_stateOf(container)), 'acquaintance');
+    expect(typeOfAna(repository.lives[kLifeId]!.state), 'acquaintance');
+
+    // A life saved after leaving the job, before this rule.
+    final ProviderContainer other = buildLifeContainer();
+    await _open(other, buildLife(jobless));
+    expect(typeOfAna(_stateOf(other)), 'acquaintance');
+  });
 
   test('nothing else happens while an event waits', () async {
     final ProviderContainer container = buildLifeContainer();

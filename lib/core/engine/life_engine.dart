@@ -169,6 +169,18 @@ class LifeEngine {
   Life withPeopleAges(Life life) =>
       life.copyWith(state: StartingAgeAssigner.assign(life.state, life.seed));
 
+  Life quitJob(Life life, String jobId) =>
+      withCurrentPeers(life.copyWith(state: workEngine.quitJob(life.state, jobId)));
+
+  Life dropOut(Life life) =>
+      withCurrentPeers(life.copyWith(state: educationEngine.dropOut(life.state)));
+
+  /// The life where only the people of the current jobs and school are still
+  /// colleagues, bosses and classmates.
+  Life withCurrentPeers(Life life) => life.copyWith(
+    state: socialEngine.partWithFormerPeers(life.state, _createRng(life)),
+  );
+
   Life progressYear(Life life) {
     final SeededRandom rng = _createRng(life);
     final LifeState newState = actionProcessor.processNextYear(life.state, rng);

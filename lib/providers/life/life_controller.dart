@@ -261,6 +261,11 @@ class LifeController extends StateNotifier<LifeControllerState> {
         );
         await lifeRepository.saveLife(lifeToSet);
       }
+      final Life withCurrentPeers = lifeEngine.withCurrentPeers(lifeToSet);
+      if (withCurrentPeers != lifeToSet) {
+        lifeToSet = withCurrentPeers;
+        await lifeRepository.saveLife(lifeToSet);
+      }
       state = state.copyWith(
         currentLife: lifeToSet,
         availableActions: actions,
@@ -426,10 +431,7 @@ class LifeController extends StateNotifier<LifeControllerState> {
   Future<void> dropOut() async {
     if (state.currentLife == null) return;
     try {
-      final LifeState newState = educationEngine.dropOut(
-        state.currentLife!.state,
-      );
-      final Life updatedLife = state.currentLife!.copyWith(state: newState);
+      final Life updatedLife = lifeEngine.dropOut(state.currentLife!);
       await lifeRepository.saveLife(updatedLife);
       state = state.copyWith(currentLife: updatedLife);
     } catch (e) {
@@ -556,11 +558,7 @@ class LifeController extends StateNotifier<LifeControllerState> {
   Future<void> quitJob(String jobId) async {
     if (state.currentLife == null) return;
     try {
-      final LifeState newState = workEngine.quitJob(
-        state.currentLife!.state,
-        jobId,
-      );
-      final Life updatedLife = state.currentLife!.copyWith(state: newState);
+      final Life updatedLife = lifeEngine.quitJob(state.currentLife!, jobId);
       await lifeRepository.saveLife(updatedLife);
       state = state.copyWith(currentLife: updatedLife);
     } catch (e) {

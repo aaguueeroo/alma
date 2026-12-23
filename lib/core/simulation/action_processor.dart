@@ -97,8 +97,14 @@ class ActionProcessor {
 
   LifeState processNextYear(LifeState state, SeededRandom rng) {
     if (state.isDead) return state;
+    final String? programId = _programId(state);
     state = educationEngine.processYearEnd(state, rng);
     state = workEngine.processYearEnd(state, rng);
+    state = socialEngine.partWithFormerPeers(
+      state,
+      rng,
+      leftSchool: _programId(state) != programId,
+    );
     state = socialEngine.processYearEnd(state, rng);
     state = relationshipProcessor.applyYearlyDecay(state);
     state = habitProcessor.processYearEnd(state);
@@ -124,6 +130,9 @@ class ActionProcessor {
       triggerPhaseFilter: EventTriggerPhase.yearEnd,
     );
   }
+
+  String? _programId(LifeState state) =>
+      state.educationState?.currentEnrollment?.programId;
 
   LifeState _applySkillChanges(LifeState state, GameAction action) {
     var skills = state.skills;

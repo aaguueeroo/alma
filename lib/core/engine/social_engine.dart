@@ -1,4 +1,6 @@
 import 'package:alma/core/models/life.dart';
+import 'package:alma/core/models/work/employment.dart';
+import 'package:alma/core/models/social/life_relationships.dart';
 import 'package:alma/core/models/action.dart';
 import 'package:alma/core/models/social/relationship.dart';
 import 'package:alma/core/models/social/relationship_effects.dart';
@@ -19,6 +21,12 @@ import 'package:alma/app/constants/log_narratives.dart';
 
 /// The category of [RelationshipCategory] whose people are always family.
 const String kFamilyCategory = 'family';
+
+/// The category of the people the player shares a job or a school with.
+const String kPeerCategory = 'colleague';
+
+const String kClassmateTypeId = 'classmate';
+const String kAcquaintanceTypeId = 'acquaintance';
 
 class SocialEngine {
   SocialCountryConfig? _countryConfig;
@@ -456,7 +464,11 @@ class SocialEngine {
       age: age,
     );
     final Relationship newRel = Relationship(
-      npc: npc,
+      npc: _isWorkPeer(typeId)
+          ? npc.copyWith(
+              jobId: state.workState?.currentEmployments.lastOrNull?.jobId,
+            )
+          : npc,
       relationshipTypeId: typeId,
       value: kDefaultRelationshipValue,
       metrics: _defaultMetricsForType(typeId, kDefaultRelationshipValue),
@@ -477,10 +489,8 @@ class SocialEngine {
       return (state, withActions);
     }
     final List<String> tags = ['npc:${npc.id}'];
-    if (typeId == 'classmate') tags.add('show_in_education');
-    if (typeId == 'colleague' || typeId == 'boss' || typeId == 'work_spouse') {
-      tags.add('show_in_work');
-    }
+    if (typeId == kClassmateTypeId) tags.add('show_in_education');
+    if (_isWorkPeer(typeId)) tags.add('show_in_work');
     state = GameLogger.addLog(
       state,
       message: LogNarratives.socialMetNpc(
@@ -491,6 +501,43 @@ class SocialEngine {
       tags: tags,
     );
     return (state, withActions);
+  }
+
+  /// The people of a job or a school the player has left become acquaintances.
+  /// Whoever became something else in the meantime (a friend, a partner) stays
+  /// that. [leftSchool]: the player has just finished or left a program, even if
+  /// they are already enrolled in the next one.
+  LifeState partWithFormerPeers(
+    LifeState state,
+    SeededRandom rng, {
+    bool leftSchool = false,
+  }) {
+    if (!isLoaded) return state;
+    LifeState newState = state;
+    final Iterable<Relationship> people = state.knownRelationships.where(
+      (Relationship r) => r.isCurrent,
+    );
+    for (final Relationship person in people) {
+      final String typeId = person.displayTypeId;
+      final bool isFormer =
+          getCategoryForTypeId(typeId) == kPeerCategory &&
+          (typeId == kClassmateTypeId
+              ? leftSchool || !_isEnrolled(state)
+              : !_sharesWorkplace(person, state));
+      if (!isFormer) continue;
+      final List<String> actionIds = pickActionIdsForNewType(
+        person,
+        kAcquaintanceTypeId,
+        state,
+        rng,
+      );
+      newState = newState.withUpdatedRelationship(
+        person.npc.id,
+        (Relationship r) =>
+            r.changedToType(kAcquaintanceTypeId, actionIds: actionIds),
+      );
+    }
+    return newState;
   }
 
   /// What a person is to the player now, as said in a sentence.
@@ -626,8 +673,7 @@ class SocialEngine {
 
   LifeState _tryMeetNewNpc(LifeState state, SeededRandom rng) {
     if (_npcFactory == null || _countryConfig == null) return state;
-    final bool isInSchool =
-        state.educationState?.currentEnrollment?.isActive == true;
+    final bool isInSchool = _isEnrolled(state);
     final bool isWorking =
         (state.workState?.currentEmployments.isNotEmpty ?? false);
 
@@ -653,13 +699,13 @@ class SocialEngine {
   String _typeIdForEnvironment(String environment, SeededRandom rng) {
     switch (environment) {
       case 'school':
-        return 'classmate';
+        return kClassmateTypeId;
       case 'work':
         return rng.chance(0.8) ? 'colleague' : 'boss';
       case 'neighborhood':
-        return 'acquaintance';
+        return kAcquaintanceTypeId;
       default:
-        return 'acquaintance';
+        return kAcquaintanceTypeId;
     }
   }
 
@@ -782,21 +828,28 @@ class SocialEngine {
     };
   }
 
+  bool _isWorkPeer(String typeId) =>
+      typeId != kClassmateTypeId &&
+      getCategoryForTypeId(typeId) == kPeerCategory;
+
+  /// Whether they work in one of the player's current jobs. Lives saved before
+  /// people had a [Npc.jobId] only say when they met: someone met before the
+  /// player started every current job is from an earlier one.
   bool _sharesWorkplace(Relationship rel, LifeState state) {
-    final String? npcJobId = rel.npc.jobId;
-    if (npcJobId == null) return false;
-    return state.workState?.currentEmployments.any(
-          (e) => e.jobId == npcJobId,
-        ) ??
-        false;
+    if (!_isWorkPeer(rel.displayTypeId)) return false;
+    final String? jobId = rel.npc.jobId;
+    return (state.workState?.currentEmployments ?? const []).any(
+      (Employment e) => jobId == null
+          ? (rel.metAt ?? e.startAge) >= e.startAge
+          : e.jobId == jobId,
+    );
   }
 
-  bool _sharesSchool(Relationship rel, LifeState state) {
-    final String category = getCategoryForTypeId(rel.displayTypeId);
-    if (category != 'colleague') return false;
-    return rel.displayTypeId == 'classmate' &&
-        state.educationState?.currentEnrollment?.isActive == true;
-  }
+  bool _isEnrolled(LifeState state) =>
+      state.educationState?.currentEnrollment?.isActive ?? false;
+
+  bool _sharesSchool(Relationship rel, LifeState state) =>
+      rel.displayTypeId == kClassmateTypeId && _isEnrolled(state);
 
   RelationshipState _defaultMetricsForType(String typeId, int baseValue) {
     final RelationshipSubtype? subtype = getSubtype(typeId);
