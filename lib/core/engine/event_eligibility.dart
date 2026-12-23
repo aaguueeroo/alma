@@ -52,10 +52,14 @@ class EventEligibility {
 
   bool _meetsWork(EventTriggerConditions conditions, LifeState state) {
     final List<String> jobIds = conditions.requiredJobIds ?? const [];
-    if (!conditions.requiresEmployment && jobIds.isEmpty) return true;
-    return _employments(state).any(
-      (Employment e) => jobIds.isEmpty || jobIds.contains(e.jobId),
-    );
+    if (jobIds.isEmpty) {
+      return !conditions.requiresEmployment || _employments(state).isNotEmpty;
+    }
+    // Casual work is done and paid at once: it never becomes an employment.
+    return _employments(state).any((Employment e) => jobIds.contains(e.jobId)) ||
+        (state.workState?.completedCasualJobIdsThisYear ?? const []).any(
+          jobIds.contains,
+        );
   }
 
   bool _meetsEducation(EventTriggerConditions conditions, LifeState state) {

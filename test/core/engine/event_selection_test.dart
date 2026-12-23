@@ -201,6 +201,19 @@ void main() {
     expect(_canHappen(doctor, waiter), isFalse);
   });
 
+  test('casual work counts as one of the jobs, in the year it is done', () {
+    const EventTriggerConditions dogWalker = EventTriggerConditions(
+      requiresEmployment: true,
+      requiredJobIds: ['job_dog_walking'],
+    );
+    LifeState doneThisYear(List<String> jobIds) => buildLifeState().copyWith(
+      workState: WorkState(completedCasualJobIdsThisYear: jobIds),
+    );
+    expect(_canHappen(dogWalker, doneThisYear(['job_dog_walking'])), isTrue);
+    expect(_canHappen(dogWalker, doneThisYear(['job_freelance'])), isFalse);
+    expect(_canHappen(dogWalker, doneThisYear([])), isFalse);
+  });
+
   test('student events need an enrollment, or one of their programs', () {
     const EventTriggerConditions anyProgram = EventTriggerConditions(
       requiresEnrollment: true,
