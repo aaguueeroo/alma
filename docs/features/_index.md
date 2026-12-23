@@ -2,7 +2,7 @@
 type: index
 project: Alma
 tags: [index, project/alma]
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Alma features
