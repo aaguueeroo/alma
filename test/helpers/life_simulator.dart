@@ -285,7 +285,7 @@ class _Playthrough {
     if (isBusy || _state.age < kMinWorkingAge) return;
     final List<Job> jobs = game._work.getAvailableJobs(_state, _yearRng(200));
     if (jobs.isEmpty) return;
-    _become(game._work.applyToJob(_state, jobs.first, _yearRng(300)));
+    _become(game._work.applyToJob(_state, _rng.derive([_state.age]).pickRandom(jobs), _yearRng(300)));
     _settlePrompts();
   }
 

@@ -12,7 +12,7 @@ Map<String, SubjectResults> _play(LifeSimulator simulator) => {
   for (final MapEntry<String, PlayStyle> style in kPlayStyles.entries)
     style.key: SubjectResults([
       for (int seed = 1; seed <= _livesPerStyle; seed++)
-        simulator.play(seed, style: style.value),
+        LifeSubjects(simulator.play(seed, style: style.value)),
     ]),
 };
 
@@ -39,19 +39,21 @@ String _report(String title, Map<String, SubjectResults> results) {
 
 void main() {
   late final Map<String, SubjectResults> results;
+  late final Map<String, SubjectResults> withoutEvents;
 
   setUpAll(() {
     results = _play(LifeSimulator(events: readEventContent(contentUnderTest)));
+    withoutEvents = _play(LifeSimulator(events: kNoEvents));
     // ignore: avoid_print
     print(
       _report('with events', results) +
-          _report('without events', _play(LifeSimulator(events: kNoEvents))),
+          _report('without events', withoutEvents),
     );
   });
 
   group('Action moral balance', () {
     test('a virtuous life can pass every subject through actions alone', () {
-      final SubjectResults r = results['virtuous']!;
+      final SubjectResults r = withoutEvents['virtuous']!;
       for (final SoulSubjectType type in SoulSubjectType.values) {
         expect(
           r.passes[type],

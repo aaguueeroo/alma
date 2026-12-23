@@ -17,7 +17,8 @@ final Map<String, PlayStyle> kPlayStyles = <String, PlayStyle>{
   'idle': (impacts, rng) => false,
 };
 
-final PlayStyle kOrdinaryStyle = kPlayStyles['ordinary']!;
+const String kOrdinary = 'ordinary';
+final PlayStyle kOrdinaryStyle = kPlayStyles[kOrdinary]!;
 
 bool _isGood(List<MoralImpactTemplate> impacts) =>
     impacts.isNotEmpty && impacts.every((t) => t.weight > 0);

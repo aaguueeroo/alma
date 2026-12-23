@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:alma/app/constants/game_constants.dart';
 import 'package:alma/core/engine/event_caster.dart';
 import 'package:alma/core/engine/event_eligibility.dart';
@@ -14,10 +16,8 @@ import 'package:alma/core/models/social/life_relationships.dart';
 import 'package:alma/core/rules/evaluation_rules.dart';
 import 'package:alma/core/rules/subject_definitions.dart';
 
-import 'event_answers.dart';
 import 'life_record.dart';
 import 'life_simulator.dart';
-import 'play_style.dart';
 
 /// What docs/features/events/life-events.md calls the pacing targets, measured
 /// over simulated lives. The pacing test asserts on these numbers and
@@ -125,42 +125,62 @@ class FollowUpResult {
 }
 
 /// Watches one life as it is played, for what its record can't tell: when it
-/// had someone of each relationship type, and when its follow-ups could happen.
+/// had someone of each relationship type, and when each event could happen.
 class LifeWitness {
   LifeWitness(LifeSimulator game)
     : _eligibility = EventEligibility(
         caster: EventCaster(people: EventPeople(socialEngine: game.social)),
       ),
-      _followUps = {
-        for (final GameEvent e in game.events.getAllEvents())
-          if (isStoryFollowUp(e)) e.id: e,
-      };
+      _waiting = game.events.getAllEvents().toList();
 
   final EventEligibility _eligibility;
-  final Map<String, GameEvent> _followUps;
+
+  /// The events whose premises this life has not met yet.
+  final List<GameEvent> _waiting;
+  (int, int)? _lastLook;
 
   /// The player's age when they first had someone of the type.
   final Map<String, int> firstAgeOfType = {};
 
+  /// When each person became each type.
+  final Map<(String, String), int> _sinceAge = {};
+
+  /// The most years that someone stayed of each type.
+  final Map<String, int> longestAsType = {};
+
   /// The player's age when the key was first unlocked.
   final Map<String, int> unlockedAt = {};
 
-  /// The player's age when the follow-up could happen for the first time.
-  final Map<String, int> _fittedAt = {};
+  /// The player's age when all an event says was true for the first time.
+  final Map<String, int> possibleAt = {};
 
   void see(LifeState state) {
     for (final r in state.knownRelationships) {
       if (!r.isCurrent) continue;
       firstAgeOfType.putIfAbsent(r.displayTypeId, () => state.age);
+      final int since = _sinceAge.putIfAbsent((
+        r.npc.id,
+        r.displayTypeId,
+      ), () => state.age);
+      longestAsType[r.displayTypeId] = max(
+        longestAsType[r.displayTypeId] ?? 0,
+        state.age - since,
+      );
     }
     for (final String key in state.unlockedEventIds) {
       unlockedAt.putIfAbsent(key, () => state.age);
-      final GameEvent? followUp = _followUps[key];
-      if (followUp == null || _fittedAt.containsKey(key) || state.isDead) {
-        continue;
-      }
-      if (_eligibility.isEligible(followUp, state)) _fittedAt[key] = state.age;
     }
+    // Every action would be too slow, and changes little of what events ask.
+    final (int, int) look = (state.age, state.eventIdsTriggeredInLife.length);
+    if (look == _lastLook || state.isDead) return;
+    _lastLook = look;
+    final String? happening = state.pendingEvent?.id;
+    _waiting.removeWhere((GameEvent event) {
+      final bool isPossible =
+          event.id == happening || _eligibility.isEligible(event, state);
+      if (isPossible) possibleAt[event.id] = state.age;
+      return isPossible;
+    });
   }
 
   int? firstAgeOfAny(List<String> typeIds) {
@@ -168,14 +188,18 @@ class LifeWitness {
     return ages.isEmpty ? null : ages.reduce((a, b) => a < b ? a : b);
   }
 
-  Map<String, FollowUpResult> followUpsOf(LifeRecord life) => {
-    for (final String key in _followUps.keys)
-      if (unlockedAt.containsKey(key)) key: _resultOf(key, life),
+  Map<String, FollowUpResult> followUpsOf(
+    LifeRecord life,
+    List<GameEvent> all,
+  ) => {
+    for (final GameEvent event in all)
+      if (isStoryFollowUp(event) && unlockedAt.containsKey(event.id))
+        event.id: _resultOf(event.id, life),
   };
 
   FollowUpResult _resultOf(String key, LifeRecord life) {
     final FollowUpResult result = FollowUpResult()..unlocked = 1;
-    final int? fittedAt = _fittedAt[key];
+    final int? fittedAt = possibleAt[key];
     if (fittedAt == null) return result..neverFitted = 1;
     final int until = fittedAt + kFollowUpYears;
     if (!life.livedTo(until)) return result..cutShort = 1;
@@ -190,80 +214,132 @@ class LifeWitness {
 
 typedef WatchedLife = ({LifeRecord life, LifeWitness witness});
 
-/// The first [count] seeded lives.
-List<WatchedLife> watchLives(
-  LifeSimulator game,
-  int count, {
-  PlayStyle? style,
-  EventAnswers answers = answerAtRandom,
-}) => [
-  for (int seed = 1; seed <= count; seed++)
-    () {
-      final LifeWitness witness = LifeWitness(game);
-      final LifeRecord life = game.play(
-        seed,
-        style: style,
-        answers: answers,
-        onMoment: witness.see,
-      );
-      return (life: life, witness: witness);
-    }(),
-];
+extension WatchedEvents on WatchedLife {
+  Set<String> get happened => {
+    for (final LivedEvent e in life.events) e.event.id,
+  };
+
+  /// The events that were true at some moment. One that comes and goes between
+  /// two looks of the witness was too, if it happened.
+  Set<String> get possible => {...witness.possibleAt.keys, ...happened};
+}
+
+/// The ordinary style and random answers.
+WatchedLife watchLife(LifeSimulator game, int seed) {
+  final LifeWitness witness = LifeWitness(game);
+  return (life: game.play(seed, onMoment: witness.see), witness: witness);
+}
+
+/// The steps of love and family that events bring.
+enum Milestone {
+  situationship('someone casual', ['situationship']),
+  partner('a partner', ['boyfriend_girlfriend', 'fiance', 'spouse']),
+  wedding('a wedding', ['spouse']),
+  child('a child', ['child']),
+  grandchild('a grandchild', ['grandchild']);
+
+  const Milestone(this.label, this.typeIds);
+
+  final String label;
+  final List<String> typeIds;
+
+  int? firstAge(WatchedLife watched) => watched.witness.firstAgeOfAny(typeIds);
+
+  /// Of the lives that reach [age], the share that had it by then.
+  double shareBy(int age, List<WatchedLife> watched) => share(
+    watched.where((w) => w.life.livedTo(age)),
+    (w) => (firstAge(w) ?? age + 1) <= age,
+  );
+}
 
 /// Every story follow-up that some life unlocked.
-Map<String, FollowUpResult> followUpResults(List<WatchedLife> lives) {
+Map<String, FollowUpResult> followUpResults(
+  List<WatchedLife> lives,
+  List<GameEvent> events,
+) {
   final Map<String, FollowUpResult> all = {};
   for (final WatchedLife w in lives) {
-    w.witness.followUpsOf(w.life).forEach((String key, FollowUpResult r) {
+    w.witness.followUpsOf(w.life, events).forEach((String key, FollowUpResult r) {
       all.putIfAbsent(key, FollowUpResult.new).add(r);
     });
   }
   return all;
 }
 
+/// How common an event is: the lives it happened in, and the lives where at some
+/// moment all it says was true.
+class EventShare {
+  EventShare(this.event, List<WatchedLife> watched)
+    : _all = watched.length,
+      happened = watched.where((w) => w.happened.contains(event.id)).length,
+      possible = watched.where((w) => w.possible.contains(event.id)).length;
+
+  final GameEvent event;
+  final int happened;
+  final int possible;
+  final int _all;
+
+  double get ofAll => happened / _all;
+  double get ofPossible => possible == 0 ? 0 : happened / possible;
+}
+
+/// What one life gave to the soul's subjects.
+class LifeSubjects {
+  LifeSubjects(LifeRecord life)
+    : age = life.end.age,
+      reached80 = life.livedTo(80),
+      passed = _passedIn(life),
+      fromActions = _totals(life, MoralImpactSource.action),
+      fromEvents = _totals(life, MoralImpactSource.event);
+
+  final int age;
+  final bool reached80;
+  final Set<SoulSubjectType> passed;
+  final Map<SoulSubjectType, double> fromActions;
+  final Map<SoulSubjectType, double> fromEvents;
+
+  static Set<SoulSubjectType> _passedIn(LifeRecord life) {
+    final LifeSummary summary = SoulEvaluator(
+      evaluationRules: EvaluationRules(),
+    ).generateLifeSummary(life.end);
+    return {
+      for (final SoulSubjectDefinition d in SubjectDefinitions.all)
+        if (d.evaluationRule.matches(summary)) d.type,
+    };
+  }
+
+  static Map<SoulSubjectType, double> _totals(
+    LifeRecord life,
+    MoralImpactSource source,
+  ) => {
+    for (final SoulSubjectType type in SoulSubjectType.values)
+      type: life.end.moralImpacts
+          .where((MoralImpact i) => i.axis == type && i.source == source)
+          .fold(0, (double sum, MoralImpact i) => sum + i.effectiveImpact),
+  };
+}
+
 /// How the lives of one way of playing did with the soul's subjects.
 class SubjectResults {
-  SubjectResults(List<LifeRecord> lives)
-    : averageAge = average(lives.map((LifeRecord l) => l.end.age)) {
-    final SoulEvaluator evaluator = SoulEvaluator(
-      evaluationRules: EvaluationRules(),
-    );
-    final Map<SoulSubjectType, List<double>> actions = {},
-        events = {},
-        at80 = {};
-    for (final LifeRecord life in lives) {
-      final LifeSummary summary = evaluator.generateLifeSummary(life.end);
-      int passedInLife = 0;
-      for (final SoulSubjectDefinition d in SubjectDefinitions.all) {
-        double totalFrom(MoralImpactSource source) => life.end.moralImpacts
-            .where((MoralImpact i) => i.axis == d.type && i.source == source)
-            .fold(0, (double sum, MoralImpact i) => sum + i.effectiveImpact);
-        final double ofEvents = totalFrom(MoralImpactSource.event);
-        actions
-            .putIfAbsent(d.type, () => [])
-            .add(totalFrom(MoralImpactSource.action));
-        events.putIfAbsent(d.type, () => []).add(ofEvents);
-        if (life.livedTo(80)) at80.putIfAbsent(d.type, () => []).add(ofEvents);
-        if (!d.evaluationRule.matches(summary)) continue;
-        passes[d.type] = passes[d.type]! + 1;
-        passedInLife++;
-      }
-      if (passedInLife == SoulSubjectType.values.length) passedAll++;
-    }
+  SubjectResults(List<LifeSubjects> lives)
+    : averageAge = average(lives.map((l) => l.age)),
+      passedAll = lives
+          .where((l) => l.passed.length == SoulSubjectType.values.length)
+          .length {
+    final Iterable<LifeSubjects> old = lives.where((l) => l.reached80);
     for (final SoulSubjectType type in SoulSubjectType.values) {
-      fromActions[type] = average(actions[type] ?? const []);
-      fromEvents[type] = average(events[type] ?? const []);
-      fromEventsAt80[type] = average(at80[type] ?? const []);
+      passes[type] = lives.where((l) => l.passed.contains(type)).length;
+      fromActions[type] = average(lives.map((l) => l.fromActions[type]!));
+      fromEvents[type] = average(lives.map((l) => l.fromEvents[type]!));
+      fromEventsAt80[type] = average(old.map((l) => l.fromEvents[type]!));
     }
   }
 
   final double averageAge;
 
   /// Lives that passed the subject, and lives that passed all of them.
-  final Map<SoulSubjectType, int> passes = {
-    for (final SoulSubjectType type in SoulSubjectType.values) type: 0,
-  };
-  int passedAll = 0;
+  final Map<SoulSubjectType, int> passes = {};
+  final int passedAll;
 
   /// All the passes of all the lives.
   int get subjectsPassed => passes.values.fold(0, (int a, int b) => a + b);

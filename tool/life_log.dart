@@ -16,7 +16,7 @@ import 'command_options.dart';
 ///     dart run tool/life_log.dart --seed 7 [--country Japan|Brazil|UK]
 ///         [--answers random|compassion|...|balanced]
 ///         [--style ordinary|virtuous|careless|vicious|idle]
-///         [--content assets/data] [--event-chance 0.03] [--out life.txt]
+///         [--content assets/data] [--event-chance <chance>] [--out life.txt]
 void main(List<String> arguments) {
   final CommandOptions options = CommandOptions(arguments, {
     'seed',

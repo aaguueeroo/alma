@@ -10,6 +10,12 @@ import 'asset_files.dart';
 /// The real social engine with the game's content files.
 SocialEngine buildSocialEngine() {
   const String folder = 'assets/data/social';
+  final NpcFactory names = NpcFactory();
+  for (final String country in ['default', 'brazil', 'japan', 'uk']) {
+    names.loadNameRepository(
+      NameRepository.fromJson(readJsonMap('$folder/names/$country.json')),
+    );
+  }
   return SocialEngine()..loadData(
     countryConfig: readModels(
       '$folder/social_country_config.json',
@@ -23,9 +29,6 @@ SocialEngine buildSocialEngine() {
       '$folder/social_actions.json',
       GameAction.fromJson,
     ),
-    npcFactory: NpcFactory()
-      ..loadNameRepository(
-        NameRepository.fromJson(readJsonMap('$folder/names/default.json')),
-      ),
+    npcFactory: names,
   );
 }

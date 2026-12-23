@@ -5,9 +5,11 @@ import 'package:alma/core/models/event.dart';
 
 import '../test/helpers/asset_files.dart';
 import '../test/helpers/event_answers.dart';
+import '../test/helpers/event_targets.dart';
 import '../test/helpers/life_record.dart';
 import '../test/helpers/life_simulator.dart';
 import '../test/helpers/life_statistics.dart';
+import '../test/helpers/parallel_lives.dart';
 import '../test/helpers/play_style.dart';
 import 'command_options.dart';
 
@@ -15,8 +17,8 @@ import 'command_options.dart';
 /// pacing targets of docs/features/events/life-events.md.
 ///
 ///     dart run tool/life_report.dart [--lives 200] [--content assets/data]
-///         [--compare <other content>] [--event-chance 0.03]
-void main(List<String> arguments) {
+///         [--compare <other content>] [--event-chance <chance>]
+Future<void> main(List<String> arguments) async {
   final CommandOptions options = CommandOptions(arguments, {
     'lives',
     'content',
@@ -27,12 +29,14 @@ void main(List<String> arguments) {
   final double chance = double.parse(
     options['event-chance'] ?? '$kBaseEventChance',
   );
+  final String content = options['content'] ?? kGameContent;
   final String? compared = options['compare'];
-  final LifeSimulator game = LifeSimulator(
+  final List<WatchedLife> watched = await playInParallel(
+    count,
+    watchLife,
+    readEvents: () => readEventContent(content),
     eventChance: chance,
-    events: readEventContent(options['content'] ?? kGameContent),
   );
-  final List<WatchedLife> watched = watchLives(game, count);
   final List<LifeRecord> lives = [for (final w in watched) w.life];
 
   print(
@@ -41,10 +45,23 @@ void main(List<String> arguments) {
   );
   _printPacing(lives);
   _printStoryline(watched);
-  _printEvents(lives, game.events.getAllEvents());
-  _printFollowUps(watched);
-  _printSubjects(count, game, LifeSimulator(events: kNoEvents));
+  final EventContent played = readEventContent(content);
+  final List<GameEvent> events = [...played.life, ...played.health];
+  _printEvents(watched, events);
+  _printFollowUps(watched, events);
+  final Map<String, Map<String, SubjectResults>> runs = {
+    for (final String style in [kOrdinary, 'virtuous'])
+      style: await playEveryAnswer(
+        count,
+        style: style,
+        readEvents: () => readEventContent(content),
+        eventChance: chance,
+      ),
+  };
+  _printSubjects(count, runs);
   _printSkills('this content', lives);
+  _title('Targets');
+  checkTargets(watched, runs[kOrdinary]!, events).forEach(print);
   if (compared != null) {
     final LifeSimulator other = LifeSimulator(
       eventChance: chance,
@@ -100,50 +117,46 @@ void _printPacing(List<LifeRecord> lives) {
 
 void _printStoryline(List<WatchedLife> watched) {
   _title('Love and family');
-  const Map<String, List<String>> milestones = {
-    'someone casual': ['situationship'],
-    'a partner': ['boyfriend_girlfriend', 'fiance', 'spouse'],
-    'a wedding': ['spouse'],
-    'a child': ['child'],
-    'a grandchild': ['grandchild'],
-  };
-  milestones.forEach((String name, List<String> types) {
-    String shareAt(int age) {
-      final reached = watched.where((w) => w.life.livedTo(age));
-      return '${_percent(share(reached, (w) {
-        final int? first = w.witness.firstAgeOfAny(types);
-        return first != null && first <= age;
-      }))} of the ${reached.length} lives that reach $age by then';
-    }
-
-    final Iterable<int> ages = watched
-        .map((w) => w.witness.firstAgeOfAny(types))
-        .nonNulls;
+  for (final Milestone milestone in Milestone.values) {
     print(
-      '$name: ${shareAt(60)}, ${shareAt(75)}; '
-      'the first at ${_n(average(ages))} on average',
+      '${milestone.label}: '
+      '${[
+        for (final int age in [60, 75]) '${_percent(milestone.shareBy(age, watched))} by $age',
+      ].join(', ')}, '
+      'in the lives that reach it; the first at '
+      '${_n(average(watched.map(milestone.firstAge).nonNulls))} on average',
     );
-  });
+  }
 }
 
-void _printEvents(List<LifeRecord> lives, List<GameEvent> all) {
-  _title('Events');
-  final List<MapEntry<String, int>> count = livesPerEvent(lives);
-  print(
-    'In the most lives: '
-    '${count.take(10).map((e) => '${e.key} ${e.value}').join(', ')}',
+void _printEvents(List<WatchedLife> watched, List<GameEvent> all) {
+  _title(
+    'Events: lives they happened in, of all, and of the ones where they were '
+    'possible (! over 35% of all, or under 1% of the possible)',
   );
-  final Set<String> happened = {for (final e in count) e.key};
-  final List<String> never = [
-    for (final GameEvent e in all)
-      if (!happened.contains(e.id)) e.id,
-  ];
-  print('Never (${never.length} of ${all.length}): ${never.join(', ')}');
+  final List<EventShare> shares = [
+    for (final GameEvent e in all) EventShare(e, watched),
+  ]..sort((a, b) => b.happened.compareTo(a.happened));
+  for (final EventShare s in shares) {
+    final bool isOdd =
+        s.possible > 0 && (s.ofAll > 0.35 || s.ofPossible < 0.01);
+    print(
+      '${isOdd && !isFollowUp(s.event) ? '!' : ' '} '
+      '${s.event.id.padRight(32)} ${_percent(s.ofAll).padLeft(5)} '
+      '${(s.possible == 0 ? '-' : _percent(s.ofPossible)).padLeft(5)} of '
+      '${s.possible}${isFollowUp(s.event) ? ' (follow-up)' : ''}',
+    );
+  }
+  print(
+    'Never (${shares.where((s) => s.happened == 0).length} of ${all.length}): '
+    '${[for (final s in shares)
+      if (s.happened == 0) s.event.id].join(', ')}',
+  );
 }
 
-void _printFollowUps(List<WatchedLife> watched) {
+void _printFollowUps(List<WatchedLife> watched, List<GameEvent> events) {
   _title('Story follow-ups, within $kFollowUpYears years of being possible');
-  final Map<String, FollowUpResult> results = followUpResults(watched);
+  final Map<String, FollowUpResult> results = followUpResults(watched, events);
   final FollowUpResult total = FollowUpResult();
   results.values.forEach(total.add);
   String line(String name, FollowUpResult r) =>
@@ -166,11 +179,7 @@ void _printFollowUps(List<WatchedLife> watched) {
   print(states.entries.map((e) => '${e.key} ${e.value}').join(', '));
 }
 
-void _printSubjects(
-  int count,
-  LifeSimulator game,
-  LifeSimulator withoutEvents,
-) {
+void _printSubjects(int count, Map<String, Map<String, SubjectResults>> runs) {
   _title(
     'Subjects: lives that pass (average total from actions + from events; '
     'from events in the lives that reach 80)',
@@ -178,24 +187,15 @@ void _printSubjects(
   print(
     'Thresholds: ${[for (final s in SoulSubjectType.values) '${s.name} ${subjectThreshold(s).round()}'].join(', ')}',
   );
-  void row(String name, LifeSimulator game, PlayStyle style, EventAnswers a) {
-    final SubjectResults r = SubjectResults([
-      for (int seed = 1; seed <= count; seed++)
-        game.play(seed, style: style, answers: a),
-    ]);
-    print(
-      '${name.padRight(22)} ${[for (final s in SoulSubjectType.values) '${s.name} ${r.passes[s]} (${_n(r.fromActions[s])} + '
-            '${_n(r.fromEvents[s])}; ${_n(r.fromEventsAt80[s])})'].join(' | ')} | ALL SIX ${r.passedAll}',
-    );
-  }
-
-  for (final String style in ['ordinary', 'virtuous']) {
-    final PlayStyle play = kPlayStyles[style]!;
-    row('$style, no events', withoutEvents, play, answerAtRandom);
-    kEventAnswers.forEach((String name, EventAnswers answers) {
-      row('$style, $name', game, play, answers);
+  runs.forEach((String style, Map<String, SubjectResults> byAnswer) {
+    byAnswer.forEach((String answers, SubjectResults r) {
+      print(
+        '${'$style, $answers'.padRight(22)} ${[for (final s in SoulSubjectType.values) '${s.name} ${r.passes[s]} (${_n(r.fromActions[s])} + '
+              '${_n(r.fromEvents[s])}; ${_n(r.fromEventsAt80[s])})'].join(' | ')} | ALL SIX ${r.passedAll}, '
+        '${(r.subjectsPassed / count).toStringAsFixed(2)} a life',
+      );
     });
-  }
+  });
 }
 
 void _printSkills(String name, List<LifeRecord> lives) {

@@ -6,6 +6,7 @@ import 'package:alma/core/models/event_option.dart';
 import 'package:alma/core/models/event_outcome.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/moral_impact.dart';
+import 'package:alma/core/rules/moral_impact_tuning.dart';
 import 'package:alma/core/rules/subject_definitions.dart';
 import 'package:alma/core/rules/subject_evaluation_rule.dart';
 
@@ -83,5 +84,7 @@ double _expectedImpact(EventOption choice, SoulSubjectType subject) {
       }
     }
   }
-  return weight == 0 ? 0 : impact / weight;
+  return weight == 0
+      ? 0
+      : impact / weight * MoralImpactTuning.eventImpactScale;
 }
