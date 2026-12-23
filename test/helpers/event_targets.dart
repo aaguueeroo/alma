@@ -44,9 +44,13 @@ class EventTarget {
   EventTarget.atLeast(this.name, this.value, double limit)
     : isMet = value >= limit,
       isNearlyMet = value >= limit * (1 - _margin);
-  EventTarget.atMost(this.name, this.value, double limit)
-    : isMet = value <= limit,
-      isNearlyMet = value <= limit * (1 + _margin);
+  EventTarget.atMost(
+    this.name,
+    this.value,
+    double limit, {
+    double margin = _margin,
+  }) : isMet = value <= limit,
+       isNearlyMet = value <= limit * (1 + margin);
 
   /// What luck can move in a few hundred lives.
   static const double _margin = 0.1;
@@ -140,8 +144,10 @@ Iterable<EventTarget> _storyTargets(
   yield EventTarget.atMost(
     'lives with the most common base event, a third',
     common.map((EventShare e) => e.ofAll).fold(0, (a, b) => a > b ? a : b),
-    // The most common of many: with this many lives, luck alone lifts it.
+    // The most common of many: with this many lives, luck alone lifts it, so
+    // the limit has its own margin, of three standard deviations.
     1 / 3 + 3 * sqrt(2 / 9 / watched.length),
+    margin: 0,
   );
 }
 
