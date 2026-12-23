@@ -2,8 +2,8 @@
 type: feature
 project: Alma
 tags: [feature, project/alma]
-status: in-progress
-updated: 2026-12-22
+status: needs-review
+updated: 2026-12-23
 ---
 
 # Store
@@ -569,6 +569,15 @@ New, one per file, in `lib/ui/life/store/widgets/`:
 | `HomeSpacesWidget` | squares and text for the spaces |
 
 Shared: `EmptyMessageWidget` (moved, above). Reused: `LoadingWidget`, `DebugAppBarButton`, the theme's `Card`, buttons and dialog, `spacing.dart` and `sizing.dart`. `ActionTileWidget`, `LifeActionTileWidget` and `SectionCardWidget` are the model for the look but aren't reused: the first two are built around a cost in days and grey out what is disabled, and the third around a percentage. No new colours, text styles or other tokens.
+
+## Screens
+
+![The store's Home shelf](store-screens/01-store-shelf.png)
+![An item's screen](store-screens/02-item.png)
+![The confirmation before buying](store-screens/03-buy-confirmation.png)
+![The confirmation before moving home, with what gets sold](store-screens/04-move-home-confirmation.png)
+![My Things](store-screens/05-my-things.png)
+![The life log with the Store filter](store-screens/06-log-store-filter.png)
 
 ## How to test
 

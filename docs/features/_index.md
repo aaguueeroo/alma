@@ -11,4 +11,4 @@ Every user-facing capability of Alma, grouped by area. Agents read this file fir
 
 ## Life
 
-- [[store]]: buy a home and objects that help at work, at school and with health · `in-progress`
+- [[store]]: buy a home and objects that help at work, at school and with health · `needs-review`
