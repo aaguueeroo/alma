@@ -209,19 +209,21 @@ void main() {
     }
   });
 
-  test('the game knows which events are about health', () async {
+  test('the app and the simulator play the same events', () async {
     final ProviderContainer container = buildLifeContainer();
     final LifeController controller = await _open(container, _lifeWithAna());
-    for (final EventEngine engine in [
-      controller.eventEngine,
-      LifeSimulator().events,
-    ]) {
+    final EventEngine simulated = LifeSimulator().events;
+    expect(
+      controller.eventEngine.getAllEvents(),
+      unorderedEquals(simulated.getAllEvents()),
+    );
+    for (final EventEngine engine in [controller.eventEngine, simulated]) {
       expect(
         engine
             .getAllEvents()
             .map((GameEvent e) => e.id)
             .where(engine.isHealthEvent),
-        unorderedEquals(readHealthEvents().map((GameEvent e) => e.id)),
+        unorderedEquals(readEventContent().health.map((GameEvent e) => e.id)),
       );
     }
   });

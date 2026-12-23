@@ -5,9 +5,6 @@ import 'package:alma/core/models/event.dart';
 
 /// The game's content files, read from the repository.
 
-const String kEventsFolder = 'assets/data/events';
-const String kHealthEventsFile = 'assets/data/health/health_events.json';
-
 List<Map<String, dynamic>> readJsonList(String path) =>
     (jsonDecode(File(path).readAsStringSync()) as List<dynamic>)
         .cast<Map<String, dynamic>>();
@@ -18,19 +15,34 @@ Map<String, dynamic> readJsonMap(String path) =>
 List<T> readModels<T>(String path, T Function(Map<String, dynamic>) fromJson) =>
     readJsonList(path).map(fromJson).toList();
 
-List<Map<String, dynamic>> readLifeEventsJson() {
-  final List<String> paths =
-      Directory(kEventsFolder)
-          .listSync()
-          .map((FileSystemEntity f) => f.path)
-          .where((String path) => path.endsWith('.json'))
-          .toList()
-        ..sort();
-  return paths.expand(readJsonList).toList();
-}
+/// The events of the game, or of a folder laid out like `assets/data`.
+typedef EventContent = ({List<GameEvent> life, List<GameEvent> health});
 
-List<GameEvent> readLifeEvents() =>
-    readLifeEventsJson().map(GameEvent.fromJson).toList();
+const EventContent kNoEvents = (life: [], health: []);
 
-List<GameEvent> readHealthEvents() =>
-    readModels(kHealthEventsFile, GameEvent.fromJson);
+const String kGameContent = 'assets/data';
+
+/// The events the content, pacing and balance tests look at: the game's, or the
+/// ones being prepared somewhere else, with the environment variable
+/// `ALMA_CONTENT` set to their folder.
+final String contentUnderTest =
+    Platform.environment['ALMA_CONTENT'] ?? kGameContent;
+
+/// The event files under [content]: every file of its `events` folder.
+List<String> lifeEventFiles([String content = kGameContent]) =>
+    Directory('$content/events')
+        .listSync()
+        .map((FileSystemEntity f) => f.path)
+        .where((String path) => path.endsWith('.json'))
+        .toList()
+      ..sort();
+
+String healthEventsFile([String content = kGameContent]) =>
+    '$content/health/health_events.json';
+
+EventContent readEventContent([String content = kGameContent]) => (
+  life: lifeEventFiles(content)
+      .expand((String path) => readModels(path, GameEvent.fromJson))
+      .toList(),
+  health: readModels(healthEventsFile(content), GameEvent.fromJson),
+);

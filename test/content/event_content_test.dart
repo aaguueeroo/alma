@@ -6,6 +6,13 @@ import 'package:flutter_test/flutter_test.dart';
 import '../helpers/asset_files.dart';
 import '../helpers/event_content_validator.dart';
 
+/// Written before the rules of [EventContentValidator.findShippedProblems].
+/// They go away when the rewritten events land.
+const Set<String> _oldEventFiles = {
+  'assets/data/events/general.json',
+  'assets/data/health/health_events.json',
+};
+
 Set<String> _idsIn(List<String> paths) => paths
     .expand(readJsonList)
     .map((Map<String, dynamic> e) => e['id'] as String)
@@ -30,10 +37,101 @@ EventContentValidator _buildValidator() {
 void main() {
   test('the event files have no problems', () {
     final List<String> problems = _buildValidator().findProblems([
-      ...readLifeEventsJson(),
-      ...readJsonList(kHealthEventsFile),
+      ...lifeEventFiles(contentUnderTest).expand(readJsonList),
+      ...readJsonList(healthEventsFile(contentUnderTest)),
     ]);
     expect(problems, isEmpty, reason: problems.join('\n'));
+  });
+
+  test('the events that ship follow the rules of the game', () {
+    final List<String> problems = _buildValidator().findShippedProblems([
+      for (final String path in [
+        ...lifeEventFiles(contentUnderTest),
+        healthEventsFile(contentUnderTest),
+      ])
+        if (!_oldEventFiles.contains(path)) ...readJsonList(path),
+    ]);
+    expect(problems, isEmpty, reason: problems.join('\n'));
+  });
+
+  test('every broken rule of the game is found', () {
+    const Map<String, dynamic> moving = {
+      'moralImpactTemplates': [
+        {'axis': 'fun', 'weight': 1.0},
+      ],
+    };
+    Map<String, dynamic> event(
+      String id, {
+      int choices = 2,
+      Map<String, dynamic> cast = const {},
+      Map<String, dynamic> consequences = moving,
+      String? follows,
+    }) => {
+      'id': id,
+      'title': 'Title',
+      'description': 'Scene.',
+      'cast': cast,
+      'triggerConditions': {'requiredUnlockEventId': follows},
+      'choices': [
+        for (int i = 0; i < choices; i++)
+          {
+            'description': 'Choice $i.',
+            'outcomes': [
+              {'consequences': i == 0 ? moving : consequences},
+            ],
+          },
+      ],
+    };
+    Map<String, dynamic> elder(String type, [int? maxAge]) => {
+      'x': {
+        'relationshipTypeIds': [type],
+        'maxAge': maxAge,
+      },
+    };
+    const Map<String, dynamic> dying = {
+      ...moving,
+      'castDeaths': ['x'],
+    };
+    final Map<String, dynamic> deathbed = event('deathbed',
+        cast: elder('mother'), consequences: dying);
+    ((deathbed['choices'] as List).first as Map)['outcomes'] = [
+      {'consequences': dying},
+    ];
+    final List<String> problems = _buildValidator().findShippedProblems([
+      event('fine', choices: 3, cast: elder('mother', 90)),
+      event('friend', cast: elder('friend')),
+      deathbed,
+      event('one_choice', choices: 1),
+      event('four_choices', choices: 4),
+      event('no_subject', consequences: const {}),
+      for (final String type in ['mother', 'father', 'grandparent', 'uncle_aunt'])
+        event('old_$type', cast: elder(type, 91)),
+      event('may_die', cast: elder('mother'), consequences: dying),
+      event('visit', cast: elder('father', 80), consequences: {
+        ...moving,
+        'unlockEventId': 'second_visit',
+      }),
+      event('second_visit', cast: {'x': <String, dynamic>{}}, follows: 'second_visit'),
+      {
+        ...event('old_format'),
+        'choices': [
+          for (final String choice in ['A.', 'B.'])
+            {'description': choice, 'consequences': moving},
+        ],
+      },
+    ]);
+    expect(problems.map((String p) => p.split(':').first).toSet(), {
+      'one_choice',
+      'four_choices',
+      'no_subject',
+      'old_mother',
+      'old_father',
+      'old_grandparent',
+      'old_uncle_aunt',
+      'may_die',
+      'second_visit',
+      'old_format',
+    });
   });
 
   test('every kind of mistake is found', () {
@@ -100,6 +198,9 @@ void main() {
                   'skillChanges': {'luck': 1},
                 }),
                 event('typo', consequences: {'helthChange': 1}),
+                event('leftover', outcome: {
+                  '_design': <String, dynamic>{},
+                }),
                 event('weightless', outcome: {'weight': 0}),
                 event('stranger', consequences: {
                   'relationshipChanges': {'a': 1},
@@ -473,6 +574,7 @@ void main() {
       'bad_ids: slot pal: minAge is over maxAge',
       'bad_enum: does not load',
       'typo: unknown key "helthChange"',
+      'leftover: unknown key "_design"',
       'weightless: choice "Choose." has no outcome with a weight over 0',
       for (final String slot in ['a', 'b', 'c', 'd'])
         'stranger: unknown cast slot "$slot"',

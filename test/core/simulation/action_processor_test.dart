@@ -12,7 +12,9 @@ import 'package:alma/core/engine/health_engine.dart';
 import 'package:alma/core/engine/seeded_random.dart';
 import 'package:alma/core/rules/trait_rules.dart';
 import 'package:alma/core/rules/habit_rules.dart';
+import 'package:alma/core/rules/moral_impact_tuning.dart';
 import 'package:alma/core/models/event.dart';
+import 'package:alma/core/models/event_consequences.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/action.dart';
 import 'package:alma/core/models/skill.dart';
@@ -205,6 +207,37 @@ void main() {
       expect(result.moralImpacts.single.axis, SoulSubjectType.compassion);
       expect(result.moralImpacts.single.source, MoralImpactSource.action);
       expect(result.moralImpacts.single.effectiveImpact, greaterThan(0));
+    });
+
+    test('an event counts in full, whatever the actions of the year gave', () {
+      const MoralImpactTemplate kindness = MoralImpactTemplate(
+        axis: SoulSubjectType.compassion,
+        weight: 2.0,
+      );
+      final GameAction help = actionCalled(
+        'help',
+      ).copyWith(timeCost: 1, moralImpactTemplates: const [kindness]);
+      LifeState state = createTestState();
+      double total(MoralImpactSource source) => state.moralImpacts
+          .where((MoralImpact i) => i.source == source)
+          .fold(0, (double sum, MoralImpact i) => sum + i.effectiveImpact);
+      void helpALot() {
+        for (int i = 0; i < 20; i++) {
+          state = processor.performAction(state, help, rng);
+        }
+      }
+
+      helpALot();
+      const double cap = MoralImpactTuning.maxActionImpactPerAxisPerYear;
+      expect(total(MoralImpactSource.action), closeTo(cap, 1e-9));
+      final GameEvent event = buildEvent(
+        consequences: const EventConsequences(moralImpactTemplates: [kindness]),
+      );
+      (state, _) = eventEngine.resolveEvent(state, event, 0, rng);
+      expect(total(MoralImpactSource.event), 2.0);
+      helpALot();
+      expect(total(MoralImpactSource.action), closeTo(cap, 1e-9));
+      expect(total(MoralImpactSource.event), 2.0);
     });
 
     test('performAction is deterministic with same seed', () {

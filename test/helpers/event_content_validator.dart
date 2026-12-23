@@ -17,6 +17,9 @@ import 'event_grammar.dart';
 /// An outcome that unlocks a follow-up, and the event it belongs to.
 typedef _Unlock = ({GameEvent event, EventConsequences consequences});
 
+/// The outcomes that unlock each key.
+typedef _Unlockers = Map<String, List<_Unlock>>;
+
 /// Finds what is wrong in the event files: everything that would make an event
 /// break, never appear, or show a placeholder to the player.
 class EventContentValidator {
@@ -50,6 +53,14 @@ class EventContentValidator {
   static const String _exType = 'ex';
 
   late final Set<String> _romanticTypes = _typesIn('romantic');
+
+  static const Set<String> _elderTypes = {
+    'mother',
+    'father',
+    'grandparent',
+    'uncle_aunt',
+  };
+  static const int _oldestElder = 90;
 
   static const int _adultAge = 18;
   static const int _teenLoveAge = 14;
@@ -95,6 +106,44 @@ class EventContentValidator {
       );
     }
     return [...problems, ..._followUpProblems(events)];
+  }
+
+  /// What the events that ship with the game must also have. A mod can do
+  /// without: the old format, with a choice's only outcome on the choice itself,
+  /// still loads.
+  List<String> findShippedProblems(List<Map<String, dynamic>> json) {
+    final List<GameEvent> events = json.map(GameEvent.fromJson).toList();
+    final _Unlockers unlockers = _unlockersIn(events);
+    return [
+      for (final Map<String, dynamic> raw in json)
+        for (final dynamic choice in raw['choices'] as List<dynamic>)
+          if (!(choice as Map<String, dynamic>).containsKey('outcomes'))
+            '${raw['id']}: choice "${choice['description']}" has no outcomes',
+      for (final GameEvent event in events)
+        for (final String problem in [
+          if (event.choices.length < 2 || event.choices.length > 3)
+            'has ${event.choices.length} choices, not two or three',
+          if (_consequencesOf(
+            event,
+          ).any((EventConsequences c) => c.moralImpactTemplates.isEmpty))
+            'has an outcome that moves no subject',
+          for (final String slot in event.cast.keys)
+            if (_outlivesThePerson(event, slot, unlockers))
+              'slot $slot: nobody dies of old age, so it needs a maxAge of '
+                  '$_oldestElder or less',
+        ])
+          '${event.id}: $problem',
+    ];
+  }
+
+  /// Whether the event can come when the person, one of the player's elders, is
+  /// too old to be alive. An event about their death can.
+  bool _outlivesThePerson(GameEvent event, String slot, _Unlockers unlockers) {
+    return (event.cast[slot]!.maxAge ?? _oldestElder + 1) > _oldestElder &&
+        _typesOf(event, slot, unlockers).any(_elderTypes.contains) &&
+        !_consequencesOf(
+          event,
+        ).every((EventConsequences c) => c.castDeaths.contains(slot));
   }
 
   Iterable<String> _conditionProblems(GameEvent event) sync* {
@@ -255,15 +304,11 @@ class EventContentValidator {
         for (final EventConsequences c in _consequencesOf(event))
           ...c.relationshipTypeChanges.values,
     };
-    final Map<String, List<_Unlock>> unlockers = {};
+    final _Unlockers unlockers = _unlockersIn(events);
     for (final GameEvent event in events) {
       for (final EventConsequences c in _consequencesOf(event)) {
         final String? unlockId = c.unlockEventId;
         if (unlockId == null) continue;
-        unlockers.putIfAbsent(unlockId, () => []).add((
-          event: event,
-          consequences: c,
-        ));
         final List<GameEvent> unlocked = followUps[unlockId] ?? const [];
         if (unlocked.isEmpty) {
           yield '${event.id}: unlocks "$unlockId", which no event requires';
@@ -320,7 +365,7 @@ class EventContentValidator {
   /// an earlier event of the story.
   Iterable<String> _familyRomanceProblems(
     List<GameEvent> events,
-    Map<String, List<_Unlock>> unlockers,
+    _Unlockers unlockers,
   ) sync* {
     final Set<String> family = _typesIn(kFamilyCategory);
     Set<String> typesOf(GameEvent event, String slot, Set<String> seen) {
@@ -359,7 +404,7 @@ class EventContentValidator {
   /// inherits. A lower limit still holds years later, an upper one doesn't.
   Iterable<String> _romanceAgeProblems(
     List<GameEvent> events,
-    Map<String, List<_Unlock>> unlockers,
+    _Unlockers unlockers,
   ) sync* {
     bool isAtLeast(int age, GameEvent event, String slot, Set<String> seen) {
       final EventCastSlot? own = event.cast[slot];
@@ -457,30 +502,12 @@ class EventContentValidator {
   /// Only an event makes someone live with the player, and only partners do.
   Iterable<String> _cohabitingProblems(
     List<GameEvent> events,
-    Map<String, List<_Unlock>> unlockers,
+    _Unlockers unlockers,
   ) sync* {
-    /// What the person can be, as far as their own story tells.
-    Set<String> typesOf(GameEvent event, String slot, Set<String> seen) {
-      final List<String> own = event.cast[slot]?.relationshipTypeIds ?? const [];
-      if (own.isNotEmpty) return own.toSet();
-      if (!seen.add(event.id)) return const {};
-      final Set<String> types = {};
-      for (final _Unlock unlock
-          in unlockers[event.triggerConditions.requiredUnlockEventId] ??
-              const <_Unlock>[]) {
-        final EventConsequences c = unlock.consequences;
-        final String? given =
-            c.relationshipTypeChanges[slot] ??
-            c.newPeople[slot]?.relationshipTypeId;
-        types.addAll(given == null ? typesOf(unlock.event, slot, seen) : {given});
-      }
-      return types;
-    }
-
     for (final GameEvent event in events) {
       for (final MapEntry(key: name, value: slot) in event.cast.entries) {
         if (slot.cohabiting == null) continue;
-        final Set<String> types = typesOf(event, name, {});
+        final Set<String> types = _typesOf(event, name, unlockers);
         final bool canBePartner = slot.relationshipTypeIds.isEmpty
             ? types.any(_romanticTypes.contains)
             : types.every(_romanticTypes.contains);
@@ -495,7 +522,7 @@ class EventContentValidator {
   /// again), but something outside the circle has to open it.
   Iterable<String> _entranceProblems(
     List<GameEvent> events,
-    Map<String, List<_Unlock>> unlockers,
+    _Unlockers unlockers,
   ) sync* {
     final Set<String> reached = {};
     bool isReached(GameEvent event) {
@@ -519,6 +546,50 @@ class EventContentValidator {
         yield '${event.id}: no event that can happen by itself leads to it';
       }
     }
+  }
+
+  _Unlockers _unlockersIn(List<GameEvent> events) {
+    final _Unlockers unlockers = {};
+    for (final GameEvent event in events) {
+      for (final EventConsequences c in _consequencesOf(event)) {
+        final String? unlockId = c.unlockEventId;
+        if (unlockId == null) continue;
+        unlockers.putIfAbsent(unlockId, () => []).add((
+          event: event,
+          consequences: c,
+        ));
+      }
+    }
+    return unlockers;
+  }
+
+  /// What the person in [slot] can be: what the slot says or, when it only
+  /// inherits them, what the events before made of them.
+  Set<String> _typesOf(
+    GameEvent event,
+    String slot,
+    _Unlockers unlockers, [
+    Set<String>? seen,
+  ]) {
+    final List<String> own = event.cast[slot]?.relationshipTypeIds ?? const [];
+    if (own.isNotEmpty) return own.toSet();
+    final Set<String> visited = seen ?? {};
+    if (!visited.add(event.id)) return const {};
+    final Set<String> types = {};
+    for (final _Unlock unlock
+        in unlockers[event.triggerConditions.requiredUnlockEventId] ??
+            const <_Unlock>[]) {
+      final EventConsequences c = unlock.consequences;
+      final String? given =
+          c.relationshipTypeChanges[slot] ??
+          c.newPeople[slot]?.relationshipTypeId;
+      types.addAll(
+        given == null
+            ? _typesOf(unlock.event, slot, unlockers, visited)
+            : {given},
+      );
+    }
+    return types;
   }
 
   Iterable<EventConsequences> _consequencesOf(GameEvent event) => event.choices

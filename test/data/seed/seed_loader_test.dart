@@ -12,6 +12,6 @@ void main() {
       () => SeedLoader().loadEvents(),
     );
     expect(loaded, isNotEmpty);
-    expect(loaded, readLifeEvents());
+    expect(loaded, readEventContent().life);
   });
 }

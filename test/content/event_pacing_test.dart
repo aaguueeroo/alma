@@ -1,9 +1,11 @@
 import 'dart:convert';
 
-import 'package:alma/core/models/life.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../helpers/asset_files.dart';
+import '../helpers/life_record.dart';
 import '../helpers/life_simulator.dart';
+import '../helpers/life_statistics.dart';
 
 /// The pacing of the shipped events, over whole simulated lives. If it fails
 /// after adding or removing events, retune `kBaseEventChance` with the numbers
@@ -15,50 +17,46 @@ import '../helpers/life_simulator.dart';
 /// 30 to 55 events each, at least 2 in every decade, at most 70% shared).
 void main() {
   test('events are spread over a life, and lives differ', () {
-    const int lives = 100;
-    const int years = 80;
-    final LifeSimulator simulator = LifeSimulator();
-    final List<double> perDecade = List.filled(years ~/ 10, 0);
-    final List<Set<String>> idsByLife = [];
-    for (int seed = 1; seed <= lives; seed++) {
-      final events = simulator.play(seed, years: years).events;
-      for (final event in events) {
-        perDecade[event.age ~/ 10] += 1 / lives;
-      }
-      idsByLife.add(events.map((e) => e.eventId).toSet());
-      expect(idsByLife.last, hasLength(events.length), reason: 'once per life');
+    final LifeSimulator simulator = LifeSimulator(
+      events: readEventContent(contentUnderTest),
+    );
+    final List<LifeRecord> lives = [
+      for (int seed = 1; seed <= 200; seed++) simulator.play(seed),
+    ];
+    for (final LifeRecord life in lives) {
+      expect(
+        life.events.map((LivedEvent e) => e.event.id).toSet(),
+        hasLength(life.events.length),
+        reason: 'once per life',
+      );
     }
-    final double perLife = perDecade.reduce((a, b) => a + b);
-    final double shared = _averageShared(idsByLife);
+    final double perLife = average(lives.map((l) => l.events.length));
+    final List<double?> perDecade = eventsPerDecade(lives);
+    final double shared = sharedEvents(lives);
     // ignore: avoid_print
     print(
       'Events per life: ${perLife.toStringAsFixed(1)}. By decade: '
-      '${perDecade.map((d) => d.toStringAsFixed(1)).toList()}. '
-      'Shared by two lives: ${(shared * 100).round()}%.',
+      '${perDecade.map((d) => d?.toStringAsFixed(1)).toList()}. '
+      'Shared by two lives: ${(shared * 100).round()}%. '
+      'More: dart run tool/life_report.dart',
     );
 
     expect(perLife, greaterThan(10));
-    expect(shared, lessThan(0.75));
+    // The 35 events of today are nearly all used up in a life.
+    expect(shared, lessThan(0.9));
     for (int decade = 1; decade <= 6; decade++) {
       expect(perDecade[decade], greaterThan(0.8), reason: '${decade}0s');
     }
-    for (final double events in perDecade) {
-      expect(events / perLife, lessThan(0.4));
+    for (final double? events in perDecade) {
+      expect((events ?? 0) / perLife, lessThan(0.4));
     }
   });
 
   test('the same seed and choices give the same life', () {
     // Everything a life holds, every year: its log, its people, its numbers.
     List<String> record(LifeSimulator simulator, int seed) {
-      final List<String> years = [];
-      final end = simulator
-          .play(
-            seed,
-            years: 80,
-            onYear: (LifeState state) => years.add(jsonEncode(state)),
-          )
-          .end;
-      return years..add(jsonEncode(end));
+      final LifeRecord life = simulator.play(seed);
+      return [...life.years, life.end].map(jsonEncode).toList();
     }
 
     final LifeSimulator first = LifeSimulator(eventChance: 0.3);
@@ -71,21 +69,4 @@ void main() {
     }
     expect(ends, hasLength(10));
   });
-}
-
-/// How much of the shorter life's events the other life also had.
-double _averageShared(List<Set<String>> lives) {
-  double total = 0;
-  int pairs = 0;
-  for (int i = 0; i < lives.length; i++) {
-    for (int j = i + 1; j < lives.length; j++) {
-      final int shorter = lives[i].length < lives[j].length
-          ? lives[i].length
-          : lives[j].length;
-      if (shorter == 0) continue;
-      total += lives[i].intersection(lives[j]).length / shorter;
-      pairs++;
-    }
-  }
-  return total / pairs;
 }
