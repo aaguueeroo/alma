@@ -79,6 +79,10 @@ class MainDebugScreen extends ConsumerWidget {
           ),
         if (hasLife) ...[
           _DebugNavButton(
+            label: 'Events Debug',
+            onPressed: () => context.push('/debug/events'),
+          ),
+          _DebugNavButton(
             label: 'Health Debug',
             onPressed: () => context.push('/debug/health'),
           ),

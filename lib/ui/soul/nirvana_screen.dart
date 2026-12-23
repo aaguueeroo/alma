@@ -70,15 +70,7 @@ class NirvanaScreen extends ConsumerWidget {
                     width: double.infinity,
                     height: 48,
                     child: ElevatedButton(
-                      onPressed: () {
-                        if (context.canPop()) {
-                          while (context.mounted && context.canPop()) {
-                            context.pop();
-                          }
-                        } else {
-                          context.go('/');
-                        }
-                      },
+                      onPressed: () => context.go('/'),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Theme.of(
                           context,

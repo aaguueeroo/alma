@@ -36,12 +36,20 @@ _RelationshipSubtype _$RelationshipSubtypeFromJson(
       json['requiresActionToTransition'] as bool? ?? false,
   transitionsTo: json['transitionsTo'] as String?,
   autoTransitionThreshold: (json['autoTransitionThreshold'] as num?)?.toInt(),
+  roleNames: json['roleNames'] == null
+      ? null
+      : RelationshipRoleNames.fromJson(
+          json['roleNames'] as Map<String, dynamic>,
+        ),
+  eventAppearance: json['eventAppearance'] == null
+      ? null
+      : RelationshipEventAppearance.fromJson(
+          json['eventAppearance'] as Map<String, dynamic>,
+        ),
   attractionAllowed: json['attractionAllowed'] as bool? ?? true,
-  allowedActionTypes:
-      (json['allowedActionTypes'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toList() ??
-      null,
+  allowedActionTypes: (json['allowedActionTypes'] as List<dynamic>?)
+      ?.map((e) => e as String)
+      .toList(),
 );
 
 Map<String, dynamic> _$RelationshipSubtypeToJson(
@@ -56,6 +64,8 @@ Map<String, dynamic> _$RelationshipSubtypeToJson(
   'requiresActionToTransition': instance.requiresActionToTransition,
   'transitionsTo': instance.transitionsTo,
   'autoTransitionThreshold': instance.autoTransitionThreshold,
+  'roleNames': instance.roleNames,
+  'eventAppearance': instance.eventAppearance,
   'attractionAllowed': instance.attractionAllowed,
   'allowedActionTypes': instance.allowedActionTypes,
 };

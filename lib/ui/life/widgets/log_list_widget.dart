@@ -12,7 +12,7 @@ class LogListWidget extends StatelessWidget {
     required this.emptyMessage,
     this.gameLogs = const [],
     this.logs = const [],
-    this.relationships,
+    required this.relationships,
     this.contextNpcId,
     this.showTitle = true,
   });
@@ -21,7 +21,9 @@ class LogListWidget extends StatelessWidget {
   final String emptyMessage;
   final List<GameLog> gameLogs;
   final List<String> logs;
-  final List<Relationship>? relationships;
+
+  /// The people of the life, to write their names in [gameLogs].
+  final List<Relationship> relationships;
   final String? contextNpcId;
   final bool showTitle;
 
@@ -45,10 +47,14 @@ class LogListWidget extends StatelessWidget {
           _EmptyLogMessage(message: emptyMessage)
         else ...[
           ...gameLogs.map((GameLog log) {
-            final String displayMessage = relationships != null
-                ? resolveLogMessage(log.message, relationships!, contextNpcId)
-                : log.message;
-            return _GameLogEntry(log: log, displayMessage: displayMessage);
+            return _GameLogEntry(
+              log: log,
+              displayMessage: resolveLogMessage(
+                log.message,
+                relationships,
+                contextNpcId,
+              ),
+            );
           }),
           ...logs.map((String log) => _LogEntry(text: log)),
         ],

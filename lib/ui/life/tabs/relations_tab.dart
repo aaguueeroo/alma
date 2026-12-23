@@ -71,9 +71,7 @@ class _RelationsTabState extends State<RelationsTab> {
         _selectedRelationship!;
     final List<GameLog> npcLogs = widget.logs
         .where(
-          (GameLog log) =>
-              log.category == LogCategory.social &&
-              log.tags.contains('npc:$npcId'),
+          (GameLog log) => log.tags.contains('npc:$npcId'),
         )
         .toList()
         .reversed
@@ -108,7 +106,7 @@ class _RelationsTabState extends State<RelationsTab> {
   Widget _buildListView() {
     final AppLocalizations l10n = AppLocalizations.of(context)!;
     final List<Relationship> filtered = RelationFilterUtils.applyFilter(
-      widget.relationships.where((Relationship r) => r.isActive).toList(),
+      widget.relationships.where((Relationship r) => r.isCurrent).toList(),
       _selectedFilter,
     );
     final List<GameLog> socialLogs = widget.logs
@@ -256,7 +254,7 @@ class _GenericActionsSection extends StatelessWidget {
 
   void _showNpcSelectionDialog(BuildContext context, GameAction action) {
     final List<Relationship> activeRels = relationships
-        .where((Relationship r) => r.isActive)
+        .where((Relationship r) => r.isCurrent)
         .toList();
     RelationFilter selectedFilter = RelationFilter.all;
     final Set<String> selectedIds = {};

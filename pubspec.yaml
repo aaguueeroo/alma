@@ -58,6 +58,7 @@ flutter:
     - assets/images/
     - assets/images/logo/
     - assets/data/
+    - assets/data/events/
     - assets/data/education/
     - assets/data/work/
     - assets/data/social/

@@ -9,7 +9,8 @@ import 'package:alma/providers/life/life_controller.dart';
 import 'package:alma/ui/shared/back_button_leading.dart';
 import 'package:alma/ui/debug/widgets/debug_section_header.dart';
 import 'package:alma/ui/debug/widgets/debug_multiplier_tile.dart';
-import 'package:alma/ui/debug/widgets/debug_action_event_tile.dart';
+import 'package:alma/ui/debug/widgets/debug_action_tile.dart';
+import 'package:alma/ui/debug/widgets/debug_event_tile.dart';
 import 'package:alma/ui/debug/widgets/debug_editable_value_tile.dart';
 
 class SocialDebugScreen extends ConsumerStatefulWidget {
@@ -37,11 +38,13 @@ class _SocialDebugScreenState extends ConsumerState<SocialDebugScreen> {
     final events = await debugController.getAllEvents();
     final socialEvents = events
         .where(
-          (e) => e.choices.any(
-            (c) =>
-                c.consequences.relationshipTargetId != null ||
-                c.consequences.relationshipChange != 0,
-          ),
+          (e) =>
+              e.cast.isNotEmpty ||
+              e.choices.any(
+                (c) => c.outcomes.any(
+                  (o) => o.consequences.relationshipTargetId != null,
+                ),
+              ),
         )
         .toList();
     if (mounted) {
@@ -125,44 +128,29 @@ class _SocialDebugScreenState extends ConsumerState<SocialDebugScreen> {
           const DebugSectionHeader(title: 'Social Actions'),
           ...socialActions.map((action) {
             final effects = _actionEffectsSummary(action);
-            return DebugActionEventTile(
-              title: action.name,
-              description: action.description,
+            return DebugActionTile(
+              action: action,
               effectsSummary: effects,
-              onTrigger: () {
-                final npcIds = relationships.map((r) => r.npc.id).toList();
-                if (action.targetNpcId != null &&
-                    npcIds.contains(action.targetNpcId)) {
-                  ref.read(lifeControllerProvider.notifier).performSocialAction(
-                    action,
-                    [action.targetNpcId!],
-                  );
-                } else if (npcIds.isNotEmpty) {
-                  ref.read(lifeControllerProvider.notifier).performSocialAction(
-                    action,
-                    [npcIds.first],
-                  );
-                } else {
-                  debugController.debugPerformAction(action);
+              onPerform: () async {
+                final npcIds = [
+                  for (final r in relationships)
+                    if (r.isCurrent) r.npc.id,
+                ];
+                if (npcIds.isEmpty) {
+                  return debugController.debugPerformAction(action);
                 }
+                final String targetId = npcIds.contains(action.targetNpcId)
+                    ? action.targetNpcId!
+                    : npcIds.first;
+                final result = await ref
+                    .read(lifeControllerProvider.notifier)
+                    .performSocialAction(action, [targetId]);
+                return result != null;
               },
             );
           }),
           const DebugSectionHeader(title: 'Social Events'),
-          ..._socialEvents.map((event) {
-            final effects = event.choices
-                .map(
-                  (c) =>
-                      'rel${c.consequences.relationshipChange >= 0 ? '+' : ''}${c.consequences.relationshipChange}',
-                )
-                .join(' | ');
-            return DebugActionEventTile(
-              title: event.title,
-              description: event.description,
-              effectsSummary: effects,
-              onTrigger: () => debugController.debugTriggerEvent(event.id),
-            );
-          }),
+          ..._socialEvents.map((GameEvent event) => DebugEventTile(event: event)),
         ],
       ),
     );

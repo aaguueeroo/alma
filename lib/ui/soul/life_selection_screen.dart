@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -12,11 +14,20 @@ import 'package:alma/providers/soul/soul_controller.dart';
 import 'package:alma/ui/shared/back_button_leading.dart';
 import 'package:alma/ui/debug/widgets/debug_app_bar_button.dart';
 
-class LifeSelectionScreen extends ConsumerWidget {
+class LifeSelectionScreen extends ConsumerStatefulWidget {
   const LifeSelectionScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LifeSelectionScreen> createState() =>
+      _LifeSelectionScreenState();
+}
+
+class _LifeSelectionScreenState extends ConsumerState<LifeSelectionScreen> {
+  /// While a life is being created, another tap would create a second one.
+  bool _isStarting = false;
+
+  @override
+  Widget build(BuildContext context) {
     final soulState = ref.watch(soulControllerProvider);
     final List<LifeTemplate> templates = soulState.lifeTemplates;
     final l10n = AppLocalizations.of(context)!;
@@ -50,46 +61,47 @@ class LifeSelectionScreen extends ConsumerWidget {
                 final LifeTemplate template = templates[index];
                 return _LifeTemplateCard(
                   template: template,
-                  onTap: () =>
-                      _showConfirmationAndStart(context, ref, template),
+                  onTap: () => _confirmAndStart(template),
                 );
               },
             ),
     );
   }
 
-  void _showConfirmationAndStart(
-    BuildContext context,
-    WidgetRef ref,
-    LifeTemplate template,
-  ) {
-    final l10n = AppLocalizations.of(context)!;
-    showDialog<void>(
+  Future<void> _confirmAndStart(LifeTemplate template) async {
+    if (_isStarting) return;
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
+    final bool? isConfirmed = await showDialog<bool>(
       context: context,
-      builder: (BuildContext context) => AlertDialog(
+      builder: (BuildContext dialogContext) => AlertDialog(
         title: Text(l10n.startLife),
         content: Text('Start life as "${template.name}"?'),
         actions: <Widget>[
           TextButton(
-            onPressed: () => Navigator.of(context).pop(),
+            onPressed: () => Navigator.of(dialogContext).pop(),
             child: Text(l10n.cancel),
           ),
           TextButton(
-            onPressed: () async {
-              Navigator.of(context).pop();
-              final Life life = await ref
-                  .read(soulControllerProvider.notifier)
-                  .startLife(template);
-              await ref.read(lifeControllerProvider.notifier).loadLife(life);
-              if (context.mounted) {
-                context.push('/life');
-              }
-            },
+            onPressed: () => Navigator.of(dialogContext).pop(true),
             child: Text(l10n.confirm),
           ),
         ],
       ),
     );
+    if (isConfirmed != true || !mounted || _isStarting) return;
+    _isStarting = true;
+    try {
+      final LifeController lifeController = ref.read(
+        lifeControllerProvider.notifier,
+      );
+      final Life life = await ref
+          .read(soulControllerProvider.notifier)
+          .startLife(template);
+      await lifeController.loadLife(life);
+      if (mounted) unawaited(context.push('/life'));
+    } finally {
+      _isStarting = false;
+    }
   }
 }
 

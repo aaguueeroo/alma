@@ -3,6 +3,8 @@ import 'package:alma/core/models/life_template.dart';
 import 'package:alma/core/models/health/health_state.dart';
 import 'package:alma/core/engine/health_engine.dart';
 import 'package:alma/core/models/action.dart';
+import 'package:alma/core/models/event.dart';
+import 'package:alma/core/models/event_outcome.dart';
 import 'package:alma/core/models/game_log.dart';
 import 'package:alma/core/models/social/relationship.dart';
 import 'package:alma/core/models/hidden_metrics.dart';
@@ -17,6 +19,7 @@ import 'package:alma/core/engine/education_engine.dart';
 import 'package:alma/core/engine/work_engine.dart';
 import 'package:alma/core/engine/social_engine.dart';
 import 'package:alma/core/engine/seeded_random.dart';
+import 'package:alma/core/engine/starting_age_assigner.dart';
 import 'package:alma/app/constants/game_constants.dart';
 import 'package:alma/app/constants/time_constants.dart';
 import 'package:uuid/uuid.dart';
@@ -65,8 +68,10 @@ class LifeEngine {
       final SeededRandom rng = SeededRandom(seed);
       healthState = healthEngine.initializeHealth(rng, template.startingHealth);
     }
-    final Map<String, dynamic> lifeData =
-        name != null ? <String, dynamic>{'name': name} : <String, dynamic>{};
+    final Map<String, dynamic> lifeData = <String, dynamic>{
+      kLifeDataCountry: template.country,
+      'name': ?name,
+    };
     LifeState initialState = LifeState(
       currentYear: 1,
       age: kStartingAge,
@@ -92,6 +97,8 @@ class LifeEngine {
         ),
       ],
     );
+    initialState = StartingAgeAssigner.assign(initialState, seed);
+    socialState = initialState.socialState;
     if (socialState != null && socialEngine.isLoaded) {
       final SeededRandom rng = SeededRandom(
         seed + 1 * _kSocialGenericActionRngOffset + kStartingAge,
@@ -133,17 +140,46 @@ class LifeEngine {
     return life.copyWith(state: newState);
   }
 
-  Life resolveEvent(Life life, int choiceIndex) {
-    if (life.state.pendingEvent == null) return life;
-    final SeededRandom rng = _createRng(life);
-    final LifeState newState = eventEngine.resolveEvent(
+  /// The life after the choice, and the outcome the choice had. The outcome is
+  /// null when there was no event to resolve.
+  (Life, EventOutcome?) resolveEvent(Life life, int choiceIndex) {
+    final GameEvent? event = life.state.pendingEvent;
+    if (event == null) return (life, null);
+    final (LifeState newState, EventOutcome outcome) = eventEngine.resolveEvent(
       life.state,
-      life.state.pendingEvent!,
+      event,
       choiceIndex,
-      rng,
+      _createRng(life),
     );
-    return life.copyWith(state: newState);
+    return (life.copyWith(state: newState), outcome);
   }
+
+  /// Makes [event] happen now, whatever its conditions (for debug use). Null
+  /// when nobody in the life can fill its cast, or the life has ended.
+  Life? triggerEvent(Life life, GameEvent event) {
+    final LifeState? newState = eventEngine.forceEvent(
+      life.state,
+      event,
+      _createRng(life),
+    );
+    return newState == null ? null : life.copyWith(state: newState);
+  }
+
+  /// Gives an age to the people of lives saved before everyone had one.
+  Life withPeopleAges(Life life) =>
+      life.copyWith(state: StartingAgeAssigner.assign(life.state, life.seed));
+
+  Life quitJob(Life life, String jobId) =>
+      withCurrentPeers(life.copyWith(state: workEngine.quitJob(life.state, jobId)));
+
+  Life dropOut(Life life) =>
+      withCurrentPeers(life.copyWith(state: educationEngine.dropOut(life.state)));
+
+  /// The life where only the people of the current jobs and school are still
+  /// colleagues, bosses and classmates.
+  Life withCurrentPeers(Life life) => life.copyWith(
+    state: socialEngine.partWithFormerPeers(life.state, _createRng(life)),
+  );
 
   Life progressYear(Life life) {
     final SeededRandom rng = _createRng(life);

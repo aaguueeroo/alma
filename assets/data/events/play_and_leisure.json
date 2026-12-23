@@ -1,0 +1,2777 @@
+[
+  {
+    "id": "hide_and_seek_too_well",
+    "title": "The Best Hiding Place",
+    "description": "You are playing hide-and-seek with the children from your street, and you have found the best place ever: the big laundry basket on a neighbor's porch, under the towels. That was forty minutes ago, and nobody is calling your name anymore. Through a hole in the basket you can see the others eating watermelon.",
+    "triggerConditions": {
+      "minAge": 5,
+      "maxAge": 9,
+      "baseChance": 0.4372
+    },
+    "choices": [
+      {
+        "description": "Stay in the basket until you are found.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "You won. When it got dark, the neighbor came out for the towels, lifted one and screamed. There was no watermelon left.",
+            "logMessage": "You hid in a laundry basket until dark and won a game of hide-and-seek that everyone else had forgotten.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "curiosity": -0.05
+              },
+              "unlockEventId": "hide_and_seek_last_round",
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The smallest girl on the street had never stopped looking. She lifted the towels, shouted your name and handed you the slice of watermelon she had been carrying all that time.",
+            "logMessage": "You hid in a laundry basket for an hour, until the smallest girl on the street found you and gave you her watermelon.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "discipline": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "unlockEventId": "hide_and_seek_last_round",
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Climb out and ask for a slice of watermelon.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "They had forgotten they were playing. You told them where you had been, and four of them went straight off to try the basket. You had two slices.",
+            "logMessage": "You gave up the best hiding place on your street for two slices of watermelon.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.1,
+                "curiosity": 0.05
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Burst out roaring, with a towel over your head.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Watermelon flew in every direction. Everyone screamed and then laughed until they hiccuped, except the smallest girl, who ran home crying and wouldn't come out to play for a week.",
+            "logMessage": "You jumped out of a laundry basket as a towel monster, and frightened the smallest girl on your street.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "compassion": -0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hide_and_seek_last_round",
+    "title": "One Last Round",
+    "description": "Some twenty years after you sat hidden in a neighbor's laundry basket, the street where you grew up is about to be torn down. The smallest girl from those games, now a head taller than you, has called all the children back for one last hide-and-seek tonight. The houses are empty, the streetlights are off, and the old basket is still on its porch. The neighbor it belongs to has brought a chair and a watermelon.",
+    "triggerConditions": {
+      "minAge": 25,
+      "maxAge": 45,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "hide_and_seek_last_round",
+      "minYearsAfterUnlock": 20
+    },
+    "choices": [
+      {
+        "description": "Climb into the laundry basket again.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "You got in as far as the hips, and stayed there. You were found in four seconds, and it took five adults and a pair of garden shears to get you out.",
+            "logMessage": "You got stuck in a laundry basket playing hide-and-seek as an adult, and had to be cut out with garden shears.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "humility": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "You still fit, with your knees against your ears. You sat in the dark and listened to a whole street of grown-ups calling your name. Nobody touched the watermelon until they had found you.",
+            "logMessage": "You hid in a laundry basket on your childhood street before it was torn down, and everyone kept looking until they found you.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "humility": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Offer to do the looking, and let the others hide.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "By midnight you had found fourteen of them. The last one had gone home to bed, and you searched an empty street until three in the morning before he answered his phone.",
+            "logMessage": "You searched your childhood street until three in the morning for the last player in a game of hide-and-seek, who had gone home to bed.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "curiosity": 0.05
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Sit with the neighbor, and leave the game to them.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The neighbor told you who had lived behind each dark window, and how each of them had left. Every few minutes a grown man ran past you, giggling. You had three slices.",
+            "logMessage": "You spent the last night of your childhood street eating watermelon with an old neighbor, who told you who had lived in every house.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "integrity": 0.05,
+                "compassion": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "father_loses_at_cards",
+    "title": "The Queen Under His Foot",
+    "description": "You are playing cards with your father at the kitchen table, and you have beaten him four times in a row. You drop a card and bend down to get it. Under the table, beneath your father's left foot, is the queen he needed to win.",
+    "cast": {
+      "father": {
+        "relationshipTypeIds": [
+          "father"
+        ],
+        "maxAge": 90
+      }
+    },
+    "triggerConditions": {
+      "minAge": 6,
+      "maxAge": 11,
+      "baseChance": 0.5667
+    },
+    "choices": [
+      {
+        "description": "Say nothing, and beat him a fifth time.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You ran a victory lap around the kitchen with your arms in the air. Your father shook his head and said he didn't know how you did it. You didn't tell him that you did.",
+            "logMessage": "You found out your father was letting you win at cards, and went on winning.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "humility": -0.1
+              },
+              "relationshipChanges": {
+                "father": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Put the queen on the table and ask for a real game.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "He beat you four times without mercy. In the fifth game you won by a single point, and your father stood up and shook your hand.",
+            "logMessage": "You asked your father to stop letting you win at cards, lost four games, and then won a real one.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "courage": 0.1,
+                "curiosity": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "generous": 0.1,
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "father": 20
+              },
+              "unlockEventId": "father_cards_forty_years_later",
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "He beat you seven times without mercy, and stuck the score to the refrigerator. It was still there at breakfast.",
+            "logMessage": "You asked your father for a real game of cards, and he beat you seven times and stuck the score to the refrigerator.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "courage": 0.1,
+                "curiosity": -0.05
+              },
+              "traitChance": {
+                "generous": 0.1
+              },
+              "unlockEventId": "father_cards_forty_years_later",
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Hide your own best card, so that he wins.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "With both of you trying to lose, the game went on until ten at night. Then your father looked under the table and found your ace. He lifted his own foot and showed you another queen.",
+            "logMessage": "You and your father each tried to let the other win at cards, and played until ten at night.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.1,
+                "curiosity": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "father": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "father_cards_forty_years_later",
+    "title": "The Queen in Your Hand",
+    "description": "Some forty years after you found a queen under your father's foot and asked him for a real game of cards, the two of you are playing at his kitchen table. He holds the cards close to his eyes now, and twice tonight he has forgotten whose turn it was. You have beaten him three times. You pick up a card, and it is the queen that wins you the fourth.",
+    "cast": {
+      "father": {
+        "relationshipTypeIds": [
+          "father"
+        ],
+        "maxAge": 90
+      }
+    },
+    "triggerConditions": {
+      "minAge": 46,
+      "maxAge": 60,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "father_cards_forty_years_later",
+      "minYearsAfterUnlock": 40
+    },
+    "choices": [
+      {
+        "description": "Drop the queen, and put your foot on it.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "He won. He did a victory lap around the kitchen with one arm in the air and the other on the counter, and told you to keep a better eye on your queens.",
+            "logMessage": "You hid a queen under your foot so that your father could beat you at cards in his old age.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "humility": 0.1,
+                "curiosity": 0.05
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "relationshipChanges": {
+                "father": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "He bent down, slowly, and looked under the table. \"That was my trick,\" he said. He dealt again without smiling, and watched your feet for the rest of the night.",
+            "logMessage": "You tried to let your old father win at cards by hiding a queen under your foot, and he caught you.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "humility": 0.1
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "relationshipChanges": {
+                "father": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Put the queen down, and beat him a fourth time.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "He looked at the queen for a while. Then he stood up, which took some time, and shook your hand as hard as he could.",
+            "logMessage": "You beat your old father at cards four times in one night without going easy on him, and he shook your hand.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "discipline": 0.1,
+                "loyalty": 0.1
+              },
+              "relationshipChanges": {
+                "father": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "He said that he was tired, squared the cards and put them back in their box. The next week he asked if you could just watch the news.",
+            "logMessage": "You beat your old father at cards four times in one night, and he put the cards away.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "discipline": 0.1,
+                "curiosity": -0.05
+              },
+              "relationshipChanges": {
+                "father": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Lay your cards face up, and ask how he would play them.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "He moved his chair around to your side of the table and took charge of all the cards. Nobody won. Around midnight he showed you a move that he had been keeping from you since you were a child.",
+            "logMessage": "You laid your cards face up on your father's table, and he taught you a move he had kept secret since you were a child.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "integrity": 0.05,
+                "humility": 0.1
+              },
+              "relationshipChanges": {
+                "father": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sandcastle_giant",
+    "title": "The Giant and the Castle",
+    "description": "You have been building this sandcastle since breakfast. It has four towers, a moat and a drawbridge made of popsicle sticks, and the tide will reach it in an hour. A boy of about three stops beside it with both arms in the air. \"Can I be the giant?\" he asks.",
+    "triggerConditions": {
+      "minAge": 7,
+      "maxAge": 12,
+      "baseChance": 0.3028
+    },
+    "choices": [
+      {
+        "description": "Say yes, and be the second giant.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You took two towers each. Five hours of work were gone in eleven seconds, and the boy asked you to build it again.",
+            "logMessage": "You spent five hours on a sandcastle, and then stomped it flat with a boy of three who wanted to be a giant.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "compassion": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "unlockEventId": "sandcastle_line_of_giants",
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say no, and guard the castle until the tide comes.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You stood guard for an hour with a plastic shovel. Then the sea took the towers one by one, without asking. The boy watched from his towel with perfectly clean feet.",
+            "logMessage": "You guarded your sandcastle from a boy of three for an hour, and then the sea took it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "curiosity": -0.05,
+                "compassion": -0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Build him small castles of his own to flatten.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You built nine, and he flattened nine. When you finally looked up, the tide had already taken yours, and you had missed it.",
+            "logMessage": "You built nine small sandcastles for a boy of three to flatten, and missed the end of your own.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "curiosity": 0.05
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "unlockEventId": "sandcastle_line_of_giants",
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sandcastle_line_of_giants",
+    "title": "A Line of Giants",
+    "description": "You are back on the beach where you once let a small boy be the giant and stomp on sandcastles. Today there is a sandcastle contest, and you have built a lighthouse with a staircase winding all the way to the top. The judges are two castles away when the boy comes running, bigger now, with a line of small friends behind him. \"This is the one who lets you be the giant,\" he tells them, and every arm in the line goes up.",
+    "triggerConditions": {
+      "minAge": 8,
+      "maxAge": 16,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "sandcastle_line_of_giants",
+      "minYearsAfterUnlock": 1
+    },
+    "choices": [
+      {
+        "description": "Count to three, and let the giants loose.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The lighthouse lasted until two. When the judges came, they found a flat piece of sand with a pile of children on top of it, roaring. They wrote for a long time, and gave the prize to a sand turtle.",
+            "logMessage": "You let a line of small children stomp your sandcastle flat, just before the judges of a beach contest reached it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "compassion": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Ask them to wait until the judges have been.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "They waited, hopping from foot to foot with their arms in the air. You came third. The judge was still holding out your ribbon when the lighthouse went down.",
+            "logMessage": "You asked a line of small children to wait until your sandcastle had won third prize, and then they stomped it flat.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "compassion": 0.1,
+                "curiosity": 0.05
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The smallest giant only wanted to try out one foot. The staircase slid into the lighthouse in front of all the judges, and he cried so hard that they gave him the third prize.",
+            "logMessage": "You asked a line of small children to wait for the judges of a sandcastle contest, and the smallest one knocked your lighthouse down too soon.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "compassion": 0.1,
+                "curiosity": -0.05
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Tell them the castle next door is for giants too.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "They flattened a sand whale that a man with a ruler had been building since sunrise. You won first prize, a bucket with a gold ribbon. The man clapped for you, because nobody had told him whose idea it was.",
+            "logMessage": "You won a sandcastle contest after sending a line of small children to stomp on the sand whale next to yours.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": -0.2,
+                "humility": -0.1
+              },
+              "traitChance": {
+                "selfish": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "\"But that one isn't yours,\" said the boy, and all the judges heard him. The arms in the line went down one after another. The man next door moved his sand whale a little farther away from you, one bucket at a time.",
+            "logMessage": "You tried to send a line of small children to stomp on another contestant's sand whale, and the judges of the contest heard you.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": -0.2,
+                "humility": -0.1
+              },
+              "traitChance": {
+                "selfish": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "soccer_nine_to_nothing",
+    "title": "Nine to Nothing",
+    "description": "It is raining, there are ten minutes left, and your neighborhood soccer team is losing nine to nothing. Your goalkeeper calls everyone in and whispers a plan: forget defending, score one goal, and celebrate it as if you had won the World Cup. Your coach is sitting on the bag of balls with his head in his hands.",
+    "triggerConditions": {
+      "minAge": 12,
+      "maxAge": 17,
+      "baseChance": 0.3042
+    },
+    "choices": [
+      {
+        "description": "Leave your position and run for that one goal.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "With two minutes left the ball hit your knee and went in. Your whole team slid through the mud on their stomachs, a substitute pretended to faint, and in the end the other team was clapping too.",
+            "logMessage": "You scored with your knee when your team was losing nine to nothing, and celebrated it like the World Cup.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "humility": 0.1,
+                "discipline": -0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "With nobody defending, they scored three more. At twelve to nothing you carried your goalkeeper off the field on your shoulders anyway. Your coach went home without saying a word.",
+            "logMessage": "Your soccer team lost twelve to nothing, and you carried the goalkeeper off the field like a champion.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "humility": 0.1,
+                "discipline": -0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Tell them to be serious, and defend to the end.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You threw yourself in front of every ball, and it ended nine to nothing. Your coach shook your hand. On the way home the others sang, and nobody had kept you a seat.",
+            "logMessage": "You made your soccer team defend to the last minute of a match it lost nine to nothing.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "curiosity": -0.1
+              },
+              "traitChance": {
+                "ambitious": 0.1,
+                "pessimistic": 0.1
+              },
+              "unlockEventId": "soccer_captains_song",
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Fake a limp and go and sit down.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You limped off beautifully, though you changed legs halfway. From the bench you watched your team score its one goal and roll in the mud without you.",
+            "logMessage": "You faked a limp to get out of a soccer match your team was losing, and missed its only goal.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": -0.1,
+                "courage": -0.1
+              },
+              "traitChance": {
+                "pessimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "soccer_captains_song",
+    "title": "The Captain's Song",
+    "description": "Ever since you made your soccer team defend to the end of a match it lost nine to nothing, your coach has had his eye on you, and now he has made you captain. You are on the bus to your first away match in the armband. On this team the captain always stands up and starts the song, and nobody here has ever heard you sing. Your goalkeeper is already asking the whole bus for silence.",
+    "triggerConditions": {
+      "minAge": 13,
+      "maxAge": 26,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "soccer_captains_song",
+      "minYearsAfterUnlock": 1
+    },
+    "choices": [
+      {
+        "description": "Stand up and sing the first song you think of.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "The first song you thought of was a lullaby. By the second verse the whole bus was roaring it and stamping on the floor. You sang it before every match that season, and other teams found it frightening.",
+            "logMessage": "As the new captain of your soccer team you sang a lullaby on the bus, and it became the team's battle song.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "courage": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "It was the song from a cheese commercial, and after \"cheese\" you forgot the words. The bus sang that one word for forty minutes. It was also your nickname for the rest of the season.",
+            "logMessage": "You had to start the song on your soccer team's bus, and forgot every word of it except \"cheese.\"",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "courage": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Tell them they can sing once they have won.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "They rode in silence, defended like a wall and won one to nothing. On the way home they sang until they had no voices left, and this time there was a seat for you in the middle.",
+            "logMessage": "As captain you banned singing on the bus until your soccer team had won, and it won one to nothing.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "curiosity": 0.05
+              },
+              "traitChance": {
+                "ambitious": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "They lost two to nothing. Nobody sang on the way there and nobody sang on the way back, and the only sound on the bus was your coach snoring.",
+            "logMessage": "As captain you banned singing on the bus until your soccer team had won, and it lost two to nothing.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "curiosity": -0.1
+              },
+              "traitChance": {
+                "ambitious": 0.1,
+                "pessimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Lend your goalkeeper the armband for the ride.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your goalkeeper wore it as a headband and conducted from the back seat with a shin guard. You got it back at the field, badly stretched, and it slid down to your wrist all through the match.",
+            "logMessage": "You lent your captain's armband to your goalkeeper, who was much better at leading the songs on the bus.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "curiosity": 0.05
+              },
+              "traitChance": {
+                "generous": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bus_to_the_lake",
+    "title": "The End of the Line",
+    "description": "Every morning you get off the bus at the fourth stop and go to work. Today the sun is out, and you are expected at a three-hour talk on the correct way to lift a box. The sign at the front says that the bus ends at the lake, where you have never been. The doors open at your stop.",
+    "triggerConditions": {
+      "minAge": 20,
+      "maxAge": 60,
+      "baseChance": 0.0468,
+      "requiresEmployment": true
+    },
+    "choices": [
+      {
+        "description": "Stay on the bus until the lake.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "You swam in your underwear and fell asleep under a tree. When you woke up, there was a woman on the next towel in a name badge. She was supposed to be giving the talk on boxes, and you both agreed that you had never met.",
+            "logMessage": "You skipped work to swim in the lake at the end of the bus line, and met the woman whose talk you were missing.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "discipline": -0.1
+              },
+              "healthChange": 3,
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "You swam, ate an ice cream and slept for four hours in full sun. The next day you told everyone at work about your stomach flu, with a face the color of a tomato. They took the day off your pay.",
+            "logMessage": "You skipped work to go to the lake, and came back too sunburned for anyone to believe you had been sick.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "discipline": -0.1
+              },
+              "healthChange": -5,
+              "moneyChange": -400,
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Get off, and learn to lift a box.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The answer was to bend your knees, and it took three hours. During the break you saw the bus go by on its way back, full of people with wet hair.",
+            "logMessage": "On the sunniest day of the year you got off the bus and spent three hours learning to lift a box.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "curiosity": -0.05
+              },
+              "unlockEventId": "last_bus_to_the_lake",
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Call work and ask for the day off.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "They said yes, without pay. You floated on your back in the middle of the lake and thought about boxes only once.",
+            "logMessage": "You called work from the bus, asked for an unpaid day off and spent it at the lake.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "courage": 0.1,
+                "discipline": 0.1
+              },
+              "healthChange": 3,
+              "moneyChange": -400,
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "They said no. By then the bus had gone two stops too far, and you walked back in the sun. The only free chair was in the front row, next to the box.",
+            "logMessage": "You called work from the bus to ask for a day at the lake, were told no and arrived late.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "discipline": 0.1,
+                "curiosity": -0.05
+              },
+              "unlockEventId": "last_bus_to_the_lake",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "last_bus_to_the_lake",
+    "title": "The Last Bus",
+    "description": "Some ten years after you got off the bus to the lake and went to work, the line is closing, and you never did see that lake. The very last bus is standing in front of you with its doors open. The driver says that it won't be coming back, because from the lake it goes to the scrapyard. It is raining, a plumber is due at your home at four, and you are carrying a big bag of frozen shrimp.",
+    "triggerConditions": {
+      "minAge": 30,
+      "maxAge": 78,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "last_bus_to_the_lake",
+      "minYearsAfterUnlock": 10
+    },
+    "choices": [
+      {
+        "description": "Get on, with the shrimp.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "There were seven of you on board, and none of the others had ever been there either. You swam in the rain and cooked the shrimp on the driver's camping stove. Then you walked home for three hours, smelling of garlic.",
+            "logMessage": "You rode the last bus to the lake, swam in the rain, and walked three hours home smelling of shrimp.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "courage": 0.1,
+                "discipline": -0.1
+              },
+              "healthChange": 3,
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The lake had been drained for repairs. The driver turned off the engine, and all of you looked at the mud for a minute in silence. You gave the shrimp to a heron and walked three hours home in the rain.",
+            "logMessage": "You finally took the bus to the lake on its last day, and found that the lake had been drained for repairs.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "courage": 0.1,
+                "discipline": -0.1
+              },
+              "healthChange": -5,
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Ask the driver for the sign that says LAKE.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The driver took it down with a coin for a screwdriver, and the bus left without saying where it was going. The plumber charged you for the faucet, but hung the sign over your bathtub for free.",
+            "logMessage": "You never got to the lake at the end of the bus line, but you hung its sign over your bathtub.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "courage": 0.1
+              },
+              "moneyChange": -400,
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Wave the bus off, and go home to the plumber.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The plumber came at seven. By then the faucet had stopped dripping on its own, and he charged you for the visit. You fried the shrimp and ate them at the window, watching the rain.",
+            "logMessage": "You let the last bus to the lake leave without you because a plumber was coming, and he came three hours late.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "curiosity": -0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "pessimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "brass_band_cymbals",
+    "title": "The Missing Cymbals",
+    "description": "The street festival is on Sunday, and since five o'clock the neighborhood brass band has been practicing one song under your window. It is nine now, and they have never once reached the end of it. You go down in your slippers to complain. Before you can speak, the tuba player says that their cymbal player has moved away, and holds out the cymbals to you.",
+    "triggerConditions": {
+      "minAge": 22,
+      "maxAge": 61,
+      "baseChance": 0.0339
+    },
+    "choices": [
+      {
+        "description": "Take the cymbals.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You came in late on every crash, and nobody minded. On Sunday you marched through the whole festival in a borrowed jacket with one gold button, and the band reached the end of the song.",
+            "logMessage": "You went down to complain about a brass band, and ended up playing the cymbals with it at the street festival.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "humility": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "unlockEventId": "tuba_player_funeral",
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say no, and ask them to stop for tonight.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "They apologized and tiptoed away, as far as a person can tiptoe with a tuba. On Sunday they marched past your window, and every time the crash should have come there was a small silence.",
+            "logMessage": "You turned down the cymbals in the neighborhood brass band, and got a quiet night.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "curiosity": -0.05
+              },
+              "healthChange": 3,
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Go back upstairs and call the police about the noise.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Two officers came, and the band went home without a word. On Sunday the music at the festival came from a loudspeaker on a chair.",
+            "logMessage": "You called the police on the neighborhood brass band, and the street festival had to do without it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": -0.1,
+                "compassion": -0.1
+              },
+              "traitChance": {
+                "pessimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tuba_player_funeral",
+    "title": "Nothing Sad",
+    "description": "A dozen years after you went down in your slippers to complain about a brass band and came back with the cymbals, the tuba player has died. The band has asked you to bring the cymbals to the cemetery, and it is playing the old song at half speed. In your pocket is a note the tuba player left for you: \"Nothing sad. One crash, as loud as you can, where nobody expects it.\" In the front row the tuba player's sister is praying with her eyes closed.",
+    "triggerConditions": {
+      "minAge": 34,
+      "maxAge": 81,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "tuba_player_funeral",
+      "minYearsAfterUnlock": 12
+    },
+    "choices": [
+      {
+        "description": "Give them the crash, as loud as you can.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "A wreath fell over, and the trumpet player swore out loud. Then the sister began to laugh. The band doubled its speed, and everyone marched out through the gate in step.",
+            "logMessage": "You clashed the cymbals as loud as you could at the tuba player's funeral, because that was the tuba player's last wish.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The sister dropped her flowers and had to be helped to a chair. Afterward you showed her the note. She read it, gave it back and turned her chair away from you.",
+            "logMessage": "You clashed the cymbals at the tuba player's funeral, as the note had asked, and badly frightened the tuba player's sister.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.05
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Stop, and show the sister the note first.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "She read it twice, wiped her eyes and held out her hands for the cymbals. The crash she gave them was heard three streets away.",
+            "logMessage": "You handed your cymbals to the tuba player's sister at the funeral, and she clashed them louder than you ever had.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "humility": 0.1,
+                "curiosity": 0.05
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "She read it, folded it and put it in her purse. Then she shook her head. The song came to its slow end while you stood there with a cymbal in each hand.",
+            "logMessage": "The tuba player had asked you for one loud crash at the funeral, and you kept quiet because the sister said no.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "humility": 0.1
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Touch the cymbals together softly, on the last note.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "It was the first time you had ever come in on time. People told you how beautiful it had been. You folded the note very small and put it back in your pocket.",
+            "logMessage": "You played one soft note at the tuba player's funeral, instead of the loud crash you had been asked for.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "courage": -0.1,
+                "curiosity": -0.05
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table_tennis_final_birthday",
+    "title": "The Final Is at Eight",
+    "description": "For six years you have entered the city table tennis tournament, and you have always been out by lunchtime. This afternoon you won your semifinal. The final is at eight o'clock tonight, and so is {partner}'s birthday dinner, at a restaurant you booked yourself. It is twenty past seven.",
+    "cast": {
+      "partner": {
+        "relationshipTypeIds": [
+          "boyfriend_girlfriend",
+          "fiance",
+          "spouse"
+        ],
+        "minAge": 18
+      }
+    },
+    "triggerConditions": {
+      "minAge": 24,
+      "maxAge": 61,
+      "baseChance": 0.1211
+    },
+    "choices": [
+      {
+        "description": "Play the final, and tell {partner} you will be late.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You won by two points and ran to the restaurant with a trophy the size of an egg cup. {partner} had blown out the candle alone, and was putting on a coat.",
+            "logMessage": "You won the city table tennis tournament, and missed {partner}'s birthday dinner to do it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "compassion": -0.1,
+                "loyalty": -0.1
+              },
+              "relationshipChanges": {
+                "partner": -25
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "You lost in fourteen minutes. You reached the restaurant half an hour late, still in your shorts, and {partner} made you tell the whole room the score before passing you the bread.",
+            "logMessage": "You were late for {partner}'s birthday dinner because of a table tennis final, and you lost it in fourteen minutes.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "compassion": -0.1
+              },
+              "relationshipChanges": {
+                "partner": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Give up the final and go to the dinner.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The other player won without taking off his jacket. You said nothing about it until dessert, when {partner} asked why your fingers kept tapping on the table.",
+            "logMessage": "You gave up the only table tennis final you had ever reached, to be at {partner}'s birthday dinner.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "curiosity": -0.05,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 20
+              },
+              "unlockEventId": "table_tennis_second_final",
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Ask {partner} to celebrate in the sports hall instead.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "{partner} came in good shoes, cut the cake with a paddle and cheered so loudly that the referee gave a warning. You came second, and there was cake for the winner too.",
+            "logMessage": "{partner} spent a birthday in a sports hall, cheering for you in a table tennis final that you lost.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "courage": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "{partner} came, and sat on a gym bench for two hours in evening clothes. By the time you had lost, the restaurant had given away your table. Dinner was two bags of peanuts from the machine.",
+            "logMessage": "You had {partner} spend a birthday on a gym bench during your table tennis final, with peanuts for dinner.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "courage": 0.1
+              },
+              "relationshipChanges": {
+                "partner": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table_tennis_second_final",
+    "title": "The Other Finalist",
+    "description": "A couple of years after you gave up a table tennis final for {partner}'s birthday dinner, {partner} has secretly signed you up for the city tournament again. You are in the final, and {partner} is in the front row with a banner that has your name on it, next to your opponent's grandfather. Your opponent is a girl of eight. She stands on a box to see over the table, and she has already knocked out three adults.",
+    "cast": {
+      "partner": {
+        "relationshipTypeIds": [
+          "boyfriend_girlfriend",
+          "fiance",
+          "spouse"
+        ],
+        "minAge": 18
+      }
+    },
+    "triggerConditions": {
+      "minAge": 26,
+      "maxAge": 71,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "table_tennis_second_final",
+      "minYearsAfterUnlock": 2
+    },
+    "choices": [
+      {
+        "description": "Play her as hard as you would play anyone.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "She beat you in ten minutes and nodded at you like a bank manager. By then {partner} had borrowed a pen and written the girl's name on the back of the banner.",
+            "logMessage": "You lost the city table tennis final to a girl of eight, in front of {partner} and a banner with your name on it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "discipline": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "You won by two points. The girl cried, and the only person in the hall who clapped was {partner}, for a very long time. The trophy was the size of an egg cup.",
+            "logMessage": "You finally won the city table tennis tournament, against a girl of eight who cried, and only {partner} clapped.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "discipline": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Ask to play doubles, with {partner} and the girl's grandfather.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The referee couldn't find a rule against it. {partner} hit the ceiling, the scoreboard and the referee, and nobody could agree on who had won. The trophy went to the grandfather, for getting through it in his good shoes.",
+            "logMessage": "You turned the city table tennis final into a game of doubles, and {partner} hit the referee with the ball.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "humility": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "partner": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Give up the final, and take {partner} out to dinner.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{partner} had carried that banner across the city on two buses, and didn't say a word until the soup was gone. The girl won without getting down from her box.",
+            "logMessage": "You gave up a table tennis final to take {partner} to dinner, when all {partner} had wanted was to see you play it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": -0.1,
+                "courage": -0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "pessimistic": 0.1
+              },
+              "relationshipChanges": {
+                "partner": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fireworks_and_the_soldier",
+    "title": "The Box of Fireworks",
+    "description": "It is the last night of the summer festival, and eleven children are sitting on the curb outside your home. You have promised them the big box of fireworks that is in your hallway. The man from across the street comes over. He came back from a war last year, and he asks you, very quietly, if tonight could be without the bangs.",
+    "triggerConditions": {
+      "minAge": 25,
+      "maxAge": 61,
+      "baseChance": 0.0375
+    },
+    "choices": [
+      {
+        "description": "Light them all, as you promised the children.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "For a quarter of an hour the sky was green and gold, and the children screamed with joy. In the morning you saw the man from across the street asleep in his car, with the windows shut and the radio still on.",
+            "logMessage": "You set off a box of fireworks for the children on your street, after a man back from a war had asked you not to.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "compassion": -0.2
+              },
+              "traitChance": {
+                "selfish": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Take the box to the sports field, half an hour's walk away.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Five of the children weren't allowed to go that far, and cried on the curb. The other six took turns carrying the box, and the gold came down over an empty field. When you got back, the man had left his porch light on for you.",
+            "logMessage": "You carried a box of fireworks to a field half an hour away, so that a man back from a war could sleep.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.1,
+                "curiosity": 0.05,
+                "discipline": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Leave the box closed, and tell the children why.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "A boy of seven called you a liar, and three of them went home. Then the man came back with a flashlight and taught the others to send their names in code to the house at the end of the street.",
+            "logMessage": "You broke a promise of fireworks to eleven children, because the bangs frightened a man back from a war.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "courage": 0.1,
+                "curiosity": -0.05
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "grandchild_high_score",
+    "title": "Type Your Name",
+    "description": "Your {grandchild_role} {grandchild} left a racing game at your home, with a record that took {grandchild_object} the whole summer. You only wanted to see how it worked. It is now two in the morning, and you have just beaten that record by four points. The screen says: TYPE YOUR NAME.",
+    "cast": {
+      "grandchild": {
+        "relationshipTypeIds": [
+          "grandchild"
+        ],
+        "minAge": 8,
+        "maxAge": 18
+      }
+    },
+    "triggerConditions": {
+      "minAge": 62,
+      "maxAge": 88,
+      "baseChance": 0.163
+    },
+    "choices": [
+      {
+        "description": "Type your own name, in capital letters.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "{grandchild} stared at the screen, then at you, and went to get a second chair. You raced all Saturday, lost twenty times and burned the lunch.",
+            "logMessage": "You beat your {grandchild_role} {grandchild}'s record in a racing game at two in the morning, and lost to {grandchild_object} twenty times that Saturday.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "humility": -0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "grandchild": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "{grandchild} saw the name, said it was a stupid game anyway, and put it at the bottom of a bag. You had the record, and nobody to race.",
+            "logMessage": "You beat your {grandchild_role} {grandchild}'s record in a racing game and signed it in capitals, and {grandchild} stopped playing.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": -0.05,
+                "humility": -0.1
+              },
+              "relationshipChanges": {
+                "grandchild": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Type {grandchild}'s name instead.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{grandchild} found four points that hadn't been there before, and told the whole family that the game went on driving by itself at night. You passed the potatoes.",
+            "logMessage": "You beat your {grandchild_role} {grandchild}'s record in a racing game, and signed it with {grandchild}'s name.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "compassion": 0.1,
+                "curiosity": 0.05
+              },
+              "traitChance": {
+                "generous": 0.1
+              },
+              "relationshipChanges": {
+                "grandchild": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Turn it off without saving, and go to bed.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You lay in the dark with your thumbs still turning the last corner. In the morning the old record was back, and you put the game in a drawer where you wouldn't see it.",
+            "logMessage": "You beat your {grandchild_role} {grandchild}'s record in a racing game, turned the game off without saving and put it away in a drawer.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "curiosity": -0.05
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "barber_dominoes_mistake",
+    "title": "Eleven Years of Dominoes",
+    "description": "Every Thursday you play dominoes in the park with a retired barber, and in eleven years you have never beaten him. Today you have one tile left, and it fits. Then you see that two turns ago he put a five next to a three. He never makes mistakes, and he is looking at the tiles as if they belonged to another game.",
+    "triggerConditions": {
+      "minAge": 65,
+      "maxAge": 90,
+      "baseChance": 0.0468
+    },
+    "choices": [
+      {
+        "description": "Play your tile and win.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You did the victory dance you had been saving for eleven years, and two pigeons left. The barber clapped. Then he picked up his hat and set off in the wrong direction for home.",
+            "logMessage": "You beat the retired barber at dominoes after eleven years, on a day when he was mixing up the tiles.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "compassion": -0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Point at the five, and ask if he is all right.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "He looked at the five for a long time. The doctor had given it a name in the spring, he said, and you were the first person he had told. You turned the tiles over and began again, without keeping score.",
+            "logMessage": "You stopped a game of dominoes you were winning, and the retired barber told you he was losing his memory.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "courage": 0.1
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "He swore, felt in his pocket and put on a pair of glasses you had never seen. He had been playing half blind out of vanity since the winter. With the glasses on, he beat you three times before lunch.",
+            "logMessage": "You showed the retired barber his mistake at dominoes, and he put on his glasses and beat you three times.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "courage": 0.1,
+                "curiosity": 0.05
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say you can't play, and let him win again.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "He won, and made fun of you all the way to the park gate. You walked him to his door that day, and said you needed the exercise.",
+            "logMessage": "You hid your winning tile so that the retired barber could beat you at dominoes, as he had for eleven years.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "compassion": 0.1,
+                "curiosity": -0.05
+              },
+              "traitChance": {
+                "generous": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seven_oclock_swimmers",
+    "title": "The Seven O'Clock Swimmers",
+    "description": "You are spending a week by the sea. Every morning at seven, five white-haired women walk into the cold water, holding hands and shrieking. Today the one in the yellow cap stops at your bench and tells you to come in with them. There is a swimsuit in your suitcase with the label still on, and all week you have been telling yourself that the water is too cold.",
+    "triggerConditions": {
+      "minAge": 62,
+      "maxAge": 82,
+      "baseChance": 0.0586
+    },
+    "choices": [
+      {
+        "description": "Get the swimsuit, and walk in with them.",
+        "outcomes": [
+          {
+            "weight": 3,
+            "resultDialogText": "The cold took your breath and your dignity at the same time, and you shrieked louder than all five of them. Afterward they gave you hot tea from a thermos and a yellow cap of your own.",
+            "logMessage": "You walked into a freezing sea at seven in the morning with five white-haired women, and got your own yellow cap.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "courage": 0.1,
+                "humility": 0.1
+              },
+              "healthChange": 3,
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "A wave knocked you over in water up to your knees, and two of them pulled you out by the elbows. You spent the rest of the week in bed with a fever. They came every day at eight, with soup and wet hair.",
+            "logMessage": "You went swimming in a freezing sea with five white-haired women, and they nursed you through the fever.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "courage": 0.1,
+                "humility": 0.1
+              },
+              "healthChange": -5,
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Offer to stay on the beach and hold the towels.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You held five towels every morning until the end of the week. They ran out pink and laughing, and each time the one in the yellow cap looked at your dry feet. The swimsuit went home with its label on.",
+            "logMessage": "You held the towels for five white-haired women who swam every morning, and never went into the water.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.1,
+                "curiosity": -0.05
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Tell her that people your age should know better.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "She laughed so loudly that the seagulls took off, and ran in after the others. The next morning you chose a bench that faced the parking lot. You could still hear them.",
+            "logMessage": "You told a white-haired woman on her way into the sea that she should know better, and she laughed at you.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": -0.1,
+                "humility": -0.1
+              },
+              "traitChance": {
+                "pessimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "choir_move_your_lips",
+    "title": "Just Move Your Lips",
+    "description": "You joined the seniors' choir a year ago, and you haven't missed a single Tuesday. Tonight is the concert, and the hall is filling up. Behind the curtain the conductor takes you by the arm. She says that you have a wonderful spirit, and asks you please to move your lips and not make any sound.",
+    "triggerConditions": {
+      "minAge": 63,
+      "maxAge": 82,
+      "baseChance": 0.0577
+    },
+    "choices": [
+      {
+        "description": "Go on stage and move your lips in silence.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The choir had never sounded better, and you put your whole face into it. Afterward a man from the front row shook your hand and said that yours was the voice he had noticed.",
+            "logMessage": "You stood through a whole choir concert moving your lips, because the conductor had asked you not to sing.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "curiosity": -0.05
+              },
+              "traitChance": {
+                "generous": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Go on stage and sing every note out loud.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "You came in early, and in a key of your own. The conductor closed her eyes, two altos got the giggles, and you had the best forty minutes of your year.",
+            "logMessage": "The choir conductor asked you not to sing at the concert, and you sang every note out loud.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "courage": 0.1,
+                "humility": -0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "unlockEventId": "choir_of_bad_singers",
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "In the third song a woman of seventy-eight had her first solo. You sang over the start of it, she lost her place, and she never found it again. She left by the back door with her coat over her concert dress.",
+            "logMessage": "You sang out loud at the choir concert after being asked not to, and ruined another singer's first solo.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "courage": 0.1,
+                "humility": -0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Hand her your songbook and go home.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You walked home in your concert clothes, and the first song followed you down the street through the open windows. You knew every word. The next Tuesday you stayed in and cleaned the oven.",
+            "logMessage": "You left the seniors' choir on the night of its concert, because the conductor had asked you not to make a sound.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": -0.1,
+                "humility": -0.1
+              },
+              "traitChance": {
+                "pessimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "choir_of_bad_singers",
+    "title": "The Good Voice",
+    "description": "After you sang out loud at the concert where you had been asked not to, the two altos who got the giggles started a choir for people who can't sing. You were its first member, and tonight it fills the same hall. Behind the curtain the altos take you by the arm. The new man, a retired mail carrier, has turned out to have a beautiful voice, it is ruining everything, and they think you are the right person to talk to him.",
+    "triggerConditions": {
+      "minAge": 64,
+      "maxAge": 91,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "choir_of_bad_singers",
+      "minYearsAfterUnlock": 1
+    },
+    "choices": [
+      {
+        "description": "Ask him to move his lips and not make a sound.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "He said that he understood, and thanked you for telling him. The choir was gloriously awful, and the whole hall stood up to clap. He stood at the end of the row and looked at his shoes.",
+            "logMessage": "You asked a man with a beautiful voice to move his lips in silence at a concert, as a conductor had once asked you.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": -0.2,
+                "curiosity": 0.05
+              },
+              "traitChance": {
+                "selfish": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Give him the first verse alone, and come in after.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "His voice filled the hall, and a woman in the third row took out a handkerchief. Then the rest of you came in like a truckload of pots. He laughed so much that he never got to the second verse.",
+            "logMessage": "You gave the one good singer in a choir of bad ones the first verse, and then all of you came in and ruined it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "compassion": 0.1,
+                "humility": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "After his verse the audience didn't want anybody else. He sang four more songs by himself, while the rest of you stood behind him holding your songbooks. By Tuesday the seniors' choir had taken him.",
+            "logMessage": "You gave the one good singer in your choir of bad singers a verse alone, and the audience wanted only him.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.1,
+                "compassion": 0.1,
+                "curiosity": -0.05
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Teach him to sing badly in five minutes.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "He was a hopeless student. He held out until the second song, and then a perfect note got away from him. He stopped and apologized to the audience, and it was the biggest laugh of the night.",
+            "logMessage": "You had five minutes before a concert to teach a man with a beautiful voice to sing badly, and you failed.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "compassion": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

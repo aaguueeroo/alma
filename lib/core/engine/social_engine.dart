@@ -1,4 +1,7 @@
+import 'package:alma/core/models/education/enrollment.dart';
 import 'package:alma/core/models/life.dart';
+import 'package:alma/core/models/work/employment.dart';
+import 'package:alma/core/models/social/life_relationships.dart';
 import 'package:alma/core/models/action.dart';
 import 'package:alma/core/models/social/relationship.dart';
 import 'package:alma/core/models/social/relationship_effects.dart';
@@ -15,11 +18,22 @@ import 'package:alma/core/engine/game_logger.dart';
 import 'package:alma/core/engine/seeded_random.dart';
 import 'package:alma/core/engine/npc_factory.dart';
 import 'package:alma/app/constants/game_constants.dart';
+import 'package:alma/app/constants/log_narratives.dart';
+
+/// The category of [RelationshipCategory] whose people are always family.
+const String kFamilyCategory = 'family';
+
+/// The category of the people the player shares a job or a school with.
+const String kPeerCategory = 'colleague';
+
+const String kClassmateTypeId = 'classmate';
+const String kAcquaintanceTypeId = 'acquaintance';
 
 class SocialEngine {
   SocialCountryConfig? _countryConfig;
   List<RelationshipCategory> _relationshipTypes = [];
   List<GameAction> _socialActions = [];
+  Map<String, GameAction> _socialActionsById = {};
   NpcFactory? _npcFactory;
 
   static const int _actionsPerYear = kSocialActionsPerYear;
@@ -33,6 +47,9 @@ class SocialEngine {
     _countryConfig = countryConfig;
     _relationshipTypes = relationshipTypes;
     _socialActions = socialActions;
+    _socialActionsById = {
+      for (final GameAction action in socialActions) action.id: action,
+    };
     _npcFactory = npcFactory;
   }
 
@@ -42,8 +59,7 @@ class SocialEngine {
     final List<Relationship> migrated = existingRelationships.map((
       Relationship rel,
     ) {
-      final String typeId =
-          rel.relationshipTypeId ?? _inferTypeIdFromRole(rel.npc.role.name);
+      final String typeId = rel.displayTypeId;
       return rel.copyWith(
         relationshipTypeId: typeId,
         metrics: _defaultMetricsForType(typeId, rel.value),
@@ -58,6 +74,7 @@ class SocialEngine {
     LifeState state,
     SeededRandom rng,
   ) {
+    if (!relationship.isCurrent) return [];
     final String typeId = relationship.displayTypeId;
     final List<GameAction> eligible = _socialActions.where((GameAction action) {
       if (action.relationshipTypeIds.isEmpty) return false;
@@ -67,11 +84,10 @@ class SocialEngine {
       if (!_isActionAllowedForRelationshipType(action, typeId)) return false;
       return true;
     }).toList();
-    final List<GameAction> picked = _shuffleAndTake(
-      eligible,
-      _actionsPerYear,
-      rng,
-    );
+    final List<GameAction> picked = rng
+        .shuffled(eligible)
+        .take(_actionsPerYear)
+        .toList();
     return picked.map((GameAction a) => a.id).toList();
   }
 
@@ -81,29 +97,36 @@ class SocialEngine {
     LifeState state,
     SeededRandom rng,
   ) {
-    final List<String> idsForYear = relationship.actionIdsThisYear;
+    if (!relationship.isCurrent) return [];
+    final List<String> idsForYear = relationship.actionIdsThisYear.isNotEmpty
+        ? relationship.actionIdsThisYear
+        : pickYearlyActionIdsForNpc(relationship, state, rng);
     final Set<String> usedIds = {...relationship.usedActionIdsThisYear};
-    if (idsForYear.isNotEmpty) {
-      final Map<String, GameAction> byId = {
-        for (final GameAction a in _socialActions) a.id: a,
-      };
-      return idsForYear
-          .where((String id) => !usedIds.contains(id))
-          .map((String id) => byId[id])
-          .whereType<GameAction>()
-          .toList();
-    }
-    final String typeId = relationship.displayTypeId;
-    final List<GameAction> eligible = _socialActions.where((GameAction action) {
-      if (usedIds.contains(action.id)) return false;
-      if (action.relationshipTypeIds.isEmpty) return false;
-      if (!action.relationshipTypeIds.contains(typeId)) return false;
-      if (!_meetsAgeCondition(action, state)) return false;
-      if (!_meetsConditions(action, state)) return false;
-      if (!_isActionAllowedForRelationshipType(action, typeId)) return false;
-      return true;
-    }).toList();
-    return _shuffleAndTake(eligible, _actionsPerYear, rng);
+    return idsForYear
+        .where((String id) => !usedIds.contains(id))
+        .map((String id) => _socialActionsById[id])
+        .whereType<GameAction>()
+        .toList();
+  }
+
+  /// The year's actions of someone who has just become a [typeId]: the ones
+  /// already used, and new ones up to the year's limit. Group actions are the
+  /// player's, so they take no place among them.
+  List<String> pickActionIdsForNewType(
+    Relationship relationship,
+    String typeId,
+    LifeState state,
+    SeededRandom rng,
+  ) {
+    final List<String> used = relationship.usedActionIdsThisYear
+        .where(relationship.actionIdsThisYear.contains)
+        .toList();
+    final Iterable<String> unused = pickYearlyActionIdsForNpc(
+      relationship.changedToType(typeId),
+      state,
+      rng,
+    ).where((String id) => !used.contains(id));
+    return [...used, ...unused].take(_actionsPerYear).toList();
   }
 
   /// Returns the 4 generic action IDs chosen for this year (used at year start or life creation).
@@ -114,11 +137,10 @@ class SocialEngine {
       if (!_meetsConditions(action, state)) return false;
       return true;
     }).toList();
-    final List<GameAction> picked = _shuffleAndTake(
-      eligible,
-      _actionsPerYear,
-      rng,
-    );
+    final List<GameAction> picked = rng
+        .shuffled(eligible)
+        .take(_actionsPerYear)
+        .toList();
     return picked.map((GameAction a) => a.id).toList();
   }
 
@@ -130,12 +152,9 @@ class SocialEngine {
       ...socialState.performedGenericActionIdsThisYear,
     };
     if (idsForYear.isNotEmpty) {
-      final Map<String, GameAction> byId = {
-        for (final GameAction a in _socialActions) a.id: a,
-      };
       return idsForYear
           .where((String id) => !performedIds.contains(id))
-          .map((String id) => byId[id])
+          .map((String id) => _socialActionsById[id])
           .whereType<GameAction>()
           .toList();
     }
@@ -146,7 +165,25 @@ class SocialEngine {
       if (!_meetsConditions(action, state)) return false;
       return true;
     }).toList();
-    return _shuffleAndTake(eligible, _actionsPerYear, rng);
+    return rng.shuffled(eligible).take(_actionsPerYear).toList();
+  }
+
+  /// How many times the player did something with people this year. A generic
+  /// action, done with several people at once, counts once; any other is done
+  /// with one person at a time and counts for each.
+  int countActionsThisYear(LifeState state) {
+    int withOnePerson = 0;
+    for (final Relationship person in state.knownRelationships) {
+      for (final String id in person.usedActionIdsThisYear) {
+        final GameAction? action = _socialActionsById[id];
+        // Already in the list of the generic ones below.
+        if (action != null && action.relationshipTypeIds.isEmpty) continue;
+        withOnePerson++;
+      }
+    }
+    final int generic =
+        state.socialState?.performedGenericActionIdsThisYear.length ?? 0;
+    return withOnePerson + generic;
   }
 
   /// Returns [LifeState] and optionally [SocialActionResult] when [targetNpcIds] is non-empty.
@@ -194,6 +231,7 @@ class SocialEngine {
       if (relIndex < 0) continue;
 
       Relationship rel = socialState.relationships[relIndex];
+      if (!rel.isCurrent) continue;
       final bool npcDeclined = _computeNpcDeclined(
         seed: seed,
         state: state,
@@ -420,53 +458,112 @@ class SocialEngine {
 
   LifeState meetNewNpc(LifeState state, String environment, SeededRandom rng) {
     if (_npcFactory == null || _countryConfig == null) return state;
-    final String country = state.lifeData['country'] as String? ?? 'default';
-    final String typeId = _typeIdForEnvironment(environment, rng);
+    return meetPerson(state, _typeIdForEnvironment(environment, rng), rng).$1;
+  }
+
+  /// Someone new of type [typeId] enters the life. Without [age], one that fits
+  /// the type. The player reads that they met, except for family, who were
+  /// always there, and when [announce] is false. Someone from work comes from
+  /// the latest job, or from the latest one in [jobIds] if the player has any.
+  (LifeState, Relationship) meetPerson(
+    LifeState state,
+    String typeId,
+    SeededRandom rng, {
+    int? age,
+    bool announce = true,
+    Iterable<String> jobIds = const [],
+  }) {
+    final String country =
+        state.lifeData[kLifeDataCountry] as String? ?? 'default';
     final Npc npc = _npcFactory!.generateNpc(
       rng: rng,
       country: country,
       relationshipTypeId: typeId,
       playerAge: state.age,
+      age: age,
     );
     final Relationship newRel = Relationship(
-      npc: npc,
+      npc: _isWorkPeer(typeId)
+          ? npc.copyWith(
+              jobId: _workplaceAmong(jobIds, state),
+            )
+          : npc,
       relationshipTypeId: typeId,
       value: kDefaultRelationshipValue,
       metrics: _defaultMetricsForType(typeId, kDefaultRelationshipValue),
       metAt: state.age,
     );
 
-    SocialState socialState = state.socialState ?? const SocialState();
-    socialState = socialState.copyWith(
-      relationships: [...socialState.relationships, newRel],
+    final Relationship withActions = newRel.copyWith(
+      actionIdsThisYear: pickYearlyActionIdsForNpc(newRel, state, rng),
     );
-    state = state.copyWith(socialState: socialState);
-    final List<String> newRelActionIds = pickYearlyActionIdsForNpc(
-      newRel,
-      state,
-      rng,
-    );
-    final List<Relationship> updatedRels = List<Relationship>.from(
-      socialState.relationships,
-    );
-    updatedRels[updatedRels.length - 1] = updatedRels.last.copyWith(
-      actionIdsThisYear: newRelActionIds,
-    );
+    final SocialState socialState =
+        state.socialState ?? SocialState(relationships: state.relationships);
     state = state.copyWith(
-      socialState: state.socialState!.copyWith(relationships: updatedRels),
+      socialState: socialState.copyWith(
+        relationships: [...socialState.relationships, withActions],
+      ),
     );
-    final List<String> tags = ['npc:${npc.id}'];
-    if (typeId == 'classmate') tags.add('show_in_education');
-    if (typeId == 'colleague' || typeId == 'boss' || typeId == 'work_spouse') {
-      tags.add('show_in_work');
+    if (!announce || getCategoryForTypeId(typeId) == kFamilyCategory) {
+      return (state, withActions);
     }
+    final List<String> tags = ['npc:${npc.id}'];
+    if (typeId == kClassmateTypeId) tags.add('show_in_education');
+    if (_isWorkPeer(typeId)) tags.add('show_in_work');
     state = GameLogger.addLog(
       state,
-      message: 'You met {npc:${npc.id}}, a new ${_labelForTypeId(typeId)}.',
+      message: LogNarratives.socialMetNpc(
+        '{npc:${npc.id}:name}',
+        roleOf(withActions),
+      ),
       category: LogCategory.social,
       tags: tags,
     );
-    return state;
+    return (state, withActions);
+  }
+
+  /// The people of a job or a school the player has left become acquaintances.
+  /// Whoever became something else in the meantime (a friend, a partner) stays
+  /// that. [leftSchool]: the player has just finished or left a program, even if
+  /// they are already enrolled in the next one.
+  LifeState partWithFormerPeers(
+    LifeState state,
+    SeededRandom rng, {
+    bool leftSchool = false,
+  }) {
+    if (!isLoaded) return state;
+    LifeState newState = state;
+    final Iterable<Relationship> people = state.knownRelationships.where(
+      (Relationship r) => r.isCurrent,
+    );
+    for (final Relationship person in people) {
+      final String typeId = person.displayTypeId;
+      final bool isFormer =
+          getCategoryForTypeId(typeId) == kPeerCategory &&
+          (typeId == kClassmateTypeId
+              ? leftSchool || !_mayShareProgram(person, state)
+              : !_sharesWorkplace(person, state));
+      if (!isFormer) continue;
+      final List<String> actionIds = pickActionIdsForNewType(
+        person,
+        kAcquaintanceTypeId,
+        state,
+        rng,
+      );
+      newState = newState.withUpdatedRelationship(
+        person.npc.id,
+        (Relationship r) =>
+            r.changedToType(kAcquaintanceTypeId, actionIds: actionIds),
+      );
+    }
+    return newState;
+  }
+
+  /// What a person is to the player now, as said in a sentence.
+  String roleOf(Relationship relationship) {
+    final RelationshipSubtype? subtype = getSubtype(relationship.displayTypeId);
+    return subtype?.roleNames?.forGender(relationship.npc.gender) ??
+        _labelForTypeId(relationship.displayTypeId).toLowerCase();
   }
 
   RelationshipSubtype? getSubtype(String typeId) {
@@ -551,7 +648,7 @@ class SocialEngine {
       if (subtype.transitionsTo == null) return rel;
       if (subtype.autoTransitionThreshold == null) return rel;
       if (rel.metrics.overallValue >= subtype.autoTransitionThreshold!) {
-        return rel.copyWith(relationshipTypeId: subtype.transitionsTo);
+        return rel.changedToType(subtype.transitionsTo!);
       }
       return rel;
     }).toList();
@@ -567,9 +664,9 @@ class SocialEngine {
     return relationships.map((Relationship rel) {
       if (!rel.isActive) return rel;
       final String category = getCategoryForTypeId(rel.displayTypeId);
-      if (category == 'family') return rel;
+      if (category == kFamilyCategory) return rel;
       if (rel.metrics.overallValue <= kForgottenThreshold) {
-        return rel.copyWith(isActive: false);
+        return rel.ended();
       }
       return rel;
     }).toList();
@@ -595,8 +692,7 @@ class SocialEngine {
 
   LifeState _tryMeetNewNpc(LifeState state, SeededRandom rng) {
     if (_npcFactory == null || _countryConfig == null) return state;
-    final bool isInSchool =
-        state.educationState?.currentEnrollment?.isActive == true;
+    final bool isInSchool = _isEnrolled(state);
     final bool isWorking =
         (state.workState?.currentEmployments.isNotEmpty ?? false);
 
@@ -622,13 +718,13 @@ class SocialEngine {
   String _typeIdForEnvironment(String environment, SeededRandom rng) {
     switch (environment) {
       case 'school':
-        return 'classmate';
+        return kClassmateTypeId;
       case 'work':
         return rng.chance(0.8) ? 'colleague' : 'boss';
       case 'neighborhood':
-        return 'acquaintance';
+        return kAcquaintanceTypeId;
       default:
-        return 'acquaintance';
+        return kAcquaintanceTypeId;
     }
   }
 
@@ -751,21 +847,46 @@ class SocialEngine {
     };
   }
 
+  bool _isWorkPeer(String typeId) =>
+      typeId != kClassmateTypeId &&
+      getCategoryForTypeId(typeId) == kPeerCategory;
+
+  /// Whether they work in one of the player's current jobs. Lives saved before
+  /// people had a [Npc.jobId] only say when they met: someone met before the
+  /// player started every current job is from an earlier one.
   bool _sharesWorkplace(Relationship rel, LifeState state) {
-    final String? npcJobId = rel.npc.jobId;
-    if (npcJobId == null) return false;
-    return state.workState?.currentEmployments.any(
-          (e) => e.jobId == npcJobId,
-        ) ??
-        false;
+    if (!_isWorkPeer(rel.displayTypeId)) return false;
+    final String? jobId = rel.npc.jobId;
+    return (state.workState?.currentEmployments ?? const []).any(
+      (Employment e) => jobId == null
+          ? (rel.metAt ?? e.startAge) >= e.startAge
+          : e.jobId == jobId,
+    );
   }
 
-  bool _sharesSchool(Relationship rel, LifeState state) {
-    final String category = getCategoryForTypeId(rel.displayTypeId);
-    if (category != 'colleague') return false;
-    return rel.displayTypeId == 'classmate' &&
-        state.educationState?.currentEnrollment?.isActive == true;
+  String? _workplaceAmong(Iterable<String> jobIds, LifeState state) {
+    final Iterable<String> current =
+        (state.workState?.currentEmployments ?? const []).map(
+          (Employment e) => e.jobId,
+        );
+    return current.where(jobIds.contains).lastOrNull ?? current.lastOrNull;
   }
+
+  /// Whether they may be from the player's current program. Only the age at
+  /// which they met tells: the year before the program started can be the turn
+  /// of the year in which the player enrolled, so it is not taken as earlier.
+  bool _mayShareProgram(Relationship rel, LifeState state) {
+    final Enrollment? program = state.educationState?.currentEnrollment;
+    if (program == null || !program.isActive) return false;
+    final int? metAt = rel.metAt;
+    return metAt == null || metAt >= program.startAgeAt(state.age) - 1;
+  }
+
+  bool _isEnrolled(LifeState state) =>
+      state.educationState?.currentEnrollment?.isActive ?? false;
+
+  bool _sharesSchool(Relationship rel, LifeState state) =>
+      rel.displayTypeId == kClassmateTypeId && _isEnrolled(state);
 
   RelationshipState _defaultMetricsForType(String typeId, int baseValue) {
     final RelationshipSubtype? subtype = getSubtype(typeId);
@@ -859,73 +980,8 @@ class SocialEngine {
     return allowed.contains(actionType);
   }
 
-  String _inferTypeIdFromRole(String roleName) {
-    switch (roleName) {
-      case 'parent':
-        return 'mother';
-      case 'sibling':
-        return 'sibling';
-      case 'friend':
-        return 'friend';
-      case 'partner':
-        return 'boyfriend_girlfriend';
-      case 'coworker':
-        return 'colleague';
-      case 'mentor':
-        return 'colleague';
-      case 'rival':
-        return 'acquaintance';
-      case 'child':
-        return 'child';
-      case 'grandparent':
-        return 'grandparent';
-      case 'uncle':
-        return 'uncle_aunt';
-      case 'cousin':
-        return 'cousin';
-      case 'nephew':
-        return 'nephew_niece';
-      case 'grandchild':
-        return 'grandchild';
-      case 'acquaintance':
-        return 'acquaintance';
-      case 'bestFriend':
-        return 'best_friend';
-      case 'classmate':
-        return 'classmate';
-      case 'boss':
-        return 'boss';
-      case 'workSpouse':
-        return 'work_spouse';
-      case 'fiance':
-        return 'fiance';
-      case 'spouse':
-        return 'spouse';
-      case 'ex':
-        return 'ex';
-      default:
-        return 'acquaintance';
-    }
-  }
-
   String _labelForTypeId(String typeId) {
     final RelationshipSubtype? subtype = getSubtype(typeId);
     return subtype?.label ?? typeId;
-  }
-
-  List<GameAction> _shuffleAndTake(
-    List<GameAction> actions,
-    int count,
-    SeededRandom rng,
-  ) {
-    if (actions.isEmpty) return [];
-    final List<GameAction> shuffled = List<GameAction>.from(actions);
-    for (int i = shuffled.length - 1; i > 0; i--) {
-      final int j = rng.nextInt(i + 1);
-      final GameAction temp = shuffled[i];
-      shuffled[i] = shuffled[j];
-      shuffled[j] = temp;
-    }
-    return shuffled.take(count).toList();
   }
 }

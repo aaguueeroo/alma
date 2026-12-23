@@ -20,6 +20,7 @@ import 'package:alma/core/models/enums/skill_type.dart';
 import 'package:alma/core/models/enums/soul_subject_type.dart';
 import 'package:alma/app/constants/game_constants.dart';
 import 'package:alma/core/engine/event_engine.dart';
+import 'package:alma/providers/debug/debug_trigger_result.dart';
 import 'package:alma/providers/life/life_controller.dart';
 import 'package:alma/providers/soul/soul_controller.dart';
 import 'package:alma/core/engine/health_engine.dart';
@@ -68,17 +69,6 @@ class DebugController {
       return [...mainEvents, ...healthEvents];
     } catch (_) {
       return [];
-    }
-  }
-
-  Future<GameEvent?> getEventById(String id) async {
-    final GameEvent? fromEngine = eventEngine.getEventById(id);
-    if (fromEngine != null) return fromEngine;
-    final List<GameEvent> events = await getAllEvents();
-    try {
-      return events.firstWhere((e) => e.id == id);
-    } catch (_) {
-      return null;
     }
   }
 
@@ -343,20 +333,21 @@ class DebugController {
     await lifeController.debugReplaceLife(life.copyWith(state: newState));
   }
 
-  Future<void> debugTriggerEvent(String eventId) async {
+  Future<DebugTriggerResult> debugTriggerEvent(GameEvent event) async {
     final Life? life = currentLife;
-    if (life == null) return;
-    final GameEvent? event = await getEventById(eventId);
-    if (event == null) return;
-    final LifeState newState = life.state.copyWith(pendingEvent: event);
-    await lifeController.debugReplaceLife(life.copyWith(state: newState));
+    if (life == null) return DebugTriggerResult.impossible;
+    if (lifeController.hasPendingEvent) {
+      return DebugTriggerResult.anotherIsWaiting;
+    }
+    final Life? updated = lifeController.lifeEngine.triggerEvent(life, event);
+    if (updated == null) return DebugTriggerResult.impossible;
+    await lifeController.debugReplaceLife(updated);
+    return DebugTriggerResult.triggered;
   }
 
-  Future<void> debugPerformAction(
-    GameAction action, {
-    String? workJobContext,
-  }) async {
-    await lifeController.performAction(action, workJobContext: workJobContext);
+  /// Returns whether the action ran.
+  Future<bool> debugPerformAction(GameAction action, {String? workJobContext}) {
+    return lifeController.performAction(action, workJobContext: workJobContext);
   }
 
   Future<void> debugSetRemainingLives(int value) async {

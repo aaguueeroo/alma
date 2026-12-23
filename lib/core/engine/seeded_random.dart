@@ -45,6 +45,27 @@ class SeededRandom {
     return weightedItems.keys.last;
   }
 
+  List<T> shuffled<T>(List<T> items) {
+    final List<T> result = List<T>.of(items);
+    for (int i = result.length - 1; i > 0; i--) {
+      final int j = nextInt(i + 1);
+      final T temp = result[i];
+      result[i] = result[j];
+      result[j] = temp;
+    }
+    return result;
+  }
+
+  /// A generator for one moment of the life, independent of how many numbers
+  /// this one has given. Same seed and same [salts], same generator.
+  SeededRandom derive(List<int> salts) {
+    int derived = _seed;
+    for (final int salt in salts) {
+      derived = (derived * 1000003 + salt) % 0x7fffffff;
+    }
+    return SeededRandom(derived);
+  }
+
   void reset() {
     _random = Random(_seed);
     _callCount = 0;

@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/action.dart';
 import 'package:alma/core/models/health/health_state.dart';
@@ -55,6 +56,7 @@ class ActionProcessor {
     SeededRandom rng, {
     String? workJobContext,
   }) {
+    if (state.isDead) return state;
     final int adjustedCost = timeEngine.calculateAdjustedTimeCost(state, action);
     if (state.timeRemaining < adjustedCost) {
       throw StateError(
@@ -84,22 +86,28 @@ class ActionProcessor {
     if (action.category != ActionCategory.social) {
       state = _logAction(state, action, workJobContext: workJobContext);
     }
-    final pendingEvent = eventEngine.checkTriggers(
+    state = _checkDeathConditions(state, rng);
+    if (state.isDead) return state;
+    if (_countActionsThisYear(state) > kReferenceActionsPerYear) return state;
+    return eventEngine.checkTriggers(
       state,
       rng,
       lastActionId: action.id,
       triggerPhaseFilter: EventTriggerPhase.afterAction,
     );
-    if (pendingEvent != null) {
-      return state.copyWith(pendingEvent: pendingEvent);
-    }
-    state = _checkDeathConditions(state, rng);
-    return state;
   }
 
   LifeState processNextYear(LifeState state, SeededRandom rng) {
+    if (state.isDead) return state;
+    final int actionsDone = _countActionsThisYear(state);
+    final String? programId = _programId(state);
     state = educationEngine.processYearEnd(state, rng);
     state = workEngine.processYearEnd(state, rng);
+    state = socialEngine.partWithFormerPeers(
+      state,
+      rng,
+      leftSchool: _programId(state) != programId,
+    );
     state = socialEngine.processYearEnd(state, rng);
     state = relationshipProcessor.applyYearlyDecay(state);
     state = habitProcessor.processYearEnd(state);
@@ -113,21 +121,33 @@ class ActionProcessor {
       category: LogCategory.life,
     );
     state = educationEngine.checkAutoEnrollment(state);
-    final yearEndEvent = eventEngine.checkTriggers(
-      state,
-      rng,
-      triggerPhaseFilter: EventTriggerPhase.yearEnd,
-    );
-    if (yearEndEvent != null) {
-      state = state.copyWith(pendingEvent: yearEndEvent);
-    }
     if (healthEngine.isLoaded) {
       state = healthEngine.checkDeath(state, rng);
     } else {
       state = _checkAgeBasedDeath(state, rng);
     }
-    return state;
+    if (state.isDead) return state;
+    state = eventEngine.checkTriggers(
+      state,
+      rng,
+      triggerPhaseFilter: EventTriggerPhase.yearEnd,
+    );
+    return eventEngine.checkMissedActions(state, rng, actionsDone: actionsDone);
   }
+
+  /// The actions of the year that look for an event: all but the health ones.
+  int _countActionsThisYear(LifeState state) {
+    final Iterable<String> study =
+        state.educationState?.performedActionIdsThisYear ?? const [];
+    final Iterable<List<GameAction>> work =
+        state.workState?.performedActionsByJobIdThisYear.values ?? const [];
+    return study.length +
+        work.flattened.length +
+        socialEngine.countActionsThisYear(state);
+  }
+
+  String? _programId(LifeState state) =>
+      state.educationState?.currentEnrollment?.programId;
 
   LifeState _applySkillChanges(LifeState state, GameAction action) {
     var skills = state.skills;

@@ -3,18 +3,25 @@ import 'package:alma/core/engine/event_engine.dart';
 import 'package:alma/core/engine/probability_engine.dart';
 import 'package:alma/core/engine/seeded_random.dart';
 import 'package:alma/core/models/event.dart';
+import 'package:alma/core/models/event_consequences.dart';
 import 'package:alma/core/models/event_option.dart';
+import 'package:alma/core/models/event_outcome.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/skill.dart';
 import 'package:alma/core/models/hidden_metrics.dart';
 import 'package:alma/app/constants/time_constants.dart';
+
+import '../../helpers/social_engine_fixture.dart';
 
 void main() {
   late EventEngine eventEngine;
   late SeededRandom rng;
 
   setUp(() {
-    eventEngine = EventEngine(probabilityEngine: ProbabilityEngine());
+    eventEngine = EventEngine(
+      probabilityEngine: ProbabilityEngine(), socialEngine: buildSocialEngine(),
+      eventChance: 1,
+    );
     rng = SeededRandom(12345);
   });
 
@@ -59,8 +66,7 @@ void main() {
       choices: [
         EventOption(
           description: 'Choice 1',
-          consequences: const EventConsequences(),
-          logMessage: 'You chose option 1.',
+          outcomes: const [EventOutcome(logMessage: 'You chose option 1.')],
         ),
       ],
     );
@@ -74,13 +80,13 @@ void main() {
       final stateAlreadyTriggered = createTestState(
         eventIdsTriggeredThisYear: ['once_per_year'],
       );
-      expect(eventEngine.checkTriggers(stateFresh, rng), isNotNull);
+      expect(eventEngine.checkTriggers(stateFresh, rng).pendingEvent, isNotNull);
       expect(
         eventEngine.checkTriggers(
           stateAlreadyTriggered,
           rng,
           triggerPhaseFilter: EventTriggerPhase.afterAction,
-        ),
+        ).pendingEvent,
         isNull,
       );
     });
@@ -97,12 +103,12 @@ void main() {
         state,
         rng,
         triggerPhaseFilter: EventTriggerPhase.afterAction,
-      );
+      ).pendingEvent;
       final resultYearEnd = eventEngine.checkTriggers(
         state,
         rng,
         triggerPhaseFilter: EventTriggerPhase.yearEnd,
-      );
+      ).pendingEvent;
       expect(resultAfterAction?.id, 'after_action');
       expect(resultYearEnd?.id, 'year_end_event');
     });
@@ -111,7 +117,7 @@ void main() {
       final event = createTestEvent(id: 'resolved_event');
       eventEngine.loadEvents([event]);
       final state = createTestState();
-      final resolved = eventEngine.resolveEvent(state, event, 0, rng);
+      final (resolved, _) = eventEngine.resolveEvent(state, event, 0, rng);
       expect(resolved.eventIdsTriggeredThisYear, contains('resolved_event'));
       expect(resolved.eventsTriggeredThisYear, 1);
     });
@@ -123,13 +129,13 @@ void main() {
       final stateAlreadyTriggeredInLife = createTestState(
         eventIdsTriggeredInLife: ['once_per_life'],
       );
-      expect(eventEngine.checkTriggers(stateNeverTriggered, rng), isNotNull);
+      expect(eventEngine.checkTriggers(stateNeverTriggered, rng).pendingEvent, isNotNull);
       expect(
         eventEngine.checkTriggers(
           stateAlreadyTriggeredInLife,
           rng,
           triggerPhaseFilter: EventTriggerPhase.afterAction,
-        ),
+        ).pendingEvent,
         isNull,
       );
     });
@@ -138,7 +144,7 @@ void main() {
       final event = createTestEvent(id: 'resolved_event');
       eventEngine.loadEvents([event]);
       final state = createTestState();
-      final resolved = eventEngine.resolveEvent(state, event, 0, rng);
+      final (resolved, _) = eventEngine.resolveEvent(state, event, 0, rng);
       expect(resolved.eventIdsTriggeredInLife, contains('resolved_event'));
     });
 
@@ -148,8 +154,12 @@ void main() {
       final state = createTestState();
       final choiceWithUnlock = EventOption(
         description: 'Unlock',
-        consequences: const EventConsequences(unlockEventId: 'future_event'),
-        logMessage: 'You unlocked a future event.',
+        outcomes: const [
+          EventOutcome(
+            consequences: EventConsequences(unlockEventId: 'future_event'),
+            logMessage: 'You unlocked a future event.',
+          ),
+        ],
       );
       final eventWithUnlock = GameEvent(
         id: event.id,
@@ -159,7 +169,7 @@ void main() {
         choices: [choiceWithUnlock],
       );
       eventEngine.loadEvents([eventWithUnlock]);
-      final resolved = eventEngine.resolveEvent(state, eventWithUnlock, 0, rng);
+      final (resolved, _) = eventEngine.resolveEvent(state, eventWithUnlock, 0, rng);
       expect(resolved.unlockedEventIds, contains('future_event'));
     });
   });

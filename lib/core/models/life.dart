@@ -5,6 +5,7 @@ import 'package:alma/core/models/habit/habit.dart';
 import 'package:alma/core/models/social/relationship.dart';
 import 'package:alma/core/models/section.dart';
 import 'package:alma/core/models/event.dart';
+import 'package:alma/core/models/event_unlock.dart';
 import 'package:alma/core/models/moral_impact.dart';
 import 'package:alma/core/models/education/education_state.dart';
 import 'package:alma/core/models/work/work_state.dart';
@@ -51,6 +52,10 @@ sealed class LifeState with _$LifeState {
     @Default([]) List<String> eventIdsTriggeredThisYear,
     @Default([]) List<String> eventIdsTriggeredInLife,
     @Default([]) List<String> unlockedEventIds,
+
+    /// Details of [unlockedEventIds], by the same id. Lives saved before
+    /// follow-ups remembered them have ids without details.
+    @Default({}) Map<String, EventUnlock> eventUnlocks,
     GameEvent? pendingEvent,
     @Default(false) bool isDead,
     String? causeOfDeath,

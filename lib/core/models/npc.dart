@@ -34,6 +34,12 @@ sealed class Npc with _$Npc {
 
   factory Npc.fromJson(Map<String, dynamic> json) => _$NpcFromJson(json);
 
+  /// How the game calls this person everywhere the player reads about them.
+  String get displayName => alias ?? name;
+
+  /// How events call this person.
+  String get firstName => name.split(' ').first;
+
   Pronoun get effectivePronoun => pronoun ?? _pronounFromGender;
   Pronoun get _pronounFromGender {
     switch (gender) {

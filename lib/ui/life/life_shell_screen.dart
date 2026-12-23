@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:alma/core/engine/time_commitment.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/action.dart';
+import 'package:alma/core/models/event.dart';
+import 'package:alma/core/models/event_outcome.dart';
 import 'package:alma/core/models/education/education_program.dart';
 import 'package:alma/core/models/education/education_prompt.dart';
 import 'package:alma/app/constants/spacing.dart';
@@ -53,11 +56,22 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
   static const int _defaultTabIndex = 2;
   int _currentIndex = _defaultTabIndex;
   late final PageController _pageController;
+  bool _isShowingWaiting = false;
+  bool _isSummaryOpen = false;
+
+  /// The enrollment the player was told their health doesn't allow yet.
+  EducationPrompt? _blockedPrompt;
+
+  /// The enrollment the player left for the year after this one.
+  ({EducationPrompt prompt, int year})? _postponed;
 
   @override
   void initState() {
     super.initState();
     _pageController = PageController(initialPage: _defaultTabIndex);
+    // A life can open with something waiting, or already over: the game was
+    // closed while it was on screen.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _showWaiting());
   }
 
   @override
@@ -70,9 +84,6 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
   Widget build(BuildContext context) {
     final LifeControllerState lifeState = ref.watch(lifeControllerProvider);
     final Life? life = lifeState.currentLife;
-    if (life == null) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
-    }
     ref.listen<LifeControllerState>(lifeControllerProvider, (prev, next) {
       if (next.error != null && prev?.error != next.error) {
         final String okLabel = AppLocalizations.of(context)?.ok ?? 'OK';
@@ -88,23 +99,11 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
           ),
         );
       }
-      if (next.currentLife?.state.pendingEvent != null &&
-          prev?.currentLife?.state.pendingEvent == null) {
-        _showEventDialog(context);
-      }
-      if (next.currentLife?.state.educationState?.pendingPrompt != null &&
-          prev?.currentLife?.state.educationState?.pendingPrompt == null) {
-        _showEducationPrompt(context);
-      }
-      if (next.currentLife?.state.workState?.pendingPrompt != null &&
-          prev?.currentLife?.state.workState?.pendingPrompt == null) {
-        _showWorkPrompt(context);
-      }
-      if (next.currentLife?.state.isDead == true &&
-          prev?.currentLife?.state.isDead != true) {
-        context.push('/life/summary');
-      }
+      _showWaiting();
     });
+    if (life == null) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
     final AppLocalizations l10n = AppLocalizations.of(context)!;
     final LifeState state = life.state;
     return PopScope(
@@ -210,7 +209,7 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
         onActionTap: _performAction,
         canPerformAction: (action) =>
             ref.read(lifeControllerProvider.notifier).canPerformAction(action),
-        onEnrollTap: () => _showEducationPrompt(context),
+        onEnrollTap: _openEnrollment,
         onDropOutTap: () => ref.read(lifeControllerProvider.notifier).dropOut(),
         canDropOut: ref
             .read(lifeControllerProvider.notifier)
@@ -332,92 +331,165 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
         .performAction(action, workJobContext: workJobId);
   }
 
-  void _showEventDialog(BuildContext context) {
-    final LifeControllerState lifeState = ref.read(lifeControllerProvider);
-    final event = lifeState.currentLife?.state.pendingEvent;
-    if (event == null) return;
-    showDialog(
+  /// Shows what the life is waiting for, one at a time: the event, then the
+  /// enrollment, then the news from work, and the summary when the life is
+  /// over. It looks at the life and not at what changed in it, so nothing that
+  /// waits is ever missed.
+  Future<void> _showWaiting() async {
+    if (_isShowingWaiting || !mounted) return;
+    _isShowingWaiting = true;
+    try {
+      while (mounted && await _showNextWaiting()) {}
+    } finally {
+      _isShowingWaiting = false;
+    }
+  }
+
+  /// False when nothing waits, or when what waits could not be settled.
+  Future<bool> _showNextWaiting() async {
+    final LifeState? state = ref.read(lifeControllerProvider).currentLife?.state;
+    if (state == null) return false;
+    if (state.isDead) {
+      // It takes the place of the ended life and of whatever is open over it.
+      if (!_isSummaryOpen) context.go('/soul/life-summary');
+      _isSummaryOpen = true;
+      return false;
+    }
+    _isSummaryOpen = false;
+    final GameEvent? event = state.pendingEvent;
+    if (event != null) return _showEvent(event);
+    final EducationPrompt? enrollment = state.educationState?.pendingPrompt;
+    if (enrollment != null) {
+      bool isPostponed() =>
+          _postponed == (prompt: enrollment, year: state.currentYear);
+      if (!isPostponed() && _canStudyNow(enrollment)) {
+        await _showEnrollment(enrollment, isWaiting: true);
+        return isPostponed() ||
+            !ref.read(lifeControllerProvider.notifier).hasEducationPrompt;
+      }
+    }
+    final WorkPrompt? workPrompt = state.workState?.pendingPrompt;
+    if (workPrompt == null) return false;
+    await _showWorkPrompt(workPrompt);
+    return !ref.read(lifeControllerProvider.notifier).hasWorkPrompt;
+  }
+
+  Future<bool> _showEvent(GameEvent event) async {
+    final int? choiceIndex = await showDialog<int>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => EventDialog(
+      builder: (BuildContext dialogContext) => EventDialog(
         event: event,
-        onChoiceSelected: (index) {
-          Navigator.of(context).pop();
-          final choice = event.choices[index];
-          final resultText = choice.resultDialogText;
-          final causesDeath = choice.consequences.causesDeath;
-          ref.read(lifeControllerProvider.notifier).resolveEvent(index).then(
-            (_) {
-              if (context.mounted &&
-                  resultText != null &&
-                  resultText.isNotEmpty &&
-                  !causesDeath) {
-                showDialog(
-                  context: context,
-                  barrierDismissible: false,
-                  builder: (_) => EventResultDialog(message: resultText),
-                );
-              }
-            },
-          );
-        },
+        onChoiceSelected: Navigator.of(dialogContext).pop,
       ),
+    );
+    if (choiceIndex == null || !mounted) return false;
+    final EventOutcome? outcome = await ref
+        .read(lifeControllerProvider.notifier)
+        .resolveEvent(choiceIndex);
+    final String resultText = outcome?.resultDialogText ?? '';
+    if (resultText.isNotEmpty && mounted) {
+      await showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => EventResultDialog(message: resultText),
+      );
+    }
+    return outcome != null;
+  }
+
+  /// Says it once when health doesn't allow it: the enrollment waits until it
+  /// does.
+  bool _canStudyNow(EducationPrompt enrollment) {
+    if (!ref.read(lifeControllerProvider.notifier).isStudyBlockedByHealth) {
+      return true;
+    }
+    if (_blockedPrompt != enrollment) _showStudyBlocked();
+    _blockedPrompt = enrollment;
+    return false;
+  }
+
+  void _showStudyBlocked() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context)!.healthBlocksStudy)),
     );
   }
 
-  void _showEducationPrompt(BuildContext context) {
-    final LifeControllerState lifeState = ref.read(lifeControllerProvider);
+  /// The enrollment the player asked for.
+  void _openEnrollment() {
     final LifeController controller = ref.read(lifeControllerProvider.notifier);
     if (controller.isStudyBlockedByHealth) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.healthBlocksStudy),
-        ),
-      );
+      _showStudyBlocked();
       return;
     }
-    EducationPrompt? prompt =
-        lifeState.currentLife?.state.educationState?.pendingPrompt;
-    if (prompt == null) {
-      final List<EducationProgram> programs = controller
-          .getAvailableProgramsForEnrollment();
-      if (programs.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(AppLocalizations.of(context)!.noProgramsAvailable),
-          ),
-        );
-        return;
-      }
-      prompt = EducationPrompt(
-        title: AppLocalizations.of(context)!.enrollDialogTitle,
-        description: AppLocalizations.of(context)!.enrollDialogDescription,
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
+    final List<EducationProgram> programs = controller
+        .getAvailableProgramsForEnrollment();
+    if (programs.isEmpty) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.noProgramsAvailable)));
+      return;
+    }
+    _showEnrollment(
+      EducationPrompt(
+        title: l10n.enrollDialogTitle,
+        description: l10n.enrollDialogDescription,
         availablePrograms: programs,
         canDecline: true,
-      );
-    }
-    final EducationPrompt dialogPrompt = prompt;
-    showDialog(
+      ),
+      isWaiting: false,
+    );
+  }
+
+  /// When the life waits for it, only an answer closes it.
+  Future<void> _showEnrollment(
+    EducationPrompt prompt, {
+    required bool isWaiting,
+  }) async {
+    final LifeController controller = ref.read(lifeControllerProvider.notifier);
+    final LifeState state = ref.read(lifeControllerProvider).currentLife!.state;
+    final Future<void> Function()? answer = await showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (_) => EducationEnrollDialog(
-        prompt: dialogPrompt,
-        onProgramSelected: (EducationProgram program) {
-          Navigator.of(context).pop();
-          ref
-              .read(lifeControllerProvider.notifier)
-              .enrollInProgram(
-                program,
-                initialPerformance: dialogPrompt.carryOverPerformance,
-              );
-        },
-        onDecline: () {
-          Navigator.of(context).pop();
-          if (lifeState.currentLife?.state.educationState?.pendingPrompt !=
-              null) {
-            ref.read(lifeControllerProvider.notifier).declineEnrollment();
-          }
-        },
+      builder: (BuildContext dialogContext) => PopScope(
+        canPop: !isWaiting,
+        child: EducationEnrollDialog(
+          prompt: prompt,
+          onProgramSelected: (EducationProgram program) =>
+              Navigator.of(dialogContext).pop(
+                () => _enroll(program, prompt.carryOverPerformance),
+              ),
+          timeRemaining: state.timeRemaining,
+          onDecline: () => Navigator.of(
+            dialogContext,
+          ).pop(isWaiting ? controller.declineEnrollment : null),
+          onPostpone: isWaiting
+              ? () {
+                  _postponed = (prompt: prompt, year: state.currentYear);
+                  Navigator.of(dialogContext).pop();
+                }
+              : null,
+        ),
+      ),
+    );
+    await answer?.call();
+  }
+
+  Future<void> _enroll(EducationProgram program, int? performance) async {
+    final bool isEnrolled = await ref
+        .read(lifeControllerProvider.notifier)
+        .enrollInProgram(program, initialPerformance: performance);
+    if (isEnrolled || !mounted) return;
+    // Anything that broke is told on its own.
+    if (ref.read(lifeControllerProvider).error != null) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          AppLocalizations.of(
+            context,
+          )!.studyNotEnoughTime(getEducationCommitmentDays()),
+        ),
       ),
     );
   }
@@ -478,29 +550,27 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
     );
   }
 
-  void _showWorkPrompt(BuildContext context) {
-    final LifeControllerState lifeState = ref.read(lifeControllerProvider);
-    final WorkPrompt? prompt =
-        lifeState.currentLife?.state.workState?.pendingPrompt;
-    if (prompt == null) return;
-    final AppLocalizations l10n = AppLocalizations.of(context)!;
-    showDialog(
+  /// Only its button closes it.
+  Future<void> _showWorkPrompt(WorkPrompt prompt) async {
+    final LifeController controller = ref.read(lifeControllerProvider.notifier);
+    await showDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => AlertDialog(
-        title: Text(prompt.title),
-        content: Text(prompt.description),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-              ref.read(lifeControllerProvider.notifier).dismissWorkPrompt();
-            },
-            child: Text(l10n.ok),
-          ),
-        ],
+      builder: (BuildContext dialogContext) => PopScope(
+        canPop: false,
+        child: AlertDialog(
+          title: Text(prompt.title),
+          content: Text(prompt.description),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(AppLocalizations.of(dialogContext)!.ok),
+            ),
+          ],
+        ),
       ),
     );
+    await controller.dismissWorkPrompt();
   }
 
   void _showExitDialog(BuildContext context, AppLocalizations l10n) {

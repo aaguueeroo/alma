@@ -1,0 +1,22 @@
+{
+  "usual": 0.33,
+  "newPerson": 0.15,
+  "hard": 0.15,
+  "health": 0.14,
+  "death": 0.9,
+  "deathScene": 0.3,
+  "events": {
+    "spouse_first_slap": 0.15,
+    "friend_gives_things_away": 0.15,
+    "father_needs_kidney": 0.15,
+    "grandchild_bruised_arms": 0.15,
+    "mother_alzheimers_promise": 0.15,
+    "online_friend_parking_lot": 0.15,
+    "mother_vinegar_bottle": 0.15,
+    "froze_at_the_pool": 0.15,
+    "spouse_dementia_promise": 0.15,
+    "friend_last_ice_cream": 0.15,
+    "child_fever_after_wine": 0.15,
+    "partner_gives_back_box": 0.08
+  }
+}

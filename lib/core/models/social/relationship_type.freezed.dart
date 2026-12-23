@@ -281,7 +281,9 @@ as List<RelationshipSubtype>,
 /// @nodoc
 mixin _$RelationshipSubtype {
 
- String get id; String get label; int get decayRate; bool get autoImproveWhenCohabiting; bool get autoImproveWhenCoworking; bool get canChangeAutomatically; bool get requiresActionToTransition; String? get transitionsTo; int? get autoTransitionThreshold;/// When false, attraction is always 0 and never changed by actions (e.g. family).
+ String get id; String get label; int get decayRate; bool get autoImproveWhenCohabiting; bool get autoImproveWhenCoworking; bool get canChangeAutomatically; bool get requiresActionToTransition; String? get transitionsTo; int? get autoTransitionThreshold;/// The [label] is used when missing.
+ RelationshipRoleNames? get roleNames;/// Null when events can't bring people of this type into a life.
+ RelationshipEventAppearance? get eventAppearance;/// When false, attraction is always 0 and never changed by actions (e.g. family).
  bool get attractionAllowed;/// When non-null, only actions whose [GameAction.socialActionType] is in this list are eligible. When null, all action types allowed.
  List<String>? get allowedActionTypes;
 /// Create a copy of RelationshipSubtype
@@ -296,16 +298,16 @@ $RelationshipSubtypeCopyWith<RelationshipSubtype> get copyWith => _$Relationship
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RelationshipSubtype&&(identical(other.id, id) || other.id == id)&&(identical(other.label, label) || other.label == label)&&(identical(other.decayRate, decayRate) || other.decayRate == decayRate)&&(identical(other.autoImproveWhenCohabiting, autoImproveWhenCohabiting) || other.autoImproveWhenCohabiting == autoImproveWhenCohabiting)&&(identical(other.autoImproveWhenCoworking, autoImproveWhenCoworking) || other.autoImproveWhenCoworking == autoImproveWhenCoworking)&&(identical(other.canChangeAutomatically, canChangeAutomatically) || other.canChangeAutomatically == canChangeAutomatically)&&(identical(other.requiresActionToTransition, requiresActionToTransition) || other.requiresActionToTransition == requiresActionToTransition)&&(identical(other.transitionsTo, transitionsTo) || other.transitionsTo == transitionsTo)&&(identical(other.autoTransitionThreshold, autoTransitionThreshold) || other.autoTransitionThreshold == autoTransitionThreshold)&&(identical(other.attractionAllowed, attractionAllowed) || other.attractionAllowed == attractionAllowed)&&const DeepCollectionEquality().equals(other.allowedActionTypes, allowedActionTypes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RelationshipSubtype&&(identical(other.id, id) || other.id == id)&&(identical(other.label, label) || other.label == label)&&(identical(other.decayRate, decayRate) || other.decayRate == decayRate)&&(identical(other.autoImproveWhenCohabiting, autoImproveWhenCohabiting) || other.autoImproveWhenCohabiting == autoImproveWhenCohabiting)&&(identical(other.autoImproveWhenCoworking, autoImproveWhenCoworking) || other.autoImproveWhenCoworking == autoImproveWhenCoworking)&&(identical(other.canChangeAutomatically, canChangeAutomatically) || other.canChangeAutomatically == canChangeAutomatically)&&(identical(other.requiresActionToTransition, requiresActionToTransition) || other.requiresActionToTransition == requiresActionToTransition)&&(identical(other.transitionsTo, transitionsTo) || other.transitionsTo == transitionsTo)&&(identical(other.autoTransitionThreshold, autoTransitionThreshold) || other.autoTransitionThreshold == autoTransitionThreshold)&&(identical(other.roleNames, roleNames) || other.roleNames == roleNames)&&(identical(other.eventAppearance, eventAppearance) || other.eventAppearance == eventAppearance)&&(identical(other.attractionAllowed, attractionAllowed) || other.attractionAllowed == attractionAllowed)&&const DeepCollectionEquality().equals(other.allowedActionTypes, allowedActionTypes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,label,decayRate,autoImproveWhenCohabiting,autoImproveWhenCoworking,canChangeAutomatically,requiresActionToTransition,transitionsTo,autoTransitionThreshold,attractionAllowed,const DeepCollectionEquality().hash(allowedActionTypes));
+int get hashCode => Object.hash(runtimeType,id,label,decayRate,autoImproveWhenCohabiting,autoImproveWhenCoworking,canChangeAutomatically,requiresActionToTransition,transitionsTo,autoTransitionThreshold,roleNames,eventAppearance,attractionAllowed,const DeepCollectionEquality().hash(allowedActionTypes));
 
 @override
 String toString() {
-  return 'RelationshipSubtype(id: $id, label: $label, decayRate: $decayRate, autoImproveWhenCohabiting: $autoImproveWhenCohabiting, autoImproveWhenCoworking: $autoImproveWhenCoworking, canChangeAutomatically: $canChangeAutomatically, requiresActionToTransition: $requiresActionToTransition, transitionsTo: $transitionsTo, autoTransitionThreshold: $autoTransitionThreshold, attractionAllowed: $attractionAllowed, allowedActionTypes: $allowedActionTypes)';
+  return 'RelationshipSubtype(id: $id, label: $label, decayRate: $decayRate, autoImproveWhenCohabiting: $autoImproveWhenCohabiting, autoImproveWhenCoworking: $autoImproveWhenCoworking, canChangeAutomatically: $canChangeAutomatically, requiresActionToTransition: $requiresActionToTransition, transitionsTo: $transitionsTo, autoTransitionThreshold: $autoTransitionThreshold, roleNames: $roleNames, eventAppearance: $eventAppearance, attractionAllowed: $attractionAllowed, allowedActionTypes: $allowedActionTypes)';
 }
 
 
@@ -316,11 +318,11 @@ abstract mixin class $RelationshipSubtypeCopyWith<$Res>  {
   factory $RelationshipSubtypeCopyWith(RelationshipSubtype value, $Res Function(RelationshipSubtype) _then) = _$RelationshipSubtypeCopyWithImpl;
 @useResult
 $Res call({
- String id, String label, int decayRate, bool autoImproveWhenCohabiting, bool autoImproveWhenCoworking, bool canChangeAutomatically, bool requiresActionToTransition, String? transitionsTo, int? autoTransitionThreshold, bool attractionAllowed, List<String>? allowedActionTypes
+ String id, String label, int decayRate, bool autoImproveWhenCohabiting, bool autoImproveWhenCoworking, bool canChangeAutomatically, bool requiresActionToTransition, String? transitionsTo, int? autoTransitionThreshold, RelationshipRoleNames? roleNames, RelationshipEventAppearance? eventAppearance, bool attractionAllowed, List<String>? allowedActionTypes
 });
 
 
-
+$RelationshipRoleNamesCopyWith<$Res>? get roleNames;$RelationshipEventAppearanceCopyWith<$Res>? get eventAppearance;
 
 }
 /// @nodoc
@@ -333,7 +335,7 @@ class _$RelationshipSubtypeCopyWithImpl<$Res>
 
 /// Create a copy of RelationshipSubtype
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? label = null,Object? decayRate = null,Object? autoImproveWhenCohabiting = null,Object? autoImproveWhenCoworking = null,Object? canChangeAutomatically = null,Object? requiresActionToTransition = null,Object? transitionsTo = freezed,Object? autoTransitionThreshold = freezed,Object? attractionAllowed = null,Object? allowedActionTypes = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? label = null,Object? decayRate = null,Object? autoImproveWhenCohabiting = null,Object? autoImproveWhenCoworking = null,Object? canChangeAutomatically = null,Object? requiresActionToTransition = null,Object? transitionsTo = freezed,Object? autoTransitionThreshold = freezed,Object? roleNames = freezed,Object? eventAppearance = freezed,Object? attractionAllowed = null,Object? allowedActionTypes = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
@@ -344,12 +346,38 @@ as bool,canChangeAutomatically: null == canChangeAutomatically ? _self.canChange
 as bool,requiresActionToTransition: null == requiresActionToTransition ? _self.requiresActionToTransition : requiresActionToTransition // ignore: cast_nullable_to_non_nullable
 as bool,transitionsTo: freezed == transitionsTo ? _self.transitionsTo : transitionsTo // ignore: cast_nullable_to_non_nullable
 as String?,autoTransitionThreshold: freezed == autoTransitionThreshold ? _self.autoTransitionThreshold : autoTransitionThreshold // ignore: cast_nullable_to_non_nullable
-as int?,attractionAllowed: null == attractionAllowed ? _self.attractionAllowed : attractionAllowed // ignore: cast_nullable_to_non_nullable
+as int?,roleNames: freezed == roleNames ? _self.roleNames : roleNames // ignore: cast_nullable_to_non_nullable
+as RelationshipRoleNames?,eventAppearance: freezed == eventAppearance ? _self.eventAppearance : eventAppearance // ignore: cast_nullable_to_non_nullable
+as RelationshipEventAppearance?,attractionAllowed: null == attractionAllowed ? _self.attractionAllowed : attractionAllowed // ignore: cast_nullable_to_non_nullable
 as bool,allowedActionTypes: freezed == allowedActionTypes ? _self.allowedActionTypes : allowedActionTypes // ignore: cast_nullable_to_non_nullable
 as List<String>?,
   ));
 }
+/// Create a copy of RelationshipSubtype
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$RelationshipRoleNamesCopyWith<$Res>? get roleNames {
+    if (_self.roleNames == null) {
+    return null;
+  }
 
+  return $RelationshipRoleNamesCopyWith<$Res>(_self.roleNames!, (value) {
+    return _then(_self.copyWith(roleNames: value));
+  });
+}/// Create a copy of RelationshipSubtype
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$RelationshipEventAppearanceCopyWith<$Res>? get eventAppearance {
+    if (_self.eventAppearance == null) {
+    return null;
+  }
+
+  return $RelationshipEventAppearanceCopyWith<$Res>(_self.eventAppearance!, (value) {
+    return _then(_self.copyWith(eventAppearance: value));
+  });
+}
 }
 
 
@@ -428,10 +456,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String label,  int decayRate,  bool autoImproveWhenCohabiting,  bool autoImproveWhenCoworking,  bool canChangeAutomatically,  bool requiresActionToTransition,  String? transitionsTo,  int? autoTransitionThreshold,  bool attractionAllowed,  List<String>? allowedActionTypes)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String label,  int decayRate,  bool autoImproveWhenCohabiting,  bool autoImproveWhenCoworking,  bool canChangeAutomatically,  bool requiresActionToTransition,  String? transitionsTo,  int? autoTransitionThreshold,  RelationshipRoleNames? roleNames,  RelationshipEventAppearance? eventAppearance,  bool attractionAllowed,  List<String>? allowedActionTypes)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _RelationshipSubtype() when $default != null:
-return $default(_that.id,_that.label,_that.decayRate,_that.autoImproveWhenCohabiting,_that.autoImproveWhenCoworking,_that.canChangeAutomatically,_that.requiresActionToTransition,_that.transitionsTo,_that.autoTransitionThreshold,_that.attractionAllowed,_that.allowedActionTypes);case _:
+return $default(_that.id,_that.label,_that.decayRate,_that.autoImproveWhenCohabiting,_that.autoImproveWhenCoworking,_that.canChangeAutomatically,_that.requiresActionToTransition,_that.transitionsTo,_that.autoTransitionThreshold,_that.roleNames,_that.eventAppearance,_that.attractionAllowed,_that.allowedActionTypes);case _:
   return orElse();
 
 }
@@ -449,10 +477,10 @@ return $default(_that.id,_that.label,_that.decayRate,_that.autoImproveWhenCohabi
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String label,  int decayRate,  bool autoImproveWhenCohabiting,  bool autoImproveWhenCoworking,  bool canChangeAutomatically,  bool requiresActionToTransition,  String? transitionsTo,  int? autoTransitionThreshold,  bool attractionAllowed,  List<String>? allowedActionTypes)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String label,  int decayRate,  bool autoImproveWhenCohabiting,  bool autoImproveWhenCoworking,  bool canChangeAutomatically,  bool requiresActionToTransition,  String? transitionsTo,  int? autoTransitionThreshold,  RelationshipRoleNames? roleNames,  RelationshipEventAppearance? eventAppearance,  bool attractionAllowed,  List<String>? allowedActionTypes)  $default,) {final _that = this;
 switch (_that) {
 case _RelationshipSubtype():
-return $default(_that.id,_that.label,_that.decayRate,_that.autoImproveWhenCohabiting,_that.autoImproveWhenCoworking,_that.canChangeAutomatically,_that.requiresActionToTransition,_that.transitionsTo,_that.autoTransitionThreshold,_that.attractionAllowed,_that.allowedActionTypes);}
+return $default(_that.id,_that.label,_that.decayRate,_that.autoImproveWhenCohabiting,_that.autoImproveWhenCoworking,_that.canChangeAutomatically,_that.requiresActionToTransition,_that.transitionsTo,_that.autoTransitionThreshold,_that.roleNames,_that.eventAppearance,_that.attractionAllowed,_that.allowedActionTypes);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -466,10 +494,10 @@ return $default(_that.id,_that.label,_that.decayRate,_that.autoImproveWhenCohabi
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String label,  int decayRate,  bool autoImproveWhenCohabiting,  bool autoImproveWhenCoworking,  bool canChangeAutomatically,  bool requiresActionToTransition,  String? transitionsTo,  int? autoTransitionThreshold,  bool attractionAllowed,  List<String>? allowedActionTypes)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String label,  int decayRate,  bool autoImproveWhenCohabiting,  bool autoImproveWhenCoworking,  bool canChangeAutomatically,  bool requiresActionToTransition,  String? transitionsTo,  int? autoTransitionThreshold,  RelationshipRoleNames? roleNames,  RelationshipEventAppearance? eventAppearance,  bool attractionAllowed,  List<String>? allowedActionTypes)?  $default,) {final _that = this;
 switch (_that) {
 case _RelationshipSubtype() when $default != null:
-return $default(_that.id,_that.label,_that.decayRate,_that.autoImproveWhenCohabiting,_that.autoImproveWhenCoworking,_that.canChangeAutomatically,_that.requiresActionToTransition,_that.transitionsTo,_that.autoTransitionThreshold,_that.attractionAllowed,_that.allowedActionTypes);case _:
+return $default(_that.id,_that.label,_that.decayRate,_that.autoImproveWhenCohabiting,_that.autoImproveWhenCoworking,_that.canChangeAutomatically,_that.requiresActionToTransition,_that.transitionsTo,_that.autoTransitionThreshold,_that.roleNames,_that.eventAppearance,_that.attractionAllowed,_that.allowedActionTypes);case _:
   return null;
 
 }
@@ -481,7 +509,7 @@ return $default(_that.id,_that.label,_that.decayRate,_that.autoImproveWhenCohabi
 @JsonSerializable()
 
 class _RelationshipSubtype implements RelationshipSubtype {
-  const _RelationshipSubtype({required this.id, required this.label, this.decayRate = 3, this.autoImproveWhenCohabiting = false, this.autoImproveWhenCoworking = false, this.canChangeAutomatically = true, this.requiresActionToTransition = false, this.transitionsTo, this.autoTransitionThreshold, this.attractionAllowed = true, final  List<String>? allowedActionTypes = null}): _allowedActionTypes = allowedActionTypes;
+  const _RelationshipSubtype({required this.id, required this.label, this.decayRate = 3, this.autoImproveWhenCohabiting = false, this.autoImproveWhenCoworking = false, this.canChangeAutomatically = true, this.requiresActionToTransition = false, this.transitionsTo, this.autoTransitionThreshold, this.roleNames, this.eventAppearance, this.attractionAllowed = true, final  List<String>? allowedActionTypes}): _allowedActionTypes = allowedActionTypes;
   factory _RelationshipSubtype.fromJson(Map<String, dynamic> json) => _$RelationshipSubtypeFromJson(json);
 
 @override final  String id;
@@ -493,12 +521,16 @@ class _RelationshipSubtype implements RelationshipSubtype {
 @override@JsonKey() final  bool requiresActionToTransition;
 @override final  String? transitionsTo;
 @override final  int? autoTransitionThreshold;
+/// The [label] is used when missing.
+@override final  RelationshipRoleNames? roleNames;
+/// Null when events can't bring people of this type into a life.
+@override final  RelationshipEventAppearance? eventAppearance;
 /// When false, attraction is always 0 and never changed by actions (e.g. family).
 @override@JsonKey() final  bool attractionAllowed;
 /// When non-null, only actions whose [GameAction.socialActionType] is in this list are eligible. When null, all action types allowed.
  final  List<String>? _allowedActionTypes;
 /// When non-null, only actions whose [GameAction.socialActionType] is in this list are eligible. When null, all action types allowed.
-@override@JsonKey() List<String>? get allowedActionTypes {
+@override List<String>? get allowedActionTypes {
   final value = _allowedActionTypes;
   if (value == null) return null;
   if (_allowedActionTypes is EqualUnmodifiableListView) return _allowedActionTypes;
@@ -520,16 +552,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RelationshipSubtype&&(identical(other.id, id) || other.id == id)&&(identical(other.label, label) || other.label == label)&&(identical(other.decayRate, decayRate) || other.decayRate == decayRate)&&(identical(other.autoImproveWhenCohabiting, autoImproveWhenCohabiting) || other.autoImproveWhenCohabiting == autoImproveWhenCohabiting)&&(identical(other.autoImproveWhenCoworking, autoImproveWhenCoworking) || other.autoImproveWhenCoworking == autoImproveWhenCoworking)&&(identical(other.canChangeAutomatically, canChangeAutomatically) || other.canChangeAutomatically == canChangeAutomatically)&&(identical(other.requiresActionToTransition, requiresActionToTransition) || other.requiresActionToTransition == requiresActionToTransition)&&(identical(other.transitionsTo, transitionsTo) || other.transitionsTo == transitionsTo)&&(identical(other.autoTransitionThreshold, autoTransitionThreshold) || other.autoTransitionThreshold == autoTransitionThreshold)&&(identical(other.attractionAllowed, attractionAllowed) || other.attractionAllowed == attractionAllowed)&&const DeepCollectionEquality().equals(other._allowedActionTypes, _allowedActionTypes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RelationshipSubtype&&(identical(other.id, id) || other.id == id)&&(identical(other.label, label) || other.label == label)&&(identical(other.decayRate, decayRate) || other.decayRate == decayRate)&&(identical(other.autoImproveWhenCohabiting, autoImproveWhenCohabiting) || other.autoImproveWhenCohabiting == autoImproveWhenCohabiting)&&(identical(other.autoImproveWhenCoworking, autoImproveWhenCoworking) || other.autoImproveWhenCoworking == autoImproveWhenCoworking)&&(identical(other.canChangeAutomatically, canChangeAutomatically) || other.canChangeAutomatically == canChangeAutomatically)&&(identical(other.requiresActionToTransition, requiresActionToTransition) || other.requiresActionToTransition == requiresActionToTransition)&&(identical(other.transitionsTo, transitionsTo) || other.transitionsTo == transitionsTo)&&(identical(other.autoTransitionThreshold, autoTransitionThreshold) || other.autoTransitionThreshold == autoTransitionThreshold)&&(identical(other.roleNames, roleNames) || other.roleNames == roleNames)&&(identical(other.eventAppearance, eventAppearance) || other.eventAppearance == eventAppearance)&&(identical(other.attractionAllowed, attractionAllowed) || other.attractionAllowed == attractionAllowed)&&const DeepCollectionEquality().equals(other._allowedActionTypes, _allowedActionTypes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,label,decayRate,autoImproveWhenCohabiting,autoImproveWhenCoworking,canChangeAutomatically,requiresActionToTransition,transitionsTo,autoTransitionThreshold,attractionAllowed,const DeepCollectionEquality().hash(_allowedActionTypes));
+int get hashCode => Object.hash(runtimeType,id,label,decayRate,autoImproveWhenCohabiting,autoImproveWhenCoworking,canChangeAutomatically,requiresActionToTransition,transitionsTo,autoTransitionThreshold,roleNames,eventAppearance,attractionAllowed,const DeepCollectionEquality().hash(_allowedActionTypes));
 
 @override
 String toString() {
-  return 'RelationshipSubtype(id: $id, label: $label, decayRate: $decayRate, autoImproveWhenCohabiting: $autoImproveWhenCohabiting, autoImproveWhenCoworking: $autoImproveWhenCoworking, canChangeAutomatically: $canChangeAutomatically, requiresActionToTransition: $requiresActionToTransition, transitionsTo: $transitionsTo, autoTransitionThreshold: $autoTransitionThreshold, attractionAllowed: $attractionAllowed, allowedActionTypes: $allowedActionTypes)';
+  return 'RelationshipSubtype(id: $id, label: $label, decayRate: $decayRate, autoImproveWhenCohabiting: $autoImproveWhenCohabiting, autoImproveWhenCoworking: $autoImproveWhenCoworking, canChangeAutomatically: $canChangeAutomatically, requiresActionToTransition: $requiresActionToTransition, transitionsTo: $transitionsTo, autoTransitionThreshold: $autoTransitionThreshold, roleNames: $roleNames, eventAppearance: $eventAppearance, attractionAllowed: $attractionAllowed, allowedActionTypes: $allowedActionTypes)';
 }
 
 
@@ -540,11 +572,11 @@ abstract mixin class _$RelationshipSubtypeCopyWith<$Res> implements $Relationshi
   factory _$RelationshipSubtypeCopyWith(_RelationshipSubtype value, $Res Function(_RelationshipSubtype) _then) = __$RelationshipSubtypeCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String label, int decayRate, bool autoImproveWhenCohabiting, bool autoImproveWhenCoworking, bool canChangeAutomatically, bool requiresActionToTransition, String? transitionsTo, int? autoTransitionThreshold, bool attractionAllowed, List<String>? allowedActionTypes
+ String id, String label, int decayRate, bool autoImproveWhenCohabiting, bool autoImproveWhenCoworking, bool canChangeAutomatically, bool requiresActionToTransition, String? transitionsTo, int? autoTransitionThreshold, RelationshipRoleNames? roleNames, RelationshipEventAppearance? eventAppearance, bool attractionAllowed, List<String>? allowedActionTypes
 });
 
 
-
+@override $RelationshipRoleNamesCopyWith<$Res>? get roleNames;@override $RelationshipEventAppearanceCopyWith<$Res>? get eventAppearance;
 
 }
 /// @nodoc
@@ -557,7 +589,7 @@ class __$RelationshipSubtypeCopyWithImpl<$Res>
 
 /// Create a copy of RelationshipSubtype
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? label = null,Object? decayRate = null,Object? autoImproveWhenCohabiting = null,Object? autoImproveWhenCoworking = null,Object? canChangeAutomatically = null,Object? requiresActionToTransition = null,Object? transitionsTo = freezed,Object? autoTransitionThreshold = freezed,Object? attractionAllowed = null,Object? allowedActionTypes = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? label = null,Object? decayRate = null,Object? autoImproveWhenCohabiting = null,Object? autoImproveWhenCoworking = null,Object? canChangeAutomatically = null,Object? requiresActionToTransition = null,Object? transitionsTo = freezed,Object? autoTransitionThreshold = freezed,Object? roleNames = freezed,Object? eventAppearance = freezed,Object? attractionAllowed = null,Object? allowedActionTypes = freezed,}) {
   return _then(_RelationshipSubtype(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
@@ -568,13 +600,39 @@ as bool,canChangeAutomatically: null == canChangeAutomatically ? _self.canChange
 as bool,requiresActionToTransition: null == requiresActionToTransition ? _self.requiresActionToTransition : requiresActionToTransition // ignore: cast_nullable_to_non_nullable
 as bool,transitionsTo: freezed == transitionsTo ? _self.transitionsTo : transitionsTo // ignore: cast_nullable_to_non_nullable
 as String?,autoTransitionThreshold: freezed == autoTransitionThreshold ? _self.autoTransitionThreshold : autoTransitionThreshold // ignore: cast_nullable_to_non_nullable
-as int?,attractionAllowed: null == attractionAllowed ? _self.attractionAllowed : attractionAllowed // ignore: cast_nullable_to_non_nullable
+as int?,roleNames: freezed == roleNames ? _self.roleNames : roleNames // ignore: cast_nullable_to_non_nullable
+as RelationshipRoleNames?,eventAppearance: freezed == eventAppearance ? _self.eventAppearance : eventAppearance // ignore: cast_nullable_to_non_nullable
+as RelationshipEventAppearance?,attractionAllowed: null == attractionAllowed ? _self.attractionAllowed : attractionAllowed // ignore: cast_nullable_to_non_nullable
 as bool,allowedActionTypes: freezed == allowedActionTypes ? _self._allowedActionTypes : allowedActionTypes // ignore: cast_nullable_to_non_nullable
 as List<String>?,
   ));
 }
 
+/// Create a copy of RelationshipSubtype
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$RelationshipRoleNamesCopyWith<$Res>? get roleNames {
+    if (_self.roleNames == null) {
+    return null;
+  }
 
+  return $RelationshipRoleNamesCopyWith<$Res>(_self.roleNames!, (value) {
+    return _then(_self.copyWith(roleNames: value));
+  });
+}/// Create a copy of RelationshipSubtype
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$RelationshipEventAppearanceCopyWith<$Res>? get eventAppearance {
+    if (_self.eventAppearance == null) {
+    return null;
+  }
+
+  return $RelationshipEventAppearanceCopyWith<$Res>(_self.eventAppearance!, (value) {
+    return _then(_self.copyWith(eventAppearance: value));
+  });
+}
 }
 
 // dart format on

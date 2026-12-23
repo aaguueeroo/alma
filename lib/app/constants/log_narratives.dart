@@ -49,8 +49,10 @@ class LogNarratives {
       'You earned \$$salary from your work at $jobName.';
 
   // --- Social ---
-  static String socialMetNpc(String npcName, String typeLabel) =>
-      'You met $npcName, a new $typeLabel.';
+  static String socialPersonDied(String role, String name) =>
+      'Your $role, $name, died.';
+  static String socialMetNpc(String npcName, String role) =>
+      'You met $npcName, a new $role.';
   static String socialActionDeclined(String npcName, String actionName) =>
       '$npcName declined your invitation to ${actionName.toLowerCase()}.';
   static String socialRelationshipForgotten(String npcName) =>

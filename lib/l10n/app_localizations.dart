@@ -706,6 +706,18 @@ abstract class AppLocalizations {
   /// **'Select a program you wish to enroll in.'**
   String get enrollDialogDescription;
 
+  /// No description provided for @studyNotEnoughTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough time left this year: studying takes {days} days.'**
+  String studyNotEnoughTime(int days);
+
+  /// No description provided for @decideNextYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide next year'**
+  String get decideNextYear;
+
   /// No description provided for @noProgramsAvailable.
   ///
   /// In en, this message translates to:

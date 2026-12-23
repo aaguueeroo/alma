@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:alma/core/models/life.dart';
+import 'package:alma/core/models/social/life_relationships.dart';
 import 'package:alma/core/models/action.dart';
 import 'package:alma/core/models/game_log.dart';
 import 'package:alma/core/models/work/employment.dart';
@@ -117,12 +118,14 @@ class WorkTab extends StatelessWidget {
           LogListWidget(
             title: l10n.cv,
             emptyMessage: l10n.noWorkHistory,
+            relationships: state.knownRelationships,
             logs: _buildHistoryLogs(workState, state.age, l10n),
           ),
           kVerticalGap24,
           LogPreviewSection(
             title: l10n.eventLog,
             emptyMessage: l10n.noWorkEvents,
+            relationships: state.knownRelationships,
             gameLogs: state.logs
                 .where(
                   (GameLog log) =>

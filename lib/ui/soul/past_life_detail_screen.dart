@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alma/core/models/life.dart';
+import 'package:alma/core/models/social/life_relationships.dart';
 import 'package:alma/core/models/enums/log_category.dart';
 import 'package:alma/app/constants/spacing.dart';
 import 'package:alma/app/constants/sizing.dart';
@@ -124,8 +125,7 @@ class _PastLifeDetailContent extends StatelessWidget {
               title: AppLocalizations.of(context)!.lifeLog,
               emptyMessage: AppLocalizations.of(context)!.noLogsRecorded,
               gameLogs: state.logs.reversed.toList(),
-              relationships:
-                  state.socialState?.relationships ?? state.relationships,
+              relationships: state.knownRelationships,
               filterOptions: _buildLifeLogFilterOptions(context),
             ),
           ],

@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/legacy.dart';
+import 'package:alma/app/constants/game_constants.dart';
 import 'package:alma/core/simulation/moral_impact_recorder.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/life_template.dart';
-import 'package:alma/core/models/name_repository.dart';
 import 'package:alma/core/models/action.dart';
 import 'package:alma/core/models/health/health_state.dart';
 import 'package:alma/core/models/health/health_predisposition.dart';
@@ -11,6 +11,7 @@ import 'package:alma/core/models/health/health_action_type.dart';
 import 'package:alma/core/models/health/health_log_templates.dart';
 import 'package:alma/core/models/enums/action_category.dart';
 import 'package:alma/core/models/event.dart';
+import 'package:alma/core/models/event_outcome.dart';
 import 'package:alma/core/models/social/relationship.dart';
 import 'package:alma/core/models/education/education_program.dart';
 import 'package:alma/core/models/education/enrollment.dart';
@@ -105,6 +106,8 @@ class LifeController extends StateNotifier<LifeControllerState> {
   Future<void> loadLife(Life life) async {
     state = state.copyWith(isLoading: true, clearError: true);
     try {
+      Life lifeToSet = await _withMissingBasics(life);
+      if (lifeToSet != life) await lifeRepository.saveLife(lifeToSet);
       final List<GameAction> actions = await seedLoader.loadActions();
       final List<GameEvent> events = await seedLoader.loadEvents();
       try {
@@ -151,7 +154,9 @@ class LifeController extends StateNotifier<LifeControllerState> {
         final socialCountryConfig = await seedLoader.loadSocialCountryConfig(
           country,
         );
-        final nameRepo = await seedLoader.loadNameRepository(country);
+        final nameRepo = await seedLoader.loadNameRepository(
+          lifeToSet.state.lifeData[kLifeDataCountry] as String? ?? country,
+        );
         npcFactory.loadNameRepository(nameRepo);
         final defaultNameRepo = await seedLoader.loadNameRepository('default');
         npcFactory.loadNameRepository(defaultNameRepo);
@@ -179,35 +184,6 @@ class LifeController extends StateNotifier<LifeControllerState> {
         eventEngine.loadLogTemplates(logTemplates);
       } catch (e) {
         print('Health data not loaded (asset missing or invalid): $e');
-      }
-      Life lifeToSet = life;
-      final String? existingName = life.state.lifeData['name'] as String?;
-      if (existingName == null ||
-          existingName.isEmpty ||
-          existingName == 'Unknown') {
-        try {
-          final List<LifeTemplate> templates =
-              await seedLoader.loadLifeTemplates();
-          final LifeTemplate? template = templates
-              .where((LifeTemplate t) => t.id == life.templateId)
-              .firstOrNull;
-          final String country = template?.country ?? 'default';
-          final NameRepository nameRepo =
-              await seedLoader.loadNameRepository(country);
-          final String name = PlayerNameGenerator.generate(
-            nameRepo,
-            SeededRandom(life.seed),
-          );
-          final Map<String, dynamic> updatedLifeData =
-              Map<String, dynamic>.from(life.state.lifeData);
-          updatedLifeData['name'] = name;
-          lifeToSet = life.copyWith(
-            state: life.state.copyWith(lifeData: updatedLifeData),
-          );
-          await lifeRepository.saveLife(lifeToSet);
-        } catch (e, stackTrace) {
-          ErrorLogger.logError(e, stackTrace, 'loadLife: backfillName');
-        }
       }
       if (lifeToSet.state.healthState == null && healthEngine.isLoaded) {
         final double h = lifeToSet.state.health.toDouble().clamp(0.0, 100.0);
@@ -285,6 +261,11 @@ class LifeController extends StateNotifier<LifeControllerState> {
         );
         await lifeRepository.saveLife(lifeToSet);
       }
+      final Life withCurrentPeers = lifeEngine.withCurrentPeers(lifeToSet);
+      if (withCurrentPeers != lifeToSet) {
+        lifeToSet = withCurrentPeers;
+        await lifeRepository.saveLife(lifeToSet);
+      }
       state = state.copyWith(
         currentLife: lifeToSet,
         availableActions: actions,
@@ -296,6 +277,39 @@ class LifeController extends StateNotifier<LifeControllerState> {
     } catch (e, stackTrace) {
       ErrorLogger.logError(e, stackTrace, 'loadLife');
       state = state.copyWith(isLoading: false, error: e.toString());
+    }
+  }
+
+  /// Fills in what lives saved by older versions don't have: the player's name,
+  /// the country and the ages of the people they started with.
+  Future<Life> _withMissingBasics(Life life) async {
+    final Life withAges = lifeEngine.withPeopleAges(life);
+    final Map<String, dynamic> lifeData = Map.of(life.state.lifeData);
+    final String? name = lifeData['name'] as String?;
+    final bool hasName =
+        name != null && name.isNotEmpty && name != 'Unknown';
+    if (hasName && lifeData.containsKey(kLifeDataCountry)) return withAges;
+    try {
+      final List<LifeTemplate> templates = await seedLoader.loadLifeTemplates();
+      final String country =
+          templates
+              .where((LifeTemplate t) => t.id == life.templateId)
+              .firstOrNull
+              ?.country ??
+          'default';
+      lifeData.putIfAbsent(kLifeDataCountry, () => country);
+      if (!hasName) {
+        lifeData['name'] = PlayerNameGenerator.generate(
+          await seedLoader.loadNameRepository(country),
+          SeededRandom(life.seed),
+        );
+      }
+      return withAges.copyWith(
+        state: withAges.state.copyWith(lifeData: lifeData),
+      );
+    } catch (e, stackTrace) {
+      ErrorLogger.logError(e, stackTrace, 'loadLife: missing basics');
+      return withAges;
     }
   }
 
@@ -311,16 +325,17 @@ class LifeController extends StateNotifier<LifeControllerState> {
     }
   }
 
-  Future<void> performAction(
+  /// False when the action was not possible.
+  Future<bool> performAction(
     GameAction action, {
     String? workJobContext,
   }) async {
-    if (state.currentLife == null) return;
+    if (!_canAct) return false;
     if (action.category == ActionCategory.work && isWorkBlockedByHealth) {
-      return;
+      return false;
     }
     if (action.category == ActionCategory.education && isStudyBlockedByHealth) {
-      return;
+      return false;
     }
     try {
       final Life updatedLife = lifeEngine.performAction(
@@ -330,29 +345,34 @@ class LifeController extends StateNotifier<LifeControllerState> {
       );
       await lifeRepository.saveLife(updatedLife);
       state = state.copyWith(currentLife: updatedLife);
+      return true;
     } catch (e, stackTrace) {
       ErrorLogger.logError(e, stackTrace, 'performAction');
       state = state.copyWith(error: e.toString());
+      return false;
     }
   }
 
-  Future<void> resolveEvent(int choiceIndex) async {
-    if (state.currentLife == null) return;
+  /// Returns the outcome the choice had, or null when nothing was resolved.
+  Future<EventOutcome?> resolveEvent(int choiceIndex) async {
+    if (state.currentLife == null) return null;
     try {
-      final Life updatedLife = lifeEngine.resolveEvent(
+      final (Life updatedLife, EventOutcome? outcome) = lifeEngine.resolveEvent(
         state.currentLife!,
         choiceIndex,
       );
       await lifeRepository.saveLife(updatedLife);
       state = state.copyWith(currentLife: updatedLife);
+      return outcome;
     } catch (e, stackTrace) {
       ErrorLogger.logError(e, stackTrace, 'resolveEvent');
       state = state.copyWith(error: e.toString());
+      return null;
     }
   }
 
   Future<void> progressYear() async {
-    if (state.currentLife == null) return;
+    if (!_canAct) return;
     try {
       final Life updatedLife = lifeEngine.progressYear(state.currentLife!);
       await lifeRepository.saveLife(updatedLife);
@@ -363,23 +383,27 @@ class LifeController extends StateNotifier<LifeControllerState> {
     }
   }
 
-  Future<void> enrollInProgram(
+  /// False when it could not be done: this year hasn't enough days left.
+  Future<bool> enrollInProgram(
     EducationProgram program, {
     int? initialPerformance,
   }) async {
-    if (state.currentLife == null) return;
+    if (state.currentLife == null) return false;
     try {
       final LifeState newState = educationEngine.enrollInProgram(
         state.currentLife!.state,
         program,
         initialPerformance: initialPerformance,
       );
+      if (newState == state.currentLife!.state) return false;
       final Life updatedLife = state.currentLife!.copyWith(state: newState);
       await lifeRepository.saveLife(updatedLife);
       state = state.copyWith(currentLife: updatedLife);
+      return true;
     } catch (e) {
       print('Error enrolling in program: $e');
       state = state.copyWith(error: e.toString());
+      return false;
     }
   }
 
@@ -407,10 +431,7 @@ class LifeController extends StateNotifier<LifeControllerState> {
   Future<void> dropOut() async {
     if (state.currentLife == null) return;
     try {
-      final LifeState newState = educationEngine.dropOut(
-        state.currentLife!.state,
-      );
-      final Life updatedLife = state.currentLife!.copyWith(state: newState);
+      final Life updatedLife = lifeEngine.dropOut(state.currentLife!);
       await lifeRepository.saveLife(updatedLife);
       state = state.copyWith(currentLife: updatedLife);
     } catch (e) {
@@ -449,6 +470,10 @@ class LifeController extends StateNotifier<LifeControllerState> {
   }
 
   bool get isLifeOver => state.currentLife?.state.isDead ?? false;
+
+  /// A life goes on only while it hasn't ended and no event waits.
+  bool get _canAct =>
+      state.currentLife != null && !isLifeOver && !hasPendingEvent;
 
   bool get hasPendingEvent => state.currentLife?.state.pendingEvent != null;
 
@@ -533,11 +558,7 @@ class LifeController extends StateNotifier<LifeControllerState> {
   Future<void> quitJob(String jobId) async {
     if (state.currentLife == null) return;
     try {
-      final LifeState newState = workEngine.quitJob(
-        state.currentLife!.state,
-        jobId,
-      );
-      final Life updatedLife = state.currentLife!.copyWith(state: newState);
+      final Life updatedLife = lifeEngine.quitJob(state.currentLife!, jobId);
       await lifeRepository.saveLife(updatedLife);
       state = state.copyWith(currentLife: updatedLife);
     } catch (e) {
@@ -666,7 +687,11 @@ class LifeController extends StateNotifier<LifeControllerState> {
     GameAction action,
     List<String> targetNpcIds,
   ) async {
-    if (state.currentLife == null) return null;
+    if (!_canAct) return null;
+    final bool someoneIsLeft = socialRelationships.any(
+      (Relationship r) => r.isCurrent && targetNpcIds.contains(r.npc.id),
+    );
+    if (targetNpcIds.isNotEmpty && !someoneIsLeft) return null;
     try {
       final SeededRandom rng = SeededRandom(
         state.currentLife!.seed +
@@ -709,6 +734,11 @@ class LifeController extends StateNotifier<LifeControllerState> {
   bool isAttractionAllowedForRelationshipType(String typeId) {
     if (!socialEngine.isLoaded) return true;
     return socialEngine.getSubtype(typeId)?.attractionAllowed ?? true;
+  }
+
+  /// Takes back the life once its soul has been evaluated and it is saved.
+  void setCompletedLife(Life life) {
+    state = state.copyWith(currentLife: life);
   }
 
   void clearLife() {
@@ -790,7 +820,9 @@ class LifeController extends StateNotifier<LifeControllerState> {
   }
 
   Future<void> performHealthAction(HealthAction action) async {
-    if (state.currentLife == null || !healthEngine.isLoaded) return;
+    if (state.currentLife == null || isLifeOver || !healthEngine.isLoaded) {
+      return;
+    }
     try {
       final Life life = state.currentLife!;
       final SeededRandom rng = SeededRandom(

@@ -67,6 +67,11 @@ _LifeState _$LifeStateFromJson(Map<String, dynamic> json) => _LifeState(
           ?.map((e) => e as String)
           .toList() ??
       const [],
+  eventUnlocks:
+      (json['eventUnlocks'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, EventUnlock.fromJson(e as Map<String, dynamic>)),
+      ) ??
+      const {},
   pendingEvent: json['pendingEvent'] == null
       ? null
       : GameEvent.fromJson(json['pendingEvent'] as Map<String, dynamic>),
@@ -114,6 +119,7 @@ Map<String, dynamic> _$LifeStateToJson(_LifeState instance) =>
       'eventIdsTriggeredThisYear': instance.eventIdsTriggeredThisYear,
       'eventIdsTriggeredInLife': instance.eventIdsTriggeredInLife,
       'unlockedEventIds': instance.unlockedEventIds,
+      'eventUnlocks': instance.eventUnlocks,
       'pendingEvent': instance.pendingEvent,
       'isDead': instance.isDead,
       'causeOfDeath': instance.causeOfDeath,

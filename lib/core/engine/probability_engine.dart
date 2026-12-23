@@ -47,8 +47,8 @@ class ProbabilityEngine {
   }
 
   double _healthModifier(LifeState state) {
-    if (state.health < 20) return 1.3;
-    if (state.health < 50) return 1.1;
+    if (state.displayHealth < 20) return 1.3;
+    if (state.displayHealth < 50) return 1.1;
     return 1.0;
   }
 

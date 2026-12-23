@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:alma/core/models/education/education_prompt.dart';
 import 'package:alma/core/models/education/education_program.dart';
 import 'package:alma/core/models/education/education_level.dart';
+import 'package:alma/core/engine/time_commitment.dart';
 import 'package:alma/app/constants/spacing.dart';
 import 'package:alma/app/constants/sizing.dart';
 import 'package:alma/l10n/app_localizations.dart';
@@ -11,18 +12,26 @@ class EducationEnrollDialog extends StatelessWidget {
     super.key,
     required this.prompt,
     required this.onProgramSelected,
+    required this.timeRemaining,
     required this.onDecline,
+    this.onPostpone,
   });
 
   final EducationPrompt prompt;
   final void Function(EducationProgram program) onProgramSelected;
+  final int timeRemaining;
   final VoidCallback onDecline;
+
+  /// Offered only when this year has not enough days left to study.
+  final VoidCallback? onPostpone;
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context)!;
     final Map<EducationLevel, List<EducationProgram>> byLevel =
         _groupProgramsByLevel(prompt.availablePrograms);
+    final int commitmentDays = getEducationCommitmentDays();
+    final bool canStudy = timeRemaining >= commitmentDays;
     return Dialog(
       insetPadding: kPaddingHorizontal16,
       child: ConstrainedBox(
@@ -51,10 +60,37 @@ class EducationEnrollDialog extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
-                    children: _buildGroupedPrograms(context, l10n, byLevel),
+                    children: [
+                      if (!canStudy) ...[
+                        Text(
+                          l10n.studyNotEnoughTime(commitmentDays),
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(
+                                color: Theme.of(context).colorScheme.error,
+                              ),
+                        ),
+                        kVerticalGap12,
+                      ],
+                      ..._buildGroupedPrograms(
+                        context,
+                        l10n,
+                        byLevel,
+                        canStudy: canStudy,
+                      ),
+                    ],
                   ),
                 ),
               ),
+              if (!canStudy && onPostpone != null) ...[
+                kVerticalGap8,
+                SizedBox(
+                  width: double.infinity,
+                  child: TextButton(
+                    onPressed: onPostpone,
+                    child: Text(l10n.decideNextYear),
+                  ),
+                ),
+              ],
               if (prompt.canDecline) ...[
                 kVerticalGap8,
                 SizedBox(
@@ -86,8 +122,9 @@ class EducationEnrollDialog extends StatelessWidget {
   List<Widget> _buildGroupedPrograms(
     BuildContext context,
     AppLocalizations l10n,
-    Map<EducationLevel, List<EducationProgram>> byLevel,
-  ) {
+    Map<EducationLevel, List<EducationProgram>> byLevel, {
+    required bool canStudy,
+  }) {
     final List<Widget> result = <Widget>[];
     for (final EducationLevel level in EducationLevel.values) {
       final List<EducationProgram>? programs = byLevel[level];
@@ -110,7 +147,7 @@ class EducationEnrollDialog extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: kSpacing8),
             child: _ProgramChoiceButton(
               program: program,
-              onTap: () => onProgramSelected(program),
+              onTap: canStudy ? () => onProgramSelected(program) : null,
             ),
           ),
         );
@@ -136,7 +173,7 @@ class _ProgramChoiceButton extends StatelessWidget {
   const _ProgramChoiceButton({required this.program, required this.onTap});
 
   final EducationProgram program;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {

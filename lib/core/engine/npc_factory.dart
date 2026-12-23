@@ -1,3 +1,6 @@
+import 'dart:math';
+
+import 'package:alma/app/constants/game_constants.dart';
 import 'package:alma/core/models/npc.dart';
 import 'package:alma/core/models/name_repository.dart';
 import 'package:alma/core/models/enums/npc_role.dart';
@@ -5,7 +8,11 @@ import 'package:alma/core/models/enums/trait_type.dart';
 import 'package:alma/core/models/enums/gender.dart';
 import 'package:alma/core/models/enums/pronoun.dart';
 import 'package:alma/core/engine/seeded_random.dart';
+import 'package:uuid/data.dart';
 import 'package:uuid/uuid.dart';
+
+/// From the youngest to the oldest, both included.
+typedef AgeRange = ({int min, int max});
 
 class NpcFactory {
   NpcFactory();
@@ -26,14 +33,19 @@ class NpcFactory {
     required String country,
     required String relationshipTypeId,
     int? playerAge,
+    int? age,
   }) {
     final NameRepository repo = _nameRepos[country] ?? _nameRepos['default']!;
     final Gender gender = _randomGender(rng);
     final String firstName = _pickName(repo, gender, rng);
     final String lastName = rng.pickRandom(repo.lastNames);
     final String fullName = '$firstName $lastName';
-    final NpcRole role = _roleFromTypeId(relationshipTypeId);
-    final int age = _generateAge(rng, relationshipTypeId, playerAge ?? 20);
+    final NpcRole role = NpcRole.forRelationshipType(relationshipTypeId);
+    final int typicalAge = generateAge(
+      rng,
+      relationshipTypeId,
+      playerAge ?? 20,
+    );
     final List<TraitType> visibleTraits = _pickTraits(rng, 1, 2);
     final List<TraitType> hiddenTraits = _pickTraits(
       rng,
@@ -45,19 +57,27 @@ class NpcFactory {
 
     final Pronoun pronoun = _pronounFromGender(gender);
     return Npc(
-      id: _uuid.v4(),
+      id: _generateId(rng),
       name: fullName,
       role: role,
       visibleTraits: visibleTraits,
       hiddenTraits: hiddenTraits,
       compatibilityFactor: double.parse(compatibility.toStringAsFixed(2)),
       relationshipTypeId: relationshipTypeId,
-      age: age,
+      age: age ?? typicalAge,
       gender: gender,
       pronoun: pronoun,
       country: country,
       isAlive: true,
     );
+  }
+
+  /// Seeded, because the social engine decides how a person reacts from their
+  /// id. Takes its numbers apart, so the id changes nothing else about them.
+  static String _generateId(SeededRandom rng) {
+    final SeededRandom idRng = rng.derive([rng.callCount]);
+    final List<int> bytes = List.generate(16, (_) => idRng.nextInt(256));
+    return _uuid.v4(config: V4Options(bytes, null));
   }
 
   static Gender _randomGender(SeededRandom rng) {
@@ -94,31 +114,43 @@ class NpcFactory {
     return rng.pickRandom(names);
   }
 
-  int _generateAge(SeededRandom rng, String typeId, int playerAge) {
-    switch (typeId) {
-      case 'mother':
-      case 'father':
-        return playerAge + 20 + rng.nextInt(15);
-      case 'grandparent':
-        return playerAge + 45 + rng.nextInt(15);
-      case 'sibling':
-        return (playerAge + rng.nextInt(8) - 4).clamp(0, 100);
-      case 'child':
-        return (playerAge - 20 - rng.nextInt(10)).clamp(0, 100);
-      case 'uncle_aunt':
-        return playerAge + 15 + rng.nextInt(20);
-      case 'cousin':
-        return (playerAge + rng.nextInt(10) - 5).clamp(0, 100);
-      case 'classmate':
-        return (playerAge + rng.nextInt(4) - 2).clamp(0, 100);
-      case 'colleague':
-      case 'boss':
-      case 'work_spouse':
-        return playerAge + rng.nextInt(20) - 5;
-      default:
-        return (playerAge + rng.nextInt(16) - 8).clamp(0, 100);
-    }
+  /// People the player knows from work, who are old enough to work.
+  static const Set<String> workTypeIds = {'colleague', 'boss', 'work_spouse'};
+
+  /// An age that fits what a person is to a player of [playerAge].
+  static int generateAge(SeededRandom rng, String typeId, int playerAge) {
+    final (int youngest, int years) = _ageOffsets(typeId);
+    return max(_minAge(typeId), playerAge + youngest + rng.nextInt(years));
   }
+
+  /// The ages [generateAge] picks from.
+  static AgeRange ageRange(String typeId, int playerAge) {
+    final (int youngest, int years) = _ageOffsets(typeId);
+    final int minAge = _minAge(typeId);
+    final int youngestAge = playerAge + youngest;
+    return (
+      min: max(minAge, youngestAge),
+      max: max(minAge, youngestAge + years - 1),
+    );
+  }
+
+  static int _minAge(String typeId) =>
+      workTypeIds.contains(typeId) ? kMinWorkingAge : 0;
+
+  /// The youngest a person can be compared with the player, and how many years
+  /// there are to choose from.
+  static (int, int) _ageOffsets(String typeId) => switch (typeId) {
+    'mother' || 'father' => (20, 15),
+    'grandparent' => (45, 15),
+    'sibling' => (-4, 8),
+    'child' || 'nephew_niece' => (-29, 10),
+    'grandchild' => (-59, 15),
+    'uncle_aunt' => (15, 20),
+    'cousin' => (-5, 10),
+    'classmate' => (-2, 4),
+    _ when workTypeIds.contains(typeId) => (-5, 20),
+    _ => (-8, 16),
+  };
 
   List<TraitType> _pickTraits(
     SeededRandom rng,
@@ -136,53 +168,5 @@ class NpcFactory {
       picked.add(available.removeAt(index));
     }
     return picked;
-  }
-
-  NpcRole _roleFromTypeId(String typeId) {
-    switch (typeId) {
-      case 'mother':
-      case 'father':
-        return NpcRole.parent;
-      case 'sibling':
-        return NpcRole.sibling;
-      case 'grandparent':
-        return NpcRole.grandparent;
-      case 'uncle_aunt':
-        return NpcRole.uncle;
-      case 'cousin':
-        return NpcRole.cousin;
-      case 'child':
-        return NpcRole.child;
-      case 'nephew_niece':
-        return NpcRole.nephew;
-      case 'grandchild':
-        return NpcRole.grandchild;
-      case 'acquaintance':
-        return NpcRole.acquaintance;
-      case 'friend':
-        return NpcRole.friend;
-      case 'best_friend':
-        return NpcRole.bestFriend;
-      case 'classmate':
-        return NpcRole.classmate;
-      case 'colleague':
-        return NpcRole.coworker;
-      case 'boss':
-        return NpcRole.boss;
-      case 'work_spouse':
-        return NpcRole.workSpouse;
-      case 'situationship':
-        return NpcRole.partner;
-      case 'boyfriend_girlfriend':
-        return NpcRole.partner;
-      case 'fiance':
-        return NpcRole.fiance;
-      case 'spouse':
-        return NpcRole.spouse;
-      case 'ex':
-        return NpcRole.ex;
-      default:
-        return NpcRole.acquaintance;
-    }
   }
 }

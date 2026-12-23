@@ -21,7 +21,7 @@ class LogPreviewSection extends StatelessWidget {
     required this.emptyMessage,
     this.gameLogs = const [],
     this.logs = const [],
-    this.relationships,
+    required this.relationships,
     this.contextNpcId,
     this.filterOptions,
   });
@@ -30,7 +30,7 @@ class LogPreviewSection extends StatelessWidget {
   final String emptyMessage;
   final List<GameLog> gameLogs;
   final List<String> logs;
-  final List<Relationship>? relationships;
+  final List<Relationship> relationships;
   final String? contextNpcId;
 
   /// When provided, the dialog shows filter chips to filter logs by category.
@@ -142,7 +142,7 @@ class _LogPreviewDialog extends StatefulWidget {
     required this.emptyMessage,
     required this.gameLogs,
     required this.logs,
-    this.relationships,
+    required this.relationships,
     this.contextNpcId,
     this.filterOptions,
   });
@@ -151,7 +151,7 @@ class _LogPreviewDialog extends StatefulWidget {
   final String emptyMessage;
   final List<GameLog> gameLogs;
   final List<String> logs;
-  final List<Relationship>? relationships;
+  final List<Relationship> relationships;
   final String? contextNpcId;
   final List<LogPreviewFilterOption>? filterOptions;
 

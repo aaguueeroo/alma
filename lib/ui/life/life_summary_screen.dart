@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:alma/core/models/life.dart';
+import 'package:alma/core/models/social/life_relationships.dart';
 import 'package:alma/core/models/soul.dart';
 import 'package:alma/core/models/enums/log_category.dart';
 import 'package:alma/app/constants/spacing.dart';
@@ -66,16 +67,25 @@ class _LifeSummaryScreenState extends ConsumerState<LifeSummaryScreen> {
   Future<void> _processLifeEnd() async {
     if (_hasProcessed) return;
     _hasProcessed = true;
-    final LifeControllerState lifeState = ref.read(lifeControllerProvider);
-    if (lifeState.currentLife == null) return;
-    final Life life = lifeState.currentLife!;
-    await ref.read(soulControllerProvider.notifier).completeLife(life);
-    final soulState = ref.read(soulControllerProvider);
-    if (soulState.currentSoul != null) {
-      await ref
-          .read(achievementControllerProvider.notifier)
-          .checkLifeAchievements(life, soulState.currentSoul!);
-    }
+    // Read before any wait: the player can leave while the life is saved.
+    final LifeController lifeController = ref.read(
+      lifeControllerProvider.notifier,
+    );
+    final SoulController soulController = ref.read(
+      soulControllerProvider.notifier,
+    );
+    final AchievementController achievementController = ref.read(
+      achievementControllerProvider.notifier,
+    );
+    final Life? endedLife = ref.read(lifeControllerProvider).currentLife;
+    if (endedLife == null) return;
+    final (Life, Soul)? completed = await soulController.completeLife(
+      endedLife,
+    );
+    if (completed == null) return;
+    final (Life life, Soul soul) = completed;
+    lifeController.setCompletedLife(life);
+    await achievementController.checkLifeAchievements(life, soul);
   }
 
   @override
@@ -123,8 +133,7 @@ class _LifeSummaryScreenState extends ConsumerState<LifeSummaryScreen> {
               title: AppLocalizations.of(context)!.lifeLog,
               emptyMessage: AppLocalizations.of(context)!.noLogsRecorded,
               gameLogs: state.logs.reversed.toList(),
-              relationships:
-                  state.socialState?.relationships ?? state.relationships,
+              relationships: state.knownRelationships,
               filterOptions: _buildLifeLogFilterOptions(context),
             ),
             kVerticalGap16,
@@ -134,16 +143,12 @@ class _LifeSummaryScreenState extends ConsumerState<LifeSummaryScreen> {
                 onPressed: () {
                   ref.read(lifeControllerProvider.notifier).clearLife();
                   final soulState = ref.read(soulControllerProvider);
-                  while (context.mounted && context.canPop()) {
-                    context.pop();
-                  }
-                  if (!context.mounted) return;
                   if (soulState.currentSoul?.hasAchievedNirvana == true) {
-                    context.push('/soul/nirvana');
+                    context.go('/soul/nirvana');
                   } else if (soulState.currentSoul?.isGameOver == true) {
-                    context.push('/soul/game-over');
+                    context.go('/soul/game-over');
                   } else {
-                    context.push('/soul');
+                    context.go('/soul');
                   }
                 },
                 child: const Text('Continue'),

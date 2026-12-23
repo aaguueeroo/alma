@@ -1,0 +1,5438 @@
+[
+  {
+    "id": "preschool_play_tree",
+    "title": "The Tree and the Sun",
+    "description": "In the preschool play you are a tree. You have no lines and two cardboard branches. In the middle of the stage, the child playing the sun forgets every word and starts to cry in front of all the parents.",
+    "triggerConditions": {
+      "minAge": 3,
+      "maxAge": 5,
+      "baseChance": 0.2753,
+      "requiresEnrollment": true,
+      "requiredProgramIds": [
+        "preschool_general"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Walk over and hold the sun's hand.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You crossed the stage, branches and all, and took the sun's hand. The crying stopped. For the rest of the play the forest was one tree short.",
+            "logMessage": "You were a tree in the preschool play and walked across the stage to hold the hand of a crying sun.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "courage": 0.1
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Shout the sun's lines yourself.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You knew the whole part by heart and you shouted all of it. The parents clapped for the talking tree. The sun cried harder.",
+            "logMessage": "You were a tree in the preschool play and shouted all the sun's lines, which the parents loved and the sun did not.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "courage": 0.1,
+                "humility": -0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "unlockEventId": "play_whispering_bush",
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Stand still. Trees don't move.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The sun was carried off the stage. You didn't move a leaf until the curtain came down, and for some time after it.",
+            "logMessage": "You played a tree in the preschool play and didn't move, not even when the sun burst into tears.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "compassion": -0.1
+              },
+              "traitChance": {
+                "ambitious": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "play_whispering_bush",
+    "title": "The Whispering Bush",
+    "description": "Ever since you shouted all the sun's lines in the preschool play, the teachers have called you the talking tree. In this year's play they have put you inside a cardboard bush, to whisper the words to anyone who forgets them. The child who cried as the sun is the queen now. The queen has stopped in the middle of a sentence and is staring at your bush.",
+    "triggerConditions": {
+      "minAge": 5,
+      "maxAge": 9,
+      "requiresEnrollment": true,
+      "minYearsAfterUnlock": 2,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "play_whispering_bush"
+    },
+    "choices": [
+      {
+        "description": "Whisper the line, as quietly as a bush.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The queen heard you and got to the end of the speech without stopping again. The parents stood up to clap. Nobody clapped for the bush, which took a bow anyway.",
+            "logMessage": "You hid inside a cardboard bush at the school play and whispered a forgotten line to the queen, who got all the applause.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "compassion": 0.1
+              },
+              "traitChance": {
+                "generous": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Stand up and say the line yourself.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You rose out of the cardboard with leaves in your hair and said the line to the back row. The parents cheered. The queen walked across the stage and sat down on your bush.",
+            "logMessage": "You jumped out of a cardboard bush at the school play to say the queen's line yourself, and the queen sat on the bush.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "courage": 0.1,
+                "humility": -0.1,
+                "compassion": -0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Whisper a much funnier line.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "\"Bring me my royal underpants,\" said the queen, loud and clear. The king laughed so hard that his beard fell off. The queen bowed four times and asked you for another one.",
+            "logMessage": "You whispered the wrong line to the queen in the school play, and she asked for her royal underpants in front of all the parents.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "discipline": -0.1,
+                "compassion": -0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "\"Bring me my royal underpants,\" said the queen, and then saw that your bush was shaking. The queen's next line was to the teacher, and it was about you. You watched the rest of the play from a chair in the hallway.",
+            "logMessage": "You whispered a silly line to the queen in the school play and spent the rest of it on a chair in the hallway.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "discipline": -0.1,
+                "compassion": -0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "haircut_before_class_photo",
+    "title": "The Kitchen Scissors",
+    "description": "The class photo is tomorrow morning. You have just cut your own hair in the bathroom with the kitchen scissors, and now there is a bald patch above your left ear. Your mother is coming up the hall.",
+    "cast": {
+      "mother": {
+        "relationshipTypeIds": [
+          "mother"
+        ],
+        "maxAge": 90
+      }
+    },
+    "triggerConditions": {
+      "minAge": 4,
+      "maxAge": 8,
+      "baseChance": 0.3019,
+      "requiresEnrollment": true
+    },
+    "choices": [
+      {
+        "description": "Open the door and show her.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your mother covered her mouth, and it took you a moment to see that she was laughing. She evened it out as best she could. In the photo you look like a very small soldier.",
+            "logMessage": "You cut your own hair the night before the class photo, and your mother couldn't stop laughing when you showed her.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.1,
+                "courage": 0.1,
+                "curiosity": 0.05
+              },
+              "relationshipChanges": {
+                "mother": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Flush the hair and say it fell out.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your mother rushed you to the doctor. The doctor looked at the straight edge above your ear and asked where the kitchen scissors were kept.",
+            "logMessage": "You cut your own hair, told your mother it had fallen out, and were found out by a doctor.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.1,
+                "humility": -0.1
+              },
+              "relationshipChanges": {
+                "mother": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Cut the other side to match.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "It didn't match, so you kept going. You went to the class photo in a wool hat and smiled more than anyone.",
+            "logMessage": "You cut your own hair on both sides and wore a wool hat in the class photo.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "integrity": -0.05
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "unlockEventId": "haircut_art_box_scissors",
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "haircut_art_box_scissors",
+    "title": "Scissors from the Art Box",
+    "description": "Ever since you cut off your own hair and wore a wool hat in the class photo, your school has taken you for an expert. Tomorrow there is a new class photo. {classmate} leads you into the school bathroom, sits down on an upturned bucket and hands you the scissors from the art box. \"Like yours,\" {classmate} says, \"but good.\"",
+    "cast": {
+      "classmate": {
+        "relationshipTypeIds": [
+          "classmate"
+        ],
+        "createIfMissing": true
+      }
+    },
+    "triggerConditions": {
+      "minAge": 5,
+      "maxAge": 12,
+      "requiresEnrollment": true,
+      "minYearsAfterUnlock": 1,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "haircut_art_box_scissors"
+    },
+    "choices": [
+      {
+        "description": "Start cutting, with your tongue between your teeth.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "It came out almost straight. {classmate} looked in the mirror and nodded like a person who had paid for it. By Friday you had four more customers, and a teacher standing guard over the art box.",
+            "logMessage": "You cut {classmate}'s hair in the school bathroom before the class photo, and it came out so well that four others wanted the same.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "integrity": -0.05
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 2,
+            "resultDialogText": "You took a little off the left, then a little off the right, and then the left was too long again. {classmate} looked in the mirror for a long time. Then {classmate} asked where you had bought the hat.",
+            "logMessage": "You cut {classmate}'s hair in the school bathroom before the class photo, and {classmate} needed a wool hat too.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "integrity": -0.05
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Tell {classmate} what was under your hat.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You described all of it, including the spot at the back that was shaped like a duck. {classmate} got up from the bucket and put the scissors back in the art box. In the photo you are the only two who can't stop laughing.",
+            "logMessage": "You talked {classmate} out of a haircut in the school bathroom by describing the terrible one you had given yourself.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "curiosity": 0.05,
+                "integrity": 0.05
+              },
+              "traitChance": {
+                "generous": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Lend {classmate} the wool hat instead.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{classmate} wore it in the photo, pulled down to the eyebrows, and wouldn't tell anybody why. By the end of the winter half of the class had one. You never got yours back.",
+            "logMessage": "You lent {classmate} your wool hat for the class photo instead of cutting any hair, and started a fashion at school.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.1,
+                "curiosity": 0.05,
+                "loyalty": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sparrow_broken_wing",
+    "title": "The Sparrow Under the Window",
+    "description": "A sparrow has flown into your living room window. It is on the ground below, breathing fast, with one wing bent the wrong way. The neighbor's cat has seen it too.",
+    "cast": {
+      "mother": {
+        "relationshipTypeIds": [
+          "mother"
+        ],
+        "maxAge": 90
+      }
+    },
+    "triggerConditions": {
+      "minAge": 5,
+      "maxAge": 10,
+      "baseChance": 0.3506
+    },
+    "choices": [
+      {
+        "description": "Hide it in a shoebox under your bed.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You fed it breadcrumbs and water from a teaspoon for nine days. On the tenth it flew twice around your room, landed on the lamp, and left through the window.",
+            "logMessage": "You kept a sparrow with a hurt wing in a shoebox under your bed until it could fly again.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "In the morning the sparrow didn't move when you opened the lid. You buried it in its shoebox and said a few words, mostly about breadcrumbs.",
+            "logMessage": "You tried to save a sparrow with a broken wing, but it died in the night and you buried it in its shoebox.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Carry it to your mother.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your mother took the two of you to a woman who looks after wild birds. The woman let you choose its name. You called it Window.",
+            "logMessage": "You found a sparrow with a broken wing and your mother helped you take it to a woman who heals birds.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.1,
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "humility": 0.1
+              },
+              "relationshipChanges": {
+                "mother": 10
+              },
+              "unlockEventId": "sparrow_called_window",
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Stay behind the glass and watch the cat.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "It was very quick. The cat carried the sparrow over the wall, and you stood there until your breath had covered the window.",
+            "logMessage": "You watched through the window while the neighbor's cat took a sparrow that couldn't fly.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": -0.2,
+                "courage": -0.1
+              },
+              "traitChance": {
+                "selfish": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sparrow_called_window",
+    "title": "A Sparrow Called Window",
+    "description": "Ever since you and your mother took the hurt sparrow to the woman who heals birds, Window has lived in the big cage in her garden, and hops onto your finger when you visit. Today the woman says that the wing is as good as it will ever be. She opens the cage, looks up to where a hawk is turning in circles, and says, \"You chose the name. You choose this too.\"",
+    "cast": {
+      "mother": {
+        "relationshipTypeIds": [
+          "mother"
+        ],
+        "maxAge": 90
+      }
+    },
+    "triggerConditions": {
+      "minAge": 6,
+      "maxAge": 14,
+      "minYearsAfterUnlock": 1,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "sparrow_called_window"
+    },
+    "choices": [
+      {
+        "description": "Lift Window up to the sky.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "Window sat on your finger for a whole minute, and then flew over the roof, a little crooked. All summer you said hello to every sparrow on your street, in case it was the right one. Your mother said hello to them too.",
+            "logMessage": "You set free the sparrow you had once found with a broken wing, and it flew away over the roof.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "mother": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "Window flew as far as the fence, a little crooked, and the hawk was faster. Your mother held you until it got dark. The woman said that it had been the longest flight of Window's life.",
+            "logMessage": "You set free the sparrow you had once found with a broken wing, and a hawk caught it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "mother": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Ask her to close the cage again.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "She closed it without a word. Window grew very old for a sparrow, and ate seeds from your hand every time you came. In spring it always sat on the side nearest the trees.",
+            "logMessage": "You kept the sparrow you had rescued in a cage, where it was safe from the hawks and grew old looking at the trees.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.1,
+                "courage": -0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Leave the cage open and step back.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Window hopped to the edge, looked at the sky for a long time, and went back in for the seeds. The woman left the cage open every day after that. One evening in the fall Window wasn't in it, and your mother said that it had probably been a good day for it.",
+            "logMessage": "You left the cage of the sparrow you had rescued open and let it choose, and one day in the fall it was gone.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "integrity": 0.1,
+                "humility": 0.1
+              },
+              "traitChance": {
+                "calm": 0.1
+              },
+              "relationshipChanges": {
+                "mother": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "class_hamster_weekend",
+    "title": "The Class Hamster",
+    "description": "It is your turn to look after the class hamster for the weekend. On Sunday you find it cold and stiff in its wheel. Tomorrow the whole class expects it back.",
+    "cast": {
+      "mother": {
+        "relationshipTypeIds": [
+          "mother"
+        ],
+        "maxAge": 90
+      }
+    },
+    "triggerConditions": {
+      "minAge": 6,
+      "maxAge": 10,
+      "baseChance": 0.4369,
+      "requiresEnrollment": true
+    },
+    "choices": [
+      {
+        "description": "Tell the class that it died.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You stood in front of the board and said it. Two children cried, and one asked if you had killed it. The teacher let you choose where to bury it.",
+            "logMessage": "The class hamster died on your weekend, and you stood up and told everyone.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Beg your mother to buy an identical one.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "Your mother found one with almost the same spot on its back. On Monday nobody noticed, although the teacher said it looked well rested.",
+            "logMessage": "The class hamster died on your weekend, and your mother bought a lookalike that fooled the whole school.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.1,
+                "curiosity": 0.05
+              },
+              "relationshipChanges": {
+                "mother": 10
+              },
+              "unlockEventId": "hamster_second_weekend",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "Nobody noticed on Monday. On Wednesday the hamster had seven babies. The old one had been a boy.",
+            "logMessage": "You swapped the dead class hamster for a new one, which had seven babies and gave you away to the whole school.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.1,
+                "curiosity": 0.05
+              },
+              "unlockEventId": "hamster_second_weekend",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say it ran away to see the world.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The class drew it a map and wrote it postcards for a month. The teacher read every one aloud and looked at you a little longer each time.",
+            "logMessage": "When the class hamster died on your weekend, you said it had run away to see the world, and your class wrote it postcards.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "courage": -0.2
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hamster_second_weekend",
+    "title": "The Hamster, Again",
+    "description": "Years after your mother bought a lookalike for the class hamster that died on your weekend, it is your {child_role} {child}'s turn to bring one home. On Sunday afternoon you find it stiff in its wheel. The pet store closes in an hour, and {child} is calling from the next room to ask if the hamster is awake yet.",
+    "cast": {
+      "child": {
+        "relationshipTypeIds": [
+          "child"
+        ],
+        "minAge": 6,
+        "maxAge": 10
+      }
+    },
+    "triggerConditions": {
+      "minAge": 26,
+      "maxAge": 55,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "hamster_second_weekend",
+      "minYearsAfterUnlock": 18
+    },
+    "choices": [
+      {
+        "description": "Tell {child} the truth, and the truth about yours.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{child} cried into your sweater, and then wanted to hear all about the lookalike. On Monday {child} told the class both stories. At the funeral there was a speech, which said that the hamster had run a long way and always been home for dinner.",
+            "logMessage": "When the class hamster died on your {child_role} {child}'s weekend, you told {child} the truth, and confessed that you had once swapped one yourself.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "courage": 0.1,
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "generous": 0.1
+              },
+              "relationshipChanges": {
+                "child": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Race to the pet store for a lookalike.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "You found one with almost the same ears. {child} studied it all evening, then studied you, and said it was amazing how a hamster could change its eye color. Neither of you ever brought it up again.",
+            "logMessage": "You secretly replaced the class hamster that died on your {child_role} {child}'s weekend, and {child} noticed and let you get away with it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "courage": -0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "child": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The store was out of hamsters, so you bought a guinea pig. On Monday you told the teacher it had been a good weekend for eating. The teacher had to leave the room to laugh.",
+            "logMessage": "You tried to replace the class hamster that died on your {child_role} {child}'s weekend with a guinea pig three times its size.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "courage": -0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "child": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "last_birthday_invitation",
+    "title": "One Invitation Left",
+    "description": "Your mother says you can invite eight children to your birthday, and you have one invitation left. {classmate}, who eats lunch alone every day, asks what the envelopes are for. Two of your guests whisper that they won't come if {classmate} does.",
+    "cast": {
+      "mother": {
+        "relationshipTypeIds": [
+          "mother"
+        ],
+        "maxAge": 90
+      },
+      "classmate": {
+        "relationshipTypeIds": [
+          "classmate"
+        ],
+        "createIfMissing": true
+      }
+    },
+    "triggerConditions": {
+      "minAge": 6,
+      "maxAge": 11,
+      "baseChance": 0.1542,
+      "requiresEnrollment": true
+    },
+    "choices": [
+      {
+        "description": "Give {classmate} the last invitation.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "{classmate} arrived twenty minutes early in a buttoned-up shirt. The two whisperers came as well, because there was cake. By the end {classmate} had won every game.",
+            "logMessage": "You gave your last birthday invitation to {classmate}, who always ate lunch alone.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "courage": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 20,
+                "mother": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The two whisperers kept their word, and four others followed them. There was a lot of cake left. {classmate} ate three slices and said it was the best party ever.",
+            "logMessage": "You invited {classmate} to your birthday, six other guests stayed away, and {classmate} called it the best party ever.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "courage": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 20,
+                "mother": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say the envelopes are for your cousins.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "On Monday the whole class was talking about the party. {classmate} listened from the next table and didn't ask you anything again that year.",
+            "logMessage": "You lied to {classmate} so you wouldn't have to say the birthday party was yours.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": -0.2,
+                "courage": -0.1,
+                "loyalty": -0.1
+              },
+              "traitChance": {
+                "selfish": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": -25
+              },
+              "unlockEventId": "birthday_passport_window",
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "birthday_passport_window",
+    "title": "Window Number Six",
+    "description": "Years after you lied to {classmate} about your birthday envelopes, you are at the passport office with an expired passport and a vacation flight that leaves tomorrow. Behind window six sits {classmate}. {classmate} reads the name on your form, looks up, and says that urgent cases need a very good reason.",
+    "cast": {
+      "classmate": {
+        "relationshipTypeIds": [
+          "classmate",
+          "acquaintance"
+        ],
+        "minAge": 18
+      }
+    },
+    "triggerConditions": {
+      "minAge": 22,
+      "maxAge": 50,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "birthday_passport_window",
+      "minYearsAfterUnlock": 14
+    },
+    "choices": [
+      {
+        "description": "Say you lied about the envelopes, and you're sorry.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "{classmate} remembered what color the envelopes were. Then the stamp came down on your form, and a phone number came under the glass with it. You made your flight.",
+            "logMessage": "You apologized to {classmate} at the passport office for lying about your childhood birthday party, and {classmate} stamped your form.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "courage": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "generous": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 20
+              },
+              "unlockEventId": "birthday_how_you_met",
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "{classmate} said it was good to hear, and that the only person who could sign for urgent cases had gone home at noon. Your plane left without you. {classmate} took you to lunch instead.",
+            "logMessage": "You missed your vacation flight, but you apologized to {classmate} for lying about your childhood birthday party, and the two of you had lunch.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "courage": 0.1,
+                "loyalty": 0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "generous": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 20
+              },
+              "unlockEventId": "birthday_how_you_met",
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Act as if the two of you have never met.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{classmate} acted the same way, and did it better. Your form went to the bottom of a tall pile, and your plane left without you.",
+            "logMessage": "You pretended not to know {classmate} at the passport office, and your vacation flight left without you.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.1,
+                "humility": -0.2
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "stubborn": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Slide some money under the glass.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "{classmate} pushed the bills back with one finger and said no, loudly enough for the whole line. You had to walk past all of them to the door. Your plane left without you.",
+            "logMessage": "You tried to bribe {classmate} for an urgent passport, and {classmate} refused in front of the whole line.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": -0.1,
+                "humility": -0.1,
+                "courage": -0.1,
+                "loyalty": -0.1
+              },
+              "moneyChange": -400,
+              "relationshipChanges": {
+                "classmate": -25
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "{classmate} counted the bills, put them in a drawer and stamped your form without a word. You made your flight. On the beach, you kept thinking about that drawer.",
+            "logMessage": "You bribed {classmate} at the passport office so you wouldn't miss a vacation flight.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": -0.1,
+                "humility": -0.1,
+                "courage": -0.1
+              },
+              "moneyChange": -400,
+              "relationshipChanges": {
+                "classmate": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "birthday_how_you_met",
+    "title": "How You Two Met",
+    "description": "Ever since you apologized at the passport office, {classmate} has kept a place for you, and tonight it is at a long restaurant table, for {classmate}'s birthday. A guest asks how the two of you met. The table goes quiet, and {classmate} says that you should be the one to tell it.",
+    "cast": {
+      "classmate": {
+        "relationshipTypeIds": [
+          "classmate",
+          "acquaintance",
+          "friend",
+          "best_friend"
+        ]
+      }
+    },
+    "triggerConditions": {
+      "minAge": 26,
+      "maxAge": 64,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "birthday_how_you_met",
+      "minYearsAfterUnlock": 4
+    },
+    "choices": [
+      {
+        "description": "Tell them about the envelopes, all of it.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "You told them about the lunches alone, the envelopes and the lie. Nobody reached for the bread. Then {classmate} cut the cake and gave you the first slice.",
+            "logMessage": "At {classmate}'s birthday dinner, you told all the guests how you had once lied to keep {classmate} away from yours.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "courage": 0.2,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "generous": 0.1,
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "Halfway through, {classmate} got up and went outside. You found {classmate} on the sidewalk, in tears. It had been forgiven for years, but nobody else had ever heard it.",
+            "logMessage": "You told the guests at {classmate}'s birthday dinner about your childhood lie, and {classmate} went outside to cry.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "courage": 0.2
+              },
+              "traitChance": {
+                "generous": 0.1,
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say you met at the passport office.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Everyone laughed at the story of the expired passport. {classmate} raised a glass to window six, and didn't look at you again until the coffee came.",
+            "logMessage": "At {classmate}'s birthday dinner, you said the two of you had met at the passport office, and left out the lie you told as a child.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "humility": -0.1,
+                "curiosity": 0.05
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Invite the whole table to your next birthday.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You said you owed {classmate} one invitation, with interest, and wrote it on your place card. {classmate} read it aloud, standing up. Everyone said yes, including two of the waiters.",
+            "logMessage": "You wrote {classmate} a birthday invitation on a place card, a whole childhood late, and invited the whole table too.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "compassion": 0.1,
+                "loyalty": 0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chocolate_in_your_pocket",
+    "title": "The Chocolate Bar",
+    "description": "You and {friend} are leaving the corner store when the storekeeper asks you to empty your pockets. In yours there is a chocolate bar you have never seen before. {friend} is staring very hard at the floor.",
+    "cast": {
+      "friend": {
+        "relationshipTypeIds": [
+          "friend",
+          "best_friend",
+          "classmate"
+        ],
+        "minAge": 6,
+        "maxAge": 15
+      }
+    },
+    "triggerConditions": {
+      "minAge": 7,
+      "maxAge": 12,
+      "baseChance": 0.4136
+    },
+    "choices": [
+      {
+        "description": "Say you took it.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You swept the store floor every Saturday for a month. {friend} came on the second Saturday with another broom and didn't say a word.",
+            "logMessage": "You took the blame for a chocolate bar {friend} had stolen, and swept the corner store for a month.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.1,
+                "courage": 0.1,
+                "discipline": 0.1,
+                "loyalty": 0.1
+              },
+              "relationshipChanges": {
+                "friend": 20
+              },
+              "unlockEventId": "chocolate_debt_crash",
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say that {friend} put it there.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "{friend} went red and confessed to that one and to eleven more. You were free to go. You walked home alone.",
+            "logMessage": "You told the storekeeper that {friend} had hidden a stolen chocolate bar in your pocket.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "curiosity": 0.05,
+                "integrity": 0.05
+              },
+              "relationshipChanges": {
+                "friend": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "{friend} swore it wasn't true, and cried so well that the storekeeper believed it. You were banned from the store until you grew up.",
+            "logMessage": "{friend} hid a stolen chocolate bar in your pocket and the storekeeper blamed you for it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "loyalty": -0.1
+              },
+              "relationshipChanges": {
+                "friend": -25
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Run, with the chocolate.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You both ran until you couldn't breathe and split the bar behind a parked van. For years you told your mother that the bread in that store was stale.",
+            "logMessage": "You ran out of the corner store with {friend} and a stolen chocolate bar, and shared it behind a van.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "discipline": -0.1,
+                "courage": -0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "friend": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chocolate_debt_crash",
+    "title": "Who Was Driving",
+    "description": "Years after you took the blame for {friend}'s stolen chocolate bar, you are driving the two of you home in {friend}'s car when you look down at your phone and hit a cyclist. She is sitting on the curb, holding a broken arm, and a police car is pulling up. {friend} says quietly, \"I was driving. I owe you one.\"",
+    "cast": {
+      "friend": {
+        "relationshipTypeIds": [
+          "friend",
+          "best_friend",
+          "classmate",
+          "acquaintance"
+        ],
+        "minAge": 18
+      }
+    },
+    "triggerConditions": {
+      "minAge": 20,
+      "maxAge": 45,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "chocolate_debt_crash",
+      "minYearsAfterUnlock": 10
+    },
+    "choices": [
+      {
+        "description": "Let {friend} say it.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{friend} signed the statement, lost the license, and spent two winters waiting for buses. The cyclist thanked {friend} for being honest. You were standing right there.",
+            "logMessage": "You hit a cyclist while looking at your phone, and let {friend} take the blame.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "humility": -0.1,
+                "compassion": -0.1
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "relationshipChanges": {
+                "friend": -10
+              },
+              "unlockEventId": "chocolate_debt_cyclist",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Tell the police it was you.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You paid a heavy fine and bought the cyclist a new bicycle. For months you slowed down at that curb, even on foot. {friend} left a chocolate bar in your mailbox, with a note that said \"Still owe you.\"",
+            "logMessage": "You hit a cyclist while looking at your phone, and told the police so when {friend} offered to take the blame.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.1
+              },
+              "moneyChange": -7500,
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "friend": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Tell the police the cyclist swerved into you.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "The police wrote it down and believed it. The cyclist kept saying that it wasn't true, more and more quietly. {friend} took the car keys out of your hand and drove home without you.",
+            "logMessage": "You hit a cyclist while looking at your phone, and told the police that it had been her fault.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": -0.2,
+                "courage": -0.2,
+                "loyalty": -0.1
+              },
+              "traitChance": {
+                "selfish": 0.1,
+                "shy": 0.1
+              },
+              "relationshipChanges": {
+                "friend": -25
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "There was a camera on the traffic light. The police showed you the video: the bicycle in a straight line, and you with your eyes on your phone. You paid for the crash and again for the lie.",
+            "logMessage": "You blamed a cyclist for a crash you had caused by looking at your phone, and a traffic camera proved you were lying.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": -0.2,
+                "courage": -0.2,
+                "loyalty": -0.1
+              },
+              "moneyChange": -7500,
+              "traitChance": {
+                "selfish": 0.1,
+                "shy": 0.1
+              },
+              "relationshipChanges": {
+                "friend": -25
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chocolate_debt_cyclist",
+    "title": "The Cyclist's Letter",
+    "description": "Years after {friend} took the blame for your crash, the cyclist has written {friend} a letter. Her arm never healed well enough for her to go back to the violin, and she wants to meet {friend} and forgive {friend_object} in person. {friend} lays the letter on the table between you and asks which of you should go.",
+    "cast": {
+      "friend": {
+        "relationshipTypeIds": [
+          "friend",
+          "best_friend",
+          "classmate",
+          "acquaintance"
+        ]
+      }
+    },
+    "triggerConditions": {
+      "minAge": 23,
+      "maxAge": 58,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "chocolate_debt_cyclist",
+      "minYearsAfterUnlock": 3
+    },
+    "choices": [
+      {
+        "description": "Go, and tell her that it was you.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "She was silent for so long that your tea went cold. Then she said she had practiced one sentence for years and wasn't going to waste it. She forgave you, and told you to go and ask {friend} for the same.",
+            "logMessage": "You confessed that it was you, not {friend}, who had hit the cyclist years before, and she forgave you.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.2,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "generous": 0.1
+              },
+              "relationshipChanges": {
+                "friend": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "She said she could have forgiven the crash, but not the years of letting her thank the wrong person. Her lawyer wrote to you the following month, and you paid. {friend} came with you to sign the papers.",
+            "logMessage": "You confessed that it was you, not {friend}, who had hit the cyclist years before, and she took you to court.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.2,
+                "loyalty": 0.1
+              },
+              "moneyChange": -7500,
+              "traitChance": {
+                "brave": 0.1,
+                "generous": 0.1
+              },
+              "relationshipChanges": {
+                "friend": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Let {friend} go and be forgiven.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{friend} came back after dark and sat down in your kitchen without taking off the coat. \"She was so kind to me,\" {friend} said, and nothing else. After that you were the one who always had to call first.",
+            "logMessage": "You sent {friend} to be forgiven by the cyclist you had hit yourself.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "compassion": -0.1,
+                "humility": -0.1,
+                "loyalty": -0.1
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "relationshipChanges": {
+                "friend": -25
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Borrow the money for a surgeon, and don't sign your name.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The operation gave her back three fingers and half of her music. She guessed that the money came from the driver, and sent {friend} a second letter, full of thanks. {friend} put that one in front of you too.",
+            "logMessage": "You borrowed money and secretly paid for an operation for the cyclist you had hit, and she thanked {friend} for it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "courage": -0.1
+              },
+              "moneyChange": -7500,
+              "traitChance": {
+                "kind": 0.1
+              },
+              "relationshipChanges": {
+                "friend": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "high_diving_board",
+    "title": "The Highest Board",
+    "description": "You have climbed to the highest diving board at the public pool. From below it looked half as tall. There is a line of children behind you on the ladder, and one of them is counting down from ten.",
+    "triggerConditions": {
+      "minAge": 7,
+      "maxAge": 12,
+      "baseChance": 0.3116
+    },
+    "choices": [
+      {
+        "description": "Jump before the count reaches zero.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "You screamed all the way down and lost a tooth that was loose anyway. Then you got out and climbed the ladder again.",
+            "logMessage": "You jumped off the highest board at the public pool, screaming, and went straight back up.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "You landed flat on your stomach. People at the far end of the pool heard it. You were bright red for two days and a legend for the rest of the summer.",
+            "logMessage": "You jumped off the highest board at the public pool and landed flat on your stomach.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.1
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "brave": 0.1,
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Ask everyone to climb back down the ladder.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Nine children climbed down one by one to let you pass. The last of them whispered thank you and didn't go up again either.",
+            "logMessage": "You climbed to the highest board at the pool, looked down, and asked the whole line to let you back down.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "courage": -0.1
+              },
+              "traitChance": {
+                "generous": 0.1
+              },
+              "unlockEventId": "diving_board_last_in_line",
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "diving_board_last_in_line",
+    "title": "The Last in Line",
+    "description": "Ever since you asked nine children to back down the ladder of the highest diving board, one of them has been looking for you. She was the last in line, the one who whispered thank you, and today she finds you at the public pool. She wants the two of you to go up there again. \"If we hold hands,\" she says, \"nobody can tell which of us is scared.\"",
+    "triggerConditions": {
+      "minAge": 8,
+      "maxAge": 16,
+      "minYearsAfterUnlock": 1,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "diving_board_last_in_line"
+    },
+    "choices": [
+      {
+        "description": "Go up, take her hand and jump.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "You jumped on three and she jumped on two, so for the first meter it was mostly a disagreement. You came up still holding hands and coughing. She said \"Again\" before you could.",
+            "logMessage": "You jumped off the highest board at the pool hand in hand with a girl who had once been as scared of it as you were.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "At the top she looked down, let go of your hand and said, \"You first.\" You went first. She went back down the ladder, and brought you a towel.",
+            "logMessage": "You jumped off the highest board at the pool alone, because the girl who had promised to hold your hand let go of it at the top.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Climb up with her, only to look.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You sat on the end of the board with your feet hanging over and found your street, your school and a man asleep on an air mattress. Then the lifeguard found you. You climbed down together, and it was only a ladder.",
+            "logMessage": "You climbed to the highest board at the pool with a girl who was scared of it too, and the two of you sat there and looked for your school.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "integrity": 0.05,
+                "humility": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say no, but count for her from below.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You counted down from ten very slowly, and started over twice because she shouted that you were going too fast. She jumped on the third zero. When she came up, she looked for you before she looked for the ladder.",
+            "logMessage": "You didn't go back up to the highest board at the pool, but you counted for a girl from below until she dared to jump.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "humility": 0.1,
+                "courage": -0.1
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stand_up_to_bully",
+    "title": "The Bag Over the Toilet",
+    "description": "In the school bathroom, two older students are holding {classmate}'s bag over a toilet. They want {classmate} to bark like a dog to get it back. They have done this every day this week, and today they see you in the doorway.",
+    "cast": {
+      "classmate": {
+        "relationshipTypeIds": [
+          "classmate"
+        ],
+        "createIfMissing": true
+      }
+    },
+    "triggerConditions": {
+      "minAge": 8,
+      "maxAge": 16,
+      "baseChance": 0.1124,
+      "requiresEnrollment": true
+    },
+    "choices": [
+      {
+        "description": "Walk in and take the bag from them.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "They were so surprised that they let go. You handed {classmate} the bag and the two of you walked out without running. They never tried it again.",
+            "logMessage": "You took {classmate}'s bag back from two older bullies in the school bathroom.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "One of them held your arms and the other hit you. You lost half a front tooth. {classmate} got the bag, and then ran for help.",
+            "logMessage": "Two older bullies broke your front tooth when you defended {classmate} in the school bathroom.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": 0.1,
+                "loyalty": 0.1
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Run to get the nearest teacher.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "The teacher walked in while the bag was still in the air. Both of them were sent home for a week. For that week, somebody wrote \"snitch\" on your desk each morning.",
+            "logMessage": "You fetched a teacher to stop two older students who were humiliating {classmate}, and got called a snitch for it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "compassion": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "When you came back with the teacher, the two of them were gone. {classmate} was fishing schoolbooks out of the toilet and told the teacher nothing had happened.",
+            "logMessage": "You ran for a teacher when {classmate} was being bullied, but you got back too late.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "compassion": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say \"wrong door\" and leave.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You heard the barking from the hallway. {classmate} had seen your face before the door closed.",
+            "logMessage": "You saw two older students bullying {classmate} in the school bathroom and closed the door.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "compassion": -0.2,
+                "loyalty": -0.1
+              },
+              "traitChance": {
+                "shy": 0.1,
+                "selfish": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": -25
+              },
+              "unlockEventId": "wrong_door_speech",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wrong_door_speech",
+    "title": "The Third One",
+    "description": "Years after you closed the bathroom door on {classmate} and two bullies, you are at a school reunion in the old gym. {classmate} takes the microphone and tells everyone about the bag, the toilet and the barking. \"I've forgiven those two,\" {classmate} says. \"I still think about the third one, who said 'wrong door.'\"",
+    "cast": {
+      "classmate": {
+        "relationshipTypeIds": [
+          "classmate",
+          "acquaintance"
+        ]
+      }
+    },
+    "triggerConditions": {
+      "minAge": 25,
+      "maxAge": 55,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "wrong_door_speech",
+      "minYearsAfterUnlock": 15
+    },
+    "choices": [
+      {
+        "description": "Stand up and say it was you.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The whole gym turned around. {classmate} looked at you for a long moment, and then thanked you for opening the door this time.",
+            "logMessage": "At a school reunion, you stood up and admitted you had once walked away while {classmate} was being bullied.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.2,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "generous": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "\"I know,\" {classmate} said into the microphone, and passed it to the next speaker. You stayed on your feet a little longer than you needed to.",
+            "logMessage": "You admitted at a school reunion that you had once walked away while {classmate} was being bullied, and {classmate} had always known.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.2
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "generous": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Wait, and apologize to {classmate} in the coatroom.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You said it between two rows of coats, so quietly that {classmate} asked you to repeat it. The second time was harder. {classmate} shook your hand, and didn't hold it for long.",
+            "logMessage": "In the coatroom at a school reunion, you apologized to {classmate} for walking away from the bullies years before.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "courage": 0.1
+              },
+              "traitChance": {
+                "generous": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Clap with everyone else and go home.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You clapped until your palms stung. When you left, {classmate} was at the exit, saying goodbye to people, and held the door open for you.",
+            "logMessage": "You heard {classmate} tell a school reunion about the student who had walked away from the bullies, and didn't say that it was you.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "humility": -0.1
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "school_story_contest",
+    "title": "The Story About the Faucet",
+    "description": "Your school is holding a short story contest, and the winner reads aloud to all the parents. You have written about a mother who cries in the bathroom with the faucet running so that nobody hears. You didn't invent her.",
+    "cast": {
+      "mother": {
+        "relationshipTypeIds": [
+          "mother"
+        ],
+        "maxAge": 90
+      }
+    },
+    "triggerConditions": {
+      "minAge": 12,
+      "maxAge": 17,
+      "baseChance": 0.3473,
+      "requiresEnrollment": true
+    },
+    "choices": [
+      {
+        "description": "Enter the story exactly as it is.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You won, and you read it with your mother in the third row. She said nothing all the way home. At the front door she stopped with the key in her hand and told you why she had been crying.",
+            "logMessage": "You won the school story contest with a story about your mother crying in the bathroom, and read it in front of her.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": -0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "mother": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "You won, and you read it with your mother in the third row. She left before the applause. For months she closed the bathroom door without a sound.",
+            "logMessage": "You read your prize-winning story about your mother's secret crying to all the parents at your school, and she walked out.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": -0.1,
+                "loyalty": -0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "mother": -25
+              },
+              "unlockEventId": "story_in_mothers_drawer",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Show it to your mother and let her decide.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your mother read it standing up in the kitchen. She corrected one comma and asked you not to enter it. You didn't, and after that she stopped running the faucet.",
+            "logMessage": "You showed your mother the story you wrote about her crying, and kept it out of the school contest because she asked.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "humility": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "relationshipChanges": {
+                "mother": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Enter the one about the talking potato instead.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You came in fourth. Your mother read it at the kitchen table and laughed so much at the potato that she got the hiccups. The other story stayed in a drawer.",
+            "logMessage": "You hid a story about your mother crying and came in fourth in the school contest with one about a talking potato.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "compassion": 0.1,
+                "courage": -0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "mother": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "story_in_mothers_drawer",
+    "title": "Pencil in the Margins",
+    "description": "Years after your mother walked out of your reading at school, you are helping her pack for a smaller apartment. At the back of a drawer you find your prize-winning story, worn thin at the folds. She has corrected the day and the song on the radio in pencil, and beside the last line she has written, \"It wasn't because of you.\" You can hear her in the next room, wrapping cups in newspaper.",
+    "cast": {
+      "mother": {
+        "relationshipTypeIds": [
+          "mother"
+        ],
+        "maxAge": 90
+      }
+    },
+    "triggerConditions": {
+      "minAge": 32,
+      "maxAge": 56,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "story_in_mothers_drawer",
+      "minYearsAfterUnlock": 18
+    },
+    "choices": [
+      {
+        "description": "Take her the pages and ask for the rest.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "Your mother sat down on a box and began with the song. When she finished it was dark, and nothing else had been packed. You wrote the true ending on the back, and she corrected that too.",
+            "logMessage": "You found your old story in your mother's drawer, full of her corrections, and she told you at last why she used to cry in the bathroom.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "compassion": 0.2,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "relationshipChanges": {
+                "mother": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "Your mother took the pages out of your hands and said that you had been very young to notice so much. Then she went back to the cups. She wrapped the same one twice.",
+            "logMessage": "You found your old story in your mother's drawer, full of her corrections, and asked her about it, but she wouldn't tell you more.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "compassion": 0.2
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "relationshipChanges": {
+                "mother": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Fold it up and pack it with her things.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You marked the box \"Fragile\" and carried it down yourself. In the new apartment it was the first box your mother opened, and she closed it again at once. She looked at you, and the two of you talked about the curtains.",
+            "logMessage": "You found your old story in your mother's drawer, full of her corrections, and packed it for her without a word.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "courage": -0.1
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "relationshipChanges": {
+                "mother": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Slip the pages into your own bag.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You read her pencil notes at home until you knew them by heart. A week later your mother called to ask if you had seen some old papers of hers. You said you hadn't.",
+            "logMessage": "You took the old story your mother had kept and corrected in secret, and told her you hadn't seen it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "compassion": -0.1
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "relationshipChanges": {
+                "mother": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dog_hit_by_car",
+    "title": "The Dog on the Road",
+    "description": "A car hits a brown dog in front of you and drives on. The dog is lying in the road with a broken back leg, trying to get up. There is a phone number on its collar, and more cars are coming.",
+    "triggerConditions": {
+      "minAge": 13,
+      "maxAge": 19,
+      "baseChance": 0.2292
+    },
+    "choices": [
+      {
+        "description": "Carry it to the vet and pay what you can.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "It bit you twice on the way, and you didn't put it down. The vet saved the leg. The owner, an old man, cried into the dog's neck and then into yours.",
+            "logMessage": "You carried a dog that had been hit by a car to the vet and paid what you could to save its leg.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "courage": 0.1
+              },
+              "healthChange": -5,
+              "moneyChange": -400,
+              "traitChance": {
+                "kind": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The vet said it was broken inside, too, and that waiting would be cruel. You kept your hand on its head until it was over. Then you called the number on the collar.",
+            "logMessage": "You carried a dog hit by a car to the vet and stayed with it while it was put to sleep.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "courage": 0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "kind": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Stop the traffic and call the number.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You stood in the road with your arms out while drivers shouted at you. A woman came running in slippers eleven minutes later. The dog knew her step before you saw her.",
+            "logMessage": "You stood in the road and stopped the traffic around an injured dog until its owner came.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "compassion": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Keep walking. The owner must be near.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You heard brakes behind you and didn't turn around. The next day there was a poster on the lamppost, with a photo and a reward.",
+            "logMessage": "You walked away from an injured dog in the road, and the next day you saw the poster its owner had put up.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": -0.2,
+                "courage": -0.1
+              },
+              "traitChance": {
+                "selfish": 0.1
+              },
+              "unlockEventId": "dog_new_poster",
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dog_new_poster",
+    "title": "The New Poster",
+    "description": "The poster of the brown dog you walked away from has hung on the lamppost ever since, and by now there is more rain than photo on it. Today a woman is putting up a new one. She hands you the tape so that she can hold the corners down, and asks if you live around here, and if you ever saw her dog.",
+    "triggerConditions": {
+      "minAge": 14,
+      "maxAge": 28,
+      "minYearsAfterUnlock": 1,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "dog_new_poster"
+    },
+    "choices": [
+      {
+        "description": "Tell her what you saw, and what you did.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "She asked you to show her the place, and stood there for a while with the posters under her arm. Then she took the new one down. She said that not knowing had been worse, and that she still couldn't shake your hand.",
+            "logMessage": "You told a woman that you had seen her lost dog hit by a car and had walked away, and she stopped putting up posters.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.2
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "generous": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "She asked if he had been trying to get up. You said yes. She took the tape out of your hand and finished the whole street on her own, and her posters now said \"hit by a car\" in red pen.",
+            "logMessage": "You told a woman that you had seen her lost dog hit by a car and had walked away, and she went on searching without your help.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.2
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "generous": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say no, and help her with the rest.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You put up twenty-two posters together, all the way to the river. At the last one she gave you half of her sandwich and said that there were still good people around here. You ate it, because she was watching.",
+            "logMessage": "You helped a woman put up posters of her lost dog, and didn't tell her that you had seen it hit by a car.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "compassion": 0.1
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Ask for a poster and try every vet.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The fourth vet knew the photo at once. A bus driver had carried the dog in that day, without a collar, and it had lived behind the front desk ever since, on three legs. When the woman came through the door, the dog got to her before she could say his name.",
+            "logMessage": "You took a poster of a lost dog to every vet until you found it alive, and never told its owner that you had seen the accident.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "discipline": 0.1,
+                "courage": -0.1
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "None of them had ever seen the dog. The last vet looked at the date on the poster, and then at you, and asked why you were only coming now. You carried the poster home and couldn't find a place to put it.",
+            "logMessage": "You took a poster of a lost dog to every vet in the area, long after you had seen it hit by a car, and it was too late to find it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "discipline": 0.1,
+                "courage": -0.1
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stolen_exam_answers",
+    "title": "The Photo of the Exam",
+    "description": "{classmate} shows you a photo of Friday's final math exam, taken in the teacher's office while the door was open. All the questions are there. {classmate} offers to send it to you, as long as nobody else finds out.",
+    "cast": {
+      "classmate": {
+        "relationshipTypeIds": [
+          "classmate"
+        ],
+        "createIfMissing": true
+      }
+    },
+    "triggerConditions": {
+      "minAge": 14,
+      "maxAge": 18,
+      "baseChance": 0.2422,
+      "requiresEnrollment": true,
+      "requiredProgramIds": [
+        "hs_humanities",
+        "hs_science"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Take the photo and learn the answers.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "You made two mistakes on purpose and still got the best grade of your life. The teacher read your name out as an example of what effort can do.",
+            "logMessage": "You passed your final math exam with a stolen copy that {classmate} gave you.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": -0.2,
+                "courage": -0.1
+              },
+              "traitChance": {
+                "lazy": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 10
+              },
+              "unlockEventId": "exam_how_you_did_it",
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The teacher had changed question seven. You and {classmate} both gave the answer to the old one. You retook the exam alone, in the principal's office.",
+            "logMessage": "You were caught cheating on your final math exam because you and {classmate} answered a question that wasn't there.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": -0.2,
+                "courage": -0.1
+              },
+              "traitChance": {
+                "lazy": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say no and keep {classmate}'s secret.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You studied until your eyes hurt and passed with an ordinary grade. {classmate} got the highest in the class and couldn't look at you while people clapped.",
+            "logMessage": "You turned down a stolen copy of the math exam, passed on your own, and never told anyone {classmate} had it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "humility": 0.1
+              },
+              "traitChance": {
+                "ambitious": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Tell the teacher that the exam was stolen.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The exam was replaced overnight and {classmate} was expelled. The new one was harder. Everybody knew whom to thank.",
+            "logMessage": "You reported that {classmate} had stolen the final math exam, and {classmate} was expelled.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "discipline": 0.1,
+                "compassion": -0.1,
+                "loyalty": -0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": -25
+              },
+              "relationshipTypeChanges": {
+                "classmate": "acquaintance"
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "exam_how_you_did_it",
+    "title": "How You Did It",
+    "description": "Ever since you got the best grade of your life with a stolen exam, your math teacher has told every class about your hard work. Today she catches you at the bus stop with {classmate}, who stole it. Beside her is a boy who has failed three times and has one last try on Friday. \"Tell him how you did it,\" she says, and {classmate} begins to study the bus schedule.",
+    "cast": {
+      "classmate": {}
+    },
+    "triggerConditions": {
+      "minAge": 15,
+      "maxAge": 27,
+      "minYearsAfterUnlock": 1,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "exam_how_you_did_it"
+    },
+    "choices": [
+      {
+        "description": "Admit you had the questions, but don't name {classmate}.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "The teacher said that she had told two hundred students about you, and walked away without the boy. He sat down between you and {classmate}. He said it was the first thing about math that he had ever understood.",
+            "logMessage": "You admitted to your math teacher that your best grade had come from a stolen exam, and kept {classmate}'s name out of it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.2
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "generous": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The teacher canceled your grade that same evening. You took the exam again on Friday, at the desk next to the boy's. He finished before you did, and waited for you outside.",
+            "logMessage": "You admitted to your math teacher that you had cheated, kept {classmate}'s name out of it, and had to take the exam again.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "humility": 0.2
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "generous": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Teach him yourself, every evening until Friday.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You had to learn it first, so all week you were exactly one page ahead of him. By Thursday he was explaining the hard ones to you. He passed, and the teacher added him to the story.",
+            "logMessage": "You taught a boy math for his last exam while you learned it yourself, because your teacher still believed in a grade you had cheated for.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "compassion": 0.1
+              },
+              "traitChance": {
+                "ambitious": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Tell him it was hard work and early nights.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The boy wrote it down: hard work, early nights. {classmate} got on the first bus that came, and it was going the wrong way. On Friday the boy failed again, and told the teacher that he must have gone to bed too late.",
+            "logMessage": "You told a boy who was failing math that hard work had earned you a grade you had cheated for, and he failed again.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "compassion": -0.1
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "party_before_exam",
+    "title": "The Night Before the Exam",
+    "description": "Your history exam is at nine tomorrow morning, and it is worth half of your grade for the year. You have read as far as chapter four of eleven. {friend} calls over loud music: the parents are away, there is a borrowed drum set, and everyone is asking for you.",
+    "cast": {
+      "friend": {
+        "relationshipTypeIds": [
+          "friend",
+          "best_friend"
+        ],
+        "minAge": 14,
+        "maxAge": 26
+      }
+    },
+    "triggerConditions": {
+      "minAge": 15,
+      "maxAge": 22,
+      "baseChance": 0.7187,
+      "requiresEnrollment": true,
+      "requiredProgramIds": [
+        "hs_humanities",
+        "hs_science",
+        "uni_history"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Turn off your phone and open chapter five.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You finished chapter eleven at four in the morning, and the big question was about chapter ten. {friend} had left you nine voice messages. Eight of them were drum solos.",
+            "logMessage": "You missed {friend}'s party to study seven chapters in one night, and passed your history exam.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "curiosity": -0.05
+              },
+              "traitChance": {
+                "ambitious": 0.1
+              },
+              "relationshipChanges": {
+                "friend": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Go for one hour, with the book.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You read chapter six out loud on the kitchen counter while {friend} acted out the battles. It was the only chapter that came up. You remembered every death.",
+            "logMessage": "You read one chapter of your history book out loud at {friend}'s party, and it was the only one on the exam the next morning.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "discipline": -0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "friend": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "One hour became five. You left the book at the party and your best guesses on the exam. You failed by a single point.",
+            "logMessage": "You went to {friend}'s party for one hour the night before your history exam, stayed for five, and failed by a point.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.05,
+                "discipline": -0.1
+              },
+              "healthChange": -5,
+              "relationshipChanges": {
+                "friend": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Forget the exam and play the drums.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You played until a neighbor came to complain and stayed to sing. On the exam you wrote your name, the date, and a very short essay about nothing.",
+            "logMessage": "You played the drums at {friend}'s party until dawn and failed your history exam a few hours later.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "discipline": -0.2,
+                "loyalty": 0.1
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "optimistic": 0.1,
+                "lazy": 0.1
+              },
+              "relationshipChanges": {
+                "friend": 20
+              },
+              "unlockEventId": "band_needs_drummer",
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "band_needs_drummer",
+    "title": "The Only Other Drummer",
+    "description": "Decades after you played the drums until dawn and failed your history exam, {friend} calls over loud music again. {friend} has a band now: a dentist, two accountants, and a drummer who has just thrown out his back. They play at the street festival on Saturday, and the only other drummer {friend} has ever known is you.",
+    "cast": {
+      "friend": {
+        "relationshipTypeIds": [
+          "friend",
+          "best_friend",
+          "classmate",
+          "acquaintance"
+        ]
+      }
+    },
+    "triggerConditions": {
+      "minAge": 38,
+      "maxAge": 62,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "band_needs_drummer",
+      "minYearsAfterUnlock": 22
+    },
+    "choices": [
+      {
+        "description": "Say yes, and practice on the kitchen pots.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "You lost the beat in the second song and found it again in the fourth. An old man came out in his slippers to complain and stayed to sing. {friend} cried through the whole last chorus and blamed the smoke from the grill.",
+            "logMessage": "You played the drums with {friend}'s band at a street festival, and a man who came to complain stayed to sing.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "courage": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "friend": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "You broke one stick and threw the other, by accident, into the potato salad. An accountant counted out loud for you until the end. The crowd, all eleven of them, asked for one more.",
+            "logMessage": "You played the drums very badly with {friend}'s band at a street festival, and lost a drumstick in the potato salad.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "courage": 0.1
+              },
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "relationshipChanges": {
+                "friend": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say yes, but only to the tambourine.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You were the entire rhythm section, and you took it seriously. A girl of about four danced in front of you for an hour. At the end she asked if she could have your job.",
+            "logMessage": "You played the tambourine in {friend}'s band at a street festival because their drummer was hurt.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.1,
+                "curiosity": 0.05
+              },
+              "relationshipChanges": {
+                "friend": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say no, and finally read chapters five to eleven.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You found the same history book at the library and finished chapter eleven on Saturday night. It was excellent. {friend} left you one voice message: the entire concert, without drums.",
+            "logMessage": "You turned down {friend}'s band to finish the history book you should have read before a school exam.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "integrity": 0.05
+              },
+              "traitChance": {
+                "ambitious": 0.1
+              },
+              "relationshipChanges": {
+                "friend": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "scholarship_opportunity",
+    "title": "The Hardest Thing",
+    "description": "A foundation will pay a full year of studies for one student. The essay is called \"The hardest thing I have lived through\", and your true story doesn't sound sad enough to win. {classmate}, who cleans offices every night to afford classes, is applying as well.",
+    "cast": {
+      "classmate": {
+        "relationshipTypeIds": [
+          "classmate"
+        ],
+        "minAge": 17,
+        "createIfMissing": true
+      }
+    },
+    "triggerConditions": {
+      "minAge": 18,
+      "maxAge": 24,
+      "baseChance": 0.1905,
+      "requiresEnrollment": true,
+      "requiredProgramIds": [
+        "uni_law",
+        "uni_literature",
+        "uni_history",
+        "uni_cs",
+        "uni_engineering",
+        "uni_medicine"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Write the true story, small as it is.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You won. The letter said yours was the only essay that hadn't tried to make them cry. {classmate} shook your hand and went to work.",
+            "logMessage": "You won a year's scholarship with an honest essay, ahead of {classmate}, who needed it badly.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.1,
+                "courage": 0.1
+              },
+              "moneyChange": 7500,
+              "relationshipChanges": {
+                "classmate": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 2,
+            "resultDialogText": "{classmate} won. You read the essay on the bulletin board and understood why. {classmate} slept for a whole weekend and then bought you a coffee to celebrate.",
+            "logMessage": "You wrote an honest essay for a scholarship and lost it to {classmate}, who cleaned offices at night.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.1,
+                "courage": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Invent a childhood illness that nearly killed you.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "You won. At the ceremony a woman whose son had died of that illness held both your hands. {classmate} dropped out in the spring.",
+            "logMessage": "You won a scholarship with an invented illness, and {classmate}, who needed the money, had to give up studying.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": -0.1,
+                "humility": -0.2,
+                "courage": -0.1
+              },
+              "moneyChange": 7500,
+              "traitChance": {
+                "stubborn": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": -10
+              },
+              "relationshipTypeChanges": {
+                "classmate": "acquaintance"
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The foundation asked for a letter from your doctor. You withdrew the essay the same afternoon, and your name went on a list you will never see.",
+            "logMessage": "You invented an illness to win a scholarship and had to withdraw when they asked for proof.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": -0.1,
+                "humility": -0.2,
+                "courage": -0.1
+              },
+              "traitChance": {
+                "stubborn": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Don't apply. Help {classmate} with the essay instead.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You spent three nights fixing commas between {classmate}'s shifts. {classmate} won, quit the cleaning job, and began to look like a person who sleeps.",
+            "logMessage": "You gave up your chance at a scholarship and helped {classmate} win it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "humility": 0.2,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "kind": 0.1,
+                "generous": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bus_station_mural",
+    "title": "The Man in the Mural",
+    "description": "Your design has won a contest to paint the big wall of the bus station. It shows the people who are there every day, including the man who sleeps on the third bench. The jury will give you the wall and the prize if you take him out.",
+    "triggerConditions": {
+      "minAge": 16,
+      "maxAge": 24,
+      "baseChance": 0.1487
+    },
+    "choices": [
+      {
+        "description": "Paint a pigeon where he was.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The mural was in the newspaper and you collected your prize. The man on the third bench watched you paint the pigeon. He said it was a good pigeon.",
+            "logMessage": "You won a mural contest and replaced the man who slept in the bus station with a pigeon, because the jury asked.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "compassion": -0.1
+              },
+              "moneyChange": 400,
+              "traitChance": {
+                "shy": 0.1
+              },
+              "unlockEventId": "mural_pigeon_restored",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Refuse, and lose the wall.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The wall went to second place, a sunset with dolphins. You gave the man on the third bench your drawing, and he taped it up above his blanket.",
+            "logMessage": "You gave up a mural prize because the jury wanted to erase the homeless man from your design.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": 0.2
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "kind": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Agree, then paint him anyway.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The cloth came down in front of the mayor, and there he was, three meters tall. The jury kept the prize money. People brought him so much food that he started sharing it out.",
+            "logMessage": "You painted the bus station's homeless man three meters tall after promising the jury you wouldn't.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": 0.1,
+                "curiosity": 0.05
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The mayor saw him first. By the next morning the whole wall was white, and you had a bill for the paint.",
+            "logMessage": "You painted a homeless man into the bus station mural against the jury's orders, and they covered the wall in white.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": 0.1,
+                "curiosity": 0.05
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "brave": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mural_pigeon_restored",
+    "title": "The Famous Pigeon",
+    "description": "Decades after you painted a pigeon in place of the man on the third bench, the bus station wall is being restored, and the city wants to hire you to do it. The pigeon is on all the postcards now, and children wave to it from the buses. The man died on that bench one winter, and nobody ever took his photograph.",
+    "triggerConditions": {
+      "minAge": 38,
+      "maxAge": 62,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "mural_pigeon_restored",
+      "minYearsAfterUnlock": 20
+    },
+    "choices": [
+      {
+        "description": "Paint over the pigeon and put him back.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The newspaper printed two pages of angry letters about the pigeon. Then a bus driver stopped in front of the wall, took off his cap and said a name. It was the first time you had heard it.",
+            "logMessage": "You painted the homeless man back into your bus station mural, over the pigeon that the whole city loved.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": 0.2
+              },
+              "moneyChange": 400,
+              "traitChance": {
+                "brave": 0.1,
+                "kind": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The city painted the pigeon back within a week, and didn't pay you. For six days, though, everyone who took a bus had looked him in the face.",
+            "logMessage": "You painted the homeless man back into your bus station mural, and the city covered him with a pigeon again after six days.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": 0.2
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "kind": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Restore the pigeon, feather by feather.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "It took you six weeks, and it was the most careful work you had ever done. At the opening, a small boy asked you why the pigeon had a whole bench to itself.",
+            "logMessage": "You restored the pigeon in your bus station mural, and told nobody about the man it had replaced.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "courage": -0.2
+              },
+              "moneyChange": 400,
+              "traitChance": {
+                "shy": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Keep the pigeon, and paint the reason under it.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You wrote: \"A man slept here. I was paid to leave him out, and I did.\" People missed their buses reading it, the postcards stopped selling, and flowers started to appear on the third bench.",
+            "logMessage": "You wrote on your bus station mural that you had been paid to leave a homeless man out of it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "courage": 0.1,
+                "curiosity": 0.05,
+                "integrity": 0.05
+              },
+              "moneyChange": 400,
+              "traitChance": {
+                "generous": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hackathon_invitation",
+    "title": "Hour Forty-One",
+    "description": "You and {classmate} have been awake for most of a 48-hour hackathon, building an app that finds the nearest free hospital bed. It doesn't work. {classmate} suggests typing in made-up beds, so that it looks perfect when the judges try it.",
+    "cast": {
+      "classmate": {
+        "relationshipTypeIds": [
+          "classmate",
+          "friend",
+          "best_friend"
+        ],
+        "minAge": 17,
+        "createIfMissing": true
+      }
+    },
+    "triggerConditions": {
+      "minAge": 18,
+      "maxAge": 26,
+      "baseChance": 0.5044,
+      "requiresEnrollment": true,
+      "requiredProgramIds": [
+        "uni_cs"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Type in the made-up beds.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "You won first prize. A judge who runs a hospital asked when her nurses could start using it. {classmate} said \"soon\" before you could open your mouth.",
+            "logMessage": "You and {classmate} won a hackathon with a hospital app that showed beds that didn't exist.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.1,
+                "discipline": -0.1,
+                "humility": -0.1
+              },
+              "healthChange": -5,
+              "moneyChange": 400,
+              "relationshipChanges": {
+                "classmate": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "A judge searched for the hospital where she works. Your app offered her two hundred free beds in the maternity ward. She asked you to leave.",
+            "logMessage": "You and {classmate} were thrown out of a hackathon for faking the data in a hospital app.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.1,
+                "discipline": -0.1,
+                "humility": -0.1
+              },
+              "healthChange": -5,
+              "relationshipChanges": {
+                "classmate": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Go on stage and explain why it's broken.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You showed the judges an error message and spent four minutes explaining it. You came in last. A nurse in the audience asked for your number, because it was the first honest demo she had seen.",
+            "logMessage": "You showed a broken hospital app at a hackathon instead of faking it, and came in last with {classmate}.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "courage": 0.1
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "generous": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Drink another coffee and look for the bug.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You found it at hour forty-seven: one missing bracket. You came in second, hugged {classmate}, and fell asleep on the certificate.",
+            "logMessage": "You found the missing bracket in hour forty-seven of a hackathon and came in second with {classmate}.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "curiosity": 0.05,
+                "loyalty": 0.1
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "ambitious": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "You broke the login, then the map, then the part that had been working. At hour forty-eight the screen was blank. {classmate} laughed so hard that the judges came over to look.",
+            "logMessage": "You tried to fix your hospital app in the last hours of a hackathon and left {classmate} and the judges looking at a blank screen.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.2,
+                "curiosity": 0.05
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "ambitious": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "medicine_clinical_dilemma",
+    "title": "Bed Twelve",
+    "description": "During your hospital training, you have seen the scan of the woman in bed twelve: the cancer is everywhere. Her son has begged you in the hallway not to tell her, and the senior doctor won't talk to her until tomorrow. Now she takes your wrist and asks if she is dying.",
+    "triggerConditions": {
+      "minAge": 20,
+      "maxAge": 28,
+      "baseChance": 0.6391,
+      "requiresEnrollment": true,
+      "requiredProgramIds": [
+        "uni_medicine"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Sit down and tell her the truth.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "She thanked you and asked for paper. She wrote letters all night, one for each grandchild. You were given a formal warning, and her son never forgave you.",
+            "logMessage": "As a medical student, you told the woman in bed twelve that she was dying when nobody else would.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "She let go of your wrist and turned to the wall. She didn't speak to anyone again, not even to her son. The senior doctor said there had been a way to do it, and that wasn't it.",
+            "logMessage": "As a medical student, you told the woman in bed twelve that she was dying, on your own and too soon, and she never spoke again.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "compassion": 0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Tell her the scan looks fine.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "She smiled and slept well. Four days later she died in the middle of planning a trip to the sea. Her son hugged you, and you couldn't hug him back.",
+            "logMessage": "As a medical student, you told a dying woman that her scan was fine, because her son had begged you.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "compassion": 0.1
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "unlockEventId": "bed_twelve_own_scan",
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Make the senior doctor come and tell her tonight.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You interrupted his dinner and stood there until he got up. He told her slowly, with her son beside her. She held your wrist the whole time.",
+            "logMessage": "As a medical student, you made a senior doctor leave his dinner to tell a dying woman the truth.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "integrity": 0.1,
+                "courage": 0.1,
+                "compassion": 0.1
+              },
+              "traitChance": {
+                "calm": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "wisdom",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bed_twelve_own_scan",
+    "title": "The Same Smile",
+    "description": "Decades after you told the woman in bed twelve that her scan looked fine, you are sitting in a hospital office while a young doctor looks at yours. \"Everything looks fine,\" she says, and smiles. You know that smile. You have used it.",
+    "triggerConditions": {
+      "minAge": 52,
+      "maxAge": 72,
+      "baseChance": 0.7,
+      "requiredUnlockEventId": "bed_twelve_own_scan",
+      "minYearsAfterUnlock": 30
+    },
+    "choices": [
+      {
+        "description": "Ask her to turn the screen around.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "There was a shadow the size of a grain of rice. She had wanted to ask a colleague before she worried you. They took it out that same month, and you asked to see it.",
+            "logMessage": "You didn't believe a young doctor who said your scan was fine, and the small tumor she was hiding from you was removed in time.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.05,
+                "integrity": 0.05
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "brave": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "There was nothing on it. She smiled like that at everyone, she said, and patients kept asking her to turn the screen around. You both laughed until a nurse looked in.",
+            "logMessage": "You were sure a young doctor was hiding bad news about your scan, but it really was fine.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.05,
+                "integrity": 0.05
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Smile back, and plan a trip to the sea.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You swam every morning for a week, and the water was perfect. When you got home there were four messages from the hospital. The last one was from the young doctor: it was a tumor, and she should have told you so in her office.",
+            "logMessage": "You suspected a doctor was lying about your scan and went to the sea instead of asking, and your tumor was treated late.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.1,
+                "curiosity": 0.1
+              },
+              "healthChange": -15,
+              "moneyChange": -400,
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                },
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "You swam every morning for a week and waited for the hospital to call. It never did. The scan had been fine, and you had said goodbye to the sea for nothing.",
+            "logMessage": "You went to the sea sure that a doctor had lied to you about your scan, and it turned out that you were healthy.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "curiosity": 0.1,
+                "courage": -0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "optimistic": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "fun",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Tell her about the woman in bed twelve.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You told her about the trip that the woman in bed twelve never took. The young doctor got up, closed the door, and started again from the beginning. The tumor was small, and it could be treated.",
+            "logMessage": "You told a young doctor how you had once lied to a dying patient, and she admitted that your own scan showed a small tumor.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "curiosity": 0.1,
+                "integrity": 0.1
+              },
+              "healthChange": -5,
+              "traitChance": {
+                "generous": 0.1,
+                "calm": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "law_clinic_missed_deadline",
+    "title": "One Day Late",
+    "description": "At the law school's free clinic, you are helping a hospital cleaner and her two children fight an eviction. Tonight you notice that her appeal had to be filed yesterday. You were the one who wrote the date down wrong, and nobody else knows.",
+    "triggerConditions": {
+      "minAge": 19,
+      "maxAge": 26,
+      "baseChance": 0.7843,
+      "requiresEnrollment": true,
+      "requiredProgramIds": [
+        "uni_law"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Tell her and your supervisor it was your mistake.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "Your supervisor went to the judge with your written confession, and the judge accepted the appeal. The cleaner kept her home. She still made you check every date twice in front of her.",
+            "logMessage": "You admitted you had missed the deadline in an eviction case, and the family kept their home.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "courage": 0.2
+              },
+              "traitChance": {
+                "generous": 0.1,
+                "brave": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The judge said a deadline is a deadline. You carried boxes down four floors on the day they moved out. The younger child asked if you were the lawyer.",
+            "logMessage": "You admitted you had missed a deadline at the law clinic, but a cleaner and her two children still lost their home.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "humility": 0.2,
+                "courage": 0.2
+              },
+              "traitChance": {
+                "generous": 0.1,
+                "brave": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "humility",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Put yesterday's date on it and file it.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "The clerk stamped it without looking up. The family kept their home, and the cleaner brought you a cake. You couldn't swallow it.",
+            "logMessage": "You forged the date on a court document to cover your mistake, and it saved a family's home.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.1,
+                "discipline": -0.2,
+                "courage": -0.1
+              },
+              "traitChance": {
+                "lazy": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "The clerk remembered that the office had been closed yesterday. The appeal was thrown out, and the family lost their home. The law school never let you work at the clinic again.",
+            "logMessage": "You forged the date on a court document, a family lost their home, and the law clinic never let you back in.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.1,
+                "discipline": -0.2,
+                "courage": -0.1
+              },
+              "traitChance": {
+                "lazy": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Tell her that the court turned her down.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "She thanked you for everything you had done. She thanked you twice. They moved out on a Sunday.",
+            "logMessage": "You told a family the court had turned them down when your own missed deadline had cost them their home, and they thanked you.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "compassion": -0.2
+              },
+              "traitChance": {
+                "shy": 0.1,
+                "selfish": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -2.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "literature_borrowed_poem",
+    "title": "A Poem From 1931",
+    "description": "In the poetry seminar, {classmate} reads the first verse of a new poem, and the professor's eyes fill with tears. The professor wants to send it to a publisher. You read that same poem last night, in a book from 1931 that nobody had borrowed for forty years.",
+    "cast": {
+      "classmate": {
+        "relationshipTypeIds": [
+          "classmate"
+        ],
+        "createIfMissing": true
+      }
+    },
+    "triggerConditions": {
+      "minAge": 18,
+      "maxAge": 26,
+      "baseChance": 0.5678,
+      "requiresEnrollment": true,
+      "requiredProgramIds": [
+        "uni_literature"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Show {classmate} the book in private.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "{classmate} sat down on the library stairs and admitted to a year without writing one good line. The next day {classmate} told the professor. The two of you wrote badly together all winter.",
+            "logMessage": "You showed {classmate} the old book a stolen poem came from, and {classmate} confessed to the professor.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "curiosity": 0.1,
+                "integrity": 0.1,
+                "loyalty": 0.1
+              },
+              "traitChance": {
+                "kind": 0.1,
+                "calm": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 2.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "{classmate} asked to borrow the book and never gave it back. The poem was published in spring. The library fined you for the loss.",
+            "logMessage": "You showed {classmate} the old book a stolen poem came from, and {classmate} kept the book and published the poem anyway.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "curiosity": 0.1,
+                "integrity": 0.1
+              },
+              "moneyChange": -400,
+              "traitChance": {
+                "kind": 0.1,
+                "calm": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 2.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Recite the second verse from memory.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "{classmate} hadn't read that verse aloud yet. The room went very quiet, and then everyone understood. {classmate} walked out and never came back to class.",
+            "logMessage": "You exposed {classmate}'s stolen poem in front of the whole seminar by reciting the next verse.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.1,
+                "compassion": -0.2,
+                "humility": -0.1,
+                "loyalty": -0.1
+              },
+              "traitChance": {
+                "selfish": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": -25
+              },
+              "relationshipTypeChanges": {
+                "classmate": "acquaintance"
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "humility",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Say nothing, and put the book back.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The poem was published, and {classmate} was called a voice of your generation. You put the book back on its shelf. The poet had died poor, according to the last page.",
+            "logMessage": "You knew {classmate}'s famous poem was copied from a book from 1931, and you didn't tell anyone.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "curiosity": -0.05,
+                "integrity": -0.05
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history_statue_letter",
+    "title": "The Doctor's Letter",
+    "description": "There is a statue at the university gate of a doctor who hid his neighbors during the war. In the archive, inside a box nobody has opened, you find a letter in his handwriting giving their names to the police. The archivist who trusted you with the key is his granddaughter.",
+    "triggerConditions": {
+      "minAge": 19,
+      "maxAge": 26,
+      "baseChance": 0.7736,
+      "requiresEnrollment": true,
+      "requiredProgramIds": [
+        "uni_history"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Publish the letter in your thesis.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You got the highest grade in the department. The statue came down in the rain, in front of the cameras. The granddaughter handed you the box to keep and left the archive.",
+            "logMessage": "You published a letter proving that the university's war hero had betrayed his neighbors, and his statue was taken down.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "compassion": -0.1
+              },
+              "traitChance": {
+                "brave": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Show it to his granddaughter first.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "She read it three times and asked for one night. In the morning she signed the permission herself, and she wrote the first page of your thesis.",
+            "logMessage": "You showed an archivist the letter that proved her grandfather's betrayal, and she helped you publish it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "courage": 0.1
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "She asked you to leave her alone with it for a minute. When you came back, there was ash in the sink. Without the letter, nobody believed you.",
+            "logMessage": "You showed an archivist the letter that proved her grandfather's betrayal, and she burned it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "compassion": 0.2,
+                "curiosity": 0.05,
+                "integrity": 0.05,
+                "courage": 0.1
+              },
+              "traitChance": {
+                "kind": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "compassion",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "courage",
+                  "weight": 1.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Put the letter back in the box.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "You wrote your thesis about the price of grain. On your last day in the archive, somebody had left flowers at the feet of the statue.",
+            "logMessage": "You found proof that the university's war hero had betrayed his neighbors, and you put it back in its box.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "curiosity": -0.05,
+                "integrity": -0.05
+              },
+              "traitChance": {
+                "shy": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "engineering_campus_footbridge",
+    "title": "The Footbridge",
+    "description": "Your engineering class has built a real footbridge over the stream behind the campus, and it opens tomorrow. Tonight, going over the calculations, you find that {classmate} halved the weight of a crowd by mistake. The invitations say a hundred people will stand on it for the photo.",
+    "cast": {
+      "classmate": {
+        "relationshipTypeIds": [
+          "classmate"
+        ],
+        "createIfMissing": true
+      }
+    },
+    "triggerConditions": {
+      "minAge": 18,
+      "maxAge": 26,
+      "baseChance": 0.5846,
+      "requiresEnrollment": true,
+      "requiredProgramIds": [
+        "uni_engineering"
+      ]
+    },
+    "choices": [
+      {
+        "description": "Call the professor and stop the opening.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "The guests were sent home. The class lost a semester rebuilding it, and {classmate} had to explain the mistake to all of them. In the load test, the old beam snapped like a cracker.",
+            "logMessage": "You stopped the opening of your class's footbridge because of {classmate}'s mistake, and in the load test the beam snapped.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": 0.2,
+                "discipline": 0.2
+              },
+              "traitChance": {
+                "brave": 0.1,
+                "ambitious": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                },
+                {
+                  "axis": "discipline",
+                  "weight": 2.0,
+                  "wasDifficult": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Wake {classmate} and reinforce it before dawn.",
+        "outcomes": [
+          {
+            "weight": 2,
+            "resultDialogText": "You bolted on two steel supports by flashlight, up to your waists in cold water. A hundred people stood on it in the morning. {classmate} held your sleeve during the whole photo.",
+            "logMessage": "You and {classmate} secretly reinforced your class's footbridge the night before a hundred people stood on it.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "compassion": 0.1,
+                "curiosity": -0.05,
+                "integrity": -0.05,
+                "loyalty": 0.1
+              },
+              "healthChange": -5,
+              "relationshipChanges": {
+                "classmate": 20
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "It held until the photographer asked everyone to jump. The bridge sank by a hand's width and stopped there, on your supports. The professor looked under it, and then at the two of you.",
+            "logMessage": "You and {classmate} secretly repaired your class's footbridge, but it sagged under a hundred people and the professor found out.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "discipline": 0.1,
+                "compassion": 0.1,
+                "curiosity": -0.05,
+                "integrity": -0.05
+              },
+              "healthChange": -5,
+              "relationshipChanges": {
+                "classmate": 10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "discipline",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": 1.0
+                },
+                {
+                  "axis": "wisdom",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "description": "Close the notebook. Bridges have safety margins.",
+        "outcomes": [
+          {
+            "weight": 1,
+            "resultDialogText": "It rained, and only thirty people came. The bridge held. A month later you added a sign yourself: no more than forty.",
+            "logMessage": "You kept quiet about a dangerous mistake in your class's footbridge, and it held only because rain kept the crowd away.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "compassion": -0.2,
+                "discipline": -0.1
+              },
+              "traitChance": {
+                "shy": 0.1,
+                "selfish": 0.1
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                }
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "resultDialogText": "It gave way during the photo. Thirty people fell onto the stones, and a girl of nineteen never walked again. The page with the mistake was still in your notebook.",
+            "logMessage": "You knew your class's footbridge was unsafe and said nothing, and when it collapsed a girl of nineteen never walked again.",
+            "consequences": {
+              "hiddenMetricChanges": {
+                "courage": -0.2,
+                "compassion": -0.2,
+                "discipline": -0.1
+              },
+              "traitChance": {
+                "shy": 0.1,
+                "selfish": 0.1
+              },
+              "relationshipChanges": {
+                "classmate": -10
+              },
+              "moralImpactTemplates": [
+                {
+                  "axis": "courage",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "compassion",
+                  "weight": -2.0
+                },
+                {
+                  "axis": "discipline",
+                  "weight": -1.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
