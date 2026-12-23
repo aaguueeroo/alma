@@ -15,6 +15,7 @@ import 'package:alma/core/engine/game_logger.dart';
 import 'package:alma/core/engine/seeded_random.dart';
 import 'package:alma/core/engine/npc_factory.dart';
 import 'package:alma/app/constants/game_constants.dart';
+import 'package:alma/app/constants/log_narratives.dart';
 
 /// The category of [RelationshipCategory] whose people are always family.
 const String kFamilyCategory = 'family';
@@ -482,7 +483,10 @@ class SocialEngine {
     }
     state = GameLogger.addLog(
       state,
-      message: 'You met {npc:${npc.id}}, a new ${_labelForTypeId(typeId)}.',
+      message: LogNarratives.socialMetNpc(
+        '{npc:${npc.id}:name}',
+        roleOf(withActions),
+      ),
       category: LogCategory.social,
       tags: tags,
     );

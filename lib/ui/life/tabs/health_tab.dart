@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:alma/core/models/life.dart';
+import 'package:alma/core/models/social/life_relationships.dart';
 import 'package:alma/core/models/health/health_action.dart';
 import 'package:alma/core/models/health/health_state.dart';
 import 'package:alma/core/models/game_log.dart';
@@ -161,6 +162,7 @@ class HealthTab extends StatelessWidget {
           LogPreviewSection(
             title: l10n.eventLog,
             emptyMessage: l10n.noEventsRecorded,
+            relationships: state.knownRelationships,
             gameLogs: state.logs
                 .where((GameLog log) => log.category == LogCategory.health)
                 .toList()

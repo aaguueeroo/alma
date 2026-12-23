@@ -73,7 +73,7 @@ void main() {
         buildLifeState(),
       );
       final String id = state.knownRelationships.single.npc.id;
-      expect(state.logs.single.message, startsWith('You met {npc:$id}'));
+      expect(state.logs.single.message, 'You met {npc:$id:name}, a new acquaintance.');
     });
 
     test('prefers someone who is already in the life', () {

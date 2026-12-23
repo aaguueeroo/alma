@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:alma/core/models/life.dart';
+import 'package:alma/core/models/social/life_relationships.dart';
 import 'package:alma/core/models/action.dart';
 import 'package:alma/core/models/game_log.dart';
 import 'package:alma/core/models/section.dart';
@@ -108,12 +109,14 @@ class EducationTab extends StatelessWidget {
           LogListWidget(
             title: l10n.degrees,
             emptyMessage: l10n.noStudyHistory,
+            relationships: state.knownRelationships,
             logs: _buildHistoryLogs(eduState, l10n),
           ),
           kVerticalGap24,
           LogPreviewSection(
             title: l10n.eventLog,
             emptyMessage: l10n.noEducationEvents,
+            relationships: state.knownRelationships,
             gameLogs: _filterEducationLogs(state.logs),
           ),
         ],

@@ -178,9 +178,7 @@ class RelationDetailWidget extends StatelessWidget {
                   title: l10n.eventLog,
                   emptyMessage: l10n.noInteractionsRecorded,
                   gameLogs: logs,
-                  relationships: relationships.isNotEmpty
-                      ? relationships
-                      : null,
+                  relationships: relationships,
                   contextNpcId: relationship.npc.id,
                 ),
                 kVerticalGap32,

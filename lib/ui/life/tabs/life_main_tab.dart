@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:alma/core/models/life.dart';
+import 'package:alma/core/models/social/life_relationships.dart';
 import 'package:alma/core/models/section.dart';
 import 'package:alma/app/constants/spacing.dart';
 import 'package:alma/app/constants/sizing.dart';
@@ -45,8 +46,7 @@ class LifeMainTab extends StatelessWidget {
             title: l10n.lifeLog,
             emptyMessage: l10n.noLogsRecorded,
             gameLogs: state.logs.reversed.toList(),
-            relationships:
-                state.socialState?.relationships ?? state.relationships,
+            relationships: state.knownRelationships,
           ),
         ],
       ),
