@@ -2,7 +2,7 @@
 type: index
 project: Alma
 tags: [index, project/alma]
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Alma features
@@ -11,4 +11,4 @@ Every user-facing capability of Alma, grouped by area. Agents read this file fir
 
 ## Events
 
-- [[life-events]]: the events of a life: concrete scenes with real people, choices with outcomes, and follow-ups unlocked by earlier choices · `in-progress`
+- [[life-events]]: the events of a life: concrete scenes with real people, choices with outcomes, and follow-ups unlocked by earlier choices · `shipped`
