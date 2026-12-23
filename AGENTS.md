@@ -19,6 +19,7 @@ This file keeps only facts about this repository.
 - **Rules (from `.cursor/rules/`):** all randomness inside a life is seeded so lives are reproducible; every feature logs to the player, classified by type; content stays in JSON so it can be modded; one widget, enum or class per file.
 - **Feature areas** (`docs/features/<area>/`): `events`. Add an area here when a feature fits none.
 - **Generated code:** `*.g.dart`, `*.freezed.dart` and the `lib/l10n/app_localizations*.dart` files are committed. After changing annotated classes, run `dart run build_runner build --delete-conflicting-outputs`.
+- **Soul balance:** actions and event choices carry `moralImpactTemplates` in JSON (weights 0.5 small, 1 medium, 2 large; negative for vice). What actions add is scaled and capped per subject and year in `lib/core/rules/moral_impact_tuning.dart`; pass thresholds are in `lib/core/rules/subject_definitions.dart`. After retuning, run `flutter test test/core/balance`: it plays whole lives and prints how many pass each subject.
 - **Setup:** `flutter pub get`
 - **Run:** `flutter run`
 - **Checks before pushing:** `flutter analyze` and `flutter test`

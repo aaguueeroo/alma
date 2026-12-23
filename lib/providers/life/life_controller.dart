@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:alma/app/constants/game_constants.dart';
+import 'package:alma/core/simulation/moral_impact_recorder.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/life_template.dart';
 import 'package:alma/core/models/action.dart';
@@ -867,6 +868,10 @@ class LifeController extends StateNotifier<LifeControllerState> {
         message: actionLogMessage,
         category: LogCategory.health,
         tags: ['health_action:${action.id}'],
+      );
+      newLifeState = const MoralImpactRecorder().recordActionImpacts(
+        newLifeState,
+        action.moralImpactTemplates,
       );
       final HealthLogTemplates? templates = healthEngine.logTemplates;
       for (final condId in healthState.diagnosedConditionIds) {
