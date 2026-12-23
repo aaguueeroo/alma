@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:alma/core/engine/money_formatter.dart';
 import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/action.dart';
 import 'package:alma/core/models/game_log.dart';
@@ -20,6 +21,7 @@ class WorkTab extends StatelessWidget {
   const WorkTab({
     super.key,
     required this.state,
+    required this.money,
     required this.actionsByJobId,
     required this.onActionTap,
     required this.canPerformAction,
@@ -31,6 +33,7 @@ class WorkTab extends StatelessWidget {
   });
 
   final LifeState state;
+  final MoneyFormatter money;
   final Map<String, List<GameAction>> actionsByJobId;
   final void Function(GameAction action, {String? workJobId}) onActionTap;
   final bool Function(GameAction action) canPerformAction;
@@ -60,7 +63,9 @@ class WorkTab extends StatelessWidget {
           PersonHeaderWidget(
             name: state.lifeData['name'] as String? ?? 'Unknown',
             subtitle: subtitle,
-            detail: totalSalary > 0 ? l10n.salaryAmount(totalSalary) : '',
+            detail: totalSalary > 0
+                ? l10n.salaryAmount(money.format(totalSalary))
+                : '',
           ),
           kVerticalGap24,
           if (isWorkBlockedByHealth) ...[
@@ -91,6 +96,7 @@ class WorkTab extends StatelessWidget {
                   [];
               return _EmploymentCard(
                 employment: employment,
+                money: money,
                 jobActions: jobActions,
                 performedThisYear: performedThisYear,
                 onQuitTap: () => onQuitJobTap(employment.jobId),
@@ -215,6 +221,7 @@ class WorkTab extends StatelessWidget {
 class _EmploymentCard extends StatelessWidget {
   const _EmploymentCard({
     required this.employment,
+    required this.money,
     required this.jobActions,
     required this.performedThisYear,
     required this.onQuitTap,
@@ -226,6 +233,7 @@ class _EmploymentCard extends StatelessWidget {
   });
 
   final Employment employment;
+  final MoneyFormatter money;
   final List<GameAction> jobActions;
   final List<GameAction> performedThisYear;
   final VoidCallback onQuitTap;
@@ -278,7 +286,7 @@ class _EmploymentCard extends StatelessWidget {
               ),
               kVerticalGap8,
               Text(
-                '${l10n.jobLevel(employment.currentLevel)} • ${l10n.jobSalary(employment.salary)}',
+                '${l10n.jobLevel(employment.currentLevel)} • ${l10n.jobSalary(money.format(employment.salary))}',
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),

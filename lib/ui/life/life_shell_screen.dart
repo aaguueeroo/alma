@@ -9,6 +9,7 @@ import 'package:alma/app/constants/spacing.dart';
 import 'package:alma/app/constants/sizing.dart';
 import 'package:alma/app/constants/durations.dart';
 import 'package:alma/l10n/app_localizations.dart';
+import 'package:alma/providers/game/game_state_provider.dart';
 import 'package:alma/providers/life/life_controller.dart';
 import 'package:alma/ui/life/event_dialog.dart';
 import 'package:alma/ui/life/event_result_dialog.dart';
@@ -58,6 +59,10 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
   void initState() {
     super.initState();
     _pageController = PageController(initialPage: _defaultTabIndex);
+    // An event left without an answer when the app was closed is asked again.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _showEventDialog(context);
+    });
   }
 
   @override
@@ -69,10 +74,6 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
   @override
   Widget build(BuildContext context) {
     final LifeControllerState lifeState = ref.watch(lifeControllerProvider);
-    final Life? life = lifeState.currentLife;
-    if (life == null) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
-    }
     ref.listen<LifeControllerState>(lifeControllerProvider, (prev, next) {
       if (next.error != null && prev?.error != next.error) {
         final String okLabel = AppLocalizations.of(context)?.ok ?? 'OK';
@@ -105,6 +106,10 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
         context.push('/life/summary');
       }
     });
+    final Life? life = lifeState.currentLife;
+    if (life == null) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
     final AppLocalizations l10n = AppLocalizations.of(context)!;
     final LifeState state = life.state;
     return PopScope(
@@ -152,7 +157,7 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
           ),
           kHorizontalGap8,
           Text(
-            l10n.moneyAmount(state.money),
+            ref.watch(moneyFormatterProvider).format(state.money),
             style: Theme.of(context).textTheme.titleMedium,
           ),
         ],
@@ -183,6 +188,7 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
       WorkTab(
         key: const ValueKey<int>(0),
         state: state,
+        money: ref.watch(moneyFormatterProvider),
         actionsByJobId: ref
             .read(lifeControllerProvider.notifier)
             .getWorkActions(),
@@ -438,6 +444,7 @@ class _LifeShellScreenState extends ConsumerState<LifeShellScreen> {
       builder: (_) => JobApplyDialog(
         availableJobs: jobs,
         timeRemaining: timeRemaining,
+        money: ref.read(moneyFormatterProvider),
         onJobSelected: (Job job) {
           Navigator.of(context).pop();
           controller.applyToJob(job);

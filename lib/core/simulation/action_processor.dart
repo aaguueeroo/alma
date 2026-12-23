@@ -15,6 +15,8 @@ import 'package:alma/core/engine/health_engine.dart';
 import 'package:alma/core/engine/education_engine.dart';
 import 'package:alma/core/engine/work_engine.dart';
 import 'package:alma/core/engine/social_engine.dart';
+import 'package:alma/core/engine/store/store_engine.dart';
+import 'package:alma/core/engine/store/store_year_end.dart';
 import 'package:alma/core/engine/game_logger.dart';
 import 'package:alma/core/engine/seeded_random.dart';
 import 'package:alma/core/rules/trait_rules.dart';
@@ -35,6 +37,7 @@ class ActionProcessor {
     required this.traitRules,
     required this.relationshipProcessor,
     required this.habitProcessor,
+    this.storeEngine,
     this.moralImpactRecorder = const MoralImpactRecorder(),
   });
 
@@ -47,6 +50,7 @@ class ActionProcessor {
   final TraitRules traitRules;
   final RelationshipProcessor relationshipProcessor;
   final HabitProcessor habitProcessor;
+  final StoreEngine? storeEngine;
   final MoralImpactRecorder moralImpactRecorder;
 
   LifeState performAction(
@@ -98,20 +102,27 @@ class ActionProcessor {
   }
 
   LifeState processNextYear(LifeState state, SeededRandom rng) {
+    final StoreYearEnd storeYear =
+        storeEngine?.startYearEnd(state) ?? StoreYearEnd(state: state);
+    state = storeYear.state;
     state = educationEngine.processYearEnd(state, rng);
     state = workEngine.processYearEnd(state, rng);
     state = socialEngine.processYearEnd(state, rng);
     state = relationshipProcessor.applyYearlyDecay(state);
     state = habitProcessor.processYearEnd(state);
+    final HealthState? healthBefore = state.healthState;
     if (healthEngine.isLoaded) {
       state = healthEngine.processYearEnd(state, rng);
     }
+    state =
+        storeEngine?.finishYearEnd(state, storeYear, healthBefore) ?? state;
     state = timeEngine.startNewYear(state);
     state = GameLogger.addLog(
       state,
       message: LogNarratives.lifeTurnedAge(state.age),
       category: LogCategory.life,
     );
+    state = storeEngine?.wearOut(state) ?? state;
     state = educationEngine.checkAutoEnrollment(state);
     final yearEndEvent = eventEngine.checkTriggers(
       state,

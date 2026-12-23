@@ -116,6 +116,367 @@
   "tabRelations": "Social",
 
   "store": "Store",
+  "storeMoney": "You have {amount}",
+  "@storeMoney": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "storeMyThings": "My Things",
+  "storeShelfHome": "Home",
+  "storeShelfWork": "Work",
+  "storeShelfStudy": "Study",
+  "storeShelfHealth": "Health",
+  "storeShelfEmpty": "Nothing on this shelf yet.",
+  "storeLoadError": "Could not load the store. Please try again.",
+  "storeClosedEvent": "Answer this year's event first. Then the store will open.",
+  "storeClosedDeath": "This life has ended, so the store is closed.",
+  "storeKindRentedHome": "Rented home",
+  "storeKindOwnedHome": "Home to buy",
+  "storeKindObject": "Object",
+  "storeKindHomeObject": "Home object",
+  "storeKindMembership": "Membership",
+  "storePriceLabel": "Price",
+  "storeRentLabel": "Rent",
+  "storeUpkeepLabel": "Upkeep",
+  "storeYearlyCostLabel": "Yearly cost",
+  "storeAmountPerYear": "{amount} a year",
+  "@storeAmountPerYear": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "storeLastsLabel": "Lasts",
+  "storeLastsYears": "{count, plural, =1{1 year} other{{count} years}}",
+  "@storeLastsYears": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "storeSpacesLabel": "Spaces",
+  "storeHomeSpaces": "{count, plural, =0{No spaces} =1{1 space} other{{count} spaces}}",
+  "@storeHomeSpaces": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "storeTakesSpaces": "{count, plural, =1{Takes 1 space} other{Takes {count} spaces}}",
+  "@storeTakesSpaces": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "storeSpacesHint": "Home objects, like a home office, each take up spaces.",
+  "storeEffectsLabel": "Each year",
+  "storeEffectsHint": "Effects start at the end of this year. Work and study effects only count while you work or study.",
+  "storeDaysHint": "You get the extra days from next year.",
+  "storeEffectWork": "Work performance {value}",
+  "@storeEffectWork": {
+    "placeholders": {
+      "value": {"type": "String"}
+    }
+  },
+  "storeEffectStudy": "Study performance {value}",
+  "@storeEffectStudy": {
+    "placeholders": {
+      "value": {"type": "String"}
+    }
+  },
+  "storeEffectFreeDays": "{count, plural, =1{1 more free day} other{{count} more free days}}",
+  "@storeEffectFreeDays": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "storeEffectPhysical": "Physical health {value}",
+  "@storeEffectPhysical": {
+    "placeholders": {
+      "value": {"type": "String"}
+    }
+  },
+  "storeEffectMental": "Mental health {value}",
+  "@storeEffectMental": {
+    "placeholders": {
+      "value": {"type": "String"}
+    }
+  },
+  "storeEffectStress": "Stress {value}",
+  "@storeEffectStress": {
+    "placeholders": {
+      "value": {"type": "String"}
+    }
+  },
+  "storeEffectSlowerDecline": "Health declines {percent}% slower",
+  "@storeEffectSlowerDecline": {
+    "placeholders": {
+      "percent": {"type": "int"}
+    }
+  },
+  "storeEffectUntilAge": "{effect} until age {age}",
+  "@storeEffectUntilAge": {
+    "placeholders": {
+      "effect": {"type": "String"},
+      "age": {"type": "int"}
+    }
+  },
+  "storeEffectExpired": "No effect after age {age}",
+  "@storeEffectExpired": {
+    "placeholders": {
+      "age": {"type": "int"}
+    }
+  },
+  "storeEffectNotAdded": "Slower health decline doesn't add up with your {item}. Only the stronger one counts.",
+  "@storeEffectNotAdded": {
+    "placeholders": {
+      "item": {"type": "String"}
+    }
+  },
+  "storeOwned": "Owned",
+  "storeYourHome": "You live here",
+  "storeMembershipActive": "You're a member",
+  "storeUnlocksTeenager": "Unlocks as a teenager",
+  "storeUnlocksAdult": "Unlocks as an adult",
+  "storeUnlocksSenior": "Unlocks as a senior",
+  "storeNeedsHomeKind": "Needs {homeKind}",
+  "@storeNeedsHomeKind": {
+    "placeholders": {
+      "homeKind": {"type": "String"}
+    }
+  },
+  "storeNeedsHomeSpaces": "{needed, plural, =1{Needs a home with 1 free space} other{Needs a home with {needed} free spaces}}",
+  "@storeNeedsHomeSpaces": {
+    "placeholders": {
+      "needed": {"type": "int"}
+    }
+  },
+  "storeNeedsMoreSpaces": "{needed, plural, =1{Needs 1 free space} other{Needs {needed} free spaces}}. Your home has {free}.",
+  "@storeNeedsMoreSpaces": {
+    "placeholders": {
+      "needed": {"type": "int"},
+      "free": {"type": "int"}
+    }
+  },
+  "storeNeedsMoney": "You need {amount} more",
+  "@storeNeedsMoney": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "storeNeedsMoneyAfterSale": "You need {amount} more, even after selling your {oldHome}",
+  "@storeNeedsMoneyAfterSale": {
+    "placeholders": {
+      "amount": {"type": "String"},
+      "oldHome": {"type": "String"}
+    }
+  },
+  "storeNeedsMoneyFirstYear": "You need {amount} more to cover the first year",
+  "@storeNeedsMoneyFirstYear": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "storeBuy": "Buy",
+  "storeRent": "Rent",
+  "storeSignUp": "Sign Up",
+  "storeMoveIn": "Move In",
+  "storeMoveHome": "Move Home",
+  "storeSell": "Sell",
+  "storeMoveOut": "Move Out",
+  "storeCancelMembership": "Cancel Membership",
+  "storeKeep": "Keep",
+  "storeStay": "Stay",
+  "storeBuyTitle": "Buy {itemWithArticle}?",
+  "@storeBuyTitle": {
+    "placeholders": {
+      "itemWithArticle": {"type": "String"}
+    }
+  },
+  "storeBuyMessage": "You'll pay {amount} now.",
+  "@storeBuyMessage": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "storeSignUpTitle": "Sign up for {itemWithArticle}?",
+  "@storeSignUpTitle": {
+    "placeholders": {
+      "itemWithArticle": {"type": "String"}
+    }
+  },
+  "storeYearlyCostNotice": "It costs {amount} at the end of each year.",
+  "@storeYearlyCostNotice": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "storeUnpaidSoldNotice": "If you can't pay, it will be sold.",
+  "storeUnpaidCancelledNotice": "If you can't pay, it will be cancelled.",
+  "storeMoveTitle": "Move into {itemWithArticle}?",
+  "@storeMoveTitle": {
+    "placeholders": {
+      "itemWithArticle": {"type": "String"}
+    }
+  },
+  "storeRentNotice": "The rent is {amount}, paid at the end of each year. If you can't pay, you'll have to leave.",
+  "@storeRentNotice": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "storeMoveOldHomeSold": "Your {oldHome} will be sold for {amount}.",
+  "@storeMoveOldHomeSold": {
+    "placeholders": {
+      "oldHome": {"type": "String"},
+      "amount": {"type": "String"}
+    }
+  },
+  "storeMoveOldHomeLeft": "You'll leave your {oldHome}.",
+  "@storeMoveOldHomeLeft": {
+    "placeholders": {
+      "oldHome": {"type": "String"}
+    }
+  },
+  "storeMoveSoldHeader": "These don't fit in the new home and will be sold:",
+  "storeSoldRow": "{itemName}: {amount}",
+  "@storeSoldRow": {
+    "placeholders": {
+      "itemName": {"type": "String"},
+      "amount": {"type": "String"}
+    }
+  },
+  "storeMoveKept": "These move with you: {items}.",
+  "@storeMoveKept": {
+    "placeholders": {
+      "items": {"type": "String"}
+    }
+  },
+  "storeMoneyAfter": "You'll have {amount} left.",
+  "@storeMoneyAfter": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "storeSellTitle": "Sell your {item}?",
+  "@storeSellTitle": {
+    "placeholders": {
+      "item": {"type": "String"}
+    }
+  },
+  "storeSellMessage": "You'll get {amount}. You paid {price}.",
+  "@storeSellMessage": {
+    "placeholders": {
+      "amount": {"type": "String"},
+      "price": {"type": "String"}
+    }
+  },
+  "storeSellHomeMessage": "You'll get {amount}, after a {percent}% selling cost. You paid {price}.",
+  "@storeSellHomeMessage": {
+    "placeholders": {
+      "amount": {"type": "String"},
+      "percent": {"type": "int"},
+      "price": {"type": "String"}
+    }
+  },
+  "storeMoveOutTitle": "Move out of your {item}?",
+  "@storeMoveOutTitle": {
+    "placeholders": {
+      "item": {"type": "String"}
+    }
+  },
+  "storeMoveOutMessage": "Moving out costs nothing.",
+  "storeBackToFamilyHome": "You'll go back to the family home.",
+  "storeLeaveSoldHeader": "The family home has no space for these, so they will be sold:",
+  "storeLeaveTotal": "You'll get {amount} in total.",
+  "@storeLeaveTotal": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "storeCancelMembershipTitle": "Cancel your {item}?",
+  "@storeCancelMembershipTitle": {
+    "placeholders": {
+      "item": {"type": "String"}
+    }
+  },
+  "storeCancelMembershipMessage": "Cancelling costs nothing. You'll stop getting its effects.",
+  "storeMyHome": "Home",
+  "storeFamilyHome": "Family home",
+  "storeFamilyHomeDescription": "Free to live in, with no spaces for home objects.",
+  "storeSpacesUsed": "{used} of {total} spaces used, {free} free",
+  "@storeSpacesUsed": {
+    "placeholders": {
+      "used": {"type": "int"},
+      "total": {"type": "int"},
+      "free": {"type": "int"}
+    }
+  },
+  "storeNoSpaces": "No spaces for home objects",
+  "storeMyObjects": "Objects",
+  "storeMyMemberships": "Memberships",
+  "storeYearsLeft": "{count, plural, =1{1 year left} other{{count} years left}}",
+  "@storeYearsLeft": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "storeSellsFor": "Sells for {amount}",
+  "@storeSellsFor": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "storeTotalYearlyCost": "Total yearly cost: {amount}",
+  "@storeTotalYearlyCost": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "storeNoYearlyCosts": "No yearly costs",
+  "storeMyThingsEmpty": "You don't own any objects yet. What you buy in the store will appear here.",
+  "storeGoToStore": "Go to Store",
+  "storeItemLocked": "Locked",
+  "storeItemSemantics": "{itemName}, {cost}, {status}",
+  "@storeItemSemantics": {
+    "placeholders": {
+      "itemName": {"type": "String"},
+      "cost": {"type": "String"},
+      "status": {"type": "String"}
+    }
+  },
+  "storeSellSemantics": "Sell your {item}",
+  "@storeSellSemantics": {
+    "placeholders": {
+      "item": {"type": "String"}
+    }
+  },
+  "storeCancelSemantics": "Cancel your {item}",
+  "@storeCancelSemantics": {
+    "placeholders": {
+      "item": {"type": "String"}
+    }
+  },
+  "storeMoveOutSemantics": "Move out of your {item}",
+  "@storeMoveOutSemantics": {
+    "placeholders": {
+      "item": {"type": "String"}
+    }
+  },
+  "storeLogFilter": "Store",
+  "storeListPair": "{first} and {last}",
+  "@storeListPair": {
+    "placeholders": {
+      "first": {"type": "String"},
+      "last": {"type": "String"}
+    }
+  },
+  "storeListMore": "{first}, {next}",
+  "@storeListMore": {
+    "placeholders": {
+      "first": {"type": "String"},
+      "next": {"type": "String"}
+    }
+  },
+
   "exitLife": "Exit Life",
   "exitLifeConfirmTitle": "Leave this life?",
   "exitLifeConfirmMessage": "You will return to the soul world. Your progress is saved.",
@@ -123,19 +484,12 @@
 
   "nextYearSkipRemaining": "Next Year",
 
-  "moneyAmount": "${amount}",
-  "@moneyAmount": {
-    "placeholders": {
-      "amount": {"type": "int"}
-    }
-  },
-
   "jobTitle": "Job",
   "salary": "Salary",
-  "salaryAmount": "${amount}/yr",
+  "salaryAmount": "{amount}/yr",
   "@salaryAmount": {
     "placeholders": {
-      "amount": {"type": "int"}
+      "amount": {"type": "String"}
     }
   },
   "getJob": "Get Job",
@@ -278,10 +632,10 @@
       "level": {"type": "int"}
     }
   },
-  "jobSalary": "${amount}/yr",
+  "jobSalary": "{amount}/yr",
   "@jobSalary": {
     "placeholders": {
-      "amount": {"type": "int"}
+      "amount": {"type": "String"}
     }
   },
   "jobNotEnoughTime": "Not enough time left this year. This job requires {days} days.",

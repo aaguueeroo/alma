@@ -27,6 +27,7 @@ const _$LogCategoryEnumMap = {
   LogCategory.work: 'work',
   LogCategory.health: 'health',
   LogCategory.social: 'social',
+  LogCategory.store: 'store',
   LogCategory.event: 'event',
   LogCategory.life: 'life',
 };

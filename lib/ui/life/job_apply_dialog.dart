@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:alma/core/engine/money_formatter.dart';
 import 'package:alma/core/models/work/job.dart';
 import 'package:alma/core/models/work/job_type.dart';
 import 'package:alma/core/engine/time_commitment.dart';
@@ -11,12 +12,14 @@ class JobApplyDialog extends StatelessWidget {
     super.key,
     required this.availableJobs,
     required this.timeRemaining,
+    required this.money,
     required this.onJobSelected,
     required this.onDecline,
   });
 
   final List<Job> availableJobs;
   final int timeRemaining;
+  final MoneyFormatter money;
   final void Function(Job job) onJobSelected;
   final VoidCallback onDecline;
 
@@ -119,6 +122,7 @@ class JobApplyDialog extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: kSpacing8),
             child: _JobChoiceButton(
               job: job,
+              salary: l10n.jobSalary(money.format(job.baseSalary)),
               l10n: l10n,
               canApply: canApply,
               commitmentDays: commitmentDays,
@@ -136,6 +140,7 @@ class JobApplyDialog extends StatelessWidget {
 class _JobChoiceButton extends StatelessWidget {
   const _JobChoiceButton({
     required this.job,
+    required this.salary,
     required this.l10n,
     required this.canApply,
     required this.commitmentDays,
@@ -143,6 +148,7 @@ class _JobChoiceButton extends StatelessWidget {
   });
 
   final Job job;
+  final String salary;
   final AppLocalizations l10n;
   final bool canApply;
   final int commitmentDays;
@@ -150,7 +156,6 @@ class _JobChoiceButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final int salary = job.baseSalary;
     return SizedBox(
       width: double.infinity,
       child: Tooltip(
@@ -177,7 +182,7 @@ class _JobChoiceButton extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    l10n.jobSalary(salary),
+                    salary,
                     style: Theme.of(context).textTheme.labelMedium?.copyWith(
                       color: Theme.of(context).colorScheme.primary,
                     ),

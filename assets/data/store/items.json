@@ -1,0 +1,429 @@
+[
+  {
+    "id": "rented_room",
+    "name": "Rented room",
+    "nameWithArticle": "a rented room",
+    "description": "One room, a shared bathroom and your own shelf in the fridge.",
+    "shelf": "home",
+    "kind": "rentedHome",
+    "unlock": {
+      "lifeStage": "adult"
+    },
+    "yearlyCost": 4000,
+    "spaces": 0,
+    "effects": [
+      {
+        "type": "stress",
+        "value": -1
+      }
+    ]
+  },
+  {
+    "id": "rented_flat",
+    "name": "Rented flat",
+    "nameWithArticle": "a rented flat",
+    "description": "A front door of your own, though the landlord has a key too.",
+    "shelf": "home",
+    "kind": "rentedHome",
+    "unlock": {
+      "lifeStage": "adult"
+    },
+    "yearlyCost": 9000,
+    "spaces": 2,
+    "effects": [
+      {
+        "type": "stress",
+        "value": -2
+      }
+    ]
+  },
+  {
+    "id": "small_flat",
+    "name": "Small flat",
+    "nameWithArticle": "a small flat",
+    "description": "Small, but yours. You can finally drill into the walls.",
+    "shelf": "home",
+    "kind": "ownedHome",
+    "unlock": {
+      "lifeStage": "adult"
+    },
+    "price": 120000,
+    "yearlyCost": 1500,
+    "spaces": 3,
+    "effects": [
+      {
+        "type": "stress",
+        "value": -3
+      }
+    ]
+  },
+  {
+    "id": "house",
+    "name": "House",
+    "nameWithArticle": "a house",
+    "description": "Enough room for a gym, a garden and the boxes you never unpack.",
+    "shelf": "home",
+    "kind": "ownedHome",
+    "unlock": {
+      "lifeStage": "adult"
+    },
+    "price": 280000,
+    "yearlyCost": 3000,
+    "spaces": 5,
+    "homeKinds": [
+      "house"
+    ],
+    "effects": [
+      {
+        "type": "stress",
+        "value": -4
+      },
+      {
+        "type": "mental",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "large_house",
+    "name": "Large house",
+    "nameWithArticle": "a large house",
+    "description": "So many rooms that looking for your keys counts as a walk.",
+    "shelf": "home",
+    "kind": "ownedHome",
+    "unlock": {
+      "lifeStage": "adult"
+    },
+    "price": 650000,
+    "yearlyCost": 7000,
+    "spaces": 8,
+    "homeKinds": [
+      "house"
+    ],
+    "effects": [
+      {
+        "type": "stress",
+        "value": -5
+      },
+      {
+        "type": "mental",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "work_clothes",
+    "name": "Work clothes",
+    "nameWithArticle": "some work clothes",
+    "description": "Clean, ironed and with all their buttons. For now.",
+    "shelf": "work",
+    "kind": "object",
+    "unlock": {
+      "lifeStage": "teenager"
+    },
+    "price": 400,
+    "lastsYears": 4,
+    "effects": [
+      {
+        "type": "workPerformance",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "laptop",
+    "name": "Laptop",
+    "nameWithArticle": "a laptop",
+    "description": "For work, for homework and for the forty tabs you never close.",
+    "shelf": "work",
+    "kind": "object",
+    "unlock": {
+      "lifeStage": "teenager"
+    },
+    "price": 1500,
+    "lastsYears": 5,
+    "effects": [
+      {
+        "type": "workPerformance",
+        "value": 3
+      },
+      {
+        "type": "studyPerformance",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "professional_tools",
+    "name": "Professional tools",
+    "nameWithArticle": "a set of professional tools",
+    "description": "Good ones, so you can stop borrowing everyone else's.",
+    "shelf": "work",
+    "kind": "object",
+    "unlock": {
+      "lifeStage": "adult"
+    },
+    "price": 3000,
+    "lastsYears": 8,
+    "effects": [
+      {
+        "type": "workPerformance",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": "car",
+    "name": "Car",
+    "nameWithArticle": "a car",
+    "description": "No more waiting for the bus, so more of the year is yours.",
+    "shelf": "work",
+    "kind": "object",
+    "unlock": {
+      "lifeStage": "adult"
+    },
+    "price": 18000,
+    "yearlyCost": 1200,
+    "lastsYears": 10,
+    "effects": [
+      {
+        "type": "freeDays",
+        "value": 8
+      }
+    ]
+  },
+  {
+    "id": "home_office",
+    "name": "Home office",
+    "nameWithArticle": "a home office",
+    "description": "A desk, a good chair and a door you can close.",
+    "shelf": "work",
+    "kind": "object",
+    "unlock": {
+      "lifeStage": "adult"
+    },
+    "price": 6000,
+    "spacesNeeded": 1,
+    "effects": [
+      {
+        "type": "workPerformance",
+        "value": 4
+      },
+      {
+        "type": "stress",
+        "value": -1
+      }
+    ]
+  },
+  {
+    "id": "picture_books",
+    "name": "Picture books",
+    "nameWithArticle": "some picture books",
+    "description": "A bear, a train and a duck who can't sleep. Your first words are in here.",
+    "shelf": "study",
+    "kind": "object",
+    "unlock": {
+      "lifeStage": "child"
+    },
+    "price": 30,
+    "effects": [
+      {
+        "type": "studyPerformance",
+        "value": 2,
+        "untilAge": 11
+      }
+    ]
+  },
+  {
+    "id": "desk_and_lamp",
+    "name": "Desk and lamp",
+    "nameWithArticle": "a desk and lamp",
+    "description": "A place for homework that isn't the kitchen table.",
+    "shelf": "study",
+    "kind": "object",
+    "unlock": {
+      "lifeStage": "child"
+    },
+    "price": 200,
+    "effects": [
+      {
+        "type": "studyPerformance",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "reference_books",
+    "name": "Reference books",
+    "nameWithArticle": "some reference books",
+    "description": "Full of answers, and heavy enough to hold a door open.",
+    "shelf": "study",
+    "kind": "object",
+    "unlock": {
+      "lifeStage": "teenager"
+    },
+    "price": 350,
+    "effects": [
+      {
+        "type": "studyPerformance",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "id": "study_room",
+    "name": "Study room",
+    "nameWithArticle": "a study room",
+    "description": "Shelves, a big desk and nobody asking what's for dinner.",
+    "shelf": "study",
+    "kind": "object",
+    "unlock": {
+      "lifeStage": "adult"
+    },
+    "price": 5000,
+    "spacesNeeded": 1,
+    "effects": [
+      {
+        "type": "studyPerformance",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": "bicycle",
+    "name": "Bicycle",
+    "nameWithArticle": "a bicycle",
+    "description": "Two wheels, a bell and strong legs by the end of summer.",
+    "shelf": "health",
+    "kind": "object",
+    "unlock": {
+      "lifeStage": "child"
+    },
+    "price": 150,
+    "lastsYears": 8,
+    "effects": [
+      {
+        "type": "physical",
+        "value": 0.5
+      }
+    ]
+  },
+  {
+    "id": "good_mattress",
+    "name": "Good mattress",
+    "nameWithArticle": "a good mattress",
+    "description": "You spend a third of your life in bed. Your back will thank you.",
+    "shelf": "health",
+    "kind": "object",
+    "unlock": {
+      "lifeStage": "adult"
+    },
+    "price": 1200,
+    "lastsYears": 10,
+    "effects": [
+      {
+        "type": "mental",
+        "value": 0.5
+      },
+      {
+        "type": "stress",
+        "value": -1
+      }
+    ]
+  },
+  {
+    "id": "gym_membership",
+    "name": "Gym membership",
+    "nameWithArticle": "a gym membership",
+    "description": "Weights, a pool and a locker that sticks.",
+    "shelf": "health",
+    "kind": "membership",
+    "unlock": {
+      "lifeStage": "teenager"
+    },
+    "yearlyCost": 600,
+    "effects": [
+      {
+        "type": "physical",
+        "value": 1
+      },
+      {
+        "type": "slowerDecline",
+        "value": 15,
+        "exclusiveGroup": "gym"
+      }
+    ]
+  },
+  {
+    "id": "proper_kitchen",
+    "name": "Proper kitchen",
+    "nameWithArticle": "a proper kitchen",
+    "description": "Room to cook real meals, and a lid for every pot.",
+    "shelf": "health",
+    "kind": "object",
+    "unlock": {
+      "lifeStage": "adult"
+    },
+    "price": 8000,
+    "spacesNeeded": 1,
+    "effects": [
+      {
+        "type": "physical",
+        "value": 0.5
+      },
+      {
+        "type": "slowerDecline",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "id": "home_gym",
+    "name": "Home gym",
+    "nameWithArticle": "a home gym",
+    "description": "Weights and a bench at home. Rain is no longer an excuse.",
+    "shelf": "health",
+    "kind": "object",
+    "unlock": {
+      "lifeStage": "adult"
+    },
+    "price": 12000,
+    "spacesNeeded": 2,
+    "requiredHomeKind": "house",
+    "effects": [
+      {
+        "type": "physical",
+        "value": 1.5
+      },
+      {
+        "type": "slowerDecline",
+        "value": 20,
+        "exclusiveGroup": "gym"
+      }
+    ]
+  },
+  {
+    "id": "garden",
+    "name": "Garden",
+    "nameWithArticle": "a garden",
+    "description": "Tomatoes in summer, weeds all year and a quiet place to sit.",
+    "shelf": "health",
+    "kind": "object",
+    "unlock": {
+      "lifeStage": "adult"
+    },
+    "price": 9000,
+    "spacesNeeded": 2,
+    "requiredHomeKind": "house",
+    "effects": [
+      {
+        "type": "mental",
+        "value": 1
+      },
+      {
+        "type": "stress",
+        "value": -2
+      }
+    ]
+  }
+]

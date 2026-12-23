@@ -266,6 +266,472 @@ class AppLocalizationsEn extends AppLocalizations {
   String get store => 'Store';
 
   @override
+  String storeMoney(String amount) {
+    return 'You have $amount';
+  }
+
+  @override
+  String get storeMyThings => 'My Things';
+
+  @override
+  String get storeShelfHome => 'Home';
+
+  @override
+  String get storeShelfWork => 'Work';
+
+  @override
+  String get storeShelfStudy => 'Study';
+
+  @override
+  String get storeShelfHealth => 'Health';
+
+  @override
+  String get storeShelfEmpty => 'Nothing on this shelf yet.';
+
+  @override
+  String get storeLoadError => 'Could not load the store. Please try again.';
+
+  @override
+  String get storeClosedEvent =>
+      'Answer this year\'s event first. Then the store will open.';
+
+  @override
+  String get storeClosedDeath => 'This life has ended, so the store is closed.';
+
+  @override
+  String get storeKindRentedHome => 'Rented home';
+
+  @override
+  String get storeKindOwnedHome => 'Home to buy';
+
+  @override
+  String get storeKindObject => 'Object';
+
+  @override
+  String get storeKindHomeObject => 'Home object';
+
+  @override
+  String get storeKindMembership => 'Membership';
+
+  @override
+  String get storePriceLabel => 'Price';
+
+  @override
+  String get storeRentLabel => 'Rent';
+
+  @override
+  String get storeUpkeepLabel => 'Upkeep';
+
+  @override
+  String get storeYearlyCostLabel => 'Yearly cost';
+
+  @override
+  String storeAmountPerYear(String amount) {
+    return '$amount a year';
+  }
+
+  @override
+  String get storeLastsLabel => 'Lasts';
+
+  @override
+  String storeLastsYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years',
+      one: '1 year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storeSpacesLabel => 'Spaces';
+
+  @override
+  String storeHomeSpaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spaces',
+      one: '1 space',
+      zero: 'No spaces',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String storeTakesSpaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Takes $count spaces',
+      one: 'Takes 1 space',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storeSpacesHint =>
+      'Home objects, like a home office, each take up spaces.';
+
+  @override
+  String get storeEffectsLabel => 'Each year';
+
+  @override
+  String get storeEffectsHint =>
+      'Effects start at the end of this year. Work and study effects only count while you work or study.';
+
+  @override
+  String get storeDaysHint => 'You get the extra days from next year.';
+
+  @override
+  String storeEffectWork(String value) {
+    return 'Work performance $value';
+  }
+
+  @override
+  String storeEffectStudy(String value) {
+    return 'Study performance $value';
+  }
+
+  @override
+  String storeEffectFreeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more free days',
+      one: '1 more free day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String storeEffectPhysical(String value) {
+    return 'Physical health $value';
+  }
+
+  @override
+  String storeEffectMental(String value) {
+    return 'Mental health $value';
+  }
+
+  @override
+  String storeEffectStress(String value) {
+    return 'Stress $value';
+  }
+
+  @override
+  String storeEffectSlowerDecline(int percent) {
+    return 'Health declines $percent% slower';
+  }
+
+  @override
+  String storeEffectUntilAge(String effect, int age) {
+    return '$effect until age $age';
+  }
+
+  @override
+  String storeEffectExpired(int age) {
+    return 'No effect after age $age';
+  }
+
+  @override
+  String storeEffectNotAdded(String item) {
+    return 'Slower health decline doesn\'t add up with your $item. Only the stronger one counts.';
+  }
+
+  @override
+  String get storeOwned => 'Owned';
+
+  @override
+  String get storeYourHome => 'You live here';
+
+  @override
+  String get storeMembershipActive => 'You\'re a member';
+
+  @override
+  String get storeUnlocksTeenager => 'Unlocks as a teenager';
+
+  @override
+  String get storeUnlocksAdult => 'Unlocks as an adult';
+
+  @override
+  String get storeUnlocksSenior => 'Unlocks as a senior';
+
+  @override
+  String storeNeedsHomeKind(String homeKind) {
+    return 'Needs $homeKind';
+  }
+
+  @override
+  String storeNeedsHomeSpaces(int needed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      needed,
+      locale: localeName,
+      other: 'Needs a home with $needed free spaces',
+      one: 'Needs a home with 1 free space',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String storeNeedsMoreSpaces(int needed, int free) {
+    String _temp0 = intl.Intl.pluralLogic(
+      needed,
+      locale: localeName,
+      other: 'Needs $needed free spaces',
+      one: 'Needs 1 free space',
+    );
+    return '$_temp0. Your home has $free.';
+  }
+
+  @override
+  String storeNeedsMoney(String amount) {
+    return 'You need $amount more';
+  }
+
+  @override
+  String storeNeedsMoneyAfterSale(String amount, String oldHome) {
+    return 'You need $amount more, even after selling your $oldHome';
+  }
+
+  @override
+  String storeNeedsMoneyFirstYear(String amount) {
+    return 'You need $amount more to cover the first year';
+  }
+
+  @override
+  String get storeBuy => 'Buy';
+
+  @override
+  String get storeRent => 'Rent';
+
+  @override
+  String get storeSignUp => 'Sign Up';
+
+  @override
+  String get storeMoveIn => 'Move In';
+
+  @override
+  String get storeMoveHome => 'Move Home';
+
+  @override
+  String get storeSell => 'Sell';
+
+  @override
+  String get storeMoveOut => 'Move Out';
+
+  @override
+  String get storeCancelMembership => 'Cancel Membership';
+
+  @override
+  String get storeKeep => 'Keep';
+
+  @override
+  String get storeStay => 'Stay';
+
+  @override
+  String storeBuyTitle(String itemWithArticle) {
+    return 'Buy $itemWithArticle?';
+  }
+
+  @override
+  String storeBuyMessage(String amount) {
+    return 'You\'ll pay $amount now.';
+  }
+
+  @override
+  String storeSignUpTitle(String itemWithArticle) {
+    return 'Sign up for $itemWithArticle?';
+  }
+
+  @override
+  String storeYearlyCostNotice(String amount) {
+    return 'It costs $amount at the end of each year.';
+  }
+
+  @override
+  String get storeUnpaidSoldNotice => 'If you can\'t pay, it will be sold.';
+
+  @override
+  String get storeUnpaidCancelledNotice =>
+      'If you can\'t pay, it will be cancelled.';
+
+  @override
+  String storeMoveTitle(String itemWithArticle) {
+    return 'Move into $itemWithArticle?';
+  }
+
+  @override
+  String storeRentNotice(String amount) {
+    return 'The rent is $amount, paid at the end of each year. If you can\'t pay, you\'ll have to leave.';
+  }
+
+  @override
+  String storeMoveOldHomeSold(String oldHome, String amount) {
+    return 'Your $oldHome will be sold for $amount.';
+  }
+
+  @override
+  String storeMoveOldHomeLeft(String oldHome) {
+    return 'You\'ll leave your $oldHome.';
+  }
+
+  @override
+  String get storeMoveSoldHeader =>
+      'These don\'t fit in the new home and will be sold:';
+
+  @override
+  String storeSoldRow(String itemName, String amount) {
+    return '$itemName: $amount';
+  }
+
+  @override
+  String storeMoveKept(String items) {
+    return 'These move with you: $items.';
+  }
+
+  @override
+  String storeMoneyAfter(String amount) {
+    return 'You\'ll have $amount left.';
+  }
+
+  @override
+  String storeSellTitle(String item) {
+    return 'Sell your $item?';
+  }
+
+  @override
+  String storeSellMessage(String amount, String price) {
+    return 'You\'ll get $amount. You paid $price.';
+  }
+
+  @override
+  String storeSellHomeMessage(String amount, int percent, String price) {
+    return 'You\'ll get $amount, after a $percent% selling cost. You paid $price.';
+  }
+
+  @override
+  String storeMoveOutTitle(String item) {
+    return 'Move out of your $item?';
+  }
+
+  @override
+  String get storeMoveOutMessage => 'Moving out costs nothing.';
+
+  @override
+  String get storeBackToFamilyHome => 'You\'ll go back to the family home.';
+
+  @override
+  String get storeLeaveSoldHeader =>
+      'The family home has no space for these, so they will be sold:';
+
+  @override
+  String storeLeaveTotal(String amount) {
+    return 'You\'ll get $amount in total.';
+  }
+
+  @override
+  String storeCancelMembershipTitle(String item) {
+    return 'Cancel your $item?';
+  }
+
+  @override
+  String get storeCancelMembershipMessage =>
+      'Cancelling costs nothing. You\'ll stop getting its effects.';
+
+  @override
+  String get storeMyHome => 'Home';
+
+  @override
+  String get storeFamilyHome => 'Family home';
+
+  @override
+  String get storeFamilyHomeDescription =>
+      'Free to live in, with no spaces for home objects.';
+
+  @override
+  String storeSpacesUsed(int used, int total, int free) {
+    return '$used of $total spaces used, $free free';
+  }
+
+  @override
+  String get storeNoSpaces => 'No spaces for home objects';
+
+  @override
+  String get storeMyObjects => 'Objects';
+
+  @override
+  String get storeMyMemberships => 'Memberships';
+
+  @override
+  String storeYearsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years left',
+      one: '1 year left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String storeSellsFor(String amount) {
+    return 'Sells for $amount';
+  }
+
+  @override
+  String storeTotalYearlyCost(String amount) {
+    return 'Total yearly cost: $amount';
+  }
+
+  @override
+  String get storeNoYearlyCosts => 'No yearly costs';
+
+  @override
+  String get storeMyThingsEmpty =>
+      'You don\'t own any objects yet. What you buy in the store will appear here.';
+
+  @override
+  String get storeGoToStore => 'Go to Store';
+
+  @override
+  String get storeItemLocked => 'Locked';
+
+  @override
+  String storeItemSemantics(String itemName, String cost, String status) {
+    return '$itemName, $cost, $status';
+  }
+
+  @override
+  String storeSellSemantics(String item) {
+    return 'Sell your $item';
+  }
+
+  @override
+  String storeCancelSemantics(String item) {
+    return 'Cancel your $item';
+  }
+
+  @override
+  String storeMoveOutSemantics(String item) {
+    return 'Move out of your $item';
+  }
+
+  @override
+  String get storeLogFilter => 'Store';
+
+  @override
+  String storeListPair(String first, String last) {
+    return '$first and $last';
+  }
+
+  @override
+  String storeListMore(String first, String next) {
+    return '$first, $next';
+  }
+
+  @override
   String get exitLife => 'Exit Life';
 
   @override
@@ -282,19 +748,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nextYearSkipRemaining => 'Next Year';
 
   @override
-  String moneyAmount(int amount) {
-    return '\$$amount';
-  }
-
-  @override
   String get jobTitle => 'Job';
 
   @override
   String get salary => 'Salary';
 
   @override
-  String salaryAmount(int amount) {
-    return '\$$amount/yr';
+  String salaryAmount(String amount) {
+    return '$amount/yr';
   }
 
   @override
@@ -573,8 +1034,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String jobSalary(int amount) {
-    return '\$$amount/yr';
+  String jobSalary(String amount) {
+    return '$amount/yr';
   }
 
   @override

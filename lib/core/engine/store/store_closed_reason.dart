@@ -1,0 +1,1 @@
+enum StoreClosedReason { event, death }
