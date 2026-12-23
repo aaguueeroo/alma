@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:collection/collection.dart';
 import 'package:alma/app/constants/game_constants.dart';
 import 'package:alma/core/engine/event_text_resolver.dart';
 import 'package:alma/core/engine/npc_factory.dart';
@@ -64,6 +65,9 @@ class EventContentValidator {
 
   static const int _adultAge = 18;
   static const int _teenLoveAge = 14;
+  static const String _loveAges =
+      'two adults (minAge $_adultAge in the event and in the slot, or age) or '
+      'two teenagers (minAge $_teenLoveAge and maxAge ${_adultAge - 1} in both)';
 
   late final Map<String, RelationshipSubtype> _relationshipTypes = {
     for (final RelationshipCategory category in relationshipCategories)
@@ -299,11 +303,6 @@ class EventContentValidator {
       final String? unlockId = event.triggerConditions.requiredUnlockEventId;
       if (unlockId != null) followUps.putIfAbsent(unlockId, () => []).add(event);
     }
-    final Set<String> givenTypes = {
-      for (final GameEvent event in events)
-        for (final EventConsequences c in _consequencesOf(event))
-          ...c.relationshipTypeChanges.values,
-    };
     final _Unlockers unlockers = _unlockersIn(events);
     for (final GameEvent event in events) {
       for (final EventConsequences c in _consequencesOf(event)) {
@@ -315,11 +314,13 @@ class EventContentValidator {
         }
         final Set<String> gone = {...c.castDeaths, ...c.relationshipEnds};
         for (final GameEvent followUp in unlocked) {
+          // It has just happened, and nothing happens twice.
+          if (followUp.id == event.id) continue;
           for (final String slot in gone.where(followUp.cast.containsKey)) {
             yield '${event.id}: unlocks ${followUp.id}, which needs {$slot}, '
                 'but {$slot} dies or leaves in the same outcome';
           }
-          yield* _changedTypeProblems(event, c, followUp, givenTypes);
+          yield* _changedTypeProblems(event, c, followUp);
         }
       }
     }
@@ -345,18 +346,28 @@ class EventContentValidator {
     GameEvent followUp,
     List<_Unlock> unlockers,
   ) sync* {
+    // A scene can unlock its own key again: it opens the others, never itself.
+    final Iterable<_Unlock> before = unlockers.where(
+      (_Unlock u) => u.event.id != followUp.id,
+    );
     for (final MapEntry(key: name, value: EventCastSlot slot)
         in followUp.cast.entries) {
-      final Iterable<_Unlock> without = unlockers.where(
-        (_Unlock u) =>
-            !u.event.cast.containsKey(name) && !u.consequences.newPeople.containsKey(name),
-      );
-      final bool isInherited =
-          slot.relationshipTypeIds.isEmpty || without.length < unlockers.length;
-      if (!isInherited) continue;
-      for (final _Unlock unlock in without) {
-        yield '${followUp.id}: slot $name is not in ${unlock.event.id}, '
-            'which unlocks it';
+      bool hasSlot(_Unlock u) =>
+          u.event.cast.containsKey(name) ||
+          u.consequences.newPeople.containsKey(name);
+      Set<String> idsOf(Iterable<_Unlock> unlocks) =>
+          unlocks.map((_Unlock u) => u.event.id).toSet();
+      final Set<String> having = idsOf(before.where(hasSlot));
+      final Set<String> missing = idsOf(before.whereNot(hasSlot));
+      if (slot.relationshipTypeIds.isNotEmpty && having.isEmpty) continue;
+      for (final String id in missing) {
+        final Set<String> others = {...having}..remove(id);
+        yield [
+          '${followUp.id}: slot $name is not in ',
+          if (having.contains(id)) 'every outcome of ',
+          '$id, which unlocks it',
+          if (others.isNotEmpty) ', but it is in ${others.join(', ')}',
+        ].join();
       }
     }
   }
@@ -402,6 +413,8 @@ class EventContentValidator {
   /// however long the story waited: the player's age comes from the event, the
   /// other person's from the slot, or from the events before when the slot only
   /// inherits. A lower limit still holds years later, an upper one doesn't.
+  /// Someone who becomes an ex without having been a partner is a new one too:
+  /// the love story starts and ends inside the outcome.
   Iterable<String> _romanceAgeProblems(
     List<GameEvent> events,
     _Unlockers unlockers,
@@ -419,7 +432,7 @@ class EventContentValidator {
           from.every(
             (_Unlock unlock) =>
                 (unlock.consequences.newPeople[slot]?.age ?? 0) >= age ||
-                isAtLeast(age, unlock.event, slot, {...seen}),
+                isAtLeast(age, unlock.event, slot, seen),
           );
     }
 
@@ -452,33 +465,28 @@ class EventContentValidator {
         };
         for (final MapEntry(key: slot, value: type)
             in c.relationshipTypeChanges.entries) {
-          final List<String> declared =
-              event.cast[slot]?.relationshipTypeIds ?? const [];
-          if (type == _exType &&
-              declared.isNotEmpty &&
-              !declared.any(_partnerTypes.contains)) {
-            yield '${event.id}: {$slot} becomes an ex but was no partner';
-          }
+          if (type != _exType || c.newPeople.containsKey(slot)) continue;
+          final Set<String> before = _typesOf(event, slot, unlockers);
+          final bool wasPartner =
+              before.isNotEmpty && before.every(_romanticTypes.contains);
+          if (wasPartner || isAllowed(slot, null)) continue;
+          yield '${event.id}: {$slot} becomes an ex but may have been no '
+              'partner, and a new love needs $_loveAges';
         }
         for (final String slot in partners) {
           if (isAllowed(slot, c.newPeople[slot])) continue;
-          yield '${event.id}: romance with {$slot} needs two adults '
-              '(minAge $_adultAge in the event and in the slot, or age) or two '
-              'teenagers (minAge $_teenLoveAge and maxAge ${_adultAge - 1} in '
-              'both)';
+          yield '${event.id}: romance with {$slot} needs $_loveAges';
         }
       }
     }
   }
 
   /// A follow-up whose slot asks for what the person was before the outcome
-  /// that unlocks it. Fine when they can still become it: by growing closer, or
-  /// by an outcome of any event.
+  /// that unlocks it. Fine when they can still become it by growing closer.
   Iterable<String> _changedTypeProblems(
     GameEvent event,
     EventConsequences c,
     GameEvent followUp,
-    Set<String> givenTypes,
   ) sync* {
     for (final MapEntry(key: slot, value: asked) in followUp.cast.entries) {
       final String? newType =
@@ -492,7 +500,7 @@ class EventContentValidator {
         final bool changesAlone = subtype?.canChangeAutomatically ?? false;
         type = changesAlone ? subtype?.transitionsTo : null;
       }
-      if (!askedTypes.any({...reachable, ...givenTypes}.contains)) {
+      if (!askedTypes.any(reachable.contains)) {
         yield '${event.id}: unlocks ${followUp.id}, whose slot $slot asks for '
             '$askedTypes, but {$slot} is now "$newType"';
       }

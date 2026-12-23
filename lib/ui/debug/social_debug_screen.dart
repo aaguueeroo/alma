@@ -132,7 +132,10 @@ class _SocialDebugScreenState extends ConsumerState<SocialDebugScreen> {
               action: action,
               effectsSummary: effects,
               onPerform: () async {
-                final npcIds = relationships.map((r) => r.npc.id).toList();
+                final npcIds = [
+                  for (final r in relationships)
+                    if (r.isCurrent) r.npc.id,
+                ];
                 if (npcIds.isEmpty) {
                   return debugController.debugPerformAction(action);
                 }

@@ -5,8 +5,9 @@ class EventGrammar {
   /// Words between a pronoun and its verb that change nothing.
   static const Set<String> _adverbs = {
     'again', 'all', 'almost', 'already', 'also', 'always', 'both', 'each', //
-    'even', 'ever', 'just', 'never', 'not', 'now', 'often', 'once', 'perhaps',
-    'sometimes', 'soon', 'still', 'then', 'too',
+    'even', 'ever', 'first', 'just', 'later', 'longer', 'never', 'no', 'not',
+    'now', 'often', 'once', 'perhaps', 'seldom', 'somehow', 'sometimes', 'soon',
+    'still', 'then', 'today', 'too', 'twice',
   };
 
   static bool _isAdverb(String word) =>
@@ -22,9 +23,9 @@ class EventGrammar {
     r"\{\w+?_subject\}(['’]s\b|(?:\s+[\w'’]+)*)",
   );
 
-  /// "Is they right?"
+  /// "Is they right?", "What's they doing?"
   static final RegExp _beforeSubject = RegExp(
-    r"\b(?:is|was|has|does)(?:n['’]t)?\s+\{\w+?_subject\}",
+    r"(?:\b(?:is|was|has|does)(?:n['’]t)?|\w['’]s)\s+\{\w+?_subject\}",
     caseSensitive: false,
   );
 

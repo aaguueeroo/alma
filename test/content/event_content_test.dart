@@ -18,6 +18,33 @@ Set<String> _idsIn(List<String> paths) => paths
     .map((Map<String, dynamic> e) => e['id'] as String)
     .toSet();
 
+/// Sentences that read wrong for someone who is "they".
+const List<String> _wrongWithThey = [
+  '{friend_subject} needs you.',
+  '{friend_subject} was gone.',
+  '{friend_subject} doesn’t answer.',
+  "{friend_subject}'s late.",
+  'And {friend_subject} always calls.',
+  '{friend_subject} really needs you.',
+  '{friend_subject} suddenly stops.',
+  '{friend_subject} quietly says no.',
+  '{friend_subject} almost cries.',
+  '{friend_subject} soon finds out.',
+  '{friend_subject} suddenly is here.',
+  'Is {friend_subject} right?',
+  'What does {friend_subject} want?',
+  'Why isn’t {friend_subject} here?',
+  'Has {friend_subject} gone?',
+  "What's {friend_subject} doing?",
+  'Where’s {friend_subject} going?',
+  '{friend_subject} no longer sleeps.',
+  '{friend_subject} later says no.',
+  '{friend_subject} seldom calls.',
+  '{friend_subject} somehow knows.',
+  '{friend_subject} first looks at you.',
+  '{friend_subject} twice asks.',
+];
+
 EventContentValidator _buildValidator() {
   return EventContentValidator(
     jobIds: _idsIn(['assets/data/work/jobs.json']),
@@ -215,22 +242,7 @@ void main() {
                 event('visit',
                     cast: {...friend, 'boss': <String, dynamic>{}},
                     conditions: {'requiredUnlockEventId': 'visit'}),
-                for (final (int i, String text) in [
-                  '{friend_subject} needs you.',
-                  '{friend_subject} was gone.',
-                  '{friend_subject} doesn’t answer.',
-                  "{friend_subject}'s late.",
-                  'And {friend_subject} always calls.',
-                  '{friend_subject} really needs you.',
-                  '{friend_subject} suddenly stops.',
-                  '{friend_subject} quietly says no.',
-                  '{friend_subject} almost cries.',
-                  '{friend_subject} soon finds out.',
-                  '{friend_subject} suddenly is here.',
-                  'Is {friend_subject} right?',
-                  'What does {friend_subject} want?',
-                  'Why isn’t {friend_subject} here?',
-                ].indexed)
+                for (final (int i, String text) in _wrongWithThey.indexed)
                   event('they_$i', description: text, cast: friend),
                 event('they_fine',
                     description: '{friend_subject} always knew. '
@@ -492,10 +504,42 @@ void main() {
                   }, conditions: {'requiredUnlockEventId': '${id}_next'}),
                 event('home_mixed_next',
                     conditions: {'requiredUnlockEventId': 'home_mixed_next'}),
+                event('moved_in', cast: {
+                  'x': {
+                    'relationshipTypeIds': ['friend'],
+                    'minAge': 18,
+                  },
+                }, conditions: {
+                  'minAge': 18,
+                }, consequences: {
+                  'relationshipTypeChanges': {'x': 'spouse'},
+                  'unlockEventId': 'moved_in_next',
+                }),
+                event('met_apart', conditions: {
+                  'minAge': 18,
+                }, consequences: {
+                  'newPeople': {
+                    'x': {
+                      'relationshipTypeId': 'boyfriend_girlfriend',
+                      'age': 18,
+                    },
+                  },
+                  'unlockEventId': 'met_apart_next',
+                }),
+                for (final (String id, bool cohabiting) in [
+                  ('moved_in_next', true),
+                  ('met_apart_next', false),
+                ])
+                  event(id, cast: {
+                    'x': {'cohabiting': cohabiting},
+                  }, conditions: {'requiredUnlockEventId': id}),
                 // An event that forbids its own cast.
                 for (final (String id, Map<String, dynamic> slot) in [
                   ('no_spouse', {
                     'relationshipTypeIds': ['spouse'],
+                  }),
+                  ('unmarried', {
+                    'relationshipTypeIds': ['boyfriend_girlfriend', 'spouse'],
                   }),
                   ('first_cousin', {
                     'relationshipTypeIds': ['cousin'],
@@ -521,14 +565,128 @@ void main() {
                     'friend': {'relationshipTypeIds': asked},
                   }, conditions: {'requiredUnlockEventId': '${id}_next'}),
                 ],
-                event('promotion', cast: friend, consequences: {
-                  'relationshipTypeChanges': {'friend': 'work_spouse'},
-                }),
                 event('child_boss', consequences: {
                   'newPeople': {
                     'boss': {'relationshipTypeId': 'boss', 'age': 15},
                   },
                 }),
+                event('young_colleague', consequences: {
+                  'newPeople': {
+                    'x': {'relationshipTypeId': 'colleague', 'age': 16},
+                  },
+                }),
+                event('growing', consequences: {
+                  'newPeople': {
+                    'baby': {'relationshipTypeId': 'child', 'age': 0},
+                  },
+                  'unlockEventId': 'growing_next',
+                }),
+                event('growing_next', cast: {
+                  'baby': {
+                    'relationshipTypeIds': ['grandchild'],
+                  },
+                }, conditions: {'requiredUnlockEventId': 'growing_next'}),
+                // Family stays family, whoever chose the person.
+                event('kin', cast: {
+                  'cousin': {
+                    'relationshipTypeIds': ['cousin'],
+                    'minAge': 18,
+                  },
+                }, consequences: {'unlockEventId': 'kin_love'}),
+                event('kin_love', cast: {
+                  'cousin': <String, dynamic>{},
+                }, conditions: {
+                  'minAge': 18,
+                  'requiredUnlockEventId': 'kin_love',
+                }, consequences: {
+                  'relationshipTypeChanges': {'cousin': 'spouse'},
+                }),
+                // Who becomes an ex, and from what.
+                for (final (
+                      String id,
+                      int playerAge,
+                      List<String> types,
+                      int? personAge,
+                    )
+                    in [
+                  ('ex_in_one_evening', 18, ['colleague'], 18),
+                  ('ex_of_a_teen', 18, ['colleague'], 17),
+                  ('ex_for_a_teen', 17, ['colleague'], 18),
+                  ('ex_maybe_friend', 0, ['friend', 'spouse'], null),
+                  ('ex_maybe_adult_friend', 18, ['friend', 'spouse'], 18),
+                  ('ex_again', 0, ['spouse', 'ex'], null),
+                ])
+                  event(id, cast: {
+                    'x': {'relationshipTypeIds': types, 'minAge': personAge},
+                  }, conditions: {
+                    'minAge': playerAge,
+                  }, consequences: {
+                    'relationshipTypeChanges': {'x': 'ex'},
+                  }),
+                for (final (String id, int age, Map<String, dynamic> change) in [
+                  ('ex_child', 10, <String, dynamic>{}),
+                  ('ex_couple', 18, {
+                    'relationshipTypeChanges': {'friend': 'spouse'},
+                  }),
+                ]) ...[
+                  event(id, cast: {
+                    'friend': {
+                      'relationshipTypeIds': ['friend'],
+                      'minAge': age,
+                    },
+                  }, conditions: {
+                    'minAge': age,
+                  }, consequences: {...change, 'unlockEventId': '${id}_next'}),
+                  event('${id}_next', cast: {
+                    'friend': <String, dynamic>{},
+                  }, conditions: {
+                    'requiredUnlockEventId': '${id}_next',
+                  }, consequences: {
+                    'relationshipTypeChanges': {'friend': 'ex'},
+                  }),
+                ],
+                // A slot name is in every event that unlocks the key or in none.
+                for (final (String id, Map<String, dynamic> cast) in [
+                  ('shared_with', friend),
+                  ('shared_without', <String, dynamic>{}),
+                ])
+                  Map<String, dynamic>.of(
+                    event(id, cast: cast, consequences: {
+                      'unlockEventId': 'shared',
+                    }),
+                  )..update(
+                      'choices',
+                      (dynamic choices) => [...choices as List, ...choices],
+                    ),
+                event('shared',
+                    cast: friend,
+                    conditions: {'requiredUnlockEventId': 'shared'}),
+                // It can unlock its own key again, for the other scenes.
+                event('state_start', consequences: {'unlockEventId': 'state'}),
+                event('state_scene',
+                    cast: friend,
+                    conditions: {'requiredUnlockEventId': 'state'},
+                    consequences: {
+                      'relationshipTypeChanges': {'friend': 'boss'},
+                      'unlockEventId': 'state',
+                    }),
+                // Looking at every way through these would never end.
+                event('knot', cast: {
+                  'friend': {
+                    'relationshipTypeIds': ['friend'],
+                    'minAge': 18,
+                  },
+                }, consequences: {'unlockEventId': 'knot'}),
+                for (int i = 0; i < 12; i++)
+                  event('knot_$i', cast: {
+                    'friend': <String, dynamic>{},
+                  }, conditions: {
+                    'minAge': 18,
+                    'requiredUnlockEventId': 'knot',
+                  }, consequences: {
+                    'relationshipTypeChanges': {'friend': 'spouse'},
+                    'unlockEventId': 'knot',
+                  }),
                 // A circle needs an entrance.
                 event('loop_a',
                     conditions: {'requiredUnlockEventId': 'a'},
@@ -580,7 +738,7 @@ void main() {
         'stranger: unknown cast slot "$slot"',
       'killer: unlocks visit, which needs {friend}',
       'visit: slot boss is not in killer',
-      for (int i = 0; i < 14; i++) 'they_$i: "',
+      for (int i = 0; i < _wrongWithThey.length; i++) 'they_$i: "',
       'after_quote: use the name after the quote',
       'never_offered: unknown action "study"',
       'no_role_slot: placeholder {friend} has no cast slot',
@@ -616,16 +774,29 @@ void main() {
         '$id: romance with {date}',
       for (final String id in ['ex_ageless', 'ex_teen'])
         '$id: romance with {x}',
-      'ex_friend: {friend} becomes an ex but was no partner',
+      'ex_friend: {friend} becomes an ex but may have been no partner',
       for (final String id in ['home_mother', 'home_mixed', 'home_mother_next'])
         '$id: slot x: cohabiting is only for partners',
       'no_spouse: slot x: the event forbids everyone who could fill it',
       'turned: unlocks turned_next, whose slot friend asks for [classmate]',
+      'given: unlocks given_next, whose slot friend asks for [colleague, '
+          'work_spouse], but {friend} is now "boss"',
+      'growing: unlocks growing_next, whose slot baby asks for [grandchild]',
+      'kin_love: turns family {cousin} into "spouse"',
+      for (final (String id, String slot) in [
+        ('ex_of_a_teen', 'x'),
+        ('ex_for_a_teen', 'x'),
+        ('ex_maybe_friend', 'x'),
+        ('ex_child_next', 'friend'),
+      ])
+        '$id: {$slot} becomes an ex but may have been no partner',
+      'shared: slot friend is not in shared_without, which unlocks it, but it '
+          'is in shared_with',
       'child_boss: new person {boss} is too young to work',
       for (final String id in ['loop_a', 'loop_b'])
         '$id: no event that can happen by itself leads to it',
     ];
-    const List<String> fine = [
+    final List<String> fine = [
       'they_fine',
       'quoted_fine',
       'birth',
@@ -644,11 +815,30 @@ void main() {
       'home_spouse_next',
       'first_cousin',
       'closer',
-      'given',
+      'young_colleague',
+      'ex_in_one_evening',
+      'ex_maybe_adult_friend',
+      'ex_again',
+      'ex_couple',
+      'ex_couple_next',
+      'moved_in',
+      'moved_in_next',
+      'met_apart',
+      'met_apart_next',
+      'unmarried',
+      'state_start',
+      'state_scene',
+      'knot',
+      for (int i = 0; i < 12; i++) 'knot_$i',
       'circle_start',
       'circle_a',
       'circle_b',
     ];
+    expect(
+      RegExp('shared: ').allMatches(problems),
+      hasLength(1),
+      reason: 'once per event, not per outcome',
+    );
     expect(
       {
         'missed': expected.where((String e) => !problems.contains(e)),
