@@ -1105,7 +1105,7 @@
   {
     "id": "married_seven_letters",
     "title": "Seven Letters",
-    "description": "You are looking for a stamp in {spouse}'s desk when you find seven letters, all in the same round handwriting. They are from a grown person who was born when {spouse} was seventeen, was adopted by another family, and would like to meet. The first letter is eight months old. {spouse} has not answered any of them, and has never told you that this child exists.",
+    "description": "You are looking for a stamp in {spouse}'s desk when you find seven letters, all in the same round handwriting. They are from a grown person who was born in another town the summer {spouse} was seventeen, was adopted by another family, and would like to meet. The first letter is eight months old. {spouse} has not answered any of them, and has never told you that this child exists.",
     "cast": {
       "spouse": {
         "relationshipTypeIds": [

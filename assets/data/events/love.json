@@ -2466,6 +2466,9 @@
       "minAge": 18,
       "maxAge": 40,
       "baseChance": 0.1,
+      "forbiddenRelationshipTypeIds": [
+        "child"
+      ],
       "requiredUnlockEventId": "dating",
       "minYearsAfterUnlock": 1
     },
