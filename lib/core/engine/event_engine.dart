@@ -11,7 +11,6 @@ import 'package:alma/core/models/social/life_relationships.dart';
 import 'package:alma/core/models/social/relationship.dart';
 import 'package:alma/core/models/skill.dart';
 import 'package:alma/core/models/hidden_metrics.dart';
-import 'package:alma/core/models/moral_impact.dart';
 import 'package:alma/core/models/enums/log_category.dart';
 import 'package:alma/core/models/enums/trait_type.dart';
 import 'package:alma/core/engine/event_caster.dart';
@@ -21,6 +20,7 @@ import 'package:alma/core/engine/game_logger.dart';
 import 'package:alma/core/engine/seeded_random.dart';
 import 'package:alma/core/engine/probability_engine.dart';
 import 'package:alma/core/engine/social_engine.dart';
+import 'package:alma/core/simulation/moral_impact_recorder.dart';
 import 'package:alma/app/constants/game_constants.dart';
 import 'package:alma/app/constants/log_narratives.dart';
 
@@ -34,12 +34,14 @@ class EventEngine {
     required this.probabilityEngine,
     required SocialEngine socialEngine,
     this.eventChance = kBaseEventChance,
+    this.moralImpactRecorder = const MoralImpactRecorder(),
   }) : _people = EventPeople(socialEngine: socialEngine);
 
   final ProbabilityEngine probabilityEngine;
 
   /// Chance that the game looks for an event after an action.
   final double eventChance;
+  final MoralImpactRecorder moralImpactRecorder;
 
   final EventPeople _people;
   late final EventCaster _caster = EventCaster(people: _people);
@@ -173,7 +175,10 @@ class EventEngine {
       consequences,
       momentRng,
     );
-    newState = _applyMoralImpacts(newState, consequences);
+    newState = moralImpactRecorder.recordEventImpacts(
+      newState,
+      consequences.moralImpactTemplates,
+    );
     newState = _logOutcome(newState, event, choice, outcome);
     newState = _applyCastDeaths(newState, event, consequences);
     newState = _applyUnlock(newState, event, consequences);
@@ -445,16 +450,5 @@ class EventEngine {
       message: message,
       category: LogCategory.life,
     ).copyWith(isDead: true, causeOfDeath: cause);
-  }
-
-  LifeState _applyMoralImpacts(
-    LifeState state,
-    EventConsequences consequences,
-  ) {
-    if (consequences.moralImpactTemplates.isEmpty) return state;
-    final List<MoralImpact> newImpacts = consequences.moralImpactTemplates
-        .map((t) => t.toImpact(state.currentYear))
-        .toList();
-    return state.copyWith(moralImpacts: [...state.moralImpacts, ...newImpacts]);
   }
 }

@@ -14,6 +14,7 @@ import 'package:alma/core/models/event_outcome.dart';
 import 'package:alma/core/models/health/health_predisposition.dart';
 import 'package:alma/core/models/health/health_state.dart';
 import 'package:alma/core/models/life.dart';
+import 'package:alma/core/rules/moral_impact_tuning.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/event_fixtures.dart';
@@ -195,6 +196,7 @@ void main() {
       MoralImpact(
         axis: SoulSubjectType.courage,
         weight: 2,
+        contextMultiplier: MoralImpactTuning.eventImpactScale,
         year: 12,
         wasDifficult: true,
       ),

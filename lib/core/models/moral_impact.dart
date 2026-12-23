@@ -7,7 +7,7 @@ part 'moral_impact.g.dart';
 
 /// A single moral impact produced by an action or event.
 /// Weight is 0.5–5.0 (negative for vice); contextMultiplier adjusts for context
-/// (e.g. relationship, stakes, or the scale and yearly cap applied to actions).
+/// (e.g. relationship, stakes, or the scale and yearly cap of its source).
 /// Effective impact = weight * contextMultiplier.
 @freezed
 sealed class MoralImpact with _$MoralImpact {
@@ -30,7 +30,7 @@ sealed class MoralImpact with _$MoralImpact {
 }
 
 /// Template for defining moral impacts on actions/events (no year yet).
-/// Converted to [MoralImpact] with [year] when recorded during simulation.
+/// Becomes a [MoralImpact], with its year, when it is recorded.
 @freezed
 sealed class MoralImpactTemplate with _$MoralImpactTemplate {
   const factory MoralImpactTemplate({
@@ -42,18 +42,6 @@ sealed class MoralImpactTemplate with _$MoralImpactTemplate {
 
   factory MoralImpactTemplate.fromJson(Map<String, dynamic> json) =>
       _$MoralImpactTemplateFromJson(json);
-}
-
-extension MoralImpactTemplateExtension on MoralImpactTemplate {
-  MoralImpact toImpact(int year) {
-    return MoralImpact(
-      axis: axis,
-      weight: weight,
-      contextMultiplier: contextMultiplier,
-      year: year,
-      wasDifficult: wasDifficult,
-    );
-  }
 }
 
 /// Summary of moral impacts for a life, computed at death.

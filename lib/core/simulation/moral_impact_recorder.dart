@@ -4,17 +4,20 @@ import 'package:alma/core/models/life.dart';
 import 'package:alma/core/models/moral_impact.dart';
 import 'package:alma/core/rules/moral_impact_tuning.dart';
 
-/// Records the moral impacts of a player's action on the life, scaled and
-/// capped per subject and year as set in [MoralImpactTuning].
+/// Records on the life the moral impacts of a player's action, scaled and capped
+/// per subject and year, and those of an event, only scaled, as set in
+/// [MoralImpactTuning].
 class MoralImpactRecorder {
   const MoralImpactRecorder({
     this.impactScale = MoralImpactTuning.actionImpactScale,
     this.maxImpactPerAxisPerYear =
         MoralImpactTuning.maxActionImpactPerAxisPerYear,
+    this.eventImpactScale = MoralImpactTuning.eventImpactScale,
   });
 
   final double impactScale;
   final double maxImpactPerAxisPerYear;
+  final double eventImpactScale;
 
   static const double _epsilon = 1e-9;
 
@@ -55,6 +58,27 @@ class MoralImpactRecorder {
     }
     if (newImpacts.isEmpty) return state;
     return state.copyWith(moralImpacts: [...state.moralImpacts, ...newImpacts]);
+  }
+
+  LifeState recordEventImpacts(
+    LifeState state,
+    List<MoralImpactTemplate> templates,
+  ) {
+    if (templates.isEmpty) return state;
+    return state.copyWith(
+      moralImpacts: [
+        ...state.moralImpacts,
+        for (final MoralImpactTemplate template in templates)
+          MoralImpact(
+            axis: template.axis,
+            weight: template.weight,
+            contextMultiplier: template.contextMultiplier * eventImpactScale,
+            year: state.currentYear,
+            wasDifficult: template.wasDifficult,
+            source: MoralImpactSource.event,
+          ),
+      ],
+    );
   }
 
   /// Impacts are appended in time order, so this year's are at the end.

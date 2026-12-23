@@ -209,7 +209,7 @@ void main() {
       expect(result.moralImpacts.single.effectiveImpact, greaterThan(0));
     });
 
-    test('an event counts in full, whatever the actions of the year gave', () {
+    test('an event counts by its own scale, with no cap, whatever the actions gave', () {
       const MoralImpactTemplate kindness = MoralImpactTemplate(
         axis: SoulSubjectType.compassion,
         weight: 2.0,
@@ -230,14 +230,21 @@ void main() {
       helpALot();
       const double cap = MoralImpactTuning.maxActionImpactPerAxisPerYear;
       expect(total(MoralImpactSource.action), closeTo(cap, 1e-9));
+      const double ofEvent = 2 * cap;
       final GameEvent event = buildEvent(
-        consequences: const EventConsequences(moralImpactTemplates: [kindness]),
+        consequences: EventConsequences(
+          moralImpactTemplates: [
+            kindness.copyWith(
+              weight: ofEvent / MoralImpactTuning.eventImpactScale,
+            ),
+          ],
+        ),
       );
       (state, _) = eventEngine.resolveEvent(state, event, 0, rng);
-      expect(total(MoralImpactSource.event), 2.0);
+      expect(total(MoralImpactSource.event), closeTo(ofEvent, 1e-9));
       helpALot();
       expect(total(MoralImpactSource.action), closeTo(cap, 1e-9));
-      expect(total(MoralImpactSource.event), 2.0);
+      expect(total(MoralImpactSource.event), closeTo(ofEvent, 1e-9));
     });
 
     test('performAction is deterministic with same seed', () {
